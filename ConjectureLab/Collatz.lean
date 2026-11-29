@@ -114,6 +114,82 @@ theorem orbit_shortcut_preimage (k s y : Nat)
   rw [divisible, Nat.zero_add] at exact_division
   rw [orbit_shortcut_affine, exact_division, Nat.sub_add_cancel le_target]
 
+/-- These two conditions characterize the endpoint of a prefix on one residue class. -/
+theorem orbit_shortcut_preimage_iff (k s y : Nat) :
+    (∃ p : Nat, orbit shortcut k (2 ^ k * p + s) = y) ↔
+      orbit shortcut k s ≤ y ∧
+        (y - orbit shortcut k s) % (3 ^ oddSteps k s) = 0 := by
+  constructor
+  · rintro ⟨p, hp⟩
+    rw [orbit_shortcut_affine] at hp
+    rw [← hp]
+    constructor
+    · omega
+    · simp
+  · rintro ⟨le_target, divisible⟩
+    exact ⟨_, orbit_shortcut_preimage k s y le_target divisible⟩
+
+/-- Equality of two shortcut prefixes is exactly equality of their affine endpoints. -/
+theorem orbit_shortcut_meeting_iff (k l r s q p : Nat) :
+    orbit shortcut k (2 ^ k * q + r) = orbit shortcut l (2 ^ l * p + s) ↔
+      3 ^ oddSteps k r * q + orbit shortcut k r =
+        3 ^ oddSteps l s * p + orbit shortcut l s := by
+  simp only [orbit_shortcut_affine]
+
+private theorem linear_meetings_iff (n m dn dm y z dy dz : Nat) :
+    (∀ t : Nat, 0 < m + dm * t ∧ m + dm * t < n + dn * t ∧ y + dy * t = z + dz * t) ↔
+      0 < m ∧ m < n ∧ dm ≤ dn ∧ y = z ∧ dy = dz := by
+  constructor
+  · intro h
+    have at_zero := h 0
+    simp only [Nat.mul_zero, Nat.add_zero] at at_zero
+    obtain ⟨positive, smaller, same⟩ := at_zero
+    have at_one := (h 1).2.2
+    simp only [Nat.mul_one] at at_one
+    have stride : dm ≤ dn := by
+      by_cases ordered : dm ≤ dn
+      · exact ordered
+      · have gain := Nat.mul_le_mul_right (n + 1) (show dn + 1 ≤ dm by omega)
+        rw [Nat.add_mul, Nat.one_mul] at gain
+        have smaller_at := (h (n + 1)).2.1
+        omega
+    exact ⟨positive, smaller, stride, same, by omega⟩
+  · rintro ⟨positive, smaller, stride, same, gain⟩ t
+    have grows := Nat.mul_le_mul_right t stride
+    exact ⟨by omega, by omega, by rw [same, gain]⟩
+
+/-- The base and stride conditions exactly characterize uniform certificates on a progression. -/
+theorem orbit_shortcut_meeting_progression_iff (k l r s q p dq dp : Nat) :
+    (∀ t : Nat,
+      0 < 2 ^ l * (p + dp * t) + s ∧
+      2 ^ l * (p + dp * t) + s < 2 ^ k * (q + dq * t) + r ∧
+      orbit shortcut k (2 ^ k * (q + dq * t) + r) =
+        orbit shortcut l (2 ^ l * (p + dp * t) + s)) ↔
+      0 < 2 ^ l * p + s ∧
+      2 ^ l * p + s < 2 ^ k * q + r ∧
+      2 ^ l * dp ≤ 2 ^ k * dq ∧
+      3 ^ oddSteps k r * q + orbit shortcut k r =
+        3 ^ oddSteps l s * p + orbit shortcut l s ∧
+      3 ^ oddSteps k r * dq = 3 ^ oddSteps l s * dp := by
+  simp only [orbit_shortcut_affine]
+  simpa only [Nat.mul_add, ← Nat.mul_assoc, Nat.add_assoc,
+    Nat.add_comm, Nat.add_left_comm] using
+      linear_meetings_iff (2 ^ k * q + r) (2 ^ l * p + s) (2 ^ k * dq) (2 ^ l * dp)
+        (3 ^ oddSteps k r * q + orbit shortcut k r)
+        (3 ^ oddSteps l s * p + orbit shortcut l s)
+        (3 ^ oddSteps k r * dq) (3 ^ oddSteps l s * dp)
+
+/-- Dividing the opposite coefficient by the gcd makes the two endpoint strides agree. -/
+theorem meeting_gcd_strides (a c : Nat) :
+    a * (c / Nat.gcd a c) = c * (a / Nat.gcd a c) := by
+  let g := Nat.gcd a c
+  have ha : a / g * g = a := Nat.div_mul_cancel (Nat.gcd_dvd_left a c)
+  have hc : c / g * g = c := Nat.div_mul_cancel (Nat.gcd_dvd_right a c)
+  calc
+    a * (c / g) = (a / g * g) * (c / g) := congrArg (fun x => x * (c / g)) ha.symm
+    _ = (c / g * g) * (a / g) := by ac_rfl
+    _ = c * (a / g) := congrArg (fun x => x * (a / g)) hc
+
 private theorem orbit_add_steps (f : Nat → Nat) (k l n : Nat) :
     orbit f (k + l) n = orbit f l (orbit f k n) := by
   induction k generalizing n with
@@ -121,6 +197,28 @@ private theorem orbit_add_steps (f : Nat → Nat) (k l n : Nat) :
   | succ k ih =>
     rw [show (k + 1) + l = (k + l) + 1 by omega]
     simpa only [orbit] using ih (f n)
+
+/-- Once two shortcut trajectories meet, advancing both by the same count preserves the meeting. -/
+theorem shortcut_meeting_advance {n m k l : Nat}
+    (meeting : orbit shortcut k n = orbit shortcut l m) (extra : Nat) :
+    orbit shortcut (k + extra) n = orbit shortcut (l + extra) m := by
+  rw [orbit_add_steps shortcut k extra n, orbit_add_steps shortcut l extra m, meeting]
+
+/-- Multiplying a start by a power of two prepends that many shortcut divisions. -/
+theorem orbit_shortcut_prepend_twos (extra k n : Nat) :
+    orbit shortcut (extra + k) (2 ^ extra * n) = orbit shortcut k n := by
+  have zero_orbit (j : Nat) : orbit shortcut j 0 = 0 := by
+    induction j with
+    | zero => rfl
+    | succ j ih => simpa only [orbit, show shortcut 0 = 0 from rfl] using ih
+  have zero_odds (j : Nat) : oddSteps j 0 = 0 := by
+    induction j with
+    | zero => rfl
+    | succ j ih => simp [oddSteps, shortcut, ih]
+  have divided : orbit shortcut extra (2 ^ extra * n) = n := by
+    simpa only [Nat.add_zero, zero_orbit, zero_odds, Nat.pow_zero, Nat.one_mul] using
+      orbit_shortcut_affine extra n 0
+  rw [orbit_add_steps, divided]
 
 private theorem shortcut_cycle (k : Nat) :
     orbit shortcut k 1 = 1 ∨ orbit shortcut k 1 = 2 := by
@@ -215,5 +313,44 @@ theorem merge_3999 (q : Nat) :
       change 93312 * q + 2847 = 128 * (729 * q + 22) + 31
       omega
     rw [address, eval_class 7 31 729 182 (729 * q + 22) (by decide) (by decide)] <;> omega
+
+/-- A residue-class certificate with eighteen forward steps and five witness steps. -/
+theorem merge_1127 (q : Nat) :
+    0 < 209952 * q + 903 ∧
+    209952 * q + 903 < 262144 * q + 1127 ∧
+    orbit shortcut 18 (262144 * q + 1127) = 531441 * q + 2288 ∧
+    orbit shortcut 5 (209952 * q + 903) = 531441 * q + 2288 := by
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact eval_class 18 1127 531441 2288 q (by decide) (by decide)
+  · have address : 209952 * q + 903 = 2 ^ 5 * (6561 * q + 28) + 7 := by
+      change 209952 * q + 903 = 32 * (6561 * q + 28) + 7
+      omega
+    rw [address, eval_class 5 7 81 20 (6561 * q + 28) (by decide) (by decide)] <;> omega
+
+/-- A residue-class certificate with nineteen forward steps and six witness steps. -/
+theorem merge_52639 (q : Nat) :
+    0 < 419904 * q + 42159 ∧
+    419904 * q + 42159 < 524288 * q + 52639 ∧
+    orbit shortcut 19 (524288 * q + 52639) = 1594323 * q + 160076 ∧
+    orbit shortcut 6 (419904 * q + 42159) = 1594323 * q + 160076 := by
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact eval_class 19 52639 1594323 160076 q (by decide) (by decide)
+  · have address : 419904 * q + 42159 = 2 ^ 6 * (6561 * q + 658) + 47 := by
+      change 419904 * q + 42159 = 64 * (6561 * q + 658) + 47
+      omega
+    rw [address, eval_class 6 47 243 182 (6561 * q + 658) (by decide) (by decide)] <;> omega
+
+/-- A residue-class certificate with twenty forward steps and four witness steps. -/
+theorem merge_5055 (q : Nat) :
+    0 < 944784 * q + 4555 ∧
+    944784 * q + 4555 < 1048576 * q + 5055 ∧
+    orbit shortcut 20 (1048576 * q + 5055) = 1594323 * q + 7688 ∧
+    orbit shortcut 4 (944784 * q + 4555) = 1594323 * q + 7688 := by
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact eval_class 20 5055 1594323 7688 q (by decide) (by decide)
+  · have address : 944784 * q + 4555 = 2 ^ 4 * (59049 * q + 284) + 11 := by
+      change 944784 * q + 4555 = 16 * (59049 * q + 284) + 11
+      omega
+    rw [address, eval_class 4 11 27 20 (59049 * q + 284) (by decide) (by decide)] <;> omega
 
 end ConjectureLab.Collatz

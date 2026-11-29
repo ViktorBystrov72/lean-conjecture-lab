@@ -127,6 +127,8 @@ $$
 
 If $g=\gcd(A,C)$ divides $D-B$, the integer solutions form a progression $q=q_0+(C/g)t$, $p=p_0+(A/g)t$. Positivity and the smaller-start condition restrict the allowed values of $t$ by linear inequalities. This yields a residue class for $n$ modulo $2^k C/g$, with an applicable range. Taking $\ell=0$ gives descent certificates. Taking $k=0$ gives preimage certificates. Positive $k$ and $\ell$ give merging certificates. [Fixed parity prefixes and merging, Angeltveit, §2](https://arxiv.org/html/2602.10466#S2)
 
+The affine identity is the standard-polynomial formula in Elsenhans's Fact 3.2, Bařina's equation (6), and Angeltveit's Lemma 2.3. Angeltveit's Lemma 2.7 applies it to a specific smaller-start witness. The Lean development checks the two-prefix equation and proves the progression criterion in both directions. A uniform certificate requires positive and ordered base starts, an ordered pair of input strides, and equality of both the initial endpoints and their strides. [Elsenhans, §3](https://link.springer.com/article/10.1007/s40993-026-00811-5) · [Bařina, §3.3](https://link.springer.com/article/10.1007/s11227-025-07337-0) · [General Lean criterion](../../ConjectureLab/Collatz.lean#L162)
+
 The integer identities reproduce existing rules. For $q\ge0$, $T^4(16q+3)=9q+2$, $T^6(64q+7)=81q+10$, and $T^6(64q+15)=T(54q+13)=81q+20$. The smaller witnesses are respectively $9q+2$, $64q+7$, and $54q+13$.
 
 Enumerating both prefixes through fixed depth bounds exhausts this family of certificates within those bounds. For any fixed $k$, starts in the class $-1\bmod 2^k$ have $k$ initial odd steps, with $T^j(n)+1=(3/2)^j(n+1)$ for $j\le k$. Thus a finite depth of descent checks still leaves some starts. A cover of every $n>1$ by smaller-start certificates would give the full conjecture by strong induction.
@@ -143,15 +145,24 @@ $$
 
 The generator enumerates inverse branches through nine steps, with $P=2^\ell$, $C\le729$, and $0<s<D<C$ and $P<C$. It applies a branch where $C$ divides $A$ and $y$ has the required residue modulo $C$. The witness must be smaller at the first supported start in the class, and $PA\le C2^k$ keeps it smaller throughout the class.
 
-The following three certificates were found among residues retained by the previous sieve. Lean proves both trajectory equalities and $0<m<n$ for every integer $q\ge0$. [Formal certificates](../../ConjectureLab/Collatz.lean#L181)
+The following six certificates were found among residues retained by the previous sieve. Lean proves both trajectory equalities and $0<m<n$ for every integer $q\ge0$. [Formal certificates](../../ConjectureLab/Collatz.lean#L279)
 
 | Start $n$ | Smaller start $m$ | Common value |
 | --- | --- | --- |
 | $32768q+11247$ | $23328q+8007$ | $T^{15}(n)=T^5(m)=59049q+20270$ |
 | $65536q+20383$ | $46656q+14511$ | $T^{16}(n)=T^6(m)=177147q+55100$ |
 | $131072q+3999$ | $93312q+2847$ | $T^{17}(n)=T^7(m)=531441q+16220$ |
+| $262144q+1127$ | $209952q+903$ | $T^{18}(n)=T^5(m)=531441q+2288$ |
+| $524288q+52639$ | $419904q+42159$ | $T^{19}(n)=T^6(m)=1594323q+160076$ |
+| $1048576q+5055$ | $944784q+4555$ | $T^{20}(n)=T^4(m)=1594323q+7688$ |
+
+A separate search through 20 forward steps, with the same inverse depth of at most nine, counted first matching certificates at steps 18, 19, and 20 for 22,905, 19,275, and 38,393 of the old 32-bit residues, respectively. These are part of the 582,666 exclusions in the full 32-bit table.
 
 Applying the same formula to the saved 32-bit table removed 582,666 additional residues. The next block, `[2361183252429938884608, 2361183253529450512384)`, required 3,355,146,291 orbit checks instead of the 3,435,763,765 counted from the previous sieve for that exact interval. The M5 Max Metal scan took 5.435415791 s and returned zero unresolved starts.
+
+### Extending a meeting identity
+
+A meeting $T^k(n)=T^\ell(m)$ gives $T^{k+a}(n)=T^{\ell+a}(m)$ by advancing both starts another $a$ steps. To retain the original meeting point and add a third start, take $N=2^a n$. Then $T^{a+k}(N)=T^k(n)=T^\ell(m)$. With $a=10$, the first three certificates give the step counts $(25,15,5)$, $(26,16,6)$, and $(27,17,7)$. This adds an even preimage of the original start, which the parity sieve already covers. [Lean extension rules](../../ConjectureLab/Collatz.lean#L202)
 
 ### Independent verification of lane 71
 
@@ -196,7 +207,7 @@ Google DeepMind's Formal Conjectures records the ordinary step and the full univ
 
 The local module uses only Lean's standard library and the repository's pinned Lean 4.36.0. It defines the open statement as a **Prop**, establishes the equivalence of the two reachability predicates for every start, and verifies the orbit starting at 27. With the start at step 0, the first visit to 1 is at step 111, and the maximum through that visit is 9,232, attained at step 77. The calculation for 27 has no axiom dependencies. [Local statement and proofs](../../ConjectureLab/Collatz.lean) · [Local toolchain](../../lean-toolchain)
 
-The module proves the affine prefix identity and the preimage formula under the nonnegative, divisible difference condition. It also proves that convergence transfers at a common iterate and that a smaller-start certificate for every $n>1$ would prove the conjecture by strong induction. The three displayed classes have uniform Lean proofs. The axiom audit for these results uses only `propext`, `Classical.choice` and `Quot.sound`. The counts and times in the run tables come from the Rust and Metal computations above. [Affine and inverse formulas](../../ConjectureLab/Collatz.lean#L86) · [Convergence and induction](../../ConjectureLab/Collatz.lean#L153)
+The module proves the affine prefix identity, the necessary and sufficient conditions for a preimage, and the exact criterion for a uniform meeting certificate on an arithmetic progression. It also proves that convergence transfers at a common iterate and that a smaller-start certificate for every $n>1$ would prove the conjecture by strong induction. The six displayed classes have uniform Lean proofs. The axiom audit for these results uses only `propext`, `Classical.choice` and `Quot.sound`. The counts and times in the run tables come from the Rust and Metal computations above. [Affine and inverse formulas](../../ConjectureLab/Collatz.lean#L86) · [Convergence and induction](../../ConjectureLab/Collatz.lean#L251)
 
 To repeat the standalone Lean check and the finite interval replay, run from the repository root:
 
