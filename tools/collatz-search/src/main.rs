@@ -10,7 +10,8 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
-use jobs::{State, print_json};
+use descent::{Sieve, SieveKind};
+use jobs::{State, WorkSieve, print_json};
 use scan::{Backend, Scan};
 
 // Starts below this bound have a published result in Barina (2025).
@@ -78,6 +79,12 @@ enum Command {
         threads: usize,
         #[arg(long, default_value = "worker")]
         worker: String,
+        /// Override the configured sieve size for this invocation.
+        #[arg(long)]
+        sieve_bits: Option<u32>,
+        /// Use only strict-descent certificates.
+        #[arg(long)]
+        descent_only: bool,
     },
     /// Show the conditional verified prefix, lane leases, and the candidate backlog.
     Status {
@@ -187,8 +194,8 @@ fn main() -> Result<()> {
             sieve_bits,
             steps,
         } => {
-            let (block, seconds) =
-                Scan::new(backend, threads, sieve_bits, steps)?.block(from, to, steps)?;
+            let (block, seconds, _) = Scan::new(backend, threads, sieve_bits, steps, Sieve::new)?
+                .block(from, to, steps, 0)?;
             print_json(
                 &serde_json::json!({"backend": backend.label(), "step_budget": steps, "seconds": seconds, "block": block}),
             )
@@ -221,7 +228,23 @@ fn main() -> Result<()> {
             backend,
             threads,
             worker,
-        } => State::open(&state)?.work(lane, blocks, backend, threads, &worker),
+            sieve_bits,
+            descent_only,
+        } => State::open(&state)?.work(
+            lane,
+            blocks,
+            backend,
+            threads,
+            &worker,
+            WorkSieve {
+                bits: sieve_bits,
+                kind: if descent_only {
+                    SieveKind::Descent
+                } else {
+                    SieveKind::PreimageMerging
+                },
+            },
+        ),
         Command::Status { state } => State::open(&state)?.status(),
         Command::SetTarget {
             state,

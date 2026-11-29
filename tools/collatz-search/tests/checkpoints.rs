@@ -236,3 +236,81 @@ fn cpu_worker_resumes_after_checkpoint_archive_failure() {
     assert_eq!(history[0]["events"][0]["details"]["from"], "32");
     assert_eq!(history[0]["events"][1]["details"]["from"], "40");
 }
+
+#[test]
+fn workers_reuse_a_sieve_and_rebuild_a_damaged_cache() {
+    let checkout = StateDir(
+        PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("sieve-{}", std::process::id())),
+    );
+    let report = checkout.0.join("results/collatz-3x-plus-1/README.md");
+    std::fs::create_dir_all(report.parent().unwrap()).unwrap();
+    let original_report = "Before\n\n<!-- collatz-sieves:start -->\n| Sieve | Bits | Modulus | Classes to check | Fraction to check |\n| --- | ---: | ---: | ---: | ---: |\n<!-- collatz-sieves:end -->\n\nAfter\n";
+    std::fs::write(&report, original_report).unwrap();
+    let state = StateDir(checkout.0.join("tools/collatz-search/run-state/work"));
+    state.run(
+        "init",
+        &[
+            "--known-below", "64", "--first-exp", "6", "--last-exp", "6",
+            "--block-bits", "3", "--sieve-bits", "0",
+        ],
+    );
+    let work = |args: &[&str]| {
+        state
+            .command("work", &["--threads", "1"])
+            .args(args)
+            .output()
+            .unwrap()
+    };
+    let first = work(&["--sieve-bits", "5"]);
+    assert!(String::from_utf8_lossy(&first.stderr).contains("Built sieve with 4 residues modulo 2^5"));
+    let first = decode(first);
+    assert_eq!(first[0]["sieve_bits"], 5);
+    assert_eq!(first[0]["block"]["from"], "64");
+
+    let path = state.0.join("sieve-v4-5.bin");
+    let original = std::fs::read(&path).unwrap();
+    let second = work(&[]);
+    assert!(String::from_utf8_lossy(&second.stderr).contains("Loaded sieve with 4 residues modulo 2^5"));
+    let second = decode(second);
+    assert_eq!(second[0]["sieve_bits"], 5);
+    assert_eq!(second[0]["block"]["from"], "72");
+
+    let mut damaged = original.clone();
+    damaged[0] ^= 1;
+    std::fs::write(&path, damaged).unwrap();
+    let third = work(&["--sieve-bits", "5"]);
+    assert!(String::from_utf8_lossy(&third.stderr).contains("Built sieve with 4 residues modulo 2^5"));
+    assert_eq!(decode(third)[0]["block"]["from"], "80");
+    assert_eq!(std::fs::read(path).unwrap(), original);
+    assert_eq!(
+        std::fs::read_to_string(report).unwrap(),
+        original_report.replace(
+            "<!-- collatz-sieves:end -->",
+            "| combined-preimages | 5 | 32 | 4 | 6.7558% |\n<!-- collatz-sieves:end -->",
+        )
+    );
+}
+
+#[test]
+fn combined_sieves_keep_a_gap_in_the_verified_prefix() {
+    let state = StateDir(
+        PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("proof-gap-{}", std::process::id())),
+    );
+    state.run(
+        "init",
+        &[
+            "--known-below", "64", "--first-exp", "6", "--last-exp", "7",
+            "--block-bits", "7", "--sieve-bits", "5",
+        ],
+    );
+    let run = state.run("work", &["--lane", "7", "--threads", "1"]);
+    assert_eq!(run[0]["sieve_kind"], "combined-preimages");
+    assert_eq!(run[0]["block"]["from"], "128");
+    assert_eq!(run[0]["block"]["to_exclusive"], "256");
+    assert!(run[0]["block"]["orbit_checks"].as_u64().unwrap() < 16);
+    assert_eq!(run[0]["block"]["unresolved"], serde_json::json!([]));
+    assert_eq!(state.frontier(), "64");
+
+    state.run("work", &["--lane", "6", "--threads", "1", "--descent-only"]);
+    assert_eq!(state.frontier(), "256");
+}

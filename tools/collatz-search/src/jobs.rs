@@ -10,11 +10,16 @@ use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::cycle;
-use crate::descent::{Block, MAX_BLOCK_BITS, MAX_PENDING, MAX_SIEVE_BITS};
+use crate::descent::{
+    Block, MAX_BLOCK_BITS, MAX_PENDING, MAX_SIEVE_BITS, Sieve, SieveKind, preimage_excluded,
+};
 use crate::scan::{Backend, Scan};
 use crate::trace::{Outcome, trace};
 
 const FORMAT: u32 = 1;
+const SIEVE_CACHE_FORMAT: u32 = 1;
+const SIEVE_TABLE_START: &str = "<!-- collatz-sieves:start -->";
+const SIEVE_TABLE_END: &str = "<!-- collatz-sieves:end -->";
 
 #[derive(Deserialize, Serialize)]
 pub struct Config {
@@ -61,6 +66,11 @@ pub struct State {
     root: PathBuf,
     config: Config,
     known: u128,
+}
+
+pub struct WorkSieve {
+    pub bits: Option<u32>,
+    pub kind: SieveKind,
 }
 
 impl State {
@@ -265,6 +275,137 @@ impl State {
         Ok(None)
     }
 
+    fn sieve_cache_path(&self, bits: u32, kind: SieveKind) -> PathBuf {
+        let version = SIEVE_CACHE_FORMAT
+            + match kind {
+                SieveKind::Descent => 0,
+                SieveKind::Inductive => 1,
+                SieveKind::Extended => 2,
+                SieveKind::PreimageMerging => 3,
+            };
+        self.root.join(format!("sieve-v{version}-{bits}.bin"))
+    }
+
+    fn load_sieve(
+        &self,
+        depths: impl DoubleEndedIterator<Item = u32>,
+        kind: SieveKind,
+    ) -> Option<Sieve> {
+        depths.rev().find_map(|bits| {
+            let bytes = fs::read(self.sieve_cache_path(bits, kind)).ok()?;
+            Sieve::from_cache(bits, kind, &bytes)
+        })
+    }
+
+    fn save_sieve(&self, sieve: &Sieve) -> Result<()> {
+        write_atomic(&self.sieve_cache_path(sieve.bits(), sieve.kind()), |file| {
+            Ok(sieve.write_cache(file)?)
+        })
+    }
+
+    fn cached_sieve(&self, bits: u32, max_bits: u32, kind: SieveKind) -> Result<Sieve> {
+        let lock = open_lock_file(&self.root.join("sieve.lock"))?;
+        FileExt::lock_exclusive(&lock)?;
+        let mut cached = self.load_sieve(0..=max_bits, kind);
+        for earlier in [SieveKind::Extended, SieveKind::Inductive, SieveKind::Descent] {
+            if earlier < kind {
+                let next_depth = cached.as_ref().map_or(1, |sieve| sieve.bits() + 1);
+                if let Some(sieve) = self.load_sieve(next_depth..=max_bits, earlier) {
+                    cached = Some(sieve);
+                }
+            }
+        }
+        if let Some(sieve) = cached.take_if(|sieve| sieve.kind() == kind && sieve.bits() >= bits) {
+            eprintln!(
+                "Loaded sieve with {} residues modulo 2^{}",
+                sieve.residue_count(),
+                sieve.bits()
+            );
+            return Ok(sieve);
+        }
+        let mut sieve = match cached {
+            Some(sieve) => sieve,
+            None => Sieve::with_kind(0, kind)?,
+        };
+        if sieve.kind() != kind {
+            sieve.refine_kind(kind)?;
+        }
+        let bits = bits.max(sieve.bits());
+        sieve.extend_to(bits)?;
+        if let Err(error) = self.save_sieve(&sieve) {
+            eprintln!("Could not save sieve cache: {error:#}");
+        }
+        eprintln!("Built sieve with {} residues modulo 2^{bits}", sieve.residue_count());
+        Ok(sieve)
+    }
+
+    fn learn_sieve(&self, scan: &mut Scan, bits: u32, samples: &mut Vec<u32>) -> Result<bool> {
+        let lock = open_lock_file(&self.root.join("sieve.lock"))?;
+        FileExt::lock_exclusive(&lock)?;
+        if let Some(sieve) = self.load_sieve(bits..=bits, scan.sieve.kind()) {
+            scan.sieve = sieve;
+            return Ok(true);
+        }
+        let previous = scan.sieve.residue_count();
+        let confirmed = scan.refine_from_samples(bits, samples)?;
+        if confirmed == 0 {
+            return Ok(false);
+        }
+        self.save_sieve(&scan.sieve)?;
+        eprintln!(
+            "Learned sieve modulo 2^{bits}: {confirmed} confirmed GPU samples, {} additional exclusions",
+            2 * previous - scan.sieve.residue_count()
+        );
+        Ok(true)
+    }
+
+    fn record_sieve(&self, sieve: &Sieve) -> Result<()> {
+        let state = self.root.canonicalize()?;
+        let Some(run_state) = state
+            .ancestors()
+            .find(|path| path.ends_with("tools/collatz-search/run-state"))
+        else {
+            return Ok(());
+        };
+        let report = run_state.join("../../../results/collatz-3x-plus-1/README.md");
+        if !report.is_file() {
+            return Ok(());
+        }
+        let lock = open_lock_file(&run_state.join("sieve-report.lock"))?;
+        FileExt::lock_exclusive(&lock)?;
+        let text = fs::read_to_string(&report)?;
+        let Some((before, remainder)) = text.split_once(SIEVE_TABLE_START) else {
+            return Ok(());
+        };
+        let (table, after) = remainder
+            .split_once(SIEVE_TABLE_END)
+            .context("sieve table has no closing marker")?;
+        let bits = sieve.bits();
+        let kind = sieve.kind().label();
+        let row_prefix = format!("| {kind} | {bits} |");
+        if table.lines().any(|line| line.starts_with(&row_prefix)) {
+            return Ok(());
+        }
+        let modulus = 1u64 << bits;
+        let count = sieve.residue_count();
+        let mut percent = 100.0 * count as f64 / modulus as f64;
+        let preimage_modulus = sieve.preimage_modulus();
+        if preimage_modulus > 0 {
+            let kept = (0..preimage_modulus)
+                .filter(|&r| !preimage_excluded(r))
+                .count();
+            percent *= kept as f64 / f64::from(preimage_modulus);
+        }
+        let table = table.trim_end_matches('\n');
+        write_atomic(&report, |file| {
+            write!(
+                file,
+                "{before}{SIEVE_TABLE_START}{table}\n| {kind} | {bits} | {modulus} | {count} | {percent:.4}% |\n{SIEVE_TABLE_END}{after}"
+            )?;
+            Ok(())
+        })
+    }
+
     pub fn work(
         &self,
         requested: Option<u32>,
@@ -272,8 +413,16 @@ impl State {
         backend: Backend,
         threads: usize,
         worker: &str,
+        work_sieve: WorkSieve,
     ) -> Result<()> {
         ensure!(blocks > 0, "block count must be positive");
+        let max_sieve_bits = work_sieve.bits.unwrap_or(MAX_SIEVE_BITS).min(self.config.steps);
+        let sieve_bits = work_sieve.bits.unwrap_or(self.config.sieve_bits);
+        let kind = work_sieve.kind;
+        ensure!(
+            sieve_bits <= MAX_SIEVE_BITS,
+            "sieve bits must be at most {MAX_SIEVE_BITS}"
+        );
         let _run = self.lock_run()?;
         let target = self.target()?;
         if self.report_cycle()? || self.report_goal(target)? {
@@ -295,31 +444,63 @@ impl State {
         } else {
             None
         };
-        let scan = Scan::new(backend, threads, self.config.sieve_bits, self.config.steps)?;
         let start: u128 = progress.next.parse()?;
+        let record_sieve = |sieve: &Sieve| {
+            if let Err(error) = self.record_sieve(sieve) {
+                eprintln!("Could not update sieve report: {error:#}");
+            }
+        };
+        let mut scan = Scan::new(backend, threads, sieve_bits, self.config.steps, |bits| {
+            let sieve = self.cached_sieve(bits, max_sieve_bits.min(start.ilog2()).max(bits), kind)?;
+            record_sieve(&sieve);
+            Ok(sieve)
+        })?;
         let block_size = 1u128 << self.config.block_bits;
         let initial_pending = progress.pending.len();
-        let scan_blocks = |report: &mut dyn FnMut(u128, Block, f64) -> Result<()>| -> Result<()> {
+        let mut scan_blocks = |report: &mut dyn FnMut(u128, Block, f64, u32) -> Result<()>| -> Result<()> {
             let mut start = start;
             let mut pending = initial_pending;
             for _ in 0..blocks {
                 if self.counterexample()?.is_some() || start == end {
                     break;
                 }
+                let available_depth = max_sieve_bits.min(start.ilog2());
+                if let Some(sieve) = self.load_sieve(scan.sieve.bits() + 1..=available_depth, kind) {
+                    record_sieve(&sieve);
+                    scan.sieve = sieve;
+                }
+                let learn_bits = if matches!(backend, Backend::Metal)
+                    && work_sieve.bits.is_none()
+                    && kind >= SieveKind::Extended
+                    && scan.sieve.bits() > 0
+                    && scan.sieve.bits() < available_depth
+                {
+                    scan.sieve.bits() + 1
+                } else {
+                    0
+                };
                 let stop = start.saturating_add(block_size).min(end);
                 let _lease = lane.note_active(worker, backend.label(), start, stop)?;
-                let (result, seconds) = scan.block(start, stop, self.config.steps)?;
+                let (result, seconds, mut samples) =
+                    scan.block(start, stop, self.config.steps, learn_bits)?;
                 pending += result.unresolved.len();
                 ensure!(
                     pending <= MAX_PENDING,
                     "pending queue is full; use trace-work before scanning more blocks"
                 );
-                report(stop, result, seconds)?;
+                report(stop, result, seconds, scan.sieve.bits())?;
+                if !samples.is_empty() {
+                    match self.learn_sieve(&mut scan, learn_bits, &mut samples) {
+                        Ok(true) => record_sieve(&scan.sieve),
+                        Ok(false) => {}
+                        Err(error) => eprintln!("Could not save learned sieve: {error:#}"),
+                    }
+                }
                 start = stop;
             }
             Ok(())
         };
-        let mut save_block = |stop: u128, result: Block, seconds: f64| {
+        let mut save_block = |stop: u128, result: Block, seconds: f64, sieve_bits: u32| {
             progress
                 .pending
                 .extend(result.unresolved.iter().map(|n| Pending {
@@ -330,6 +511,8 @@ impl State {
             progress.completed_blocks += 1;
             let details = json!({
                 "worker": worker, "backend": backend.label(), "seconds": seconds,
+                "sieve_bits": sieve_bits,
+                "sieve_kind": kind.label(),
                 "from": result.from, "to_exclusive": result.to_exclusive,
                 "orbit_checks": result.orbit_checks, "sieved": result.sieved,
                 "exact_replays": result.exact_replays, "unresolved_count": result.unresolved.len(),
@@ -338,6 +521,8 @@ impl State {
             lane.checkpoint(&mut progress, "scan_finished", details)?;
             print_json(&json!({
                 "worker": worker, "lane": lane.exp, "backend": backend.label(),
+                "sieve_bits": sieve_bits,
+                "sieve_kind": kind.label(),
                 "seconds": seconds, "block": result,
                 "pending_total": progress.pending.len(),
                 "lane_descended_below": progress.limit()
@@ -350,10 +535,10 @@ impl State {
                 let writer = std::thread::Builder::new().spawn_scoped(scope, move || {
                     receive
                         .into_iter()
-                        .try_for_each(|(stop, result, seconds)| save_block(stop, result, seconds))
+                        .try_for_each(|(stop, result, seconds, bits)| save_block(stop, result, seconds, bits))
                 })?;
-                let scanned = scan_blocks(&mut |stop, result, seconds| {
-                    send.send((stop, result, seconds))
+                let scanned = scan_blocks(&mut |stop, result, seconds, bits| {
+                    send.send((stop, result, seconds, bits))
                         .context("CPU checkpoint writer stopped")
                 });
                 drop(send);
@@ -521,7 +706,7 @@ impl State {
             None
         };
         let mut table = String::from(
-            "| Lane | Descent checked without gaps | Scanned | Unresolved starts | First unresolved | Completed blocks |\n\
+            "| Lane | Checked without gaps | Scanned | Unresolved starts | First unresolved | Completed blocks |\n\
              | ---: | --- | --- | ---: | --- | ---: |\n",
         );
         let mut frontier = self.known;
@@ -550,7 +735,7 @@ impl State {
              All upper endpoints are exclusive. The configured base is `[1, {})`.\n\n\
              **Contiguous convergence given the configured base** `[1, {frontier})`. \
              This run extends the base by {} starts.\n\n\
-             Each lane shows descent checks from its start up to its first unresolved start \
+             Each lane shows checks from its start up to its first unresolved start \
              or its scan cursor. The first gap fixes the end of the contiguous prefix.\n\n\
              {table}",
             self.known,

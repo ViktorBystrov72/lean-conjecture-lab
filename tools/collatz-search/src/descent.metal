@@ -14,6 +14,10 @@ struct Params {
     ulong bits;
     ulong residue_count;
     ulong max_steps;
+    ulong base_residue;
+    ulong period_residue;
+    ulong preimage_modulus;
+    ulong learn_bits;
 };
 
 static bool less_than(Wide a, Wide b) {
@@ -36,21 +40,40 @@ kernel void descent(
     const device uint *residues [[buffer(0)]],
     device uchar *results [[buffer(1)]],
     constant Params &params [[buffer(2)]],
+    constant uint *preimage_mask [[buffer(3)]],
     uint tid [[thread_position_in_grid]]
 ) {
     // A dispatch spans at most 2^20 slots, so only its global period needs 64 bits.
     uint slot = uint(params.first_residue) + tid;
     uint residue_count = uint(params.residue_count);
-    ulong period = params.first_period + slot / residue_count;
-    ulong offset = (period << params.bits) + residues[slot % residue_count];
+    uint period_offset = slot / residue_count;
+    uint residue = residues[slot % residue_count];
+    if (params.preimage_modulus) {
+        // The host supplies the first period's base modulo the chosen power of 3.
+        uint value = uint(params.base_residue) + period_offset * uint(params.period_residue) + residue;
+        uint r = params.preimage_modulus == 729 ? value % 729 : value % 9;
+        if (value < residue) {
+            // Addition can wrap only for the 32-bit sieve. Restore 2^32 modulo the filter.
+            r += uint(params.period_residue);
+            if (r >= params.preimage_modulus) r -= uint(params.preimage_modulus);
+        }
+        if ((preimage_mask[r / 32] >> (r % 32)) & 1) {
+            results[tid] = 3;
+            return;
+        }
+    }
+    ulong period = params.first_period + period_offset;
+    ulong offset = (period << params.bits) + residue;
     ulong low = params.base_low + offset;
     Wide start{low, params.base_high + ulong(low < params.base_low)};
     Wide value = start;
     uint left = uint(params.max_steps);
+    uint learn_cutoff = left - uint(params.learn_bits);
     while (left != 0) {
         if ((value.low & 1) == 0) {
             uint zeros = value.low != 0 ? trailing_zeros(value.low) : 64 + trailing_zeros(value.high);
             uint shift = min(zeros, left);
+            if (left > learn_cutoff) shift = min(shift, left - learn_cutoff);
             value = shift_right(value, shift);
             left -= shift;
         } else {
@@ -67,7 +90,7 @@ kernel void descent(
             --left;
         }
         if (less_than(value, start)) {
-            results[tid] = 1;
+            results[tid] = params.learn_bits && left >= learn_cutoff ? 5 : 1;
             return;
         }
     }
