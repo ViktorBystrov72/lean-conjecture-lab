@@ -4,8 +4,8 @@ public import Init
 
 /-! # The classical Collatz conjecture
 
-The open statement is a proposition. The theorems below prove that the single-division
-shortcut gives the same reachability question and check the example starting at 27.
+The open statement is a proposition. The theorems below relate both maps, verify the
+example at 27, and certify affine residue classes through smaller-start witnesses.
 -/
 
 @[expose] public section
@@ -71,5 +71,149 @@ theorem orbit_27 :
     (∀ k : Fin 111, orbit step k.val 27 ≠ 1) ∧
     orbit step 77 27 = 9232 ∧
     (∀ k : Fin 112, orbit step k.val 27 ≤ 9232) := by decide
+
+/-- Count the odd steps in a shortcut prefix. -/
+def oddSteps : Nat → Nat → Nat
+  | 0, _ => 0
+  | k + 1, n => oddSteps k (shortcut n) + (if n % 2 = 0 then 0 else 1)
+
+private theorem shortcut_add_twice (n p : Nat) :
+    shortcut (n + 2 * p) = shortcut n + (if n % 2 = 0 then p else 3 * p) := by
+  have hpar : (n + 2 * p) % 2 = n % 2 := by omega
+  by_cases he : n % 2 = 0 <;> simp [shortcut, hpar, he] <;> omega
+
+/-- Fixing the low bits makes a shortcut prefix affine in the remaining bits. -/
+theorem orbit_shortcut_affine (k q r : Nat) :
+    orbit shortcut k (2 ^ k * q + r) =
+      3 ^ oddSteps k r * q + orbit shortcut k r := by
+  induction k generalizing q r with
+  | zero => simp [orbit, oddSteps]
+  | succ k ih =>
+    have offset : 2 ^ (k + 1) * q + r = r + 2 * (2 ^ k * q) := by
+      rw [Nat.pow_succ]
+      ac_rfl
+    by_cases he : r % 2 = 0
+    · have first : shortcut (2 ^ (k + 1) * q + r) = 2 ^ k * q + shortcut r := by
+        rw [offset, shortcut_add_twice]
+        simp [he, Nat.add_comm]
+      simpa only [orbit, first, oddSteps, ite_eq_left he, Nat.add_zero] using
+        ih q (shortcut r)
+    · have first : shortcut (2 ^ (k + 1) * q + r) = 2 ^ k * (3 * q) + shortcut r := by
+        rw [offset, shortcut_add_twice]
+        simp [he, Nat.add_comm, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      simp only [orbit, first, oddSteps, ite_eq_right he]
+      rw [ih (3 * q) (shortcut r), Nat.pow_succ]
+      ac_rfl
+
+/-- The affine inverse gives a valid preimage when the difference is nonnegative and divisible. -/
+theorem orbit_shortcut_preimage (k s y : Nat)
+    (le_target : orbit shortcut k s ≤ y)
+    (divisible : (y - orbit shortcut k s) % (3 ^ oddSteps k s) = 0) :
+    orbit shortcut k (2 ^ k * ((y - orbit shortcut k s) / (3 ^ oddSteps k s)) + s) = y := by
+  have exact_division := Nat.mod_add_div (y - orbit shortcut k s) (3 ^ oddSteps k s)
+  rw [divisible, Nat.zero_add] at exact_division
+  rw [orbit_shortcut_affine, exact_division, Nat.sub_add_cancel le_target]
+
+private theorem orbit_add_steps (f : Nat → Nat) (k l n : Nat) :
+    orbit f (k + l) n = orbit f l (orbit f k n) := by
+  induction k generalizing n with
+  | zero => simp [orbit]
+  | succ k ih =>
+    rw [show (k + 1) + l = (k + l) + 1 by omega]
+    simpa only [orbit] using ih (f n)
+
+private theorem shortcut_cycle (k : Nat) :
+    orbit shortcut k 1 = 1 ∨ orbit shortcut k 1 = 2 := by
+  induction k with
+  | zero => exact Or.inl rfl
+  | succ k ih =>
+    rw [orbit_add_steps shortcut k 1 1]
+    rcases ih with h | h
+    · rw [h]
+      exact Or.inr rfl
+    · rw [h]
+      exact Or.inl rfl
+
+private theorem reachesOne_after_shortcut (n l : Nat) (h : ReachesOne shortcut n) :
+    ReachesOne shortcut (orbit shortcut l n) := by
+  obtain ⟨j, reaches⟩ := h
+  by_cases before : j ≤ l
+  · have shift := orbit_add_steps shortcut j (l - j) n
+    rw [show j + (l - j) = l by omega, reaches] at shift
+    rw [shift]
+    rcases shortcut_cycle (l - j) with h₁ | h₂
+    · rw [h₁]
+      exact ⟨0, rfl⟩
+    · rw [h₂]
+      exact ⟨1, rfl⟩
+  · refine ⟨j - l, ?_⟩
+    rw [← orbit_add_steps, show l + (j - l) = j by omega, reaches]
+
+/-- Convergence of one start transfers to any shortcut orbit it meets. -/
+theorem reachesOne_of_shortcut_meeting {n m k l : Nat}
+    (meeting : orbit shortcut k n = orbit shortcut l m)
+    (h : ReachesOne step m) : ReachesOne step n := by
+  apply (reachesOne_iff_shortcut n).2
+  obtain ⟨j, reaches⟩ := reachesOne_after_shortcut m l ((reachesOne_iff_shortcut m).1 h)
+  refine ⟨k + j, ?_⟩
+  rw [orbit_add_steps, meeting, reaches]
+
+/-- A smaller-start witness for every positive start above 1 would prove the conjecture. -/
+theorem collatz_of_smaller_meetings
+    (witness : ∀ n : Nat, 1 < n → ∃ m k l : Nat,
+      0 < m ∧ m < n ∧ orbit shortcut k n = orbit shortcut l m) : CollatzConjecture := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    intro positive
+    by_cases one : n = 1
+    · subst n
+      exact ⟨0, rfl⟩
+    · obtain ⟨m, k, l, hm, smaller, meeting⟩ := witness n (by omega)
+      exact reachesOne_of_shortcut_meeting meeting (ih m smaller hm)
+
+private theorem eval_class (k r a b q : Nat)
+    (multiplier : 3 ^ oddSteps k r = a) (offset : orbit shortcut k r = b) :
+    orbit shortcut k (2 ^ k * q + r) = a * q + b := by
+  rw [orbit_shortcut_affine, multiplier, offset]
+
+/-- The first residue-class certificate uses prefixes of lengths 15 and 5. -/
+theorem merge_11247 (q : Nat) :
+    0 < 23328 * q + 8007 ∧
+    23328 * q + 8007 < 32768 * q + 11247 ∧
+    orbit shortcut 15 (32768 * q + 11247) = 59049 * q + 20270 ∧
+    orbit shortcut 5 (23328 * q + 8007) = 59049 * q + 20270 := by
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact eval_class 15 11247 59049 20270 q (by decide) (by decide)
+  · have address : 23328 * q + 8007 = 2 ^ 5 * (729 * q + 250) + 7 := by
+      change 23328 * q + 8007 = 32 * (729 * q + 250) + 7
+      omega
+    rw [address, eval_class 5 7 81 20 (729 * q + 250) (by decide) (by decide)] <;> omega
+
+/-- The second residue-class certificate uses prefixes of lengths 16 and 6. -/
+theorem merge_20383 (q : Nat) :
+    0 < 46656 * q + 14511 ∧
+    46656 * q + 14511 < 65536 * q + 20383 ∧
+    orbit shortcut 16 (65536 * q + 20383) = 177147 * q + 55100 ∧
+    orbit shortcut 6 (46656 * q + 14511) = 177147 * q + 55100 := by
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact eval_class 16 20383 177147 55100 q (by decide) (by decide)
+  · have address : 46656 * q + 14511 = 2 ^ 6 * (729 * q + 226) + 47 := by
+      change 46656 * q + 14511 = 64 * (729 * q + 226) + 47
+      omega
+    rw [address, eval_class 6 47 243 182 (729 * q + 226) (by decide) (by decide)] <;> omega
+
+/-- The third residue-class certificate uses prefixes of lengths 17 and 7. -/
+theorem merge_3999 (q : Nat) :
+    0 < 93312 * q + 2847 ∧
+    93312 * q + 2847 < 131072 * q + 3999 ∧
+    orbit shortcut 17 (131072 * q + 3999) = 531441 * q + 16220 ∧
+    orbit shortcut 7 (93312 * q + 2847) = 531441 * q + 16220 := by
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · exact eval_class 17 3999 531441 16220 q (by decide) (by decide)
+  · have address : 93312 * q + 2847 = 2 ^ 7 * (729 * q + 22) + 31 := by
+      change 93312 * q + 2847 = 128 * (729 * q + 22) + 31
+      omega
+    rw [address, eval_class 7 31 729 182 (729 * q + 22) (by decide) (by decide)] <;> omega
 
 end ConjectureLab.Collatz

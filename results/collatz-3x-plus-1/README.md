@@ -18,7 +18,7 @@ Some sources use $T(n)=n/2$ on even inputs and $T(n)=(3n+1)/2$ on odd inputs. An
 
 Each upper endpoint below is **exclusive**. Showing that every new start $n>1$ reaches a positive value smaller than $n$ suffices: strong induction then supplies the rest of the trajectory to 1.
 
-**The project's contiguous prefix reaches $1\le n<H=2\,392\,518\,189\,264\,310\,108\,160$, conditional on Barina's project results.** The table records exactly which range each result adds to the preceding ones.
+**The project's contiguous prefix reaches $1\le n<H=2\,392\,518\,189\,264\,310\,108\,160$, conditional on Barina's project results.** The table records exactly which range each result adds to the preceding ones. [Independent verification from $2^{71}$](#independent-verification-of-lane-71)
 
 | Evidence | Newly covered range | Exclusive contiguous endpoint | Verification |
 | --- | --- | --- | --- |
@@ -55,21 +55,123 @@ The scan totals sum the per-block times in the saved journals. The elapsed `work
 
 Each block sieved 4,221,602,560 starts and checked 73,364,736 orbits on both backends. Every block returned `unresolved: []` and `exact_replays: 0`. The saved coverage in each state reports the same gap-free interval `[2392518189247130238976, 2392518189264310108160)` and the same conditional contiguous endpoint `2392518189264310108160`.
 
-## M5 Max Metal runs
+## M5 Max Metal timing samples
 
-These runs use the Apple M5 Max GPU with Metal 4 and `--backend metal --threads 18`.
+These timing samples use the Apple M5 Max GPU with Metal 4 and `--backend metal --threads 18`.
 
-Lane $e$ spans $[2^e,2^{e+1})$. Each row records the interval checked by four blocks of $2^{32}$ starts within that lane. The upper endpoints are exclusive. Elapsed time covers the full `work` command.
+Lane $e$ spans $[2^e,2^{e+1})$. Each sample covers four blocks of $2^{32}$ starts. The interval column gives the exact coverage of each sample, with an exclusive upper endpoint. The last column measures the `work` command for that interval, including sieve setup and checkpoint writes, rounded to milliseconds. [Original timings](https://github.com/ViktorBystrov72/lean-conjecture-lab/blob/1b9ee9b0c708d80d5884a6577fa77255f6873c01/results/collatz-3x-plus-1/README.md#m5-max-metal-runs)
 
-| Lane | Descent-verified interval | Elapsed time (s) |
+| Lane | Descent-verified interval | Elapsed for the four blocks (ms) |
 | ---: | --- | ---: |
-| 71 | `[2392518189247130238976, 2392518189264310108160)` | 0.388866166 |
-| 72 | `[4722366482869645213696, 4722366482886825082880)` | 0.391170500 |
-| 73 | `[9444732965739290427392, 9444732965756470296576)` | 0.388321292 |
-| 74 | `[18889465931478580854784, 18889465931495760723968)` | 0.388571833 |
-| 75 | `[37778931862957161709568, 37778931862974341578752)` | 0.390201750 |
+| 71 | `[2392518189247130238976, 2392518189264310108160)` | 389 |
+| 72 | `[4722366482869645213696, 4722366482886825082880)` | 391 |
+| 73 | `[9444732965739290427392, 9444732965756470296576)` | 388 |
+| 74 | `[18889465931478580854784, 18889465931495760723968)` | 389 |
+| 75 | `[37778931862957161709568, 37778931862974341578752)` | 390 |
 
-Every run returned an empty unresolved list and zero exact CPU replays. The gap $[H,2^{72})$ separates the runs in lanes 72–75 from the contiguous prefix.
+Every sample returned an empty unresolved list and zero exact CPU replays. The samples in lanes 72–75 were independent timing runs, separated from the contiguous prefix by the gap $[H,2^{72})$. [Independent verification of lane 71](#independent-verification-of-lane-71)
+
+## Residue sieves
+
+The verifier splits each retained class into two subclasses at the next power of two. A deeper table includes all certificates from the shallower tables. The descent sieve alone leaves exactly 7, 15, 27, and 31 at modulus 32. The combined sieves test merging with an orbit from a smaller start and apply a preimage filter to the remaining starts. [Elsenhans, §2](https://link.springer.com/article/10.1007/s40993-026-00811-5)
+
+<!-- collatz-sieves:start -->
+| Sieve | Bits | Power-of-two modulus | Classes after the power-of-two sieve | Fraction to check |
+| --- | ---: | ---: | ---: | ---: |
+| descent | 24 | 16777216 | 286581 | 1.7082% |
+| descent | 30 | 1073741824 | 12771274 | 1.1894% |
+| descent | 31 | 2147483648 | 23642078 | 1.1009% |
+| combined | 31 | 2147483648 | 13834238 | 0.3579% |
+| combined-729 | 31 | 2147483648 | 13699885 | 0.3448% |
+| combined-729 | 32 | 4294967296 | 24832163 | 0.3125% |
+| combined-preimages | 32 | 4294967296 | 24249497 | 0.3051% |
+<!-- collatz-sieves:end -->
+
+The descent count at modulus $2^{30}$ matches Elsenhans's table. At $2^{31}$ that sieve leaves 12,104,743,936 orbit checks in a block of $2^{40}$ starts. The last column measures individual orbit checks over a full period, including the preimage filter for each combined sieve. The worker saves each completed table in its run state and records its row for runs under the repository's `run-state` directory. It can load a deeper compatible table before starting the next block.
+
+On the M5 Max, the Metal worker used the cached combined table with 18 host threads on `[2361183248031892373504, 2361183249131404001280)`. It checked 3,935,072,083 orbits in 5.908856417 s of scan time, with 6.019211500 s elapsed and zero unresolved starts.
+
+### Preimage and path-merging certificates
+
+Bařina's preimage sieve excludes residues 2, 4, 5, and 8 modulo 9 because each occurs on the orbit of a smaller positive start. The combined table also uses Angeltveit's two merging rules. For $m=T^j(n)\equiv2\pmod3$, the orbits of $n$ and $(2m-1)/3$ meet at $m$. When an odd-valued $m$ starts a run of odd steps followed by two even steps, its orbit merges with the orbit of $(m-1)/2$. The table accepts these rules only with a strictly smaller witness throughout the class. [Bařina, §3.2](https://link.springer.com/article/10.1007/s11227-025-07337-0) · [Angeltveit, §2.2–2.4](https://arxiv.org/html/2602.10466#S2)
+
+A certificate linking $n$ to a smaller start extends convergence by strong induction from the verified base. A gap or unresolved start bounds the contiguous prefix.
+
+The `combined-729` sieve derives the preimage classes modulo $3^6=729$ by enumerating short parity words. It reproduces the 335 excluded residues from Bařina's table, adding 11 residues to the 324 already excluded by the modulo 9 rule. For example, $T^6(64q+7)=81q+10$ gives a smaller preimage for every start congruent to 10 modulo 81. The precomputed table also checks the additional merging witnesses $(8m-5)/9$ for $m\equiv4\pmod9$ and $(4m-5)/9$ for $m\equiv8\pmod9$. It requires the residue of $m$ to be fixed throughout the class and the witness to be smaller than the original start. [Bařina, §3.2 and Table 1](https://link.springer.com/article/10.1007/s11227-025-07337-0) · [Angeltveit, §2.2–2.3](https://arxiv.org/html/2602.10466#S2)
+
+### Exact criterion for a residue class
+
+For $n\equiv r\pmod{2^k}$, the first $k$ parities are fixed. Write $T^j(n)=(A_j n+B_j)/2^j$ with $A_0=1$ and $B_0=0$. If $e_j$ is the parity of $T^j(n)$, then
+
+$$
+A_{j+1}=3^{e_j}A_j,\qquad B_{j+1}=3^{e_j}B_j+e_j2^j.
+$$
+
+Strict descent at step $j$ holds exactly when $(2^j-A_j)n>B_j$. When $A_j<2^j$, this gives the threshold $\lfloor B_j/(2^j-A_j)\rfloor+1$. Testing the first start in the class at or above the lower bound proves descent for the whole class when that start meets the threshold.
+
+The same inequality test extends to a merging witness $m=(uT^j(n)-v)/w$. A valid witness must be a positive integer with a certified path to $T^j(n)$. It is smaller than $n$ exactly when
+
+$$
+(w2^j-u A_j)n>u B_j-v2^j.
+$$
+
+Increasing the depth splits each retained class into its two subclasses. This exhausts the chosen rules up to the selected depth. At depth 31, a separate evaluation of all 13,699,885 retained classes at $2^{71}+r$ certified zero additional classes with the same rules.
+
+### One equation for descent, preimages, and merging
+
+Fix two parity prefixes by writing $n=2^k q+r$ and $m=2^\ell p+s$. Their endpoints have the forms $T^k(n)=Aq+B$ and $T^\ell(m)=Cp+D$, where $A$ and $C$ are powers of three. A meeting with a smaller start is certified by
+
+$$
+Aq-Cp=D-B,\qquad 0<2^\ell p+s<2^k q+r.
+$$
+
+If $g=\gcd(A,C)$ divides $D-B$, the integer solutions form a progression $q=q_0+(C/g)t$, $p=p_0+(A/g)t$. Positivity and the smaller-start condition restrict the allowed values of $t$ by linear inequalities. This yields a residue class for $n$ modulo $2^k C/g$, with an applicable range. Taking $\ell=0$ gives descent certificates. Taking $k=0$ gives preimage certificates. Positive $k$ and $\ell$ give merging certificates. [Fixed parity prefixes and merging, Angeltveit, §2](https://arxiv.org/html/2602.10466#S2)
+
+The integer identities reproduce existing rules. For $q\ge0$, $T^4(16q+3)=9q+2$, $T^6(64q+7)=81q+10$, and $T^6(64q+15)=T(54q+13)=81q+20$. The smaller witnesses are respectively $9q+2$, $64q+7$, and $54q+13$.
+
+Enumerating both prefixes through fixed depth bounds exhausts this family of certificates within those bounds. For any fixed $k$, starts in the class $-1\bmod 2^k$ have $k$ initial odd steps, with $T^j(n)+1=(3/2)^j(n+1)$ for $j\le k$. Thus a finite depth of descent checks still leaves some starts. A cover of every $n>1$ by smaller-start certificates would give the full conjecture by strong induction.
+
+The verification of the Riemann hypothesis formalization provides a model for checking this work. Its challenge file fixes the theorem statement separately from the submitted proof, and independent checkers verify the exported proof. For Collatz, a verifier can check the two parity words, their affine identities, and the smaller-start inequality for a whole class. A further coverage check establishes which interval those certificates and explicit orbit checks verify. [Lean FRO and Mathlib verification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Independent verification files](https://math.mit.edu/~drew/grh/)
+
+### Additional classes from short preimages
+
+For a short inverse branch $T^\ell(Pt+s)=Ct+D$, a forward prefix $y=T^k(n)=Aq+B$ supplies the proposed witness
+
+$$
+m=P\,\frac{y-D}{C}+s.
+$$
+
+The generator enumerates inverse branches through nine steps, with $P=2^\ell$, $C\le729$, and $0<s<D<C$ and $P<C$. It applies a branch where $C$ divides $A$ and $y$ has the required residue modulo $C$. The witness must be smaller at the first supported start in the class, and $PA\le C2^k$ keeps it smaller throughout the class.
+
+The following three certificates were found among residues retained by the previous sieve. Lean proves both trajectory equalities and $0<m<n$ for every integer $q\ge0$. [Formal certificates](../../ConjectureLab/Collatz.lean#L181)
+
+| Start $n$ | Smaller start $m$ | Common value |
+| --- | --- | --- |
+| $32768q+11247$ | $23328q+8007$ | $T^{15}(n)=T^5(m)=59049q+20270$ |
+| $65536q+20383$ | $46656q+14511$ | $T^{16}(n)=T^6(m)=177147q+55100$ |
+| $131072q+3999$ | $93312q+2847$ | $T^{17}(n)=T^7(m)=531441q+16220$ |
+
+Applying the same formula to the saved 32-bit table removed 582,666 additional residues. The next block, `[2361183252429938884608, 2361183253529450512384)`, required 3,355,146,291 orbit checks instead of the 3,435,763,765 counted from the previous sieve for that exact interval. The M5 Max Metal scan took 5.435415791 s and returned zero unresolved starts.
+
+### Independent verification of lane 71
+
+The independent run starts at $2^{71}$ and targets the exclusive endpoint $2^{72}$. It resumes from the saved checkpoint within lane 71.
+
+In the first block below, the GPU submitted candidate residues from sampled trajectories that descended within 32 shortcut steps. The CPU confirmed 49,411 distinct samples and enumerated the entire next level. The 32-bit table excludes an additional 2,567,607 subclasses of previously retained classes. The worker saved that table and applied it before the second block. Both blocks used Metal with 18 host threads and finished with zero unresolved starts.
+
+| Interval | Sieve bits | Individual orbit checks | Scan time (s) |
+| --- | ---: | ---: | ---: |
+| `[2361183250230915629056, 2361183251330427256832)` | 31 | 3791016342 | 5.970109666 |
+| `[2361183251330427256832, 2361183252429938884608)` | 32 | 3435763604 | 5.527854583 |
+
+The checkpoint covers eleven blocks of $2^{40}$ starts from $2^{71}$.
+
+| Interval | Starts | Individual orbit checks with the combined-preimages sieve |
+| --- | ---: | ---: |
+| Full lane 71 | 2361183241434822606848 | 7205120675015346589 |
+| Remaining from `2361183253529450512384` | 2361183229340194701312 | 7205120638108743628 |
+
+These counts combine the saved power-of-two residue table with the 394 eligible residues modulo 729, accounting for the partial period at each interval boundary.
 
 ## What is known for infinitely many starts
 
@@ -92,19 +194,21 @@ Lech Mazur's 6 September 2026 manuscript reports that a positive lower natural d
 
 Google DeepMind's Formal Conjectures records the ordinary step and the full universal assertion in the declaration **CollatzConjecture.collatz_conjecture**. At revision **ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8**, the declaration is tagged *research open* and its body is **sorry**, a placeholder accepted by Lean. That revision pins Lean 4.33.1. [Exact declaration and body](https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/Wikipedia/CollatzConjecture.lean#L43-L54) · [Upstream toolchain](https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/lean-toolchain)
 
-The local module uses only Lean's standard library and the repository's pinned Lean 4.36.0. It defines the open statement as a **Prop**. Its two public theorems establish the equivalence of the two reachability predicates for every start and verify the orbit starting at 27. With the start at step 0, the first visit to 1 is at step 111, and the maximum through that visit is 9,232, attained at step 77. Lean’s axiom audit lists only the standard `propext`, `Classical.choice` and `Quot.sound` for the equivalence. The calculation for 27 has no axiom dependencies. [Local statement and proofs](../../ConjectureLab/Collatz.lean) · [Local toolchain](../../lean-toolchain)
+The local module uses only Lean's standard library and the repository's pinned Lean 4.36.0. It defines the open statement as a **Prop**, establishes the equivalence of the two reachability predicates for every start, and verifies the orbit starting at 27. With the start at step 0, the first visit to 1 is at step 111, and the maximum through that visit is 9,232, attained at step 77. The calculation for 27 has no axiom dependencies. [Local statement and proofs](../../ConjectureLab/Collatz.lean) · [Local toolchain](../../lean-toolchain)
+
+The module proves the affine prefix identity and the preimage formula under the nonnegative, divisible difference condition. It also proves that convergence transfers at a common iterate and that a smaller-start certificate for every $n>1$ would prove the conjecture by strong induction. The three displayed classes have uniform Lean proofs. The axiom audit for these results uses only `propext`, `Classical.choice` and `Quot.sound`. The counts and times in the run tables come from the Rust and Metal computations above. [Affine and inverse formulas](../../ConjectureLab/Collatz.lean#L86) · [Convergence and induction](../../ConjectureLab/Collatz.lean#L153)
 
 To repeat the standalone Lean check and the finite interval replay, run from the repository root:
 
 ~~~sh
-lean -DwarningAsError=true ConjectureLab/Collatz.lean
+lean --trust=0 -DwarningAsError=true ConjectureLab/Collatz.lean
 python3 results/collatz-3x-plus-1/verify_frontier.py
 python3 results/collatz-3x-plus-1/verify_frontier.py --start 2392518188130518594186 --count 134217728
 ~~~
 
-The project build and compiled-module check also pass with the pinned toolchain:
+To replay the kernel check of the compiled module in the project environment, run
 
 ~~~sh
 lake build
-lake env leanchecker ConjectureLab.Collatz
+lake env leanchecker --fresh ConjectureLab.Collatz
 ~~~
