@@ -7,6 +7,7 @@ Proofs and counterexamples to published mathematical questions. Each entry links
 | Question | Result | Lean |
 | --- | --- | --- |
 | [OEIS A250346](https://oeis.org/A250346) · Arrays with bounded entries and multiplicity | [Proof of Hardin’s recurrence for every length and Barker’s generating function](results/oeis-a250346/) | ✅ [Recurrence](ConjectureLab/ShiftedArrays.lean) · [Generating function](ConjectureLab/ShiftedArraysSeries.lean) |
+| [O'Rourke's 3D sofa](https://mathoverflow.net/questions/246914) · Two turns in perpendicular planes | [Connected volume 1.925209305656… and upper bound 2.329 for lengths ≥ 4, with stabilization for lengths ≥ 6](results/orourke-3d-sofa/) | [Motion and transfer lemmas](results/orourke-3d-sofa/Motion.lean) · [Stencil](results/orourke-3d-sofa/tang/Stencil.lean) · [Continuous chord obstruction](results/orourke-3d-sofa/upper/WallSwitch.lean) |
 
 ✅ means Lean checked the full statement in the result column. The result page credits the original authors and documents the scope of the literature search.
 
