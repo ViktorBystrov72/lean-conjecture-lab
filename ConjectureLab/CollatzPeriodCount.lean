@@ -84,7 +84,7 @@ theorem large_gaps {ι : Type*} {s : Finset ι} {n p : ι → ℕ}
       exact (laps i hi).sub mem
 
 
-private theorem count_separated {s : Finset ℕ} {f : ℕ → ℝ} {R : ℝ} (pos : 0 ≤ R)
+theorem count_separated {s : Finset ℕ} {f : ℕ → ℝ} {R : ℝ} (pos : 0 ≤ R)
     (small : ∀ i ∈ s, |f i| ≤ R)
     (sep : ∀ i ∈ s, ∀ j ∈ s, i < j → 1 ≤ |f j-f i|) :
     (s.card : ℝ) ≤ 2*R+1 := by
@@ -139,10 +139,13 @@ private theorem small_errors {s : Finset ℕ} {A Q : ℕ} {α : ℝ} (w : Window
     exact w.separates ha lt near _ _
   exact (count_separated (by positivity) bound sep).trans_eq (by ring)
 
-theorem window_count {α : ℝ} {a b Q A : ℕ} (align : Aligned a b α)
-    (w : Window α Q) (s : Finset ℕ)
+/-- Discard all large gaps, retaining both integer clocks for each remaining reading. -/
+theorem split_readings {a b Q A : ℕ} (s : Finset ℕ)
     (hits : ∀ i ∈ s, A ≤ i ∧ i < A+Q ∧ Reading a b i) (k : ℕ) :
-    (s.card : ℝ) ≤ 271 * (97/50 : ℝ)^k + 8*Q/2^k + 1 := by
+    ∃ (t : Finset ℕ) (p u : ℕ → ℕ),
+      (s.card : ℝ) ≤ 271 * (97/50 : ℝ)^k + t.card ∧
+      ∀ i ∈ t, A ≤ i ∧ i < A+Q ∧ i = a*p i+b*u i ∧
+        0 < gap (p i) (u i) ∧ 2^k * gap (p i) (u i) < 1 := by
   classical
   have all (i : ℕ) : ∃ n p, i ∈ s → Lap n p ∧ i = a*p+b*oddSteps p n := by
     by_cases hi : i ∈ s
@@ -159,23 +162,32 @@ theorem window_count {α : ℝ} {a b Q A : ℕ} (align : Aligned a b α)
     rwa [← (witness i (mem_filter.mp hi).1).2, ← (witness j (mem_filter.mp hj).1).2]
   have heavy := large_gaps incl sep k (fun _ hi => (mem_filter.mp hi).2)
   let t := s.filter (fun i => ¬ big i)
-  have light : (t.card : ℝ) ≤ 8*Q/2^k + 1 := by
-    apply small_errors (A := A) w align.1.1 _ k
-    · intro i hi
-      obtain ⟨mem, low⟩ := mem_filter.mp hi
-      obtain ⟨lap, eq⟩ := witness i mem
-      obtain ⟨m, bound⟩ := align.2 _ _ lap.positive.le
-      refine ⟨m, ?_⟩
-      rw [eq]
-      apply bound.trans
-      rw [le_div_iff₀ (by positivity)]
-      have e := lt_of_not_ge low
-      linarith only [e]
-    · intro i hi
-      obtain ⟨lo, hi', _⟩ := hits i (mem_filter.mp hi).1
-      exact ⟨lo, hi'⟩
-  rw [← card_filter_add_card_filter_not (s := s) big, Nat.cast_add, add_assoc]
-  exact add_le_add heavy light
+  refine ⟨t, p, fun i => oddSteps (p i) (n i), ?_, ?_⟩
+  · rw [← card_filter_add_card_filter_not (s := s) big, Nat.cast_add]
+    exact add_le_add heavy le_rfl
+  · intro i hi
+    obtain ⟨mem, low⟩ := mem_filter.mp hi
+    obtain ⟨lap, eq⟩ := witness i mem
+    exact ⟨(hits i mem).1, (hits i mem).2.1, eq, lap.positive, lt_of_not_ge low⟩
+
+theorem window_count {α : ℝ} {a b Q A : ℕ} (align : Aligned a b α)
+    (w : Window α Q) (s : Finset ℕ)
+    (hits : ∀ i ∈ s, A ≤ i ∧ i < A+Q ∧ Reading a b i) (k : ℕ) :
+    (s.card : ℝ) ≤ 271 * (97/50 : ℝ)^k + 8*Q/2^k + 1 := by
+  obtain ⟨t, p, u, heavy, ok⟩ := split_readings s hits k
+  rw [add_assoc]
+  apply heavy.trans
+  apply add_le_add le_rfl
+  apply small_errors (A := A) w align.1.1 _ k
+  · intro i hi
+    obtain ⟨_, _, eq, pos, low⟩ := ok i hi
+    obtain ⟨m, bound⟩ := align.2 _ _ pos.le
+    refine ⟨m, ?_⟩
+    rw [eq]
+    apply bound.trans
+    rw [le_div_iff₀ (by positivity)]
+    linarith only [low]
+  · exact fun i hi => ⟨(ok i hi).1, (ok i hi).2.1⟩
 
 end Periods
 end ConjectureLab.Collatz
