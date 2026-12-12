@@ -2,6 +2,7 @@ import ConjectureLab.CollatzEscape
 import ConjectureLab.CollatzGreen
 import ConjectureLab.CollatzChoiceDescent
 import ConjectureLab.CollatzChoiceCosts
+import ConjectureLab.CollatzOrdinaryPeriods
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
 import ConjectureLab.CollatzCylinders
@@ -246,3 +247,48 @@ example (h : ∀ N, ∃ n ≥ N, ∃ t, 1 < cost t n) : NoEscape :=
 #print axioms ForceBounded.expensive
 #print axioms uniform_cheap
 #print axioms forceBounded_iff_cost
+
+open ConjectureLab.Collatz.Periods
+
+/-- The same lap has two shortcut steps, one odd step and three
+ordinary steps. Each period is minimal. -/
+example : Length shortcut 2 ∧ Reading 0 1 1 ∧ Length step 3 := by
+  have c : Lap 1 2 := by
+    apply (first_iff_lap 1 2).mp
+    refine ⟨by decide, by decide, by decide +kernel, fun q pos loop => ?_⟩
+    by_contra! lt
+    rw [show q = 1 by omega] at loop
+    exact (by decide : orbit shortcut 1 1 ≠ 1) loop
+  exact ⟨⟨1, (first_iff_lap 1 2).mpr c⟩, ⟨1, 2, c, by decide +kernel⟩,
+    (ordinary_length 3).mpr ⟨1, 2, c, by decide +kernel⟩⟩
+
+/-- No interval of sufficiently large length can have a positive fixed
+fraction of distinct cycle lengths. No range verification is used. -/
+example (d : ℕ) :
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ A : ℕ, ∀ s : Finset ℕ,
+      (∀ i ∈ s, A ≤ i ∧ i < A+N ∧ Length step i) → d*s.card ≤ N :=
+  ordinary_zero_density d
+
+#print axioms Track.count
+#print axioms Track.cost
+#print axioms periodic_track
+#print axioms Lap.least
+#print axioms Lap.positive
+#print axioms Lap.bound
+#print axioms joint_gap
+#print axioms Nonresonant.windows
+#print axioms Window.separates
+#print axioms Lap.exclusive
+#print axioms aligned_clock
+#print axioms large_gaps
+#print axioms window_count
+#print axioms window_power
+#print axioms strong_windows
+#print axioms zero_density
+#print axioms first_iff_lap
+#print axioms expand
+#print axioms contract_to_odd
+#print axioms shortcut_length
+#print axioms ordinary_length
+#print axioms ordinary_strong_windows
+#print axioms ordinary_zero_density
