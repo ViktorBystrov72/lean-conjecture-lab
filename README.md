@@ -67,6 +67,8 @@ The [saving test](results/collatz-3x-plus-1/savings.md) gives another equivalent
 
 On a hypothetical escaping trajectory, [classes with no even partner](results/collatz-3x-plus-1/primitive.md) satisfy two summability estimates. Every leading binary block occurs with bounded gaps in odd depth along the forward sequence of these classes.
 
+The [binary block test](results/collatz-3x-plus-1/families.md) lets us prescribe both ends of the witness $y$ in the criterion $F^{4s}(n)=F^{4s}(y)$ with $y\ge2^s n$. For a start reaching 1 the possible positive integers $s$ then have bounded gaps. Its [two-position construction](results/collatz-3x-plus-1/positions.md) covers all units modulo $3^{a+2}$ by $3\cdot2^i+2^j$ with $0\le i<j$ and $j=O(3^{2a/3})$.
+
 The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
 
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
