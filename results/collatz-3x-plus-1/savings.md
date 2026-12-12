@@ -15,7 +15,7 @@ $$
  \tag{1}
 $$
 
-Equivalently, $2^k y$ is a partner of $n$ by depth $d$. Its first $k$ shortcut steps can be removed. A saving persists at every greater depth, since $F$ commutes with doubling. Write $P_s(n)$ for (1) at $d=420s$, $k=s$.
+Equivalently, $2^k y$ is a partner of $n$ by depth $d$. Its first $k$ shortcut steps can be removed. A saving persists at every greater depth, since $F$ commutes with doubling. For $s>0$ write $P_s(n)$ for (1) at $d=420s$, $k=s$.
 
 1. **Universal criterion.** Collatz holds if and only if each $n>0$ passes $P_s$ at some $s>0$.
 2. **Individual criterion.** An orbit reaches 1 if and only if it passes $P_s$ for some $s>0$ with $2^s\ge n^5$. At every fixed input the answer eventually stabilizes to the truth value of reaching 1.
@@ -38,7 +38,7 @@ $$
 
 A witness gives a path of time $t-k$ to $x$. Conversely, pad a shortest path with initial halvings. The cost only depends on $x\bmod 3^d$ by transferring the same path to another target with that residue.
 
-For $d,k>0$ the **least period** of (1) as a predicate of the positive integer $n$ is exactly $2^{W_d+k}$. First, if $t\ge W_d+k$ then divisibility by $2^{W_d+k}$ suffices. It persists under adding a multiple of that power to $n$, since the first $W_d+k$ decisions agree and include at most $d$ odd inputs. When $t<W_d+k$, such an addition preserves $t$ and changes $x$ by an even multiple of $3^d$. The two cases also prove the assertion on the zero residue, with $F(0)=0$.
+For $d,k>0$ the **least period** of (1) as a predicate of the positive integer $n$ is exactly $2^{W_d+k}$. First, if $t\ge W_d+k$ then divisibility by $2^{W_d+k}$ suffices. It persists under adding a multiple of that power to $n$, since the first $W_d+k$ decisions agree and include at most $d$ odd inputs. When $t<W_d+k$, such an addition preserves $t$ and changes $x$ by an even multiple of $3^d$. Every positive multiple of $2^{W_d+k}$ passes by taking $y=n/2^k$. For reducing a positive input to its residue, Lean also defines the test at zero and allows the witness zero there. A witness at a positive input is automatically positive.
 
 For sharpness choose an odd unit $x$ with $C_d(x)=W_d$, changing the representative modulo $3^d$ if needed. Let $z$ realize the minimum. The input $n=2^{k-1}z$ fails (2). Adding $2^{W_d+k-1}$ changes the factor $x$ to $x+3^d$ before extracting any new powers of two. The extra even factor gives success. A period of smaller binary valuation would have a multiple equal to half the displayed period modulo that period, contradicting this change of answer.
 
