@@ -12,6 +12,7 @@ import ConjectureLab.CollatzUnscaledTest
 import ConjectureLab.CollatzRateEndpoint
 import ConjectureLab.CollatzSavingProfiles
 import ConjectureLab.CollatzPositionExample
+import ConjectureLab.CollatzArrivalClasses
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -1170,3 +1171,105 @@ example : Positions.clock 6 1 = 1458 := by
 #print axioms Positions.cover_199
 #print axioms Positions.miss_198
 #print axioms Positions.clock_six_two
+
+/- Five consecutive starts in each of two intervals have label
+four. The two first ordinary arrival times are different. -/
+example : ∀ j : Fin 5,
+    orbit shortcut 18 (98+j.val)=1 ∧ oddSteps 18 (98+j.val)=7 ∧
+    orbit step 25 (98+j.val)=1 ∧ (∀ i : Fin 25, 1 < orbit step i.val (98+j.val)) ∧
+    orbit shortcut 20 (130+j.val)=1 ∧ oddSteps 20 (130+j.val)=8 ∧
+    orbit step 28 (130+j.val)=1 ∧ (∀ i : Fin 28, 1 < orbit step i.val (130+j.val)) := by
+  decide +kernel
+example : Fusion.Label 4 0 16 := ⟨4,0,⟨rfl,rfl⟩,rfl⟩
+
+#print axioms Fusion.Fuse.symm
+#print axioms Fusion.Fuse.later
+#print axioms Fusion.same_base
+#print axioms Fusion.shift
+#print axioms Fusion.Fuse.pull
+#print axioms Fusion.select
+#print axioms Fusion.shrink
+#print axioms Fusion.equal_right
+#print axioms Fusion.equal_count
+#print axioms Fusion.bits_odd
+#print axioms Fusion.bits_even
+#print axioms Fusion.delay_odd
+#print axioms Fusion.delay_even
+#print axioms Fusion.order_two
+#print axioms Fusion.mismatch
+#print axioms Fusion.bitSum_even
+#print axioms Fusion.bitSum_le
+#print axioms Fusion.cost_even
+#print axioms Fusion.cost_le
+#print axioms Fusion.Room.shift
+#print axioms Fusion.Close.shift
+#print axioms Fusion.aligned
+#print axioms Fusion.Room.after_halves
+#print axioms Fusion.cut
+#print axioms Fusion.Close.room
+#print axioms Fusion.Close.odd
+#print axioms Fusion.break_match
+#print axioms Fusion.drop_one
+#print axioms Fusion.fuse
+#print axioms Fusion.lift_meet
+#print axioms Fusion.lift_later
+#print axioms Fusion.Fuse.original
+#print axioms Fusion.bounded
+#print axioms Fusion.pair
+#print axioms Fusion.pair_class
+#print axioms Fusion.Run.next
+#print axioms Fusion.Run.shift
+#print axioms Fusion.Run.congr
+#print axioms Fusion.Run.add
+#print axioms Fusion.base_le
+#print axioms Fusion.horizon_formula
+#print axioms Fusion.runs
+#print axioms Fusion.Run.image
+#print axioms Fusion.Run.same
+#print axioms Fusion.Run.quotient
+#print axioms Fusion.Run.equal
+#print axioms Fusion.save_from_interval
+#print axioms Fusion.rank_bound
+#print axioms Fusion.depth_le
+#print axioms Fusion.pattern
+#print axioms Fusion.to_table
+#print axioms Fusion.high_tables
+#print axioms Fusion.full_iff_thick
+#print axioms Fusion.table_windows
+#print axioms Fusion.WideRun.reaches
+#print axioms Fusion.wide_run_windows
+#print axioms Fusion.wide_run_iff
+#print axioms Fusion.offset_floor
+#print axioms Fusion.Near.start
+#print axioms Fusion.Near.suffix
+#print axioms Fusion.Near.high
+#print axioms Fusion.AboveUntil.next
+#print axioms Fusion.expand_above
+#print axioms Fusion.down_to
+#print axioms Fusion.Near.first
+#print axioms Fusion.Near.replace
+#print axioms Fusion.Near.pad
+#print axioms Fusion.tag_mod
+#print axioms Fusion.tag_room
+#print axioms Fusion.disjoint
+#print axioms Fusion.Rows.cover
+#print axioms Fusion.rows_of_table
+#print axioms Fusion.rows_of_tight
+#print axioms Fusion.tight_at_rate
+#print axioms Fusion.rows_above
+#print axioms Fusion.row_rate
+#print axioms Fusion.RowRate.clock
+#print axioms Fusion.row_rate_iff
+#print axioms Fusion.row_endpoint
+#print axioms Fusion.tight_uniform
+#print axioms Fusion.rows_uniform
+#print axioms Fusion.rows_ordinary
+#print axioms Fusion.one_image
+#print axioms Fusion.same_one
+#print axioms Fusion.Label.class
+#print axioms Fusion.Label.transport
+#print axioms Fusion.Label.first_iff
+#print axioms Fusion.reaches_iff_label
+#print axioms Fusion.depth_width
+#print axioms Fusion.label_rows
+#print axioms Fusion.all_labels
