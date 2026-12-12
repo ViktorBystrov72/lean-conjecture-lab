@@ -162,7 +162,7 @@ theorem failed_dyadic (m : ℕ) :
     rw [Nat.mul_succ, pow_add, mul_comm (2 ^ (316*m)), ← mul_assoc]
     exact Nat.mul_le_mul_right _ (show 672 ^ 317 ≤ 448 ^ 317 * 2 ^ 316 by decide +kernel)
 
-/-- All positive starts below N that admit an trajectory staying at or
+/-- All positive starts below N that admit a trajectory staying at or
 above its start forever, with either digit deletion allowed. The exponent is 316/317. -/
 theorem failed_bound (N : ℕ) :
     (failed N).card ^ 317 ≤ 672 ^ 317 * N ^ 316 := by

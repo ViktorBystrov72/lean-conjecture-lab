@@ -1,5 +1,7 @@
 import ConjectureLab.CollatzEscape
 import ConjectureLab.CollatzGreen
+import ConjectureLab.CollatzChoiceDescent
+import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
 import ConjectureLab.CollatzCylinders
 import ConjectureLab.CollatzRunSparsity
@@ -149,3 +151,60 @@ example : ∃ b, Admissible b ∧ Source 3 b ∧ b 1 = 81 / 448 := by
 #print axioms Source.support
 #print axioms Source.at_one
 #print axioms collatz_iff_source
+
+open ConjectureLab.Collatz.Choices
+
+/-- The two descriptions agree for every input on which they occur. -/
+example : Reduces [.u, .d] [.d, .u] := by decide +kernel
+example : Reduces [.u, .e, .e] [.d, .e, .u] := by decide +kernel
+
+#print axioms Walk.encode
+#print axioms Maps.residue
+#print axioms minimal_exists
+#print axioms transitions
+#print axioms row_bound
+#print axioms Minimal.accepted
+#print axioms root_bound
+#print axioms residue_bound
+#print axioms binary_block
+#print axioms route_iff
+#print axioms mixed_block
+#print axioms barrier_bound
+#print axioms Resistant.of_usual
+#print axioms failed_bound
+#print axioms uniform_descent
+#print axioms extra_cycle
+
+/-- A true state on the orbit of 27 begins with the binary digits of 9. -/
+example : Head 27 9 := ⟨15, 4, by decide +kernel⟩
+
+example : Allowed 377 188 ∧ shortcut 377 = 566 := by
+  unfold Allowed
+  decide +kernel
+
+/-- Every member, including starts of arbitrarily large bit length,
+has bounded reachability even with the optional deletions. -/
+example (a b : ℕ) : Safe (family a b 1) := (safe_family (by decide) a b).mpr safe_one
+
+#print axioms close_scales
+#print axioms smooth_prefix_bounded
+#print axioms Walk.cancel_third
+#print axioms visits_unbounded_iff
+#print axioms injective_iff_heads
+#print axioms noEscape_iff_missing_head
+#print axioms Core.next
+#print axioms Core.paths
+#print axioms eventually_visits
+#print axioms family_exists
+#print axioms family_unique
+#print axioms safe_family
+#print axioms ForceBounded.noEscape
+#print axioms eventual_universal
+#print axioms forceBounded_iff_cofinal
+#print axioms finite_families
+#print axioms safe_shell_count
+#print axioms safe_shell_lower
+#print axioms misses_shell
+#print axioms forceBounded_of_superlinear
+#print axioms head_threshold
+#print axioms missed_heads

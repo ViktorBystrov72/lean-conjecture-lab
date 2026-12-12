@@ -22,6 +22,8 @@ The [report on Bernstein’s series](bernstein.md) determines exactly which real
 
 The [balance equations and Green function](balance.md) give exact tests for repetition and for the visit to 1. They also show why a periodic function of any modulus cannot give a nonzero one-sided test for this inverse operator.
 
+The [optional deletions report](choices.md) proves a dichotomy for bounded reachable sets and a simultaneous descent bound in a larger graph. It also characterizes escape of an ordinary orbit using its leading binary digits and bounds how many starts can miss one fixed block.
+
 ## How far the computation reaches
 
 Each upper endpoint below is **exclusive**. Showing that every new start $n>1$ reaches a positive value smaller than $n$ suffices: strong induction then supplies the rest of the trajectory to 1.
