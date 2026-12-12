@@ -87,7 +87,7 @@ In the rectangle $0<x\le H$, $0<y\le G$ we can add the origin and keep the first
 
 Choose $k$ by $2^k\le H^{20/39}<2^{k+1}$. Then $R^k\le M$ and $H/2^k\le2M$.
 
-For each reduced pair $(q,r)$ take a witness with $(p,u)=d(q,r)$ for some $d\ge1$. Different fractions require disjoint cycles. If $g(q,r)\ge2^{-k}$, the actual gap $d\,g(q,r)$ is at least as large and the cycle contributes one unit in Section 1. There are at most $171M$ such fractions. For the others apply the direction estimate to the reduced pairs with $G=2^{-k}$. Their number is at most $16M+1$. Since $M\ge1$, the total is at most $188M$.
+Start with any finite subset of the realized reduced pairs satisfying $aq+br\le H$. For each such pair $(q,r)$ take a witness with $(p,u)=d(q,r)$ for some $d\ge1$. Different fractions require disjoint cycles. If $g(q,r)\ge2^{-k}$, the actual gap $d\,g(q,r)$ is at least as large and the cycle contributes one unit in Section 1. There are at most $171M$ such fractions. For the others apply the direction estimate to the reduced pairs with $G=2^{-k}$. Their number is at most $16M+1$. Since $M\ge1$, the total is at most $188M$. The same bound holds for the whole set, since a violation would already occur in a finite subset.
 
 For the unreduced count, distinct readings also require disjoint cycles. Apply Section 1 to their actual gaps and the rectangle bound to the remaining points. Outside the line alternative this adds at most $16H/2^k\le32M$ readings to the first $171M$. Lean expresses the cardinality bounds by raising to the 39th power.
 
