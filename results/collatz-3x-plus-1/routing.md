@@ -38,7 +38,7 @@ $$
  \tag{3}
 $$
 
-Before padding with initial halvings we can take an odd start with all inverse gaps at most six and total time at most $L(d)$. The proof gives existence of the uniform threshold. We have no practical numerical value for it. The [earlier finite table](partners.md#a-finite-inverse-certificate) gives an explicit time and error at every depth with slope $5/2$.
+A separate time estimate gives an odd start with all inverse gaps at most six and total time at most $L(d)$. The construction for (3) pads individual blocks with halvings. After joining the blocks, the gaps between successive odd inputs can exceed six. The proof gives existence of the uniform threshold. We have no practical numerical value for it. The [earlier finite table](partners.md#a-finite-inverse-certificate) gives an explicit time and error at every depth with slope $5/2$.
 
 There is also an estimate for **arbitrary** starts, with a single constant $K$ independent of $n,d$,
 
@@ -50,7 +50,7 @@ $$
 
 ### Prior work
 
-The inverse strategy follows [Lyapunov Weaver, *Stationary inverse laws, optimal window limits, and slow terminating Collatz families*, §§5–6, 9, 11](https://rstation.ai/problems/collatz/papers/127) and [*Worst-root inverse cost and smaller visitors to Collatz triples*, §2](https://rstation.ai/problems/collatz/papers/229). The latter derives a stronger asymptotic time bound, with achievable odd frequency above $0.567427$, from stationary laws and larger window certificates. It also describes Leen's policy with frequency $117/233$ modulo 81. We use a four-digit rule with that unperturbed mean cost $233/117$ under uniform new digits.
+The inverse strategy follows [Lyapunov Weaver, *Stationary inverse laws, optimal window limits, and slow terminating Collatz families*, §§5–6, 9, 11](https://rstation.ai/problems/collatz/papers/127) and [*Worst-root inverse cost and smaller visitors to Collatz triples*, §2](https://rstation.ai/problems/collatz/papers/229). The latter derives a stronger asymptotic time bound, with achievable odd frequency above $0.567427$, from stationary laws and larger window certificates. It also describes Leen's policy with frequency $117/233$ modulo 81. We use a four-digit rule with mean **adjusted** cost $233/117$ when the next ternary digit is uniform and only the main choice is used. The adjustment is a change of bounded potential. The mean gap at a fixed low residue can be different.
 
 The proof here uses finite sums and a quadratic prediction score to pass from uniform new digits to **each supplied root**. The Lean proof checks the two choices and the potential directly. It uses no stationary measure theorem or external numerical claims. The time bound in (3) suffices for (1). Its reciprocal slope $210/419$ is only slightly above $1/2$.
 
@@ -119,7 +119,7 @@ Fix $R>0$ with $\tau^R<u$. For each $K$ take $n=Rj$ with $j$ large enough that t
 
 ### A score that improves under averaging
 
-For a real function $p$ periodic modulo $3^{k+m}$ define
+Throughout the score argument take $k\ge3$. For a real function $p$ periodic modulo $3^{k+m}$ define
 
 $$
  S_k(p)=2p-B_k(p^2)\le1 .
@@ -197,7 +197,7 @@ Here the sum for $g$ is a shifted subsum for $f$.
 
 Suppose $H_N f(x)\le\varepsilon N/40$. For $N\ge2(K+6n)$, sum (9) along the first $N-(K+6n)$ times using $P^t$. Some $i<5n$ contributes at least $r^2\varepsilon N/10$. All the $G$ are nonnegative. Advance from $K$ to $k=K+i$ by averaging, use (10) once, then advance by averaging to $K+6n$. The total gain is at least $r^2\varepsilon N/20$.
 
-Start with $p=0$ and $K=3$. Repeat more than $20/(r^2\varepsilon)$ times. The sequence of levels is chosen before $N$, using the uniform choice of $n$ for each $K$. For $N$ at least twice the last level, the resulting score exceeds $N$, a contradiction. This proves the key estimate with $c=\varepsilon/40$.
+Start with $p=0$ and $K=3$. Repeat more than $20/(r^2\varepsilon)$ times. The successive block boundaries $K$ are fixed before $N$, using the uniform choice of $n$ for each $K$. The intermediate position $i$ can depend on $N,f,x,p$. For $N$ at least twice the last boundary, the resulting $D_K$ exceeds $N$, a contradiction. This proves the key estimate with $c=\varepsilon/40$.
 
 [Time sums](../../ConjectureLab/CollatzPredictionHorizon.lean) · [Uniform transfer](../../ConjectureLab/CollatzInverseTransfer.lean)
 
