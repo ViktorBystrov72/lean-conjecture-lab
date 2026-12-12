@@ -7,6 +7,7 @@ import ConjectureLab.CollatzPhaseCount
 import ConjectureLab.CollatzBandWindows
 import ConjectureLab.CollatzClockStrips
 import ConjectureLab.CollatzGoodWindows
+import ConjectureLab.CollatzPartnerThreshold
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -547,3 +548,94 @@ example : ConjectureLab.LogTwoThree.Digits.checkRow 10
 #print axioms shortcut_windows
 #print axioms window_obstruction
 #print axioms good_ranges
+
+/-! Counted meetings and the diagonal preimage test. -/
+
+example : Partners.top 2 0 3 = 3 ∧
+    ∀ i : Fin 4, let y := #[904,906,908,909][i.val]'(by simp)
+      Partners.Partner 2 8 0 3 y ∧ y / 256 = 3 := by
+  unfold Partners.Partner Partners.Meet
+  decide +kernel
+
+private theorem from_clock (t d x y v : ℕ) (p : Partners.Path t d x v)
+    (q : Partners.Path t d y v) :
+    orbit Partners.grow d x = orbit Partners.grow d y := by
+  have h := Partners.restore t x
+  have g := Partners.restore t y
+  rw [p.1,p.2] at h
+  rw [q.1,q.2] at g
+  exact h.trans g.symm
+
+example : Partners.Cross 1 4 1 46 := by
+  refine ⟨from_clock 12 _ _ _ 1 ?_ ?_,by decide⟩ <;> unfold Partners.Path <;> decide +kernel
+
+example : Partners.Cross 2 8 3 5094 := by
+  refine ⟨from_clock 25 _ _ _ 1 ?_ ?_,by decide⟩ <;> unfold Partners.Path <;> decide +kernel
+
+#print axioms Partners.Path.join
+#print axioms Partners.halves
+#print axioms Partners.Path.pad
+#print axioms Partners.unit_target
+#print axioms Partners.inverse_tree
+#print axioms Partners.Meet.advance
+#print axioms Partners.Together.trans
+#print axioms Partners.partner_iff
+#print axioms Partners.Partner.bound
+#print axioms Partners.many_top
+#print axioms Partners.greatest_top
+#print axioms Partners.Partner.extend
+#print axioms Partners.stable_heads
+#print axioms Partners.height_bounds
+#print axioms Partners.le_height
+#print axioms Partners.height_add
+#print axioms Partners.read_top
+#print axioms Partners.Partner.upper
+#print axioms Partners.Together.later
+#print axioms Partners.approximate
+#print axioms Partners.common_bounds
+#print axioms Partners.escape_iff_bounded
+#print axioms Partners.finite_of_escape
+#print axioms Partners.repetition_iff
+#print axioms Partners.grow_odd
+#print axioms Partners.grow_double
+#print axioms Partners.grow_scale
+#print axioms Partners.grow_add
+#print axioms Partners.restore
+#print axioms Partners.odd_clock
+#print axioms Partners.together_iff_grow
+#print axioms Partners.reaches_iff_grow
+#print axioms Partners.grow_lower
+#print axioms Partners.slow
+#print axioms Partners.grow_powers
+#print axioms Partners.fast
+#print axioms Partners.reaches_iff_growth
+#print axioms Partners.grow_many
+#print axioms Partners.grow_upper
+#print axioms Partners.threshold
+#print axioms Partners.reaches_iff_large
+#print axioms Partners.many_large
+#print axioms Partners.collatz_iff_large
+#print axioms Partners.Cover.short
+#print axioms Partners.Cover.invert
+#print axioms Partners.Cover.invert_at
+#print axioms Partners.rightmost_eq
+#print axioms Partners.le_rightmost
+#print axioms Partners.rightmost_next
+#print axioms Partners.rightmost_double
+#print axioms Partners.uniform_error
+#print axioms Partners.rightmost_ge
+#print axioms Partners.spread
+#print axioms Partners.spread_error
+#print axioms Partners.level_height
+#print axioms Partners.level_mono
+#print axioms Partners.edge_mono
+#print axioms Partners.preimage_le
+#print axioms Partners.edge_bounds
+#print axioms Partners.many_near
+#print axioms Partners.edge_upper_bounds
+#print axioms Partners.escape_iff_edge
+#print axioms Partners.Cross.reaches
+#print axioms Partners.many_cross
+#print axioms Partners.diagonal_crossings
+#print axioms Partners.reaches_iff_cross
+#print axioms Partners.collatz_iff_cross
