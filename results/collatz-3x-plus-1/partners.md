@@ -53,7 +53,7 @@ F^{4s}(y)=F^{4s}(2^{4s} n),\qquad y\ge 2^{5s} n.
 \tag{3}
 $$
 
-For $n=3$ take $s=2$ and $y=5094$. Both 768 and 5094 reach 1 at shortcut time 25 with eight odd inputs, so their eighth $F$-iterates equal $2^{25}$. Here $5094\ge3072$. Once $n$ reaches 1, there is an integer $A$ such that at every $s\ge A$ at least $2^{\lfloor(s-A)/3\rfloor}$ distinct starts satisfy (3).
+For $n=3$ take $s=2$ and $y=5094$. Both 768 and 5094 are at 1 at shortcut time 25 with eight odd inputs, so their eighth $F$-iterates equal $2^{25}$. Here $5094\ge3072$. Once $n$ reaches 1, there is an integer $A$ such that at every $s\ge A$ at least $2^{\lfloor(s-A)/3\rfloor}$ distinct starts satisfy (3).
 
 [Diagonal estimates](../../ConjectureLab/CollatzDiagonal.lean) · [Crossing test](../../ConjectureLab/CollatzPartnerThreshold.lean)
 
@@ -97,7 +97,7 @@ $$
 
 **Proof.** A target $w$ prime to three admits two different odd predecessors of the form $(2^e w-1)/3$, each itself prime to three, with the smaller gap at most four and the larger at most six. Start with $e=1$ or 2 as required modulo three. Increasing the gap by two sends the predecessor $u$ to $4u+1$. Three successive candidates therefore meet all three residue classes modulo three.
 
-Repeat the construction for $d$ odd inputs, branching first $b$ times and using the cheaper gap thereafter. Pad with initial halvings to a fixed total time $k\ge4d+2b$. Distinct choices give distinct starts since the positions of the odd inputs can be read from the trajectory. For $d=0$ it suffices to start at $2^k w$.
+Fix $0\le b\le d$. Repeat the construction for $d$ odd inputs, branching the first $b$ times and using the cheaper gap thereafter. Pad with initial halvings to a fixed total time $k\ge4d+2b$. Distinct choices give distinct starts since the positions of the odd inputs can be read from the trajectory. For $d=0$ it suffices to start at $2^k w$.
 
 The [digit identity](../../ConjectureLab/CollatzArrival.lean) gives
 
@@ -106,7 +106,7 @@ $$
 \left\lfloor T^k(y)/3^{a_k(y)}\right\rfloor.
 $$
 
-Cutting at step $k$ gives the condition on $z,d$, since any path containing an odd input ends prime to three. The inverse construction supplies the converse. To attain (5) take $d=a$ and $z=2^{r+t}v$. The affine lower bound $3^a y\le2^{k+r+t}v$ rules out any larger head.
+Cutting at step $k$ gives the condition on $z,d$, since any path containing an odd input ends prime to three. The inverse construction with $b=0$ supplies the converse. To attain (5) with the stated multiplicity take $d=a$ and $z=2^{r+t}v$. The affine lower bound $3^a y\le2^{k+r+t}v$ rules out any larger head.
 
 [Exact inverse tree](../../ConjectureLab/CollatzInverseLabels.lean) · [Head set and multiplicity](../../ConjectureLab/CollatzPartnerBlocks.lean)
 
