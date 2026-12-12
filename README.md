@@ -6,9 +6,9 @@ Proofs and counterexamples to published mathematical questions. Each entry links
 
 | No. | Question | Result | Lean verification |
 | ---: | --- | --- | --- |
-| 1 | [OEIS A250346](https://oeis.org/A250346) · Arrays with bounded entries and multiplicity | [Proof of Hardin’s recurrence for every length and Barker’s generating function](results/oeis-a250346/) | ✅ [Recurrence](ConjectureLab/ShiftedArrays.lean) · [Generating function](ConjectureLab/ShiftedArraysSeries.lean) |
+| 1 | [OEIS A250346](#oeis-a250346) · Arrays with bounded entries and multiplicity | [Proof of Hardin’s recurrence for every length and Barker’s generating function](results/oeis-a250346/) | ✅ [Recurrence](ConjectureLab/ShiftedArrays.lean) · [Generating function](ConjectureLab/ShiftedArraysSeries.lean) |
 | 2 | [Packing eighteen unit squares](#packing-eighteen-unit-squares) | Minimum container side $(7+\sqrt{7})/2$ · [Independent verification](research/pack-18-squares/follow-up/endpoint.md) | 🟢 [Supporting lemmas](ConjectureLab/PackingEndpoint.lean) |
-| 3 | [O’Rourke’s three-dimensional sofa](https://mathoverflow.net/questions/246914) · Two distant turns | [Exact series for the volume supremum](results/orourke-3d-sofa/) for $M\ge6$ | ✅ [Series and error bound](ConjectureLab/Orourke/Distant.lean) · 🟢 [Numerical bounds](results/orourke-3d-sofa/#numerical-bounds) |
+| 3 | [O’Rourke’s three-dimensional sofa](#orourkes-three-dimensional-sofa) · Two distant turns | [Exact series for the volume supremum](results/orourke-3d-sofa/) for $M\ge6$ | ✅ [Series and error bound](ConjectureLab/Orourke/Distant.lean) · 🟢 [Numerical bounds](results/orourke-3d-sofa/#numerical-bounds) |
 
 ### Verification symbols
 
@@ -18,7 +18,42 @@ Proofs and counterexamples to published mathematical questions. Each entry links
 - ⬜ Proof or verification outside Lean.
 - ★ Documented independent external confirmation of the result.
 
-The full packing verification uses C++ and Python. The linked reports credit the original authors and document the checks. The symbols follow Cinna Davis’s catalogue. [Source legend](https://github.com/1337isnot1337/solved-conjectures#results)
+The symbols follow [Cinna Davis’s catalogue](https://github.com/1337isnot1337/solved-conjectures#results).
+
+## OEIS A250346
+
+How many arrays of length $n$ satisfy two rules? The entry at position $i$ must be one of $i,i+1,i+2,i+3$, and no integer may occur more than twice. For $n=3$, only $(3,3,3)$ and $(4,4,4)$ break the second rule. That leaves $4^3-2=62$ arrays.
+
+**R. H. Hardin’s recurrence holds for every $n\ge0$.** Let $a_n$ count these arrays, with $a_0=1$ for the empty array. The first six counts are $1,4,16,62,235,888$. The rest follow from
+
+$$
+a_{n+6}+2a_{n+3}+5a_{n+2}=4a_{n+5}+a_n.
+$$
+
+Before filling position $i$, we only need to know how often $i$, $i+1$ and $i+2$ have appeared. The first two counts range from zero to two. Only the preceding position could have used $i+2$, and $i+3$ is always new. This gives $3\times3\times2=18$ states. We check the recurrence at $n=0$ for the number of continuations from each state. Summing over the allowed next entries proves the induction step.
+
+Lean verifies the recurrence and Colin Barker’s generating function for the positive lengths listed in OEIS.
+
+$$
+\sum_{n\ge1} a_n x^n=\frac{x(4-2x^2-5x^3+x^5)}{1-4x+2x^3+5x^4-x^6}.
+$$
+
+[Original OEIS entry](https://oeis.org/A250346) · [Proof and state table](results/oeis-a250346/) · [Paper (PDF)](results/oeis-a250346/A250346-arxiv.pdf) · [Lean recurrence](ConjectureLab/ShiftedArrays.lean) · [Lean generating function](ConjectureLab/ShiftedArraysSeries.lean)
+
+<a id="verify"></a>
+<a id="verify-the-oeis-result"></a>
+
+The repository pins Lean and Mathlib to version 4.36.0. On a fresh clone, `lake exe cache get` downloads precompiled Mathlib dependencies. To verify the result from the repository root with [Elan](https://lean-lang.org/install/) and Python 3, run
+
+```sh
+lake build
+lake env lean results/oeis-a250346/Audit.lean
+lake env leanchecker ConjectureLab.ShiftedArrays
+lake env leanchecker ConjectureLab.ShiftedArraysSeries
+python3 results/oeis-a250346/verify.py
+```
+
+The Python check runs offline. To compare the counts with the 210 published values, download the [OEIS table](https://oeis.org/A250346/b250346.txt) and pass its path to the script with `--b-file`.
 
 ## Packing eighteen unit squares
 
@@ -38,7 +73,7 @@ python3 research/pack-18-squares/follow-up/verify_endpoint.py --workers 3
 
 ## O’Rourke’s three-dimensional sofa
 
-How large an object can turn two corners in perpendicular planes? Each arm has a unit-square cross-section. The green part has clear length $M$. The object may rotate freely and touch the walls.
+[Joseph O’Rourke](https://mathoverflow.net/questions/246914) asked how large an object can be and still turn two corners in perpendicular planes. Each arm has a unit-square cross-section. The green part has clear length $M$. The object may rotate freely and touch the walls.
 
 <img src="results/orourke-3d-sofa/corridor.svg" width="560" alt="The corridor turns from the x direction into the y direction, runs a clear length M, then turns upward along z.">
 
@@ -60,20 +95,3 @@ To verify the series from the repository root with Elan and Python 3.9 or later,
 lake exe cache get
 python3 results/orourke-3d-sofa/verify.py
 ```
-
-<a id="verify"></a>
-
-## Verify the OEIS result
-
-From a clone with [Elan](https://lean-lang.org/install/) and Python 3 installed, run the following commands. The repository pins Lean and Mathlib to version 4.36.0.
-
-```sh
-lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Data.Fintype.BigOperators Mathlib.Tactic.FinCases Mathlib.RingTheory.PowerSeries.Basic Mathlib.Tactic.Ring Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds Mathlib.Tactic.FieldSimp Mathlib.Tactic.LinearCombination
-lake build
-lake env lean results/oeis-a250346/Audit.lean
-lake env leanchecker ConjectureLab.ShiftedArrays
-lake env leanchecker ConjectureLab.ShiftedArraysSeries
-python3 results/oeis-a250346/verify.py
-```
-
-The Python check runs offline. To compare against the 210 published values, download the [OEIS table](https://oeis.org/A250346/b250346.txt) and pass its path to the script with `--b-file`.
