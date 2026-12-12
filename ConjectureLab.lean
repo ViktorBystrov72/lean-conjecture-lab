@@ -12,6 +12,7 @@ public import ConjectureLab.CollatzClockStrips
 public import ConjectureLab.CollatzGoodWindows
 public import ConjectureLab.CollatzPartnerThreshold
 public import ConjectureLab.CollatzUnscaledTest
+public import ConjectureLab.CollatzRateEndpoint
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
