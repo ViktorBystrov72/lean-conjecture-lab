@@ -9,9 +9,10 @@ import Mathlib.Tactic.Positivity
 /-!
 # A uniform lower bound for the number of missed digits
 
-The bound uses only the number of labels per branch and a separation
-estimate at fixed total cost. The prediction rule may depend on the
-root and on the entire preceding prefix.
+The bound uses the exponential upper bound on the mass of each word,
+the linear number of possible prices and separation at a fixed price.
+The prediction rule may depend on the root and on the entire
+preceding prefix.
 -/
 
 @[expose] public section
