@@ -3,6 +3,7 @@ import ConjectureLab.CollatzGreen
 import ConjectureLab.CollatzChoiceDescent
 import ConjectureLab.CollatzChoiceCosts
 import ConjectureLab.CollatzPeriodPower
+import ConjectureLab.CollatzPhaseCount
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -353,3 +354,50 @@ example : (collisions {206323339880897445490939221, 281474976710657} 4).card ≤
 #print axioms Products.Sample.multiplicity
 #print axioms Products.Sample.moment
 #print axioms Products.Sample.eighth
+
+/-- Both of the lowest possible ternary offsets occur on finite
+ordinary shortcut segments. Neither is a loop. -/
+example : orbit shortcut 54 27 = 9*27+1 ∧ Crossing 54 34 27 := by
+  unfold Crossing
+  decide +kernel
+
+example : orbit shortcut 27 47 = 9*47+2 ∧ Crossing 27 17 47 := by
+  unfold Crossing
+  decide +kernel
+
+example {n p m M : ℕ} (h : Lap n p) (band : OddBand n p m M) (ratio : M ≤ 9*m) :
+    Nat.Coprime p (oddSteps p n) :=
+  h.narrow_coprime band (by omega)
+
+example {s : Finset ℕ} {B k : ℕ} (loc : ∀ x ∈ s, B ≤ x ∧ x < B+2^k) :
+    ((s.image (Intervals.label (11400*k))).card : ℝ) ≤ 6*Intervals.rate^k :=
+  Intervals.labelled loc (Or.inr le_rfl)
+
+#print axioms Lap.phase_ne
+#print axioms Lap.phase_order
+#print axioms Lap.crossing
+#print axioms ternary_gap
+#print axioms Crossing.digits
+#print axioms mark_iff_crossing
+#print axioms Mark.nine
+#print axioms Lap.mark_band
+#print axioms Lap.mark_tight
+#print axioms Lap.narrow_order
+#print axioms Lap.narrow_coprime
+#print axioms Lap.tight_spacing
+#print axioms Rows.forced
+#print axioms Grid.Schedule.update
+#print axioms Grid.Schedule.nested
+#print axioms Grid.Schedule.label
+#print axioms Lap.distinct_targets
+#print axioms Intervals.rate_power
+#print axioms Intervals.size_reduced
+#print axioms Intervals.drop_reduced
+#print axioms Intervals.translated_sum
+#print axioms Intervals.heavy
+#print axioms Intervals.bound
+#print axioms Intervals.labelled
+#print axioms Intervals.power
+#print axioms Intervals.track_power
+#print axioms Lap.target_window
+#print axioms joint_gcd
