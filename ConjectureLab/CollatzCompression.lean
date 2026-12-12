@@ -78,7 +78,6 @@ theorem shortcut_compression {s : Finset ℕ} {k B : ℕ}
     Nat.mul_assoc]
   exact Nat.add_le_add (Nat.mul_le_mul_left _ low) high
 
-
 /-- An orbit has no repeated state. -/
 def InjectiveOrbit (n : ℕ) : Prop :=
   Function.Injective (fun t => orbit shortcut t n)
@@ -116,18 +115,28 @@ theorem orbit_block_count {n d : ℕ} (inj : InjectiveOrbit n)
   have := Nat.pow_le_pow_left (show 216 ≤ 243 by decide) d
   omega
 
+/-- A local counting hypothesis that can also be used with a fixed
+rational denominator and a negative starting value. -/
+def SparseTrace (y : ℕ → ℕ) : Prop :=
+  ∀ (d : ℕ) (s : Finset ℕ), (∀ i ∈ s, y i < 32 ^ (d+1)) →
+    8 ^ d * s.card ≤ 64 * 243 ^ d
+
+theorem InjectiveOrbit.sparse {n : ℕ} (inj : InjectiveOrbit n) :
+    SparseTrace (fun i => orbit shortcut i n) :=
+  fun _ _ h => orbit_block_count inj _ h
+
 /-- Reciprocal charge of one geometric shell. -/
-theorem orbit_block_charge {n d : ℕ} (inj : InjectiveOrbit n)
-    (s : Finset ℕ) (low : ∀ i ∈ s, 32 ^ d ≤ orbit shortcut i n)
-    (high : ∀ i ∈ s, orbit shortcut i n < 32 ^ (d+1)) :
-    ∑ i ∈ s, (1 : ℝ) / (orbit shortcut i n + (1 : ℝ)) ≤ 64 * (243/256 : ℝ) ^ d := by
+theorem SparseTrace.block_charge {y : ℕ → ℕ} {d : ℕ} (bound : SparseTrace y)
+    (s : Finset ℕ) (low : ∀ i ∈ s, 32 ^ d ≤ y i)
+    (high : ∀ i ∈ s, y i < 32 ^ (d+1)) :
+    ∑ i ∈ s, (1 : ℝ) / (y i + (1 : ℝ)) ≤ 64 * (243/256 : ℝ) ^ d := by
   have count : (8 : ℝ) ^ d * s.card ≤ 64 * 243 ^ d := by
-    exact_mod_cast orbit_block_count inj s high
+    exact_mod_cast bound d s high
   calc
     _ ≤ ∑ _i ∈ s, (1 : ℝ) / 32 ^ d := by
       apply sum_le_sum
       intro i hi
-      have le : (32 : ℝ) ^ d ≤ orbit shortcut i n := by exact_mod_cast low i hi
+      have le : (32 : ℝ) ^ d ≤ y i := by exact_mod_cast low i hi
       exact one_div_le_one_div_of_le (by positivity) (by linarith)
     _ = (s.card : ℝ) / 32 ^ d := by simp [div_eq_mul_inv]
     _ ≤ _ := by
@@ -137,11 +146,10 @@ theorem orbit_block_charge {n d : ℕ} (inj : InjectiveOrbit n)
         _ = (8 ^ d * (s.card : ℝ)) * 32 ^ d := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_right count (by positivity)
 
-
-private theorem orbit_tail_truncated {n : ℕ} (inj : InjectiveOrbit n) (r d : ℕ)
-    (s : Finset ℕ) (low : ∀ i ∈ s, 32 ^ d ≤ orbit shortcut i n)
-    (high : ∀ i ∈ s, orbit shortcut i n < 32 ^ (d+r)) :
-    ∑ i ∈ s, (1 : ℝ) / (orbit shortcut i n + (1 : ℝ)) ≤ 1300 * (243/256 : ℝ) ^ d := by
+private theorem SparseTrace.tail_truncated {y : ℕ → ℕ} (bound : SparseTrace y) (r d : ℕ)
+    (s : Finset ℕ) (low : ∀ i ∈ s, 32 ^ d ≤ y i)
+    (high : ∀ i ∈ s, y i < 32 ^ (d+r)) :
+    ∑ i ∈ s, (1 : ℝ) / (y i + (1 : ℝ)) ≤ 1300 * (243/256 : ℝ) ^ d := by
   induction r generalizing d s with
   | zero =>
     have empty : s = ∅ := eq_empty_of_forall_notMem fun i hi =>
@@ -149,9 +157,9 @@ private theorem orbit_tail_truncated {n : ℕ} (inj : InjectiveOrbit n) (r d : �
     rw [empty, sum_empty]
     positivity
   | succ r ih =>
-    let p := fun i => orbit shortcut i n < 32 ^ (d+1)
+    let p := fun i => y i < 32 ^ (d+1)
     rw [← sum_filter_add_sum_filter_not s p]
-    have first := orbit_block_charge (d := d) inj (s.filter p)
+    have first := bound.block_charge (d := d) (s.filter p)
       (fun i hi => low i (mem_filter.mp hi).1) (fun _ hi => (mem_filter.mp hi).2)
     have rest := ih (d+1) (s.filter (fun i => ¬p i))
       (fun _ hi => le_of_not_gt (mem_filter.mp hi).2)
@@ -164,14 +172,28 @@ private theorem orbit_tail_truncated {n : ℕ} (inj : InjectiveOrbit n) (r d : �
 
 /-- The same geometric tail bound works for *every* finite selection
 of times above the floor. There is no dependence on its last time. -/
+theorem SparseTrace.reciprocal_tail {y : ℕ → ℕ} {d : ℕ} (bound : SparseTrace y)
+    (s : Finset ℕ) (low : ∀ i ∈ s, 32 ^ d ≤ y i) :
+    ∑ i ∈ s, (1 : ℝ) / (y i + (1 : ℝ)) ≤ 1300 * (243/256 : ℝ) ^ d := by
+  let r := s.sup (fun i => y i)
+  apply bound.tail_truncated r d s low
+  intro i hi
+  have le : y i ≤ r := le_sup (f := fun i => y i) hi
+  exact Nat.lt_of_le_of_lt (Nat.le_trans le (Nat.le_add_left r d)) (Nat.lt_pow_self (by decide))
+
+/-- Reciprocal charge of one geometric shell. -/
+theorem orbit_block_charge {n d : ℕ} (inj : InjectiveOrbit n)
+    (s : Finset ℕ) (low : ∀ i ∈ s, 32 ^ d ≤ orbit shortcut i n)
+    (high : ∀ i ∈ s, orbit shortcut i n < 32 ^ (d+1)) :
+    ∑ i ∈ s, (1 : ℝ) / (orbit shortcut i n + (1 : ℝ)) ≤ 64 * (243/256 : ℝ) ^ d := by
+  exact inj.sparse.block_charge s low high
+
+/-- The same geometric tail bound works for *every* finite selection
+of times above the floor. There is no dependence on its last time. -/
 theorem orbit_reciprocal_tail {n d : ℕ} (inj : InjectiveOrbit n)
     (s : Finset ℕ) (low : ∀ i ∈ s, 32 ^ d ≤ orbit shortcut i n) :
     ∑ i ∈ s, (1 : ℝ) / (orbit shortcut i n + (1 : ℝ)) ≤ 1300 * (243/256 : ℝ) ^ d := by
-  let r := s.sup (fun i => orbit shortcut i n)
-  apply orbit_tail_truncated inj r d s low
-  intro i hi
-  have le : orbit shortcut i n ≤ r := le_sup (f := fun i => orbit shortcut i n) hi
-  exact Nat.lt_of_le_of_lt (Nat.le_trans le (Nat.le_add_left r d)) (Nat.lt_pow_self (by decide))
+  exact inj.sparse.reciprocal_tail s low
 
 theorem shortcut_positive {n : ℕ} (pos : 0 < n) (i : ℕ) : 0 < orbit shortcut i n := by
   induction i with
