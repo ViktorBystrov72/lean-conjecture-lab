@@ -18,6 +18,8 @@ Some sources use $T(n)=n/2$ on even inputs and $T(n)=(3n+1)/2$ on odd inputs. An
 
 The [12 December 2026 report on competing paths](meetings.md) gives a necessary and sufficient condition for a smaller start to visit the end of an initial odd run, with the original start allowed to vary over a divisibility class. It proves sharp times on Mersenne families, a sparsity result for fast meetings and a separate criterion for escaping orbits. [Kernel examples and axiom audit](Audit.lean)
 
+The [report on Bernstein’s series](bernstein.md) determines exactly which real limits are possible at a prescribed binary precision. It gives two counterexamples to intermediate assertions in a preprint and proves that a single rational value agrees with both limits exactly for eventually periodic words, assuming real convergence.
+
 ## How far the computation reaches
 
 Each upper endpoint below is **exclusive**. Showing that every new start $n>1$ reaches a positive value smaller than $n$ suffices: strong induction then supplies the rest of the trajectory to 1.
