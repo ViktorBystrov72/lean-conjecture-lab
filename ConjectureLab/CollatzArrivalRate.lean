@@ -10,9 +10,9 @@ import Mathlib.Tactic.Positivity
 # The same critical rate with first arrivals, prescribed residues and runs
 
 A uniform clock bound gives disjoint intervals of first arrivals
-at every sufficiently late time for each odd count. Conversely one
-such time per odd count bounds the unrestricted clock. The constants
-can depend on the prescribed finite pattern.
+for each odd count d ≥ rowDepth r D b and every sufficiently late
+time for that count. Conversely one such time per allowed odd count
+bounds the unrestricted clock. The constants can depend on the pattern.
 -/
 
 @[expose] public section
