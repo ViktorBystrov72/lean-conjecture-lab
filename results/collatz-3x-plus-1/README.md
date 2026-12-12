@@ -26,7 +26,7 @@ The [optional deletions report](choices.md) proves a dichotomy for bounded reach
 
 The [path cost report](costs.md) bounds the sum of reciprocals over distinct vertices of disjoint paths and cycles. For paths with both deletion moves the minimum cost either grows without bound at each fixed start or tends to zero as the start increases, uniformly over all finite horizons.
 
-The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. Every interval of length $H$ contains at most $6265H^{73/75}$ distinct least periods, using an [elementary two-logarithm estimate](logarithms.md). For arbitrarily large $Q$, every interval of $Q$ consecutive integers contains at most $288Q^{22/45}$ distinct least periods. These statements apply to both the ordinary and the shortcut map.
+The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. The [updated estimates](windows.md) give at most $203H^{95/108}$ distinct least periods in **every** interval of $H$ consecutive integers, for both the ordinary and the shortcut map. For $H\le2^{4000}$ the bound improves to $203H^{19/39}$ by a [certificate for two logarithms](approximations.md). The smaller exponent also holds for all lengths from $\lceil Q/2\rceil$ to $(8Q)^{39/20}$ for arbitrarily large $Q$.
 
 The [odd frequency report](frequencies.md) bounds the number of realized fractions $u/p$ with reduced denominator at most $H\ge1$ by $188H^{19/39}$. In any interval of length $H$, choose one cycle for each distinct least shortcut period $p$. If there are more than $203H^{19/39}$ such periods, all but at most $171H^{19/39}$ of the chosen pairs $(p,u)$ lie on a single affine line.
 
