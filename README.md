@@ -41,9 +41,9 @@ python3 research/pack-18-squares/follow-up/verify_endpoint.py --workers 3
 
 The [odd-run meeting report](results/collatz-3x-plus-1/meetings.md) gives exact deadlines for competing paths in selected divisibility classes and an unconditional sparsity bound. It also characterizes the absence of escaping orbits by a family of finite tests. [Lean audit](results/collatz-3x-plus-1/Audit.lean)
 
-The [Bernstein series report](results/collatz-3x-plus-1/bernstein.md) relates the real limit to the binary residues of the same partial sums. It gives sharp bounds at every finite precision and a criterion for rational agreement.
+The [Bernstein series report](results/collatz-3x-plus-1/bernstein.md) relates the real limit to the binary residues of the same partial sums. It gives sharp bounds for aperiodic words at every finite precision and a criterion for rational agreement.
 
-The [balance equations report](results/collatz-3x-plus-1/balance.md) characterizes escape by the existence of a probability on the integers. A Green function records visits to 1. Periodic test functions of any period cannot certify this criterion.
+A positive orbit escapes if and only if some probability distribution on the nonnegative integers satisfies the [balance equations](results/collatz-3x-plus-1/balance.md) for $p=2$. A Green function records visits to 1. Periodic test functions of any period cannot certify this criterion.
 
 The [optional deletions report](results/collatz-3x-plus-1/choices.md) gives a simultaneous descent bound for a larger graph. A single unbounded reachable set there would leave only finitely many families of bounded starts. For true Collatz orbits, starts missing a fixed binary head have a polynomial count in the bit length.
 
