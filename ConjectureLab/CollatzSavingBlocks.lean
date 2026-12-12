@@ -9,9 +9,9 @@ import Mathlib.Tactic.Positivity
 /-!
 # The exact number of low bits for a saving test
 
-With d odd inputs and a requested saving of k steps, W_d+k bits
-suffice. A target with maximal cost shows that every bit of the
-period length is needed, even on positive starts alone.
+For d,k > 0 a saving of k at odd depth d needs exactly W_d+k bits.
+A target with maximal cost proves minimality even when the test
+is restricted to positive starts.
 -/
 
 @[expose] public section
