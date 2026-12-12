@@ -135,8 +135,8 @@ private theorem drop_mark (h : Separate x y) (k : Separate (shortcut x) (shortcu
   rw [odd, pow_zero, one_mul] at c
   omega
 
-/-- One if the ternary digits of y begin with the digits of the
-odd integer x followed by zero and at least one more digit. -/
+/-- One if x is odd and the ternary digits of y begin with those of x
+followed by zero. If three does not divide y, another digit must follow. -/
 def flag (x y : ℕ) : ℕ :=
   if x%2 = 0 then 0 else hits 3 y (3*x)
 
