@@ -10,6 +10,8 @@ $$
 
 distinct least periods. The exponent is strictly below $1/2$. We do not prove this power bound at every length $Q$.
 
+A [separate bound on odd frequencies](frequencies.md) holds for every cutoff $H\ge1$. At most $188H^{19/39}$ different fractions $u/p$ have reduced denominator at most $H$. Many periods could in principle give a single frequency.
+
 The statements allow other cycles and say nothing about an orbit that never repeats. No numerical verification of an initial range of starting values is assumed.
 
 ## Which lengths are counted?
