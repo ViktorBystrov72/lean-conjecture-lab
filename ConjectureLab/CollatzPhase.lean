@@ -71,7 +71,8 @@ theorem Lap.unit_three (h : Lap n p) (hx : x ∈ vertices n p) : ¬3 ∣ x := by
   have le := multiple_three_ancestor (Nat.dvd_trans tri (Nat.dvd_mul_left _ _)) tw
   omega
 
-private theorem scaled_ne {a b : ℕ} (hx : ¬3 ∣ x) (hy : ¬3 ∣ y) (ne : x ≠ y) :
+/-- Distinct units at three stay distinct under arbitrary ternary lifts. -/
+theorem scaled_ne {a b : ℕ} (hx : ¬3 ∣ x) (hy : ¬3 ∣ y) (ne : x ≠ y) :
     3^a * x ≠ 3^b * y := by
   intro eq
   rcases lt_trichotomy a b with lt | e | lt
