@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 # A growth gap for the largest synchronized start
 
 A single sufficiently large partner at one prescribed scale forces
-convergence to one. Conversely convergence supplies exponentially many
+a visit to one. Conversely, reaching one supplies exponentially many
 such partners at every sufficiently large scale.
 -/
 
@@ -152,7 +152,7 @@ theorem reaches_iff_large (pos : 0 < n) :
   rw [threshold pos (by omega : 4*(4*s) ≤ 24*s),pow_mul,← mul_assoc,← mul_pow]
   rfl
 
-/-- Conversely convergence guarantees a large family at every
+/-- Conversely, reaching one guarantees a large family at every
 sufficiently high scale, with no further assumptions. -/
 theorem many_large (pos : 0 < n) (reach : ReachesOne step n) :
     ∃ a : ℕ, ∀ s ≥ a, ∃ S : Finset ℕ, S.card = 2^(4*s) ∧ ∀ y ∈ S, Large s n y := by
