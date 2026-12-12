@@ -59,7 +59,7 @@ theorem slow (pos : 0 < n) (miss : ¬ReachesOne step n) (d : ℕ) :
     exact (Nat.mul_le_mul_left 3 (ih next fail)).trans
       (by rw [mul_left_comm]; exact Nat.mul_le_mul_left _ h)
 
-private theorem powers (i j : ℕ) : orbit grow j (2^i) = 2^(i+2*j) := by
+theorem grow_powers (i j : ℕ) : orbit grow j (2^i) = 2^(i+2*j) := by
   induction j generalizing i with
   | zero => simp [orbit]
   | succ j ih =>
@@ -73,11 +73,11 @@ private theorem powers (i j : ℕ) : orbit grow j (2^i) = 2^(i+2*j) := by
 theorem fast {a i : ℕ} (hit : orbit grow a n = 2^i) (le : a ≤ s) :
     192^s*n ≤ orbit grow (4*s) n := by
   have e : orbit grow s n = 2^(i+2*(s-a)) := by
-    rw [← Nat.add_sub_of_le le,grow_add,hit,powers]
+    rw [← Nat.add_sub_of_le le,grow_add,hit,grow_powers]
     congr 3
     omega
   have mul : orbit grow (4*s) n = (2^6)^s * orbit grow s n := by
-    rw [show 4*s = s+3*s by omega,grow_add,e,powers,← pow_mul,← pow_add]
+    rw [show 4*s = s+3*s by omega,grow_add,e,grow_powers,← pow_mul,← pow_add]
     congr 1
     omega
   rw [mul,show 192 = (2:ℕ)^6*3 by decide,mul_pow,mul_assoc]
