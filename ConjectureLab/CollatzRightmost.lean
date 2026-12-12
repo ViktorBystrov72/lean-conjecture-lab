@@ -51,7 +51,7 @@ theorem rightmost_double (d n : ℕ) :
     simpa using grow_scale d 1 m
   rw [eq,eq n,rightmost_eq]
 
-private theorem last_bit (pos : 0 < n) (small : ¬2^k ∣ grow n) :
+theorem last_bit (pos : 0 < n) (small : ¬2^k ∣ grow n) :
     2*grow n ≤ 6*n + 2^k := by
   obtain ⟨i,x,u,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd pos.ne' 2 (by decide)
   have eq : grow (2^i*x) = 2^i*(3*x+1) := by
@@ -67,7 +67,7 @@ private theorem last_bit (pos : 0 < n) (small : ¬2^k ∣ grow n) :
   rw [eq]
   linarith only [bound]
 
-private theorem unit_image (pos : 0 < n) (d : ℕ) : ¬3 ∣ orbit grow (d+1) n := by
+theorem unit_image (pos : 0 < n) (d : ℕ) : ¬3 ∣ orbit grow (d+1) n := by
   obtain ⟨t,c⟩ := odd_clock pos (d+1)
   rw [← c,restore]
   intro h
