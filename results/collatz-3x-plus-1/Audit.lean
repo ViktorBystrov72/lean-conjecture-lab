@@ -1,6 +1,7 @@
 import ConjectureLab.CollatzEscape
 import ConjectureLab.CollatzGreen
 import ConjectureLab.CollatzChoiceDescent
+import ConjectureLab.CollatzChoiceCosts
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
 import ConjectureLab.CollatzCylinders
@@ -208,3 +209,40 @@ example (a b : ℕ) : Safe (family a b 1) := (safe_family (by decide) a b).mpr s
 #print axioms forceBounded_of_superlinear
 #print axioms head_threshold
 #print axioms missed_heads
+
+/-- A finite path 3 → 5 → 2 → 1. The middle step uses optional deletion. -/
+example : Packing {1, 2, 3, 5} {1} (fun n => if n = 3 then 5 else n/2) := by
+  constructor
+  · intro x hx ne
+    simp at hx ne ⊢
+    grind
+  · intro x hx ne
+    simp [Allowed] at hx ne ⊢
+    grind
+  · intro x hx y hy e
+    simp at hx hy
+    grind
+
+/-- Two steps from 3. Taking the true rise is the unique cheapest move. -/
+example : cost 2 3 = 5 / 12 := by
+  norm_num [cost, toll, shortcut, min_def]
+
+example (h : ∀ N, ∃ n ≥ N, ∃ t, 1 < cost t n) : NoEscape :=
+  (forceBounded_iff_cost.mpr h).noEscape
+
+#print axioms Packing.charged
+#print axioms reaches_binary_clock
+#print axioms Packing.bound
+#print axioms Packing.power_bound
+#print axioms Packing.cost
+#print axioms tailCost_tends
+#print axioms ray_iff
+#print axioms Ray.packing
+#print axioms Ray.mass
+#print axioms Ray.tail
+#print axioms cost_succ
+#print axioms cost_truncate
+#print axioms ForceBounded.routes
+#print axioms ForceBounded.expensive
+#print axioms uniform_cheap
+#print axioms forceBounded_iff_cost

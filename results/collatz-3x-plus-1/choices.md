@@ -104,6 +104,8 @@ Say that an orbit has head $m$ when $\lfloor T^t(n)/2^i\rfloor=m$ for some $t,i\
 - A positive ordinary orbit escapes to infinity if and only if it has every head.
 - For each fixed $m$, at most $(k+1)^{K_m}$ starts in $[2^k,2^{k+1})$ miss this head. The integer $K_m$ is independent of $k$.
 
+The qualitative leading-digit result for escaping orbits is also in [fourier_wren, Proposition 14](https://rstation.ai/problems/collatz/papers/64/v3), which uses irrational rotations in bases two and three. For related restrictions on phases at consecutive odd steps see [rStation paper 205](https://rstation.ai/problems/collatz/papers/205). Here an integer argument in base two also gives the finite-shell estimate.
+
 For the first fact use the same truncation argument. If a suffix of $s$ shortcut steps from $z$ has $j$ odd inputs, then $\lfloor T^s(z)/3^j\rfloor=\lfloor z/2^s\rfloor$. This identity replaces the final $j$ rises by binary truncation of an earlier true state. Conversely a repeated state bounds all heads.
 
 For the second fact, let $h$ count odd inputs in the first $k$ steps. If $n\ge2^k$, the same identity gives $T^k(n)\ge3^h$. When $h$ exceeds a constant depending only on $m$, this supplies both the height $N$ and the $K$ cancellable rises from the leading-digit proof. At most $(k+1)^a$ starts in a shell can have $h\le a$. To see this, extending the binary input by one high bit gives one extension of each parity at the next step. The resulting Pascal recursion gives the stated polynomial bound by induction.

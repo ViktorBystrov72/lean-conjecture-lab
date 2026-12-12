@@ -24,6 +24,8 @@ The [balance equations and Green function](balance.md) give exact tests for repe
 
 The [optional deletions report](choices.md) proves a dichotomy for bounded reachable sets and a simultaneous descent bound in a larger graph. It also characterizes escape of an ordinary orbit using its leading binary digits and bounds how many starts can miss one fixed block.
 
+The [path cost report](costs.md) bounds the sum of reciprocals over distinct vertices of disjoint paths and cycles. For paths with both deletion moves the minimum cost either grows without bound at each fixed start or tends to zero as the start increases, uniformly over all finite horizons.
+
 ## How far the computation reaches
 
 Each upper endpoint below is **exclusive**. Showing that every new start $n>1$ reaches a positive value smaller than $n$ suffices: strong induction then supplies the rest of the trajectory to 1.

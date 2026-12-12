@@ -47,6 +47,8 @@ The [balance equations report](results/collatz-3x-plus-1/balance.md) characteriz
 
 The [optional deletions report](results/collatz-3x-plus-1/choices.md) gives a simultaneous descent bound for a larger graph. A single unbounded reachable set there would leave only finitely many families of bounded starts. For true Collatz orbits, starts missing a fixed binary head have a polynomial count in the bit length.
 
+The [path cost report](results/collatz-3x-plus-1/costs.md) bounds the number of distinct vertices on disjoint paths and cycles. A finite recursion has a uniform alternative for large starting values.
+
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
 
 ## Verify the OEIS result
