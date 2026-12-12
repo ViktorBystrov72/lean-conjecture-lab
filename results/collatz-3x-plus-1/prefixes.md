@@ -2,7 +2,7 @@
 
 12 December 2026 · [Lean audit](Audit.lean) · [Cycle comparisons](phases.md) · [Period bounds](periods.md)
 
-We use the shortcut $T(2x)=x$, $T(2x+1)=3x+2$. A cycle has least shortcut period $p$ and $u$ odd inputs per lap. The ordinary period is $p+u$.
+All starts and cycle vertices here are positive integers. We use the shortcut $T(2x)=x$, $T(2x+1)=3x+2$. A cycle has least shortcut period $p$ and $u$ odd inputs per lap. The ordinary period is $p+u$.
 
 **All cycles whose odd states lie in one common interval $[m,M]$ with $M<9m+2$ have the same pair $(p,u)$.** This does not prove that the cycles themselves coincide. A second result applies when each cycle has its own interval. For any fixed bound on the ratio of largest to smallest odd state strictly below nine, the number of distinct periods in a window of length $H$ is $O(1+\log H)$, uniformly in the location of the window.
 
@@ -46,7 +46,7 @@ For instance, $T^{27}(47)=425$. For $m=2$ the four terms, in order, are $2,11,10
 
 Fix **any one** $m>0$. The difference $B_t(m)-A_t(m)$ tends to $+\infty$ exactly when the orbit escapes. A repeated orbit has only finitely many endpoint values. In the other direction $H(x,m)$ tends to infinity with $x$. Indeed the [truncation lemma](choices.md#proof) supplies $L,K$ so that every $x\ge L$ has a witness with $b\le K$. Dividing first by $3^{K+1}$ and applying the lemma again supplies a disjoint group of depths. Any prescribed number of groups works for all sufficiently large $x$.
 
-At $m=2$ there is an exact test for reaching 1. Some $t$ must have $A_t(2)=H(x_0,2)+B_t(2)$, and this condition is sufficient. The positive endpoints with $H(x_t,2)=0$ are 1 and 3, both in the basin of 1. To check the list, 2 itself gives a witness, each integer from 4 to 7 gives one after division by two or three, and all larger integers reduce to these by halving. No bound on the time needed for this equality is asserted.
+At $m=2$ there is an exact test for reaching 1 from $x_0>0$. Some $t$ must have $A_t(2)=H(x_0,2)+B_t(2)$, and this condition is sufficient. The positive endpoints with $H(x_t,2)=0$ are 1 and 3, both in the basin of 1. To check the list, 2 itself gives a witness, each integer from 4 to 7 gives one after division by two or three, and all larger integers reduce to these by halving. No bound on the time needed for this equality is asserted.
 
 ### A test for arbitrary finite sets
 
@@ -107,7 +107,7 @@ Thus $u_D/p_D>u_C/p_C$ forces $M_D\ge9m_C+2$, where $m_C$ is the smallest odd st
 
 ## A logarithmic window bound
 
-Let $r\ge1$ be an integer. Count the distinct integers $w=ap+bu$ in any window $[A,A+2^h)$ for fixed nonnegative integers $a,b$ with $a+b>0$. Include all cycles with largest odd state at most $9r/(r+1)$ times the smallest odd state. Then the number of readings is at most
+Let $r\ge1$ be an integer and $A,h$ be nonnegative integers. Count the distinct integers $w=ap+bu$ in any window $[A,A+2^h)$ for fixed nonnegative integers $a,b$ with $a+b>0$. Include all cycles with largest odd state at most $9r/(r+1)$ times the smallest odd state. Then the number of readings is at most
 
 $$
  1+r\cdot23\big(9+74(h+12)\big).
