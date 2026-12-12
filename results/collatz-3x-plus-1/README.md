@@ -44,6 +44,8 @@ The [saving test](savings.md) asks for $F^{420s}(n)=2^s F^{420s}(y)$ with $s,y>0
 
 The [primitive classes](primitive.md) have no even member under the common-image relation. On an escaping component the forward and backward sequences of primitive classes obey opposite summability conditions. Each fixed leading binary block occurs in every sufficiently late forward window of a suitable length in odd depth.
 
+In a single [partner class](families.md), either all binary residues occur at every precision or the fraction represented modulo $2^{839s}$ is at most $(1679/1680)^s$ for all sufficiently large $s$. When $n$ reaches 1, we can prescribe both binary ends of $y$ in the test $F^{4s}(n)=F^{4s}(y)$ with $y\ge2^s n$. The [position clock](positions.md) gives the exact times 1458 and 199 for covering all unit targets from any fixed class modulo $3^6$ with one and two odd inputs respectively.
+
 The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
 
 ## How far the computation reaches
