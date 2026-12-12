@@ -51,7 +51,7 @@ The [path cost report](results/collatz-3x-plus-1/costs.md) bounds the number of 
 
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. It gives a power bound on every interval and a sub-square-root bound at selected lengths, using an [elementary estimate for two logarithms](results/collatz-3x-plus-1/logarithms.md).
 
-The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$, which can exceed $H$.
+The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$. The bound does not require $p\le H$.
 
 The [ternary prefix report](results/collatz-3x-plus-1/phases.md) proves that if the odd states of a positive cycle lie within a factor of nine, its least shortcut period and odd count over that period are coprime. A [translated interval bound](results/collatz-3x-plus-1/intervals.md) limits the total excess of the common divisors in any fixed band.
 
