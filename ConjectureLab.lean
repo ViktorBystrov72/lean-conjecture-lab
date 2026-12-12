@@ -15,6 +15,7 @@ public import ConjectureLab.CollatzUnscaledTest
 public import ConjectureLab.CollatzRateEndpoint
 public import ConjectureLab.CollatzSavingProfiles
 public import ConjectureLab.CollatzPositionExample
+public import ConjectureLab.CollatzArrivalClasses
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
