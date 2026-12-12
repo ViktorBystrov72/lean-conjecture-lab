@@ -69,7 +69,7 @@ On a hypothetical escaping trajectory, [classes with no even partner](results/co
 
 The [binary block test](results/collatz-3x-plus-1/families.md) lets us prescribe both ends of the witness $y$ in the criterion $F^{4s}(n)=F^{4s}(y)$ with $y\ge2^s n$. For a start reaching 1 the possible positive integers $s$ then have bounded gaps. Its [two-position construction](results/collatz-3x-plus-1/positions.md) covers all units modulo $3^{a+2}$ by $3\cdot2^i+2^j$ with $0\le i<j$ and $j=O(3^{2a/3})$.
 
-The [consecutive partner theorem](results/collatz-3x-plus-1/fusion.md) allows a whole interval of witnesses in the binary block test. For every positive target prime to three, we can also prescribe disjoint intervals of starts that first reach it from above at one exact time. At fixed interval data this has the same critical exponential rate in the odd count as the unrestricted inverse problem.
+The [consecutive partner theorem](results/collatz-3x-plus-1/fusion.md) allows a whole interval of witnesses in the binary block test. For every positive target prime to three, we can also construct disjoint intervals of starts with prescribed lengths and trailing residues of the initial members. All their members first reach the target from above at one common time. At fixed interval data this has the same critical exponential rate in the odd count as the unrestricted inverse problem.
 
 The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
 
