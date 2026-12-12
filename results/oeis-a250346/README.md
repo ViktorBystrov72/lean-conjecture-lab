@@ -1,5 +1,7 @@
 # A proof of the recurrence for OEIS A250346
 
+Viktor Bystrov (2026) · [aiXiv:2612.04087](https://aixiv.online/abs/2612.04087) · [PDF](A250346-arxiv.pdf)
+
 R. H. Hardin asked how many arrays of length $n$ satisfy two restrictions. At position $i$, the entry belongs to $\{i,i+1,i+2,i+3\}$, and each integer occurs at most twice in the whole array. Write $a_n$ for their number and set $a_0=1$ for the empty array. For length three there are $4^3$ candidates. Only $(3,3,3)$ and $(4,4,4)$ violate the multiplicity restriction, giving $a_3=62$.
 
 ## Theorem
