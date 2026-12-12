@@ -2,7 +2,7 @@
 
 13 December 2026 · [Two-position clock](positions.md) · [Saving test](savings.md) · [Lean audit](Audit.lean)
 
-**Partial result.** Fix a positive start $n$, any leading binary block $m>0$ and any trailing block $0\le c<2^r$. The orbit reaches 1 exactly when there exist integers $s>0$, $y>0$ and $i\ge0$ with
+**Partial result.** Fix a positive start $n$, any leading binary block $m>0$ and any trailing block $0\le c<2^r$. The ordinary Collatz orbit reaches 1 exactly when there exist integers $s>0$, $y>0$ and $i\ge0$ with
 
 $$
  F^{4s}(n)=F^{4s}(y),\qquad y\ge2^s n,\qquad
@@ -16,7 +16,7 @@ The size condition matters. We do not know that a witness in (1) exists at every
 
 ## All residues or exponentially few
 
-Write $n\sim y$ if $F^d(n)=F^d(y)$ for some nonnegative integer $d$. Write $R_r(n)$ for the set of residues modulo $2^r$ represented in this class, with no bound on $d$. A [full class](primitive.md) has an element divisible by $2^k$ for every $k\ge0$. The following are equivalent.
+Write $n\sim y$ if $F^d(n)=F^d(y)$ for some nonnegative integer $d$. Write $R_r(n)$ for the set of residues modulo $2^r$ represented in this class, with no bound on $d$. A class is [full](primitive.md) if for every integer $k\ge0$ there exists a member $y_k$ divisible by $2^k$. The following are equivalent.
 
 1. The class of $n$ is full.
 2. Every $R_r(n)$ contains all $2^r$ residues.
