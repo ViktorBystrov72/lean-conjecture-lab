@@ -131,7 +131,7 @@ Fix any $n>0$ and $b\ge0$. For every real $q>3$ the following three assertions a
 2. Some integers $d>0,t\ge0$ satisfy $2^t<q^d$ and $H_{d+1}(n,b)<2^t$.
 3. Some integers $d>0,t\ge0$ satisfy $2^t<q^d$ and $S_d\le t$.
 
-Each proposed witness in 2 or 3 can be checked by a finite computation. There is no bound here on the depth needed to find a witness. To test $W_d\le t$ for $d>0$ it suffices to use unit targets $x<3^d$ and search starts $y<2^t$. To test $S_d\le t$, use unit targets $x<3^{d+1}$ and unit starts $y<3\cdot2^t$. In the second test the extra ternary digit keeps the start unchanged modulo three when lifting to a larger target.
+The path and error conditions in 2 and 3 are finite tests for given integers $d,t$. To check the full witness one also needs to decide $2^t<q^d$, for example by exact comparison for rational or algebraic $q$. There is no bound here on the depth needed to find a witness. To test $W_d\le t$ for $d>0$ it suffices to use unit targets $x<3^d$ and search starts $y<2^t$. To test $S_d\le t$, use unit targets $x<3^{d+1}$ and unit starts $y<3\cdot2^t$. In the second test the extra ternary digit keeps the start unchanged modulo three when lifting to a larger target.
 
 For the first implication take $\rho$ strictly between $R$ and $q$. There is a constant $C$ for $\rho$ by the definition of the infimum and monotonicity. Choose $d$ large, then an integer $t$ with $C\rho^{d+1}<2^t<q^d$.
 
