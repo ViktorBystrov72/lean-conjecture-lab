@@ -9,6 +9,7 @@ import ConjectureLab.CollatzClockStrips
 import ConjectureLab.CollatzGoodWindows
 import ConjectureLab.CollatzPartnerThreshold
 import ConjectureLab.CollatzUnscaledTest
+import ConjectureLab.CollatzRateEndpoint
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -785,3 +786,114 @@ example : Routing.Wide 5 1 159 ∧ Routing.Wide 5 1 283 := by
 #print axioms Routing.reaches_iff_wide
 #print axioms Routing.collatz_iff_wide
 #print axioms Routing.infinite_of_reach
+
+example : Frontier.worst 1 = 2 ∧ Frontier.worst 2 = 6 :=
+  ⟨Frontier.worst_one, Frontier.worst_two⟩
+
+example : Frontier.defect 5 (2^162 * 902) < Frontier.defect 5 902 := by
+  have h := Frontier.transient
+  omega
+
+example : (2:ℝ)^110 ≤ Frontier.critical^67 ∧ Frontier.critical^210 ≤ (2:ℝ)^419 :=
+  ⟨Frontier.lower_power, Frontier.upper_power⟩
+
+#print axioms Frontier.defect_eq
+#print axioms Frontier.defect_le
+#print axioms Frontier.count_of_small
+#print axioms Frontier.path_of_small
+#print axioms Frontier.cut
+#print axioms Frontier.transplant
+#print axioms Frontier.image_of_path
+#print axioms Frontier.mod_defect
+#print axioms Frontier.transfer_defect
+#print axioms Frontier.defect_iff
+#print axioms Frontier.below_onset
+#print axioms Frontier.stable_iff
+#print axioms Frontier.period_pos
+#print axioms Frontier.power_returns
+#print axioms Frontier.power_hit
+#print axioms Frontier.hit
+#print axioms Frontier.reduce_exp
+#print axioms Frontier.visit
+#print axioms Frontier.code_unit
+#print axioms Frontier.code_lt
+#print axioms Frontier.code_inj
+#print axioms Frontier.period_min
+#print axioms Frontier.period_dvd
+#print axioms Frontier.same_phase
+#print axioms Frontier.gap_multiple
+#print axioms Frontier.gap_iff
+#print axioms Frontier.cyclic_shift
+#print axioms Frontier.unit_at
+#print axioms Frontier.small_code
+#print axioms Frontier.distinct
+#print axioms Frontier.binary_bound
+#print axioms Frontier.mass_bound
+#print axioms Frontier.parity_classes
+#print axioms Frontier.binomial_bound
+#print axioms Frontier.tilt_bound
+#print axioms Frontier.tilt_41
+#print axioms Frontier.width_eq
+#print axioms Frontier.small_count
+#print axioms Frontier.rare
+#print axioms Frontier.barrier
+#print axioms Frontier.scale_unit
+#print axioms Frontier.Block.uniform
+#print axioms Frontier.Block.tight
+#print axioms Frontier.Tight.uniform
+#print axioms Frontier.Tight.block
+#print axioms Frontier.block_iff
+#print axioms Frontier.Tight.supply
+#print axioms Frontier.Control.extend
+#print axioms Frontier.Supply.control
+#print axioms Frontier.rate_of_control
+#print axioms Frontier.Supply.rate
+#print axioms Frontier.Supply.beats
+#print axioms Frontier.threshold_exists
+#print axioms Frontier.beats_iff_block
+#print axioms Frontier.beats_iff_supply
+#print axioms Frontier.Rate.mono
+#print axioms Frontier.rate_upper
+#print axioms Frontier.critical_ge
+#print axioms Frontier.critical_le
+#print axioms Frontier.critical_lt_iff
+#print axioms Frontier.above
+#print axioms Frontier.upper_power
+#print axioms Frontier.below
+#print axioms Frontier.Rate.lower
+#print axioms Frontier.critical_floor
+#print axioms Frontier.lower_power
+#print axioms Frontier.critical_gt_three
+#print axioms Frontier.universal_lower
+#print axioms Frontier.Supply.cover
+#print axioms Frontier.Tight.cover
+#print axioms Frontier.supplied
+#print axioms Frontier.CoverAll.length
+#print axioms Frontier.CoverAll.pad
+#print axioms Frontier.worst_covers
+#print axioms Frontier.worst_le
+#print axioms Frontier.worst_bounds
+#print axioms Frontier.worst_witness
+#print axioms Frontier.final_odd
+#print axioms Frontier.increment
+#print axioms Frontier.representative
+#print axioms Frontier.recurrence
+#print axioms Frontier.finite_upper
+#print axioms Frontier.CoverAll.previous
+#print axioms Frontier.lower_clock
+#print axioms Frontier.clock_and_error
+#print axioms Frontier.upper_uniform
+#print axioms Frontier.lower_uniform
+#print axioms Frontier.path_to_odd
+#print axioms Frontier.precision_mono
+#print axioms Frontier.period_decrease
+#print axioms Frontier.cover_iff_finite
+#print axioms Frontier.worst_one
+#print axioms Frontier.worst_two
+#print axioms Frontier.transient
+#print axioms Frontier.defect_one
+#print axioms Frontier.powers_one
+#print axioms Frontier.supply_iff_finite
+#print axioms Frontier.Rate.clock
+#print axioms Frontier.ClockRate.rate
+#print axioms Frontier.endpoint_iff
