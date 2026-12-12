@@ -6,9 +6,9 @@ import Mathlib.Tactic.Linarith
 /-!
 # Crossing a fixed growth threshold
 
-For one positive start the existence of a single crossing at an arbitrary
-binary scale is equivalent to reaching one. After a hit we give explicit
-conditions on every subsequent scale and the multiplicity.
+A single crossing at any binary scale suffices for a positive start
+to reach one. In the converse direction a hit yields crossings on
+the diagonal k = 4s for all sufficiently large s, with explicit multiplicity.
 -/
 
 @[expose] public section
