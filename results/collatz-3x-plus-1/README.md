@@ -36,6 +36,8 @@ The [binary and ternary prefix identities](prefixes.md) characterize finite unio
 
 The [synchronized preimage report](partners.md) uses $F(x)=3x+2^{\nu_2(x)}$ on positive integers. For integers $d\ge96j\ge0$ and every start $n>0$ there are at least $2^j$ distinct $y$ with $F^d(y)=F^d(2^d n)$ and $0\le F^d(n)/3^d-y/2^d\le16/4^j$. The largest such normalized preimage at each depth gives separate criteria for escape and for reaching 1.
 
+A [uniform inverse construction](routing.md) gives an odd predecessor at any sufficiently large odd count $d$, in at most $419d/210$ shortcuts, for every positive target prime to three. It yields the unscaled test for $n>0$. The orbit reaches 1 exactly when $F^{4s}(n)=F^{4s}(y)$ for some integers $s>0$ and $y\ge2^s n$. There is no proof that every positive start has such a witness.
+
 The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
 
 ## How far the computation reaches
