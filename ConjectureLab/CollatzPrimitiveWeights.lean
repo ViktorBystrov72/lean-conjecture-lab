@@ -12,7 +12,7 @@ import Mathlib.Tactic.Positivity
 The maximal solution to the balance equations is constant on each
 class. Between successive primitive classes its ratio is determined
 by the edge label. Its sum over distinct classes is finite even with
-the first power in place of the square needed for all integers.
+the first power in place of the square used for all integers.
 -/
 
 @[expose] public section
