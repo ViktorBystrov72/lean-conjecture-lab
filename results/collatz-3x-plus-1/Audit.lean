@@ -10,6 +10,7 @@ import ConjectureLab.CollatzGoodWindows
 import ConjectureLab.CollatzPartnerThreshold
 import ConjectureLab.CollatzUnscaledTest
 import ConjectureLab.CollatzRateEndpoint
+import ConjectureLab.CollatzSavingProfiles
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -897,3 +898,185 @@ example : (2:ℝ)^110 ≤ Frontier.critical^67 ∧ Frontier.critical^210 ≤ (2:
 #print axioms Frontier.Rate.clock
 #print axioms Frontier.ClockRate.rate
 #print axioms Frontier.endpoint_iff
+
+example : Savings.Can 1 2 5 := ⟨1,by decide +kernel⟩
+
+example : ¬Savings.Can 1 1 3 := Savings.fail_run (by decide) (by decide)
+
+example : (∀ n, 0 < n → (Savings.Can 1 2 (16+n) ↔ Savings.Can 1 2 n)) ∧
+    ¬Savings.Periodic 1 2 8 := by
+  change Savings.Periodic 1 2 16 ∧ _
+  rw [Savings.period_iff (by decide) (by decide),Savings.period_iff (by decide) (by decide),
+    Frontier.worst_one]
+  decide
+
+example : Partners.Path 9 2 53 1 ∧ 53%2^3 = 5 := by
+  unfold Partners.Path
+  decide +kernel
+
+example (s : ℕ) : (∀ v, ¬3 ∣ v → ∃ y, Partners.Path (3+s) 2 y v ∧ y%2^3 = 5) ↔
+    6 ≤ s := Savings.bridge_iff (c := 5) (r := 3) (by decide) s
+
+example (D : ℕ) : ∃ L, ∀ l ≥ L, ∃ y, 0 < y ∧ ReachesOne step y ∧ y/2^l = 27 ∧
+    ∀ s ≤ D, 0 < s → ¬Savings.Pass s y := by
+  obtain ⟨L,h⟩ := Savings.delayed_success (show 0 < 27 by decide) (420*D)
+  refine ⟨L,fun l hl => ?_⟩
+  obtain ⟨y,p,r,m,f⟩ := h l hl
+  exact ⟨y,p,r,m,fun s hs ps e => f (420*s) (by omega) (Savings.Can.down e ps)⟩
+
+#print axioms Savings.cost_spec
+#print axioms Savings.cost_le
+#print axioms Savings.cost_bound
+#print axioms Savings.cost_congr
+#print axioms Savings.can_zero
+#print axioms Savings.Can.down
+#print axioms Savings.Can.later
+#print axioms Savings.Can.scale
+#print axioms Savings.Can.unscale
+#print axioms Savings.positive
+#print axioms Savings.zero_image
+#print axioms Savings.source_pos
+#print axioms Savings.read_exists
+#print axioms Savings.Read.unit
+#print axioms Savings.Read.div_iff
+#print axioms Savings.Read.can_iff
+#print axioms Savings.enough
+#print axioms Savings.divisible
+#print axioms Savings.Read.low
+#print axioms Savings.Read.add
+#print axioms Savings.Read.even_lift
+#print axioms Savings.all_zero
+#print axioms Savings.add_block
+#print axioms Savings.low_bits
+#print axioms Savings.worst_root
+#print axioms Savings.switch
+#print axioms Savings.Periodic.multiple
+#print axioms Savings.period_iff
+#print axioms Savings.small_reaches
+#print axioms Savings.scale_miss
+#print axioms Savings.missed_growth
+#print axioms Savings.bound
+#print axioms Savings.contracts
+#print axioms Savings.coverage
+#print axioms Savings.after_one
+#print axioms Savings.eventual
+#print axioms Savings.early
+#print axioms Savings.reaches_iff_late
+#print axioms Savings.witness_miss
+#print axioms Savings.smaller
+#print axioms Savings.collatz_iff_pass
+#print axioms Savings.phase
+#print axioms Savings.stabilizes
+#print axioms Savings.excess
+#print axioms Savings.few_failures
+#print axioms Savings.Same.refl
+#print axioms Savings.Same.symm
+#print axioms Savings.Same.trans
+#print axioms Savings.Same.pos
+#print axioms Savings.Same.together
+#print axioms Savings.same_scale
+#print axioms Savings.Same.scale
+#print axioms Savings.same_iterate
+#print axioms Savings.Same.iterate
+#print axioms Savings.saves_iff
+#print axioms Savings.Saves.down
+#print axioms Savings.saves_zero
+#print axioms Savings.same_saves
+#print axioms Savings.rank_unique
+#print axioms Savings.rank_exists
+#print axioms Savings.Rank.bound
+#print axioms Savings.Rank.core
+#print axioms Savings.Primitive.rank
+#print axioms Savings.Primitive.odd
+#print axioms Savings.Primitive.pos
+#print axioms Savings.Rank.stable
+#print axioms Savings.escape_rank
+#print axioms Savings.full_of_reach
+#print axioms Savings.unit_lift
+#print axioms Savings.Saves.push
+#print axioms Savings.Saves.pull
+#print axioms Savings.full_iterate
+#print axioms Savings.full_scale
+#print axioms Savings.full_shortcut
+#print axioms Savings.full_meeting
+#print axioms Savings.Rank.not_full
+#print axioms Savings.Rank.interval
+#print axioms Savings.Rank.forward
+#print axioms Savings.Rank.step
+#print axioms Savings.rank_scale
+#print axioms Savings.Primitive.zero
+#print axioms Savings.rank_same
+#print axioms Savings.Edge.rank
+#print axioms Savings.Edge.bounds
+#print axioms Savings.successor
+#print axioms Savings.Edge.forward
+#print axioms Savings.Edge.backward
+#print axioms Savings.predecessor
+#print axioms Savings.Edge.append
+#print axioms Savings.Lap.positive
+#print axioms Savings.lap_iff
+#print axioms Savings.repetition
+#print axioms Savings.Lap.time_pos
+#print axioms Savings.lap_core
+#print axioms Savings.rank_lap
+#print axioms Savings.lap_of_equal
+#print axioms Savings.separation
+#print axioms Savings.Ahead.tail
+#print axioms Savings.Ahead.unique
+#print axioms Savings.Ahead.injective
+#print axioms Savings.Same.ahead
+#print axioms Savings.late_floor
+#print axioms Savings.uniform_growth
+#print axioms Savings.late_ratio
+#print axioms Savings.Core.rank
+#print axioms Savings.core_exists
+#print axioms Savings.Core.unique
+#print axioms Savings.Core.separate
+#print axioms Savings.Core.interval
+#print axioms Savings.Core.next
+#print axioms Savings.Core.read
+#print axioms Savings.Core.ahead
+#print axioms Savings.Core.injective
+#print axioms Savings.Core.depth
+#print axioms Savings.high_cores
+#print axioms Savings.head_windows
+#print axioms Savings.no_escape_of_head
+#print axioms Savings.Separated.inj
+#print axioms Savings.Separated.interval
+#print axioms Savings.Separated.sparse
+#print axioms Savings.Separated.summable
+#print axioms Savings.Same.weight
+#print axioms Savings.scale_weight
+#print axioms Savings.iter_weight
+#print axioms Savings.Core.weight
+#print axioms Savings.Edge.weight
+#print axioms Savings.Separated.weights
+#print axioms Savings.separated_forward
+#print axioms Savings.forward_sum
+#print axioms Savings.Core.prepend
+#print axioms Savings.backwards
+#print axioms Savings.Core.reverse_weight
+#print axioms Savings.Core.reverse_injective
+#print axioms Savings.Core.span
+#print axioms Savings.Core.change
+#print axioms Savings.separated_reverse
+#print axioms Savings.reverse_sum
+#print axioms Savings.both_sides
+#print axioms Savings.one_more
+#print axioms Savings.bridge
+#print axioms Savings.single_bit
+#print axioms Savings.necessary_bit
+#print axioms Savings.bridge_iff
+#print axioms Savings.prepare
+#print axioms Savings.binary_ends
+#print axioms Savings.all_lengths
+#print axioms Savings.common_time
+#print axioms Savings.time_bound
+#print axioms Savings.path_positive
+#print axioms Savings.transfer
+#print axioms Savings.collatz_iff_ends
+#print axioms Savings.same_bits
+#print axioms Savings.finite_profile
+#print axioms Savings.copy_profile
+#print axioms Savings.fail_run
+#print axioms Savings.delayed_success
