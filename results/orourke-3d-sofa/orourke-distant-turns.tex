@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={A computable series for O'Rourke's three-dimensional sofa problem},
+  pdfauthor={Viktor Bystrov},
+  pdfsubject={Volume supremum for a corridor with two distant turns},
+  pdfkeywords={moving sofa, rigid motion, discrete geometry, Lean}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\width}{\operatorname{width}}
+\newcommand{\rot}{\mathrm{SO}(3)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\title{A computable series for O'Rourke's\\three-dimensional sofa problem}
+\author{Viktor Bystrov}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+What volume can a rigid body carry around two distant right-angle
+turns in perpendicular planes? For compact connected bodies in a
+unit-square corridor we give an exact series for the supremum, with
+a computable truncation error. The same finite search gives an upper
+bound for every continuous motion and constructs a moving union of
+cubes attaining a lower bound. The gap at resolution $n$ is at most
+$72/n$. A single limiting shape realizes every smaller positive
+volume by scaling. Whether the supremum itself is attained by a
+continuous motion remains open.
+\end{abstract}
+
+\section{The problem and the answer}
+
+O'Rourke asked the question for turns far enough apart that their
+separation no longer matters~\cite{orourke}. Write $M$ for the clear
+length between the two inside corners. The closed corridor $K_M$
+is the union of
+\[
+ (-\infty,0]\times[0,1]^2,\qquad
+ [0,1]\times[0,M+1]\times[0,1],\qquad
+ [0,1]\times[M+1,M+2]\times[0,\infty).
+\]
+A body $B$ is a nonempty compact connected subset of $\R^3$ with
+Lebesgue volume $\vol B$. A passage is a continuous path
+$(R_t,b_t)\in\rot\times\R^3$, $0\le t\le1$, such that
+$R_t B+b_t\subseteq K_M$ throughout. The body starts in the first arm
+and ends in the last. Both end orientations are free. A further unit
+slide in the positive $z$ direction puts the whole body past the last
+corner. Write $V_M$ for the supremum of volumes of bodies admitting
+a passage.
+
+\begin{theorem}\label{thm:main}
+For every real $M\ge6$ the number $V_M$ equals
+\begin{equation}\label{eq:series}
+ V=6-\sum_{k=0}^\infty \frac{8A_{2^k}-A_{2^{k+1}}}{8^{k+1}},
+\end{equation}
+where the positive integers $A_n$ are defined by the finite tests in
+Section~\ref{sec:grid}. For every $n\ge1$,
+\begin{equation}\label{eq:bounds}
+ \frac{A_n}{(n+4)^3}\le V\le\frac{A_n}{n^3},
+ \qquad A_{2n}\le8A_n,\qquad A_1=6.
+\end{equation}
+The gap between the two bounds is at most $72/n$. A finite witness
+determines a connected union of closed cubes of volume $A_n/(n+4)^3$
+and a continuous passage through each $K_M$ with $M\ge6$.
+\end{theorem}
+
+The procedure may take an enormous amount of time. Its error bound
+is independent of any regularity of a candidate shape or of the speed
+of a motion. The proof first bounds the diameter of every passing body.
+This permits the elimination of translations and leaves just two tests
+on rotations. We then round both the body and its orientations. We use
+the same rounding estimate once in each direction.
+
+\section{A geometric restriction on every passage}
+
+In world coordinates the corridor inequalities are
+\begin{equation}\label{eq:walls}
+ \begin{gathered}
+ x\le1,\quad 0\le y\le M+2,\quad z\ge0,\\
+ (x\ge0\ \text{or}\ y\le1),\qquad
+ (z\le1\ \text{or}\ y\ge M+1).
+ \end{gathered}
+\end{equation}
+Use the actual entrance pose as material coordinates and write $s$
+for the entrance $x$ coordinate. Distances between material points
+stay fixed. Subscripts $x,y,z$ below refer to the current pose.
+
+\begin{lemma}\label{lem:diam}
+If $M\ge6$ and $B$ admits a passage, then $\diam B\le\sqrt{33}$.
+\end{lemma}
+
+\begin{proof}
+Suppose two marked points $p,q$ have squared distance greater than
+$33$. Order them by $s_p\le s_q$ and write $d=q-p$. At entry the two
+transverse differences have magnitude at most one, so $s_q-s_p>5$.
+Let $H$ be the largest current $y$ coordinate of the body.
+
+\smallskip\noindent
+\textit{A forced pose.}
+Consider two closed sets of times. The first requires $d_x\ge |d_y|$
+and the entire body in $0\le z\le1$. The second requires
+$d_x\le |d_y|$ or $H\ge M+1$. They cover the interval by
+\eqref{eq:walls}. The first contains the initial time and the second
+the final time. These sets are closed because the coordinate extrema
+of a continuously moving compact set are continuous. At a time in their
+intersection,
+\[
+ 33<\|d\|^2\le 2d_x^2+1,\qquad d_x>4.
+\]
+Hence $p_x\le1-d_x<0$ and $p_y\le1$. The case $d_y=-d_x$ would put
+$q_y$ below zero. Thus $H\ge M+1$ or $d_y=d_x$. In either case the
+body has a point with $y>1$. Its closed cover by $x\ge0$ and $y\le1$
+has two nonempty members and must have a common point $b$. In particular
+$0\le b_x\le1$ and $0\le b_y\le1$.
+
+\smallskip\noindent
+\textit{First use opposite supports.}
+Take $p,q$ realizing the extreme values of $s$, still assuming
+$\|d\|^2>33$. For every material point $u$ the straight chord $pq$
+has a point $f_u$ with the same entrance coordinate $s$. At entry
+both transverse positions lie in the unit square, by convexity. The
+chord need not lie in the body. Transporting it rigidly gives
+$\|u-f_u\|\le\sqrt2$, so for $F_\pm=y\pm x$,
+\begin{equation}\label{eq:forms}
+ |F_\pm(u)-F_\pm(f_u)|\le2 .
+\end{equation}
+If $a_y=H\ge M+1$, then $a_x\in[0,1]$. Along the chord $F_+$ is
+nondecreasing and $F_-$ nonincreasing. Choose a sign for which
+$F_\pm(f_a)\le F_\pm(f_b)$. By \eqref{eq:forms},
+\[
+ M\le a_y-b_y\le4+|a_x-b_x|\le5,
+\]
+a contradiction. In the other case $d_y=d_x$, the form $F_-$ is
+constant on the chord. Since $q_x\le1$ and $p_y\ge0$,
+\[
+ d_x-2\le (p_y-p_x)-(b_y-b_x)\le2
+\]
+by \eqref{eq:forms} at $b$. Again this contradicts $d_x>4$.
+The support chord therefore has squared length at most $33$.
+Adding the two squared unit transverse widths bounds the squared
+diameter of the whole body by $35$.
+
+\smallskip\noindent
+\textit{Now take any chord.}
+At the forced pose of any remaining chord with $\|d\|^2>33$, a point
+at height $M+1$ or above is impossible, since its distance from $p$
+would be at least $M>\sqrt{35}$. On the diagonal $d_y=d_x$ we have
+$b_x-p_x>3$ and $q_y-b_y>3$. If $s_b$ were outside $[s_p,s_q]$,
+it would lie within one longitudinal unit of an endpoint, since
+$s_q-s_p>5$ and the whole span is below six. Its distance from that
+endpoint would be at most $\sqrt3$. This is impossible. Thus $f_b$
+exists on this chord too. Applying the same constant-form argument
+to $b$ gives the contradiction.
+\end{proof}
+
+\subsection*{Two tests on a rotation}
+
+For a compact body $E$ and $R\in\rot$ use coordinates of $Rp$ and take
+all extrema over $p\in E$. Put
+\[
+ a_p=\max x-x_p,\quad b_p=y_p-\min y,\quad
+ c_p=z_p-\min z,\quad d_p=\max y-y_p.
+\]
+Define costs
+\begin{equation}\label{eq:costs}
+ \begin{aligned}
+ L(R,E)&=\max_{p\in E}\max\{c_p,\min(a_p,b_p)\},\\
+ U(R,E)&=\max_{p\in E}\max\{a_p,\min(c_p,d_p)\}.
+ \end{aligned}
+\end{equation}
+They use only differences. For example the lower disjunction at
+width $w$ says that, for all $p,r,s\in E$, either
+$x_r-x_p\le w$ or $y_p-y_s\le w$. The witnesses $r$ and $s$ may
+be different points.
+
+At each time of a passage at least one cost is at most one.
+Indeed, a point with $x<0$ and another with $z>1$ would have
+$y$ coordinates separated by at least $M$, contrary to
+Lemma~\ref{lem:diam}. If the body is in the $z$ slab, then $c_p\le1$
+and the lower disjunction follows from \eqref{eq:walls}. If it is in
+the $x$ slab the corresponding upper test holds. At entry the lower
+test holds, and at exit the upper test and the $y$ width bound hold.
+
+Conversely, for a body with $y$ span at most $M+2$ the placements
+\begin{equation}\label{eq:placements}
+ (1-a_p,b_p,c_p)\quad\text{and}\quad
+ (1-a_p,M+2-d_p,c_p)
+\end{equation}
+satisfy \eqref{eq:walls} whenever $L\le1$ and $U\le1$, respectively.
+Each is a single translation after rotating the body. When both tests
+hold, the entire body has $x,z$ coordinates in $[0,1]$ in both
+placements. Straight translation in $y$ joins them within the corridor.
+These placements depend continuously on the rotation.
+
+\section{The finite integer search}\label{sec:grid}
+
+Translate the entrance coordinates so their minima are zero.
+Lemma~\ref{lem:diam} puts the body in
+$P=[0,6]\times[0,1]^2$ with initial rotation the identity.
+For $n\ge1$ let
+\[
+ G_n=\{0,\dots,6n-1\}\times\{0,\dots,n-1\}^2,\qquad
+ Q_i=\frac{i+[0,1]^3}{n}\quad (i\in G_n).
+\]
+Consider any nonempty selection $S\subseteq G_n$ connected under
+adjacency $\|i-j\|_\infty\le1$. This includes contacts at edges
+and vertices, since a body may be connected through such contacts.
+
+\subsection*{Rotation cells}
+
+Set $m=80n$. On each of the eight facets of $[-m,m]^4$ fix one
+coordinate at $m$ or $-m$ and split each remaining coordinate into
+$m$ closed intervals of length two. The centers of these intervals
+are the odd integers from $-m+1$ to $m-1$. A cell consists of the
+fixed coordinate and three such intervals. We identify opposite cells.
+Two cells meet if their coordinate intervals intersect in every
+coordinate for a single common choice of sign on one cell.
+
+For $q=(a,b,c,d)\ne0$ write $N(q)=\|q\|^2$. Treating a vector $v$
+as a pure imaginary quaternion, put $H(q)v=qv\overline q$. Explicitly
+\[
+ H(q)=\begin{pmatrix}
+ a^2+b^2-c^2-d^2&2(bc-ad)&2(bd+ac)\\
+ 2(bc+ad)&a^2-b^2+c^2-d^2&2(cd-ab)\\
+ 2(bd-ac)&2(cd+ab)&a^2-b^2-c^2+d^2
+ \end{pmatrix}.
+\]
+The matrix $R(q)=H(q)/N(q)$ is a proper rotation. Indeed conjugation
+by $(\cos(\alpha/2),u\sin(\alpha/2))$ for a unit axis $u$ fixes that
+axis and rotates its perpendicular plane by $\alpha$. This covers
+$\rot$ by the axis-angle description of a rotation. Two unit
+quaternions inducing the same rotation differ by a real unit factor,
+since their quotient commutes with all pure imaginary quaternions.
+Every ray from zero meets the cube boundary once. Hence rotation images
+of two cells intersect precisely when the cells meet in the sense above.
+
+\subsection*{Vertices, edges and endpoints}
+
+At a cell center $q$ write $(X_i,Y_i,Z_i)=H(q)i$ for $i\in S$ and
+$T=(n+2)N(q)$. Take extrema over the same $S$ throughout. Retain
+a vertex for each label satisfying the corresponding inequality below.
+\begin{align*}
+ L:\quad &\max Z-\min Z\le T,\quad
+   \min\{\max X-X_i,Y_i-\min Y\}\le T\quad(i\in S),\\
+ U:\quad &\max X-\min X\le T,\quad
+   \min\{Z_i-\min Z,\max Y-Y_i\}\le T\quad(i\in S).
+\end{align*}
+Connect any two retained vertices whose cells meet, including vertices
+of different labels. The two labels of a single cell are adjacent
+when both are retained. A start is a lower vertex whose cell contains
+$(m,0,0,0)$ up to sign. A finish is an upper vertex whose center
+also satisfies $\max Y-\min Y\le T$.
+
+Call $S$ accepted if some start is joined to a finish by a walk.
+Define $A_n$ as the greatest cardinality of any accepted connected
+selection. A singleton is accepted. The search uses at most $2^{6n^3}$
+subsets and at most $8m^3$ labeled vertices per subset. All tests use
+integer comparisons. One can choose a definite maximizing witness by
+a fixed order on subsets and shortest walks. No test asks whether a
+body has a passage.
+
+For the set $E_S$ of material centers
+$p_i=(i+(\tfrac12,\tfrac12,\tfrac12))/n$, the two tests are just
+\eqref{eq:costs} with threshold $1+2/n$. The common half-step
+translation cancels in all differences. Dividing the integer tests
+by $nN(q)$ gives exactly this threshold, including at the finish.
+
+\section{From passages to walks and back}
+
+\begin{lemma}\label{lem:error}
+Suppose $q$ is a rotation cell center and $r$ a point of the cell.
+Replace any pair $p_i,p_j$ of material centers by arbitrary points
+$u\in Q_i$, $v\in Q_j$. Every coordinate of
+$R(q)(p_i-p_j)-R(r)(u-v)$ has absolute value less than $2/n$.
+\end{lemma}
+
+\begin{proof}
+Put $\widehat q=q/\|q\|$ and similarly for $r$. The identity
+\[
+ \|q-r\|^2=(\|q\|-\|r\|)^2+
+             \|q\|\|r\|\,\|\widehat q-\widehat r\|^2
+\]
+gives $\|\widehat q-\widehat r\|\le\|q-r\|/m$ on the boundary.
+Insert $\widehat r\,w\,\overline{\widehat q}$ when subtracting the
+two quaternion conjugations of $w$. Multiplicativity of the norm gives
+$\|(R(q)-R(r))w\|\le 2\|q-r\|\|w\|/m$. Here $\|q-r\|\le\sqrt3$
+and $\diam P=\sqrt{38}$. Moving the two material points contributes
+at most $\sqrt3/n$. Thus the total change is at most
+\[
+ \frac{\sqrt3}{n}+\frac{2\sqrt3\sqrt{38}}{80n}
+ =\frac{\sqrt3+\sqrt{114}/40}{n}<\frac2n.
+\]
+The strict inequality follows from $\sqrt3<1733/1000$ and
+$\sqrt{114}<267/25$.
+\end{proof}
+
+The same error applies to each test, including the disjunctions.
+For a tuple of points in the new set, choose corresponding points
+in the old set. The winning inequality for that tuple remains true
+with the enlarged threshold. The two witnesses for a disjunction
+can be chosen independently. This argument also applies to the terminal
+width.
+
+\subsection*{The upper bound}
+
+Given a passage, let $S$ consist of every cube meeting the normalized
+material body $B$. A partition of $S$ into nonadjacent families would
+separate $B$ between two disjoint closed unions. Thus $S$ is connected,
+and $\vol B\le\card{S}/n^3$.
+
+At each visited rotation at least one test holds at width one.
+For any rotation cell containing that rotation, choose a point of $B$
+in each selected cube. Lemma~\ref{lem:error} retains the cell with
+the given label. The rotation images of the retained cells therefore
+form a finite closed cover of the rotation trace. At the entrance we
+have a start and at the exit we have a finish, by the same estimate
+on the $y$ width. If they were in different components of the graph,
+the images reachable from the start and all the other images would
+be disjoint closed unions separating the trace. This contradicts
+connectedness. Thus $\card{S}\le A_n$.
+
+\subsection*{The constructive lower bound}
+
+Take an accepted selection $S$ and a witnessing walk. Start at the
+identity pole. At each junction choose representatives of consecutive
+cells with a common point, propagating signs along the walk. A common
+point can be chosen with integer coordinates by taking the larger of
+the two lower endpoints in each coordinate. Travel within each cell by
+straight segments from its entering point to its center and then to
+the next junction. End at the final center. Each segment lies in one
+facet, away from zero. Applying $R$ gives a continuous rotation path.
+
+Use the closed union $C=\bigcup_{i\in S} Q_i$. It is compact and
+connected. Lemma~\ref{lem:error} now applies in the reverse direction
+to \emph{every} point of each cube throughout each segment. The
+test bound rises from $1+2/n$ to at most $1+4/n$. Scale $C$ about
+the origin by
+\[
+ \sigma_n=\frac{n}{n+4}.
+\]
+All tests hold at unit width by homogeneity. The scaled diameter is
+at most $\sqrt{38}<M+2$. Use \eqref{eq:placements} for each segment,
+inserting a straight translation at each change of label. For cubes
+the extrema are extrema of finitely many moving vertices, so these
+placements give continuous motions. At the initial identity the $y,z$
+widths fit by construction. Start one unit to the left of the lower
+placement and slide in. At the last center the upper placement and
+the terminal test put the body in the outlet. Slide up one more unit
+if desired. Cube interiors are disjoint, so
+\[
+ \vol(\sigma_n C)=\sigma_n^3\frac{\card{S}}{n^3}
+                 =\frac{\card{S}}{(n+4)^3}.
+\]
+A maximizing walk gives the lower bound for every $M\ge6$.
+
+\section{Refinement and convergence}
+
+\subsection*{The first coefficient}
+
+At $n=1$ use all six centers. They form a row of length five along
+the entrance axis. Consider the quaternion arcs
+\[
+ (1,0,0,t)\quad\text{and}\quad(1,t,-t,1),\qquad 0\le t\le1,
+\]
+scaled by $m$ on the facet boundary. On the first arc the row points
+along $(1-t^2,2t,0)/(1+t^2)$. The $z$ width vanishes. Each point in
+the first half has $b_p\le5/2$, and each point in the other half
+has $a_p\le5/2$. On the second arc the row points along
+$(0,1-t^2,2t)/(1+t^2)$. Now the $x$ width vanishes, with
+$c_p\le5/2$ on the first half and $d_p\le5/2$ on the other.
+The final $y$ width is zero. Rounding the rotation alone changes any
+coordinate difference on this row by at most
+$2\sqrt3\cdot5/80<1/2$. The closed cells meeting the first arc
+therefore pass the lower test at threshold three and those meeting
+the second pass the upper test. Each arc gives a walk by connectedness,
+and the common endpoint joins the walks. Hence $A_1=6$.
+
+\subsection*{Projection to a coarser grid}
+
+Send each index at level $2n$ to its coordinatewise integer quotient
+by two. Divide the fine quaternion coordinates by two and take the
+parent cell on the same facet at level $n$. Child intervals are
+contained in the corresponding parent intervals. This preserves cell
+incidences and the identity pole. The image of a connected material
+selection is connected, and each parent has at most eight children.
+
+A child material center differs from its parent center by at most
+$\sqrt3/(4n)$. In the rescaled quaternion coordinates a child center
+differs from its parent by at most $\sqrt3/2$. Thus the proof of
+Lemma~\ref{lem:error} gives half its previous error, less than $1/n$.
+For each selected parent use any of its selected children in each
+test. The fine threshold $1+1/n$ becomes at most $1+2/n$ at the
+parent level. The entire walk projects, including the finish. This
+proves $A_{2n}\le 8A_n$.
+
+\subsection*{The error and a criterion for equality}
+
+Set $U_n=A_n/n^3$. The upper and lower constructions give
+\[
+ 0\le U_n-V_M\le U_n\bigl[1-(1+4/n)^{-3}\bigr]\le72/n
+\]
+since $U_n\le6$ and $(1+x)^{-3}\ge1-3x$ for $x\ge0$. This also
+bounds the shortfall of the constructed volume. It follows that all
+$V_M$ with $M\ge6$ are the same limit $V$. The difference
+$U_{2^k}-U_{2^{k+1}}$ is the $k$th summand in \eqref{eq:series}.
+Telescoping from $U_1=6$ proves Theorem~\ref{thm:main}.
+
+For a body $B$ already known to pass, fix its normalized entrance
+coordinates and let $s_n(B)$ count all cubes meeting it. Then
+\begin{equation}\label{eq:equality}
+ \vol B=V\quad\Longleftrightarrow\quad
+ 0\le A_n-s_n(B)\le72n^2\quad\text{for every }n\ge1.
+\end{equation}
+Indeed, for a maximizing body, $V\le s_n(B)/n^3\le U_n$, which
+proves necessity. Conversely, the dyadic outer covers decrease to
+$B$ by closedness. Their volumes converge to $\vol B$ by continuity
+of measure from above. Dividing the right side of \eqref{eq:equality}
+by $n^3$ along this sequence shows that the limit equals $V$.
+
+\section{A limiting shape and the endpoint question}
+
+\begin{theorem}\label{thm:limit}
+There is a compact connected body $B$ of volume $V$ for which every
+$rB$, $0\le r<1$, has a passage for every $M\ge6$. At full size
+there is a compact connected set of legal poses containing an entrance
+and an exit pose. The maximum under this relaxed requirement is $V$.
+\end{theorem}
+
+\begin{proof}
+At each dyadic level $n$ keep the accepted connected selections
+satisfying $\card{S}+72n^2\ge A_n$. Join consecutive levels exactly
+when the coarser selection is the parent image of the finer one.
+Take a maximizing selection at any final level. Each ancestor is
+accepted and its unscaled union contains that final union, so its
+volume is at least $V$. Since $U_n\le V+72/n$, all these ancestors
+qualify. The tree has arbitrarily long branches and finite levels.
+Choosing at each step a child with arbitrarily deep descendants yields
+an infinite branch.
+
+Let $C_n$ be the unscaled closed union on this branch. Then
+\[
+ C_{2n}\subseteq C_n,\qquad V-72/n\le\vol C_n\le V+72/n.
+\]
+Their intersection $B$ is nonempty, compact and connected by nested
+compactness, and $\vol B=V$ by continuity from above. Choosing an
+infinite branch here is an existence argument. The computable sequence
+in Theorem~\ref{thm:main} only requires a finite search at each level.
+
+\smallskip\noindent
+\textit{Shrinking at fixed corridor length.}
+Given a passage of a body $E$ in $K_M$, write $a$ for the least
+current $y$ coordinate and set
+\[
+ \theta=\max\left(0,\min\left(1,\frac{a-1}{M-\sqrt{33}}\right)\right).
+\]
+For $0\le s\le1$ replace the current world position $(x,y,z)$ of
+each material point by
+\begin{equation}\label{eq:scale}
+ (sx,\,sy+(1-s)(M+2)\theta,\,sz).
+\end{equation}
+This is a continuous rigid motion of $sE$, since the added translation
+is common to all points. The outer inequalities persist. If a point
+has $y\le1$, then $\theta=0$. If a point has $y\ge M+1$, then
+Lemma~\ref{lem:diam} forces $\theta=1$, and its new height is at least
+$M+2-s$. This verifies both disjunctions in \eqref{eq:walls} and the
+end conditions.
+
+For $0\le r<1$ choose a dyadic $n\ge4r/(1-r)$. Decode the walk at
+this level for $E=\sigma_n C_n$. Apply \eqref{eq:scale} with
+$s=r/\sigma_n\le1$, then restrict the motion of $rC_n$ to $rB$.
+This proves the passage claim. Since $\vol(rB)=r^3V$, every volume
+in $[0,V)$ occurs.
+
+\smallskip\noindent
+\textit{A connected set of poses at full scale.}
+For the fixed body $B$ define a compact set $\Gamma_w$ of pairs
+$(R,t)\in\rot\times[0,1]$ by
+\[
+ (t=1\ \text{or}\ L(R,B)\le w),\qquad
+ (t=0\ \text{or}\ U(R,B)\le w).
+\]
+Designate $(I,0)$ as the start and require $t=1$ and $y$ width at
+most $w$ for a finish. For $w_j=1+2^{-j}$ take the passage just
+constructed for $B/w_j$. Its initial rotation is the identity.
+The rotation and the parameter $\theta$ of that passage give a path
+in $\Gamma_{w_j}$. Indeed, if $\theta<1$, the body is in the $z$
+slab, and if $\theta>0$, it is in the $x$ slab. Multiply the cost
+bounds by $w_j$.
+
+The connected components of the start in these compact sets are
+nested compact connected sets. Each meets its closed finish set, and
+the intersections with those finish sets are nested. Thus the limiting
+intersection is connected, contains the start and meets the finish
+set at width one. It lies in $\Gamma_1$ by closedness. To obtain
+physical poses interpolate the two translations in
+\eqref{eq:placements} with weight $t$ on the upper one. For $0<t<1$
+both transverse widths fit, so the interpolated placement is legal.
+The $y$ span fits since $B\subseteq P$. Append the two end slides.
+This continuous image with its attached slides gives the required
+compact connected set of poses.
+
+Finally, the forced-pose argument of Lemma~\ref{lem:diam} uses only
+connectedness of the set of poses and the two endpoints. It applies
+also to a compact connected set of legal poses. The upper bound via the
+finite closed cover of its rotation image likewise needs only connectedness.
+Thus the relaxed problem has the same upper bound.
+\end{proof}
+
+A connected compact set need not be path connected. Theorem~\ref{thm:limit}
+therefore leaves open whether any body of volume $V$ has an ordinary
+passage. Nor do the arguments establish that six is the smallest
+separation at which the supremum stabilizes.
+
+\section{Verification and numerical estimates}
+
+The formal statement
+\texttt{OrourkeSofa.Remote.Distant.distant\_turns} and its source
+modules are in Lean Conjecture Lab~\cite{lab}. The formalization uses
+matrix rotations, translations and Lebesgue volume. It retains signed
+quaternion cells. A walk with antipodal identifications lifts by choosing
+the initial sign at the identity pole and matching signs successively
+at each junction. Forgetting the signs gives the reverse map. Thus the
+counts agree. The accompanying verifier checks the axiom reports and
+replays a proof export with its dependencies.
+
+For comparison, Tang reports an upper bound of $3.4083$ for
+$M>2.2$~\cite{tang}. Tomar proves an upper bound of $2\sqrt2$ for
+$M>2+\sqrt2$~\cite{tomar}. For $M\ge6$, separate geometric and
+computer-assisted arguments in the repository give
+\[
+ \frac{82249929726018575}{42717469848109056}\le V\le\frac94.
+\]
+The lower construction uses a rational adaptation of Fan's double-screw
+motion~\cite{fan}. The upper estimate compares longitudinal sections
+at a common pose of the moving body. The numerical certificates use
+C++ and Python with supporting lemmas in Lean. Neither numerical
+estimate is used in Theorems~\ref{thm:main} and~\ref{thm:limit}.
+
+\paragraph{Acknowledgment.}
+The proofs, formalization and verification programs were developed
+with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{orourke}
+J.~O'Rourke, \href{https://mathoverflow.net/questions/246914}{Sofa in a snaky 3D corridor},
+MathOverflow, question 246914 (2016).
+\bibitem{lab}
+V.~Bystrov, \href{https://github.com/ViktorBystrov72/lean-conjecture-lab}{Lean Conjecture Lab},
+\texttt{ConjectureLab/Orourke} and \texttt{results/orourke-3d-sofa}.
+\bibitem{tang}
+Y.~Tang, \href{https://arxiv.org/abs/2610.14050}{An upper bound for the
+three-dimensional moving sofa problem in a snaky corridor},
+arXiv:2610.14050.
+\bibitem{tomar}
+T.~S.~Tomar, \href{https://hexagonmath.org/2611.00477v2}{An upper bound
+of $2\sqrt2$ for the three-dimensional sofa problem in a snake-shaped
+corridor}, Hexagon 2611.00477v2.
+\bibitem{fan}
+S.~Fan, \href{https://zenodo.org/records/24541432}{Larger three-dimensional
+moving sofas in the snake corridor: matched pre-twist and double-screw
+motions}, Zenodo, record 24541432.
+\href{https://github.com/shane-fan/sofa3d-snake-corridor/blob/ea2a23b2b136fb3e616d8fdb9507e42f916f76b8/paths/double_screw.json}{Double-screw pose data}
+under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{thebibliography}
+\end{document}

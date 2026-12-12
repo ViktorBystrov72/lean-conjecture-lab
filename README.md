@@ -8,6 +8,7 @@ Proofs and counterexamples to published mathematical questions. Each entry links
 | ---: | --- | --- | --- |
 | 1 | [OEIS A250346](https://oeis.org/A250346) · Arrays with bounded entries and multiplicity | [Proof of Hardin’s recurrence for every length and Barker’s generating function](results/oeis-a250346/) | ✅ [Recurrence](ConjectureLab/ShiftedArrays.lean) · [Generating function](ConjectureLab/ShiftedArraysSeries.lean) |
 | 2 | [Packing eighteen unit squares](#packing-eighteen-unit-squares) | Minimum container side $(7+\sqrt{7})/2$ · [Independent verification](research/pack-18-squares/follow-up/endpoint.md) | 🟢 [Supporting lemmas](ConjectureLab/PackingEndpoint.lean) |
+| 3 | [O’Rourke’s three-dimensional sofa](https://mathoverflow.net/questions/246914) · Two distant turns | [Exact series for the volume supremum](results/orourke-3d-sofa/) for $M\ge6$ | ✅ [Series and error bound](ConjectureLab/Orourke/Distant.lean) · 🟢 [Numerical bounds](results/orourke-3d-sofa/#numerical-bounds) |
 
 ### Verification symbols
 
@@ -34,6 +35,33 @@ To replay the packing result from the repository root with Python 3.10 or later 
 ```sh
 python3 research/pack-18-squares/follow-up/verify_endpoint.py --workers 3
 ```
+
+## O’Rourke’s three-dimensional sofa
+
+How large an object can turn two corners in perpendicular planes? Each arm has a unit-square cross-section. The green part has clear length $M$. The object may rotate freely and touch the walls.
+
+<img src="results/orourke-3d-sofa/corridor.svg" width="560" alt="The corridor turns from the x direction into the y direction, runs a clear length M, then turns upward along z.">
+
+**For every $M\ge6$ the same computable series gives the supremum $V$.** At entry every passing body fits in a $6\times1\times1$ box. Divide this box into cubes of side $1/n$. Let $A_n$ be the size of the largest connected selection that passes a [finite test on rotations](results/orourke-3d-sofa/upper/REMOTE_GRID.md#definition-of-the-integers). Every passage gives a selection of at most $A_n$ cubes. Shrinking a largest selection by the factor $n/(n+4)$ gives a body with a continuous passage.
+
+$$
+\frac{A_n}{(n+4)^3}\le V\le\frac{A_n}{n^3},
+\qquad
+V=6-\sum_{k=0}^{\infty}\frac{8A_{2^k}-A_{2^{k+1}}}{8^{k+1}}.
+$$
+
+The gap is at most $72/n$. The finite search grows quickly, so we used separate geometric estimates and computer checks to get $1.9254401072553100\ldots\le V\le 2.25$. Whether a body of volume exactly $V$ can make both turns by a continuous motion remains open.
+
+[Result and proof](results/orourke-3d-sofa/) · [Paper (PDF)](results/orourke-3d-sofa/orourke-distant-turns.pdf) · [Lean theorem](ConjectureLab/Orourke/Distant.lean) · [Numerical checks](results/orourke-3d-sofa/#numerical-bounds)
+
+To verify the series from the repository root with Elan and Python 3.9 or later, run
+
+```sh
+lake exe cache get
+python3 results/orourke-3d-sofa/verify.py
+```
+
+<a id="verify"></a>
 
 ## Verify the OEIS result
 
