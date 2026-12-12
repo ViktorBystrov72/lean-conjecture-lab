@@ -38,6 +38,8 @@ The [synchronized preimage report](partners.md) uses $F(x)=3x+2^{\nu_2(x)}$ on p
 
 A [uniform inverse construction](routing.md) gives an odd predecessor at any sufficiently large odd count $d$, in at most $419d/210$ shortcuts, for every positive target prime to three. It yields the unscaled test for $n>0$. The orbit reaches 1 exactly when $F^{4s}(n)=F^{4s}(y)$ for some integers $s>0$ and $y\ge2^s n$. There is no proof that every positive start has such a witness.
 
+For $d>0$, the error $F^d(n)-3^d M_d(n)$ has [least eventual period](frontier.md) $2\cdot3^{d-1}$ under repeated doubling of any $n>0$, where $M_d(n)$ is the largest start with that image. The maximum error on any interval of this many doublings and $2^{W_d}$ have the same exponential rate. Here $W_d$ is the least time sufficient to reach every target prime to three with exactly $d$ odd inputs.
+
 The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
 
 ## How far the computation reaches
