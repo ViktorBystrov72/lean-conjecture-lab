@@ -48,6 +48,8 @@ $$
  \tag{4}
 $$
 
+The [growth rate of this error](frontier.md) can be read off from the worst inverse times. Even restricting $n$ to powers of two, no base below $2^{110/67}$ can replace $2^{419/210}$ in a uniform exponential bound.
+
 ### Prior work
 
 The inverse strategy follows [Lyapunov Weaver, *Stationary inverse laws, optimal window limits, and slow terminating Collatz families*, §§5–6, 9, 11](https://rstation.ai/problems/collatz/papers/127) and [*Worst-root inverse cost and smaller visitors to Collatz triples*, §2](https://rstation.ai/problems/collatz/papers/229). The latter derives a stronger asymptotic time bound, with achievable odd frequency above $0.567427$, from stationary laws and larger window certificates. It also describes Leen's policy with frequency $117/233$ modulo 81. We use a four-digit rule with mean **adjusted** cost $233/117$ when the next ternary digit is uniform and only the main choice is used. The adjustment is a change of bounded potential. The mean gap at a fixed low residue can be different.
