@@ -61,7 +61,7 @@ The [synchronized preimage report](results/collatz-3x-plus-1/partners.md) studie
 
 The [inverse time bound](results/collatz-3x-plus-1/routing.md) removes the preliminary doublings from the test for reaching 1. For every $n>0$ it suffices and is necessary that $F^{4s}(n)=F^{4s}(y)$ for some integers $s>0$ and $y\ge2^s n$. When the orbit reaches 1, the number of these witnesses grows at least exponentially for all sufficiently large $s$.
 
-The [preimage error report](results/collatz-3x-plus-1/frontier.md) identifies a common exponential rate $R$ for the binary cost of reaching every target prime to three and the largest errors on consecutive doublings of any fixed start. It proves $2^{110/67}\le R\le 2^{419/210}$. The exponent of the doubling that gives a large error can vary with the depth.
+The [preimage error report](results/collatz-3x-plus-1/frontier.md) identifies a common exponential rate $R$ for $2^{W_d}$ and the maximum error on any interval of $2\cdot3^{d-1}$ consecutive doublings of any fixed positive start. Here $W_d$ is the least time sufficient to reach every target prime to three with $d$ odd inputs. It proves $2^{110/67}\le R\le 2^{419/210}$. The exponent of the doubling that gives a large error can vary with the depth.
 
 The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
 
