@@ -51,6 +51,10 @@ The [path cost report](results/collatz-3x-plus-1/costs.md) bounds the number of 
 
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. It gives a power bound on every interval and a sub-square-root bound at selected lengths, using an [elementary estimate for two logarithms](results/collatz-3x-plus-1/logarithms.md).
 
+The [ternary prefix report](results/collatz-3x-plus-1/phases.md) proves that if the odd states of a positive cycle lie within a factor of nine, its least shortcut period and odd count over that period are coprime. A [translated interval bound](results/collatz-3x-plus-1/intervals.md) limits the total excess of the common divisors in any fixed band.
+
+The [prefix identities](results/collatz-3x-plus-1/prefixes.md) compare different cycles. Cycles whose odd states all lie in one common interval $[m,M]$ with $M<9m+2$ have identical least shortcut periods and odd counts. For a fixed bound below nine on the ratio of largest to smallest odd state in each cycle, any interval of length $H\ge1$ contains only $O(1+\log H)$ distinct least periods.
+
 The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
 
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.

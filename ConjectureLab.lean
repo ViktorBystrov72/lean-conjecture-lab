@@ -6,6 +6,8 @@ public import ConjectureLab.CollatzGreen
 public import ConjectureLab.CollatzChoiceDescent
 public import ConjectureLab.CollatzChoiceCosts
 public import ConjectureLab.CollatzPeriodPower
+public import ConjectureLab.CollatzPhaseCount
+public import ConjectureLab.CollatzBandWindows
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
