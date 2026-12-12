@@ -28,6 +28,8 @@ The [path cost report](costs.md) bounds the sum of reciprocals over distinct ver
 
 The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. Every interval of length $H$ contains at most $6265H^{73/75}$ distinct least periods, using an [elementary two-logarithm estimate](logarithms.md). For arbitrarily large $Q$, every interval of $Q$ consecutive integers contains at most $288Q^{22/45}$ distinct least periods. These statements apply to both the ordinary and the shortcut map.
 
+The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
+
 ## How far the computation reaches
 
 Each upper endpoint below is **exclusive**. Showing that every new start $n>1$ reaches a positive value smaller than $n$ suffices: strong induction then supplies the rest of the trajectory to 1.

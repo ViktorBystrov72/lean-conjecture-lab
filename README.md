@@ -51,6 +51,8 @@ The [path cost report](results/collatz-3x-plus-1/costs.md) bounds the number of 
 
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. It gives a power bound on every interval and a sub-square-root bound at selected lengths, using an [elementary estimate for two logarithms](results/collatz-3x-plus-1/logarithms.md).
 
+The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
+
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
 
 ## Verify the OEIS result

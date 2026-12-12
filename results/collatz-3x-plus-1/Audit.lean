@@ -3,6 +3,7 @@ import ConjectureLab.CollatzGreen
 import ConjectureLab.CollatzChoiceDescent
 import ConjectureLab.CollatzChoiceCosts
 import ConjectureLab.CollatzPeriodPower
+import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
 import ConjectureLab.CollatzCylinders
@@ -314,3 +315,41 @@ example (A H : ℕ) (s : Finset ℕ)
 #print axioms all_windows
 #print axioms ordinary_all_windows
 #print axioms shortcut_all_windows
+
+open ConjectureLab.Collatz.Products
+
+/-- One odd input followed by forty consecutive even inputs. -/
+example : (collisions {206323339880897445490939221, 281474976710657} 4).card ≤ 56623104 * 2^4 := by
+  let A : Finset ℕ := {206323339880897445490939221, 281474976710657}
+  have s : Sample 206323339880897445490939221 1 A := by
+    intro t ht
+    simp only [A, Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl
+    · exact ⟨0, by decide +kernel⟩
+    · exact ⟨41, by decide +kernel⟩
+  have high : ∀ t ∈ A, 6^(16*1) < t := by
+    intro t ht
+    simp only [A, Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl <;> decide +kernel
+  have h := s.eighth (by decide) high
+  rw [show A.card = 2 by unfold A; decide +kernel] at h
+  exact h
+
+#print axioms Products.remainder
+#print axioms Products.gcd_endpoint
+#print axioms Products.gcd_later
+#print axioms Products.Sample.separated
+#print axioms Products.gcd_prod_dvd
+#print axioms Products.small_cofactor
+#print axioms Products.Sample.pair
+#print axioms Products.lcm_bound
+#print axioms Products.bucket_bound
+#print axioms Products.Separated.bucket
+#print axioms Products.Separated.candidates_card
+#print axioms Products.tuples_card
+#print axioms Products.split_largest
+#print axioms Products.Separated.multiplicity
+#print axioms Products.Separated.moment
+#print axioms Products.Sample.multiplicity
+#print axioms Products.Sample.moment
+#print axioms Products.Sample.eighth
