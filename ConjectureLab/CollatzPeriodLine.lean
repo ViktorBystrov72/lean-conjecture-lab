@@ -158,5 +158,34 @@ theorem Increment.vertical {a b H d r : ℕ} {e f Q : ℝ}
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast le) (abs_nonneg _)
   exact (h.separation pos short).trans (mul_le_mul_of_nonneg_left b (by positivity))
 
+
+/-- Whatever the size of the gap difference, it dominates a logarithmic
+form whose first coefficient is at most twice the clock difference. -/
+theorem lift_difference {a b p u q v : ℕ} (pos : 0 < a+b)
+    (lt : a*p+b*u < a*q+b*v) :
+    ∃ P U : ℕ, 0 < P ∧ P ≤ 2*(a*q+b*v - (a*p+b*u)) ∧
+      |LogTwoThree.diff P U| ≤ |gap q v - gap p u| := by
+  rcases lt_or_ge |gap q v - gap p u| (1/2) with near | far
+  · obtain ⟨pq,uv⟩ := both_increase lt near
+    have f : gap (q-p) (v-u) = gap q v - gap p u := by
+      unfold gap
+      rw [Nat.cast_sub pq.le,Nat.cast_sub uv.le]
+      ring
+    have bnd := narrow pos (show |gap (q-p) (v-u)| < 1/2 by rwa [f])
+    rw [Nat.mul_sub, Nat.mul_sub] at bnd
+    refine ⟨q-p,v-u,by omega,?_,?_⟩
+    · have s := Nat.mul_le_mul_left a pq.le
+      have t := Nat.mul_le_mul_left b uv.le
+      omega
+    change |gap (q-p) (v-u)| ≤ _
+    exact le_of_eq (congrArg abs f)
+  refine ⟨1,1,by decide,by omega,le_trans ?_ far⟩
+  have z := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 3/2)
+  rw [Real.log_div (by norm_num) (by norm_num)] at z
+  have le := Real.log_le_log (by norm_num) (by norm_num : (2:ℝ) ≤ 3)
+  unfold LogTwoThree.diff
+  rw [Nat.cast_one,one_mul,one_mul,abs_of_nonpos (sub_nonpos.mpr le)]
+  linarith
+
 end Periods
 end ConjectureLab.Collatz
