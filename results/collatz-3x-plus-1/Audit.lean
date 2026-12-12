@@ -8,6 +8,7 @@ import ConjectureLab.CollatzBandWindows
 import ConjectureLab.CollatzClockStrips
 import ConjectureLab.CollatzGoodWindows
 import ConjectureLab.CollatzPartnerThreshold
+import ConjectureLab.CollatzUnscaledTest
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -639,3 +640,148 @@ example : Partners.Cross 2 8 3 5094 := by
 #print axioms Partners.diagonal_crossings
 #print axioms Partners.reaches_iff_cross
 #print axioms Partners.collatz_iff_cross
+
+/-- The unperturbed gap plus its change of potential averages to
+233/117 over the three lifts of each of the 27 low residues. -/
+private def mainCost (x : ℕ) : ℕ :=
+  39*Routing.gap false x + Routing.bias (Routing.child false x)
+
+set_option maxHeartbeats 1500000 in
+example : ∀ x : Fin 27, mainCost x + mainCost (x+27) + mainCost (x+54) =
+    233 + Routing.bias x + Routing.bias (x+27) + Routing.bias (x+54) := by
+  decide +kernel
+
+/-- Equal unscaled images with a partner at least twice the start. -/
+example : Routing.Wide 1 5 11 := by
+  refine ⟨from_clock 10 _ _ _ 1 ?_ ?_,by decide⟩ <;> unfold Partners.Path <;> decide +kernel
+
+example : Routing.Wide 3 3 39 := by
+  refine ⟨from_clock 25 _ _ _ 1 ?_ ?_,by decide⟩ <;> unfold Partners.Path <;> decide +kernel
+
+/-- Two witnesses for the same start and odd count. -/
+example : Routing.Wide 5 1 159 ∧ Routing.Wide 5 1 283 := by
+  constructor <;> refine ⟨from_clock 40 _ _ _ 1 ?_ ?_,by decide⟩ <;>
+    unfold Partners.Path <;> decide +kernel
+
+#print axioms Partners.last_bit
+#print axioms Partners.unit_image
+#print axioms Partners.margin
+#print axioms Routing.Local.weaken
+#print axioms Routing.Local.congr
+#print axioms Routing.Local.square
+#print axioms Routing.Local.sub
+#print axioms Routing.pow32
+#print axioms Routing.permute
+#print axioms Routing.mod_solve
+#print axioms Routing.block_congr
+#print axioms Routing.cell_perm
+#print axioms Routing.cell_local
+#print axioms Routing.cell_sum
+#print axioms Routing.bias_le
+#print axioms Routing.base_add
+#print axioms Routing.gap_add
+#print axioms Routing.child_add
+#print axioms Routing.gap_ne
+#print axioms Routing.rule
+#print axioms Routing.child_odd
+#print axioms Routing.child_unit
+#print axioms Routing.exact_gap
+#print axioms Routing.child_inj
+#print axioms Routing.label_inj
+#print axioms Routing.price_le
+#print axioms Routing.endpt_unit
+#print axioms Routing.endpt_odd
+#print axioms Routing.endpt_inj
+#print axioms Routing.affine
+#print axioms Routing.recover
+#print axioms Routing.mass_bounds
+#print axioms Routing.avg_zero
+#print axioms Routing.avg_next
+#print axioms Routing.avg_const
+#print axioms Routing.avg_mono
+#print axioms Routing.avg_nonneg
+#print axioms Routing.avg_add
+#print axioms Routing.avg_sub
+#print axioms Routing.avg_mul
+#print axioms Routing.avg_sum
+#print axioms Routing.walk_zero
+#print axioms Routing.walk_succ
+#print axioms Routing.walk_add
+#print axioms Routing.walk_shift
+#print axioms Routing.walk_const
+#print axioms Routing.walk_mono
+#print axioms Routing.walk_nonneg
+#print axioms Routing.walk_local
+#print axioms Routing.walk_cell
+#print axioms Routing.rectangle
+#print axioms Routing.errors_local
+#print axioms Routing.errors_add
+#print axioms Routing.penalized_count
+#print axioms Routing.penalty_ok
+#print axioms Routing.factor_ok
+#print axioms Routing.word_penalty
+#print axioms Routing.prediction_floor
+#print axioms Routing.score_bound
+#print axioms Routing.loss_nonneg
+#print axioms Routing.var_nonneg
+#print axioms Routing.loss_le
+#print axioms Routing.variance_id
+#print axioms Routing.score_pull
+#print axioms Routing.Flat.shift
+#print axioms Routing.flag_local
+#print axioms Routing.flag_nonneg
+#print axioms Routing.flat_of_collision
+#print axioms Routing.signal_nonneg
+#print axioms Routing.decode_bound
+#print axioms Routing.signals_nonneg
+#print axioms Routing.signal_floor
+#print axioms Routing.Rich.pull
+#print axioms Routing.Rich.tilt_lower
+#print axioms Routing.Rich.tilt_bound
+#print axioms Routing.tilt_local
+#print axioms Routing.fits_exists
+#print axioms Routing.improve_local
+#print axioms Routing.improvement
+#print axioms Routing.pull_gain
+#print axioms Routing.total_mono
+#print axioms Routing.total_nonneg
+#print axioms Routing.total_grow
+#print axioms Routing.total_const
+#print axioms Routing.total_add
+#print axioms Routing.total_sub
+#print axioms Routing.total_mul
+#print axioms Routing.total_sum
+#print axioms Routing.total_split
+#print axioms Routing.total_shift_le
+#print axioms Routing.credit_bound
+#print axioms Routing.credit_pull
+#print axioms Routing.credit_gain
+#print axioms Routing.transfer
+#print axioms Routing.cell_split
+#print axioms Routing.cell_upper
+#print axioms Routing.Ceiling.advance
+#print axioms Routing.Ceiling.use_more
+#print axioms Routing.smooth_bounds
+#print axioms Routing.Ceiling.smooth
+#print axioms Routing.total_smooth
+#print axioms Routing.smoothing_cost
+#print axioms Routing.Ceiling.deficit
+#print axioms Routing.fresh_bound
+#print axioms Routing.fee_local
+#print axioms Routing.fee_ceiling
+#print axioms Routing.fee_bounds
+#print axioms Routing.fee_formula
+#print axioms Routing.price_total
+#print axioms Routing.fee_total
+#print axioms Routing.mean_price
+#print axioms Routing.word_path
+#print axioms Routing.cheap_words
+#print axioms Routing.inverse_speed
+#print axioms Routing.uniform_inverse
+#print axioms Routing.preimage_rate
+#print axioms Routing.unscaled_near
+#print axioms Routing.Wide.reaches
+#print axioms Routing.unscaled_crossings
+#print axioms Routing.reaches_iff_wide
+#print axioms Routing.collatz_iff_wide
+#print axioms Routing.infinite_of_reach
