@@ -2,7 +2,7 @@
 
 12 December 2026 · [Lean audit](Audit.lean) · [Positive orbit bounds](meetings.md) · [Original problem](README.md)
 
-**The Collatz conjecture remains open in this work.** We can determine exactly when two evaluations of the same series agree on a rational value. We can also prescribe one real limit and any finite number of initial binary digits, subject to a sharp inequality. For a positive integer the remaining obstruction is a different pair of limits.
+**The Collatz conjecture remains open in this work.** We can determine exactly when two evaluations of the same series agree on a rational value. For aperiodic words we can also prescribe one real limit and any finite number of initial binary digits, subject to a sharp inequality. For a positive integer the remaining obstruction is a different pair of limits.
 
 ## Definitions
 
@@ -113,7 +113,7 @@ $$
 \end{aligned}
 $$
 
-All classes modulo $2^k$ are attainable at one and the same real value $x$ exactly when $x<-2^k$, with a separate word for each class. The zero class gives the sharp boundary. Also, **every finite prefix** of $v(3)$ can be kept while changing its real limit to $-5$. Keeping every digit at once forces the real limit to stay $-3/2$.
+All classes modulo $2^k$ are attainable by aperiodic words at one and the same real value $x$ exactly when $x<-2^k$, with a separate word for each class. The zero class gives the sharp boundary. At equality, $k$ zeros followed by an infinite string of ones realize the zero class and the value $-2^k$, but this word is eventually periodic. Also, **every finite prefix** of $v(3)$ can be kept while changing its real limit to $-5$. Keeping every digit at once forces the real limit to stay $-3/2$.
 
 [Construction](../../ConjectureLab/CollatzRealCoding.lean) · [Sharp finite and infinite criteria](../../ConjectureLab/CollatzCylinders.lean)
 
