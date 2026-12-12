@@ -18,7 +18,7 @@ with nodes 8, 9 and 12. No general theorem on logarithms is used.
 namespace ConjectureLab
 namespace LogTwoThree
 
-private theorem Form.triangle {n p u D : ℕ} {A K : ℝ}
+theorem Form.triangle {n p u D : ℕ} {A K : ℝ}
     (h : Form n p u D A K) :
     1 ≤ D * |K| + D * A * |diff p u| := by
   obtain ⟨z, ne, hz⟩ := h.cleared
@@ -71,7 +71,7 @@ private theorem middle {p u : ℕ} (pos : 0 < p) (lo : p < 2*u) (hi : 3*u ≤ 2*
   linarith only [bound, h.triangle, h.small high]
 
 
-private theorem far {p u : ℕ} (pos : 0 < p) (outer : 2*u ≤ p ∨ 2*p < 3*u) :
+theorem far {p u : ℕ} (pos : 0 < p) (outer : 2*u ≤ p ∨ 2*p < 3*u) :
     1 ≤ 27 * |diff p u| := by
   have pp : (1:ℝ) ≤ p := by exact_mod_cast pos
   have lp := Real.log_pos (by norm_num : (1:ℝ) < 3)
