@@ -57,7 +57,7 @@ The [ternary prefix report](results/collatz-3x-plus-1/phases.md) proves that if 
 
 The [prefix identities](results/collatz-3x-plus-1/prefixes.md) compare different cycles. Cycles whose odd states all lie in one common interval $[m,M]$ with $M<9m+2$ have identical least shortcut periods and odd counts. For a fixed bound below nine on the ratio of largest to smallest odd state in each cycle, any interval of length $H\ge1$ contains only $O(1+\log H)$ distinct least periods.
 
-The [synchronized preimage report](results/collatz-3x-plus-1/partners.md) studies $F(x)=3x+2^{\nu_2(x)}$ on positive integers. For $n>0$, reaching 1 is equivalent to $F^{4s}(2^{4s}n)=F^{4s}(y)$ for some integers $s>0$ and $y\ge2^{5s}n$. A uniform error bound on the largest preimage also characterizes escape.
+The [synchronized preimage report](results/collatz-3x-plus-1/partners.md) studies $F(x)=3x+2^{\nu_2(x)}$ on positive integers. For $n>0$, reaching 1 is equivalent to $F^{4s}(2^{4s}n)=F^{4s}(y)$ for some integers $s>0$ and $y\ge2^{5s}n$. The ordinary orbit escapes to infinity exactly when the largest preimages of $F^d(2^d n)$ under $F^d$, divided by $2^d$, remain bounded as $d$ increases.
 
 The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
 
