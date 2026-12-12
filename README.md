@@ -63,6 +63,10 @@ The [inverse time bound](results/collatz-3x-plus-1/routing.md) removes the preli
 
 The [preimage error report](results/collatz-3x-plus-1/frontier.md) identifies a common exponential rate $R$ for $2^{W_d}$ and the maximum error on any interval of $2\cdot3^{d-1}$ consecutive doublings of any fixed positive start. Here $W_d$ is the least time sufficient to reach every target prime to three with $d$ odd inputs. It proves $2^{110/67}\le R\le 2^{419/210}$. The exponent of the doubling that gives a large error can vary with the depth.
 
+The [saving test](results/collatz-3x-plus-1/savings.md) gives another equivalent formulation. For every positive $n$, ask for integers $s,y>0$ with $F^{420s}(n)=2^s F^{420s}(y)$. A least counterexample would have no such witness. One can [prescribe both ends](results/collatz-3x-plus-1/binary-ends.md) of the binary expansion of the tested starts with a fixed delay in $s$. Each finite profile also occurs on starts reaching 1.
+
+On a hypothetical escaping trajectory, [classes with no even partner](results/collatz-3x-plus-1/primitive.md) satisfy two summability estimates. Every leading binary block occurs with bounded gaps in odd depth along the forward sequence of these classes.
+
 The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
 
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
