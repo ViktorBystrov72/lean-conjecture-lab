@@ -6,6 +6,7 @@ import ConjectureLab.CollatzPeriodPower
 import ConjectureLab.CollatzPhaseCount
 import ConjectureLab.CollatzBandWindows
 import ConjectureLab.CollatzClockStrips
+import ConjectureLab.CollatzGoodWindows
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -497,3 +498,52 @@ example {H D : ℕ} {s : Finset ℕ} {n p u : ℕ → ℕ} (hp : 0 < H)
 #print axioms ClockSample.window
 #print axioms ClockSample.initial
 #print axioms ClockSample.bounded_gcd
+
+/-- At the endpoint of the finite range the stronger window estimate
+has no restriction on the location A. -/
+example (A : ℕ) (s : Finset ℕ)
+    (hits : ∀ i ∈ s, A ≤ i ∧ i < A+2^4000 ∧ Length step i) :
+    s.card^39 ≤ 203^39 * (2^4000)^19 :=
+  (ordinary_windows s hits).2 le_rfl
+
+example {H A : ℕ} (s : Finset ℕ)
+    (hits : ∀ i ∈ s, A ≤ i ∧ i < A+H ∧ Reading 0 1 i) :
+    s.card^108 ≤ 203^108 * H^95 :=
+  uniform_windows (by decide) s hits
+
+/-- Check that an incorrect last coefficient cannot give a valid row. -/
+example : ConjectureLab.LogTwoThree.Digits.checkRow 10
+    (ConjectureLab.LogTwoThree.Digits.binary 10) 0 1 3 2 = true ∧
+    ConjectureLab.LogTwoThree.Digits.checkRow 10
+    (ConjectureLab.LogTwoThree.Digits.binary 10) 0 1 3 1 = false := by
+  decide +kernel
+
+#print axioms ConjectureLab.LogTwoThree.factorial_cover
+#print axioms ConjectureLab.LogTwoThree.clear_factorials
+#print axioms ConjectureLab.LogTwoThree.growth_bound
+#print axioms ConjectureLab.LogTwoThree.denominator_step
+#print axioms ConjectureLab.LogTwoThree.thirty_denominator
+#print axioms ConjectureLab.LogTwoThree.sharp_denominator
+#print axioms ConjectureLab.LogTwoThree.form_of_clears
+#print axioms ConjectureLab.LogTwoThree.Form.triangle
+#print axioms ConjectureLab.LogTwoThree.far
+#print axioms ConjectureLab.LogTwoThree.improved
+#print axioms ConjectureLab.LogTwoThree.Digits.low_two
+#print axioms ConjectureLab.LogTwoThree.Digits.enclosure
+#print axioms ConjectureLab.LogTwoThree.Digits.checked_table
+#print axioms ConjectureLab.LogTwoThree.table_witness
+#print axioms ConjectureLab.LogTwoThree.finite_bound
+#print axioms ConjectureLab.LogTwoThree.uniform_bound
+#print axioms lift_difference
+#print axioms Packing.closest
+#print axioms small_form
+#print axioms product_bound
+#print axioms line_or_power
+#print axioms window_root
+#print axioms ClockSample.scaled
+#print axioms uniform_windows
+#print axioms finite_windows
+#print axioms ordinary_windows
+#print axioms shortcut_windows
+#print axioms window_obstruction
+#print axioms good_ranges
