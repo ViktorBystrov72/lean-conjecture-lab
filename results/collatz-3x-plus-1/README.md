@@ -34,6 +34,8 @@ The [ternary prefix report](phases.md) shows that a cycle with least shortcut pe
 
 The [binary and ternary prefix identities](prefixes.md) characterize finite unions of cycles. They express the determinant of two period and odd count pairs as a difference of prefix counts. In one common odd band $[m,M]$ with $M<9m+2$, all such pairs agree. If the ratio of largest to smallest odd state in each cycle has a fixed upper bound strictly below nine, the number of distinct least periods in any interval of length $H\ge1$ is $O(1+\log H)$.
 
+The [synchronized preimage report](partners.md) uses $F(x)=3x+2^{\nu_2(x)}$ on positive integers. For integers $d\ge96j\ge0$ and every start $n>0$ there are at least $2^j$ distinct $y$ with $F^d(y)=F^d(2^d n)$ and $0\le F^d(n)/3^d-y/2^d\le16/4^j$. The largest such normalized preimage at each depth gives separate criteria for escape and for reaching 1.
+
 The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
 
 ## How far the computation reaches
