@@ -21,7 +21,7 @@ Write $w=ap+bu$. In particular $w$ can be the least shortcut period $p$, the odd
 * For $w\le H$, the line in the second alternative passes through the origin. The remaining pairs therefore share a single odd frequency.
 * For $w\le H$, if the witnesses satisfy $\gcd(p,u)\le D$ for an integer $D\ge0$, there are at most $\max(203M,171M+D)$ readings. Indeed, two different readings on one ray require different positive common divisors $\gcd(p,u)$.
 
-These alternatives apply to every choice of witnesses. The exceptional set and line can depend on that choice. The estimate for reduced pairs does not imply an unconditional bound of the same order on all least periods.
+These alternatives apply to every choice of witnesses. The exceptional set and line can depend on that choice. The estimate for reduced pairs does not imply an unconditional bound of the same order on all least periods. A [separate argument](windows.md) gives the smaller exponent for unreduced readings up to window length $2^{4000}$ and on unbounded ranges of lengths.
 
 [Witness selection and window bounds](../../ConjectureLab/CollatzClockStrips.lean)
 
