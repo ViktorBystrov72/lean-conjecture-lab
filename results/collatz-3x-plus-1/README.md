@@ -20,6 +20,8 @@ The [12 December 2026 report on competing paths](meetings.md) gives a necessary 
 
 The [report on Bernstein’s series](bernstein.md) determines exactly which real limits are possible at a prescribed binary precision. It gives two counterexamples to intermediate assertions in a preprint and proves that a single rational value agrees with both limits exactly for eventually periodic words, assuming real convergence.
 
+The [balance equations and Green function](balance.md) give exact tests for repetition and for the visit to 1. They also show why a periodic function of any modulus cannot give a nonzero one-sided test for this inverse operator.
+
 ## How far the computation reaches
 
 Each upper endpoint below is **exclusive**. Showing that every new start $n>1$ reaches a positive value smaller than $n$ suffices: strong induction then supplies the rest of the trajectory to 1.

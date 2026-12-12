@@ -2,6 +2,7 @@ module
 
 public import ConjectureLab.Collatz
 public import ConjectureLab.CollatzEscape
+public import ConjectureLab.CollatzGreen
 public import ConjectureLab.CollatzDyadic
 public import ConjectureLab.CollatzCylinders
 public import ConjectureLab.CollatzRunSparsity

@@ -1,4 +1,5 @@
 import ConjectureLab.CollatzEscape
+import ConjectureLab.CollatzGreen
 import ConjectureLab.CollatzDyadic
 import ConjectureLab.CollatzCylinders
 import ConjectureLab.CollatzRunSparsity
@@ -105,3 +106,46 @@ example :
 #print axioms finite_but_not_joint
 #print axioms change_real_limit
 #print axioms noEscape_iff_finite_exclusion
+
+open ConjectureLab.Collatz.Dual
+
+/-- An explicit solution with two nonzero entries. -/
+example : Source 1 (green 1 0 2) ∧ green 1 0 2 1 = 16 / 7 ∧ green 1 0 2 2 = 36 / 7 := by
+  refine ⟨residual_green (by decide) (by decide) (by decide +kernel), ?_, ?_⟩ <;>
+    norm_num [green, visits, Finset.sum_range_succ, atom, slopeSq, oddSteps, orbit, shortcut]
+
+/-- 3, 5, 8, 4, 2, 1. The first two steps use odd inputs. -/
+example : ∃ b, Admissible b ∧ Source 3 b ∧ b 1 = 81 / 448 := by
+  have eq : Source 3 (green 3 5 2) :=
+    residual_green (by decide) (by decide) (by decide +kernel)
+  obtain ⟨_, fin⟩ := green_finite 3 5 2
+  obtain ⟨_, bound⟩ := finite_bounded fin
+  have h := bounded_admissible bound
+  refine ⟨_, h, eq, ?_⟩
+  have first : ∀ j < 5, orbit shortcut j 3 ≠ 1 := by decide +kernel
+  rw [eq.at_one h (by decide) first (by decide +kernel)]
+  norm_num [slopeSq, oddSteps, shortcut]
+
+#print axioms Balance.zero_of_repeat
+#print axioms survival_balance
+#print axioms survival_positive_iff
+#print axioms survival_greatest
+#print axioms noEscape_iff_balance
+#print axioms escape_iff_probability
+#print axioms BalancedProbability.proportions
+#print axioms pairing
+#print axioms annihilated
+#print axioms weighted_zero
+#print axioms weight_total
+#print axioms maximum_principle
+#print axioms periodic_zero
+#print axioms progression_small
+#print axioms residual_visits
+#print axioms residual_green
+#print axioms green_finite
+#print axioms Admissible.unique
+#print axioms repeats_iff_finite_source
+#print axioms repeats_iff_test
+#print axioms Source.support
+#print axioms Source.at_one
+#print axioms collatz_iff_source

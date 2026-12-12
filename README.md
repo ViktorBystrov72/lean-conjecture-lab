@@ -43,6 +43,8 @@ The [odd-run meeting report](results/collatz-3x-plus-1/meetings.md) gives exact 
 
 The [Bernstein series report](results/collatz-3x-plus-1/bernstein.md) relates the real limit to the binary residues of the same partial sums. It gives sharp bounds at every finite precision and a criterion for rational agreement.
 
+The [balance equations report](results/collatz-3x-plus-1/balance.md) characterizes escape by the existence of a probability on the integers. A Green function records visits to 1. Periodic test functions of any period cannot certify this criterion.
+
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
 
 ## Verify the OEIS result
