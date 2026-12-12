@@ -104,8 +104,8 @@ private theorem scale_growth {A B : ℕ} (gap : B < A) (i : ℕ) :
 
 /-- For every positive integer m, all sufficiently large inputs have
 an initial block equal to m after deleting some low binary and ternary digits. -/
-theorem smooth_prefix (m : ℕ) (pos : 0 < m) :
-    ∃ N : ℕ, ∀ x ≥ N, ∃ i j : ℕ, x / (2 ^ i * 3 ^ j) = m := by
+theorem smooth_prefix_bounded (m : ℕ) (pos : 0 < m) :
+    ∃ N K : ℕ, ∀ x ≥ N, ∃ i j : ℕ, j ≤ K ∧ x / (2 ^ i * 3 ^ j) = m := by
   obtain ⟨A, B, ha, hb, lt, near⟩ := close_scales m pos
   have bp := hb.pos
   have span : 2 * B ^ B ≤ A ^ B := by
@@ -114,7 +114,9 @@ theorem smooth_prefix (m : ℕ) (pos : 0 < m) :
     exact scale_growth lt B
   let g := m * B ^ B
   have gp : 0 < g := by unfold g; positivity
-  refine ⟨g, fun x big => ?_⟩
+  obtain ⟨a, b, ea⟩ := ha
+  obtain ⟨c, d, eb⟩ := hb
+  refine ⟨g, (b+d)*B, fun x big => ?_⟩
   let r := Nat.log 2 (x/g)
   have low : 2 ^ r * g ≤ x :=
     (Nat.le_div_iff_mul_le gp).mp
@@ -140,18 +142,34 @@ theorem smooth_prefix (m : ℕ) (pos : 0 < m) :
       rw [e] at first le
       exact ⟨i, by omega, Nat.le_of_not_lt (Nat.find_min some (by omega)), first⟩
   obtain ⟨i, hi, le, gt⟩ := between
-  have fst : Smooth (2 ^ r) := ⟨r, 0, by simp⟩
-  have sm : Smooth (f i) := fst.mul ((ha.pow i).mul (hb.pow (B-i)))
+  have fp : 0 < f i := by
+    have ap := bp.trans lt
+    dsimp only [f]
+    positivity
   have up : m*f (i+1) ≤ (m+1)*f i := by
     dsimp only [f]
     rw [show B-i = B-(i+1)+1 by omega, pow_succ B, pow_succ A]
     have h := Nat.mul_le_mul_right (2 ^ r * A ^ i * B ^ (B-(i+1))) near.le
     convert h using 1 <;> ring
   have eq : x / f i = m := le_antisymm
-    (Nat.le_of_lt_succ ((Nat.div_lt_iff_lt_mul sm.pos).mpr (gt.trans_le up)))
-    ((Nat.le_div_iff_mul_le sm.pos).mpr le)
-  obtain ⟨u, v, he⟩ := sm
-  exact ⟨u, v, by rwa [← he]⟩
+    (Nat.le_of_lt_succ ((Nat.div_lt_iff_lt_mul fp).mpr (gt.trans_le up)))
+    ((Nat.le_div_iff_mul_le fp).mpr le)
+  refine ⟨r + (a*i+c*(B-i)), b*i+d*(B-i), ?_, ?_⟩
+  · rw [Nat.add_mul]
+    exact Nat.add_le_add (Nat.mul_le_mul_left _ hi.le) (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
+  have form : f i = 2 ^ (r + (a*i+c*(B-i))) * 3 ^ (b*i+d*(B-i)) := by
+    dsimp only [f]
+    rw [ea, eb, mul_pow, mul_pow, pow_add, pow_add, pow_add]
+    simp only [pow_mul]
+    ring
+  rwa [← form]
+
+theorem smooth_prefix (m : ℕ) (pos : 0 < m) :
+    ∃ N : ℕ, ∀ x ≥ N, ∃ i j : ℕ, x / (2 ^ i * 3 ^ j) = m := by
+  obtain ⟨N, _, h⟩ := smooth_prefix_bounded m pos
+  refine ⟨N, fun x big => ?_⟩
+  obtain ⟨i, j, _, eq⟩ := h x big
+  exact ⟨i, j, eq⟩
 
 end Choices
 end ConjectureLab.Collatz
