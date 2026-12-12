@@ -39,6 +39,20 @@ python3 research/pack-18-squares/follow-up/verify_endpoint.py --workers 3
 
 [The classical Collatz conjecture](results/collatz-3x-plus-1/) remains open. The report distinguishes the verified range from results on the density of starting values and examines recent proof claims. [Lean](ConjectureLab/Collatz.lean) states the conjecture, proves that the ordinary and shortcut maps reach 1 from the same starts, and checks the trajectory of 27.
 
+The [odd-run meeting report](results/collatz-3x-plus-1/meetings.md) gives exact deadlines for competing paths in selected divisibility classes and an unconditional sparsity bound. It also characterizes the absence of escaping orbits by a family of finite tests. [Lean audit](results/collatz-3x-plus-1/Audit.lean)
+
+The [Bernstein series report](results/collatz-3x-plus-1/bernstein.md) relates the real limit to the binary residues of the same partial sums. It gives sharp bounds for aperiodic words at every finite precision and a criterion for rational agreement.
+
+A positive orbit escapes if and only if some probability distribution on the nonnegative integers satisfies the [balance equations](results/collatz-3x-plus-1/balance.md) for $p=2$. A Green function records visits to 1. Periodic test functions of any period cannot certify this criterion.
+
+The [optional deletions report](results/collatz-3x-plus-1/choices.md) gives a simultaneous descent bound for a larger graph. A single unbounded reachable set there would leave only finitely many families of bounded starts. For true Collatz orbits, starts missing a fixed binary head have a polynomial count in the bit length.
+
+The [path cost report](results/collatz-3x-plus-1/costs.md) bounds the number of distinct vertices on disjoint paths and cycles. A finite recursion has a uniform alternative for large starting values.
+
+The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. It gives a power bound on every interval and a sub-square-root bound at selected lengths, using an [elementary estimate for two logarithms](results/collatz-3x-plus-1/logarithms.md).
+
+The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
+
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
 
 ## Verify the OEIS result

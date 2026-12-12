@@ -14,6 +14,22 @@ After the first visit to 1 the orbit repeats $1,4,2,1$. A counterexample would e
 
 Some sources use $T(n)=n/2$ on even inputs and $T(n)=(3n+1)/2$ on odd inputs. An odd positive input produces an even $3n+1\ge4$. One shortcut step then traverses exactly two ordinary steps, and the omitted intermediate value cannot be 1. Expanding each shortcut step, or deleting each such intermediate value, preserves the visit to 1 in both directions. Even a convention requiring $k\ge1$ gives the same question at the starting value 1, since $T^2(1)=C^3(1)=1$. The number of steps does depend on the convention. [Erdős Problem 1135](https://www.erdosproblems.com/1135) · [Local Lean equivalence](../../ConjectureLab/Collatz.lean#L59-L65)
 
+## Structural results
+
+The [12 December 2026 report on competing paths](meetings.md) gives a necessary and sufficient condition for a smaller start to visit the end of an initial odd run, with the original start allowed to vary over a divisibility class. It proves sharp times on Mersenne families, a sparsity result for fast meetings and a separate criterion for escaping orbits. [Kernel examples and axiom audit](Audit.lean)
+
+The [report on Bernstein’s series](bernstein.md) determines exactly which real limits an aperiodic word can attain at a prescribed binary precision. It gives two counterexamples to intermediate assertions in a preprint and proves that a single rational value agrees with both limits exactly for eventually periodic words, assuming real convergence.
+
+The [balance equations and Green function](balance.md) give exact tests for repetition and for the visit to 1. They also show why a periodic function of any modulus cannot give a nonzero one-sided test for this inverse operator.
+
+The [optional deletions report](choices.md) proves a dichotomy for bounded reachable sets and a simultaneous descent bound in a larger graph. It also characterizes escape of an ordinary orbit using its leading binary digits and bounds how many starts can miss one fixed block.
+
+The [path cost report](costs.md) bounds the sum of reciprocals over distinct vertices of disjoint paths and cycles. For paths with both deletion moves the minimum cost either grows without bound at each fixed start or tends to zero as the start increases, uniformly over all finite horizons.
+
+The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. Every interval of length $H$ contains at most $6265H^{73/75}$ distinct least periods, using an [elementary two-logarithm estimate](logarithms.md). For arbitrarily large $Q$, every interval of $Q$ consecutive integers contains at most $288Q^{22/45}$ distinct least periods. These statements apply to both the ordinary and the shortcut map.
+
+The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
+
 ## How far the computation reaches
 
 Each upper endpoint below is **exclusive**. Showing that every new start $n>1$ reaches a positive value smaller than $n$ suffices: strong induction then supplies the rest of the trajectory to 1.
@@ -205,11 +221,13 @@ Lech Mazur's 6 September 2026 manuscript reports that a positive lower natural d
 
 Google DeepMind's Formal Conjectures records the ordinary step and the full universal assertion in the declaration **CollatzConjecture.collatz_conjecture**. At revision **ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8**, the declaration is tagged *research open* and its body is **sorry**, a placeholder accepted by Lean. That revision pins Lean 4.33.1. [Exact declaration and body](https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/Wikipedia/CollatzConjecture.lean#L43-L54) · [Upstream toolchain](https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/lean-toolchain)
 
-The local module uses only Lean's standard library and the repository's pinned Lean 4.36.0. It defines the open statement as a **Prop**, establishes the equivalence of the two reachability predicates for every start, and verifies the orbit starting at 27. With the start at step 0, the first visit to 1 is at step 111, and the maximum through that visit is 9,232, attained at step 77. The calculation for 27 has no axiom dependencies. [Local statement and proofs](../../ConjectureLab/Collatz.lean) · [Local toolchain](../../lean-toolchain)
+The original module `ConjectureLab.Collatz` uses only Lean's standard library and the repository's pinned Lean 4.36.0. It defines the open statement as a **Prop**, establishes the equivalence of the two reachability predicates for every start, and verifies the orbit starting at 27. With the start at step 0, the first visit to 1 is at step 111, and the maximum through that visit is 9,232, attained at step 77. The calculation for 27 has no axiom dependencies. [Local statement and proofs](../../ConjectureLab/Collatz.lean) · [Local toolchain](../../lean-toolchain)
 
 The module proves the affine prefix identity, the necessary and sufficient conditions for a preimage, and the exact criterion for a uniform meeting certificate on an arithmetic progression. It also proves that convergence transfers at a common iterate and that a smaller-start certificate for every $n>1$ would prove the conjecture by strong induction. The six displayed classes have uniform Lean proofs. The axiom audit for these results uses only `propext`, `Classical.choice` and `Quot.sound`. The counts and times in the run tables come from the Rust and Metal computations above. [Affine and inverse formulas](../../ConjectureLab/Collatz.lean#L86) · [Convergence and induction](../../ConjectureLab/Collatz.lean#L251)
 
-To repeat the standalone Lean check and the finite interval replay, run from the repository root:
+The [structural results](#structural-results) use additional modules and the pinned Mathlib. See the [full build, audit and kernel replay commands](choices.md#reproduction) to check the entire library, including those proofs.
+
+To repeat the standalone Lean check and the finite interval replay, run from the repository root
 
 ~~~sh
 lean --trust=0 -DwarningAsError=true ConjectureLab/Collatz.lean

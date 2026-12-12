@@ -1,0 +1,355 @@
+import ConjectureLab.CollatzEscape
+import ConjectureLab.CollatzGreen
+import ConjectureLab.CollatzChoiceDescent
+import ConjectureLab.CollatzChoiceCosts
+import ConjectureLab.CollatzPeriodPower
+import ConjectureLab.CollatzProductMoments
+import ConjectureLab.CollatzHeadCounts
+import ConjectureLab.CollatzDyadic
+import ConjectureLab.CollatzCylinders
+import ConjectureLab.CollatzRunSparsity
+import Mathlib.Tactic.NormNum
+
+/-! Concrete examples and an axiom audit for the structural results. -/
+
+open ConjectureLab.Collatz
+
+/-- Test an actual ordered pair, including divisibility and the length
+of the odd run. The third parameter is a difference of shortcut times. -/
+private def Visit (v k L n m : Nat) : Prop :=
+  2 ^ k ∣ n + 1 ∧ 3 ^ v ∣ n ∧ 0 < m ∧ m < n ∧
+    orbit shortcut (L + k) m = orbit shortcut k n
+
+example : Visit 1 1 9 273 191 := by unfold Visit; decide +kernel
+example : Visit 1 1 9 1048575 736447 := by unfold Visit; decide +kernel
+
+set_option maxRecDepth 4096 in
+example : Visit 36 1 79 2129916271141077759560169 1793368151148102731038719 := by
+  unfold Visit
+  decide +kernel
+
+set_option maxRecDepth 4096 in
+example : Visit 36 2 74 197027876902653073144611 139974325972545681162239 := by
+  unfold Visit
+  decide +kernel
+
+set_option maxRecDepth 4096 in
+example : Visit 40 1 82 11081578331610340975894689 8293847003860964673961983 := by
+  unfold Visit
+  decide +kernel
+
+#print axioms collatz_of_smaller_meetings
+#print axioms meeting_odd_run_cost
+#print axioms meeting_odd_run_blocks
+#print axioms unbounded_meeting_depth
+#print axioms shortcut_digit_split
+#print axioms firstImageArrival_iff
+#print axioms arrival_progression
+#print axioms arrivalClock_linear
+#print axioms firstImageArrival_one
+#print axioms firstImageArrival_forty
+#print axioms mersenneArrival_iff
+#print axioms mersenne_twenty
+#print axioms runArrival_iff
+#print axioms RunClock.mersenne
+#print axioms runArrival_thirtySix_first
+#print axioms runArrival_thirtySix
+#print axioms runArrival_forty
+#print axioms orbit_reciprocal_tail
+#print axioms injectiveOrbit_iff_escape
+#print axioms injectiveOrbit_iff_adjusted
+#print axioms noEscape_iff_correctionTest
+#print axioms noEscape_iff_runFloor
+#print axioms NoEscape.run_delay
+#print axioms run_delay_twentyTwo
+#print axioms RunTail.width
+#print axioms RunCut.spacing
+#print axioms earlyRun_count
+#print axioms earlyRun_zero_density
+
+open ConjectureLab.Collatz.Bernstein
+
+/-- The real target -5 can be prescribed after any finite prefix of
+the example of value -3/2. It cannot be prescribed after all at once. -/
+example :
+    (∀ k : ℕ, ∃ w : Word, Aperiodic w ∧ HasValue w (-5) ∧ ∀ i < k, w i = dyadic 3 i) ∧
+      ¬∃ w : Word, HasValue w (-5) ∧ ∀ k : ℕ, ∀ i < k, w i = dyadic 3 i :=
+  change_real_limit even_denominator.1 even_denominator.2.1 (by norm_num)
+
+/-- Both words give -5 in the reals. They disagree even modulo 2. -/
+example :
+    HasValue mismatch (-5) ∧ HasValue repeated (-5) ∧
+      Residue mismatch 1 0 1 ∧ Residue repeated 1 1 1 :=
+  ⟨mismatch_example.2.1, repeated_example.2.1, by unfold Residue; decide +kernel,
+    by unfold Residue; decide +kernel⟩
+
+#print axioms value_eq_sum
+#print axioms stable_residues
+#print axioms compatible_residues
+#print axioms represents_iff
+#print axioms Represents.converges_iff
+#print axioms noEscape_iff_no_integral_limit
+#print axioms noEscape_iff_offset
+#print axioms Seed.density
+#print axioms Seed.error_bound
+#print axioms even_denominator
+#print axioms mismatch_example
+#print axioms repeated_example
+#print axioms Aperiodic.eventually_distinct
+#print axioms Aperiodic.infinite_range
+#print axioms NegativeTrace.sparse
+#print axioms Aperiodic.no_lattice
+#print axioms commonValue_iff_periodic
+#print axioms Aperiodic.eventually_not_oddDen
+#print axioms aperiodic_range
+#print axioms aperiodic_prefix_iff
+#print axioms residue_iff_prefix
+#print axioms itinerary_aperiodic
+#print axioms attainable_iff
+#print axioms all_residues_iff
+#print axioms all_precisions_iff
+#print axioms finite_but_not_joint
+#print axioms change_real_limit
+#print axioms noEscape_iff_finite_exclusion
+
+open ConjectureLab.Collatz.Dual
+
+/-- An explicit solution with two nonzero entries. -/
+example : Source 1 (green 1 0 2) ∧ green 1 0 2 1 = 16 / 7 ∧ green 1 0 2 2 = 36 / 7 := by
+  refine ⟨residual_green (by decide) (by decide) (by decide +kernel), ?_, ?_⟩ <;>
+    norm_num [green, visits, Finset.sum_range_succ, atom, slopeSq, oddSteps, orbit, shortcut]
+
+/-- 3, 5, 8, 4, 2, 1. The first two steps use odd inputs. -/
+example : ∃ b, Admissible b ∧ Source 3 b ∧ b 1 = 81 / 448 := by
+  have eq : Source 3 (green 3 5 2) :=
+    residual_green (by decide) (by decide) (by decide +kernel)
+  obtain ⟨_, fin⟩ := green_finite 3 5 2
+  obtain ⟨_, bound⟩ := finite_bounded fin
+  have h := bounded_admissible bound
+  refine ⟨_, h, eq, ?_⟩
+  have first : ∀ j < 5, orbit shortcut j 3 ≠ 1 := by decide +kernel
+  rw [eq.at_one h (by decide) first (by decide +kernel)]
+  norm_num [slopeSq, oddSteps, shortcut]
+
+#print axioms Balance.zero_of_repeat
+#print axioms survival_balance
+#print axioms survival_positive_iff
+#print axioms survival_greatest
+#print axioms noEscape_iff_balance
+#print axioms escape_iff_probability
+#print axioms BalancedProbability.proportions
+#print axioms pairing
+#print axioms annihilated
+#print axioms weighted_zero
+#print axioms weight_total
+#print axioms maximum_principle
+#print axioms periodic_zero
+#print axioms progression_small
+#print axioms residual_visits
+#print axioms residual_green
+#print axioms green_finite
+#print axioms Admissible.unique
+#print axioms repeats_iff_finite_source
+#print axioms repeats_iff_test
+#print axioms Source.support
+#print axioms Source.at_one
+#print axioms collatz_iff_source
+
+open ConjectureLab.Collatz.Choices
+
+/-- The two descriptions agree for every input on which they occur. -/
+example : Reduces [.u, .d] [.d, .u] := by decide +kernel
+example : Reduces [.u, .e, .e] [.d, .e, .u] := by decide +kernel
+
+#print axioms Walk.encode
+#print axioms Maps.residue
+#print axioms minimal_exists
+#print axioms transitions
+#print axioms row_bound
+#print axioms Minimal.accepted
+#print axioms root_bound
+#print axioms residue_bound
+#print axioms binary_block
+#print axioms route_iff
+#print axioms mixed_block
+#print axioms barrier_bound
+#print axioms Resistant.of_usual
+#print axioms failed_bound
+#print axioms uniform_descent
+#print axioms extra_cycle
+
+/-- A true state on the orbit of 27 begins with the binary digits of 9. -/
+example : Head 27 9 := ⟨15, 4, by decide +kernel⟩
+
+example : Allowed 377 188 ∧ shortcut 377 = 566 := by
+  unfold Allowed
+  decide +kernel
+
+/-- Every member, including starts of arbitrarily large bit length,
+has bounded reachability even with the optional deletions. -/
+example (a b : ℕ) : Safe (family a b 1) := (safe_family (by decide) a b).mpr safe_one
+
+#print axioms close_scales
+#print axioms smooth_prefix_bounded
+#print axioms Walk.cancel_third
+#print axioms visits_unbounded_iff
+#print axioms injective_iff_heads
+#print axioms noEscape_iff_missing_head
+#print axioms Core.next
+#print axioms Core.paths
+#print axioms eventually_visits
+#print axioms family_exists
+#print axioms family_unique
+#print axioms safe_family
+#print axioms ForceBounded.noEscape
+#print axioms eventual_universal
+#print axioms forceBounded_iff_cofinal
+#print axioms finite_families
+#print axioms safe_shell_count
+#print axioms safe_shell_lower
+#print axioms misses_shell
+#print axioms forceBounded_of_superlinear
+#print axioms head_threshold
+#print axioms missed_heads
+
+/-- A finite path 3 → 5 → 2 → 1. The middle step uses optional deletion. -/
+example : Packing {1, 2, 3, 5} {1} (fun n => if n = 3 then 5 else n/2) := by
+  constructor
+  · intro x hx ne
+    simp at hx ne ⊢
+    grind
+  · intro x hx ne
+    simp [Allowed] at hx ne ⊢
+    grind
+  · intro x hx y hy e
+    simp at hx hy
+    grind
+
+/-- Two steps from 3. Taking the true rise is the unique cheapest move. -/
+example : cost 2 3 = 5 / 12 := by
+  norm_num [cost, toll, shortcut, min_def]
+
+example (h : ∀ N, ∃ n ≥ N, ∃ t, 1 < cost t n) : NoEscape :=
+  (forceBounded_iff_cost.mpr h).noEscape
+
+#print axioms Packing.charged
+#print axioms reaches_binary_clock
+#print axioms Packing.bound
+#print axioms Packing.power_bound
+#print axioms Packing.cost
+#print axioms tailCost_tends
+#print axioms ray_iff
+#print axioms Ray.packing
+#print axioms Ray.mass
+#print axioms Ray.tail
+#print axioms cost_succ
+#print axioms cost_truncate
+#print axioms ForceBounded.routes
+#print axioms ForceBounded.expensive
+#print axioms uniform_cheap
+#print axioms forceBounded_iff_cost
+
+open ConjectureLab.Collatz.Periods
+
+/-- The same lap has two shortcut steps, one odd step and three
+ordinary steps. Each period is minimal. -/
+example : Length shortcut 2 ∧ Reading 0 1 1 ∧ Length step 3 := by
+  have c : Lap 1 2 := by
+    apply (first_iff_lap 1 2).mp
+    refine ⟨by decide, by decide, by decide +kernel, fun q pos loop => ?_⟩
+    by_contra! lt
+    rw [show q = 1 by omega] at loop
+    exact (by decide : orbit shortcut 1 1 ≠ 1) loop
+  exact ⟨⟨1, (first_iff_lap 1 2).mpr c⟩, ⟨1, 2, c, by decide +kernel⟩,
+    (ordinary_length 3).mpr ⟨1, 2, c, by decide +kernel⟩⟩
+
+/-- No interval of sufficiently large length can have a positive fixed
+fraction of distinct cycle lengths. No range verification is used. -/
+example (d : ℕ) :
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ A : ℕ, ∀ s : Finset ℕ,
+      (∀ i ∈ s, A ≤ i ∧ i < A+N ∧ Length step i) → d*s.card ≤ N :=
+  ordinary_zero_density d
+
+#print axioms Track.count
+#print axioms Track.cost
+#print axioms periodic_track
+#print axioms Lap.least
+#print axioms Lap.positive
+#print axioms Lap.bound
+#print axioms joint_gap
+#print axioms Nonresonant.windows
+#print axioms Window.separates
+#print axioms Lap.exclusive
+#print axioms aligned_clock
+#print axioms large_gaps
+#print axioms window_count
+#print axioms window_power
+#print axioms strong_windows
+#print axioms zero_density
+#print axioms first_iff_lap
+#print axioms expand
+#print axioms contract_to_odd
+#print axioms shortcut_length
+#print axioms ordinary_length
+#print axioms ordinary_strong_windows
+#print axioms ordinary_zero_density
+
+/-- The exponent is uniform over all translates, including short intervals. -/
+example (A H : ℕ) (s : Finset ℕ)
+    (hits : ∀ i ∈ s, A ≤ i ∧ i < A+H ∧ Length step i) :
+    s.card^75 ≤ 6265^75 * H^73 :=
+  ordinary_all_windows s hits
+
+#print axioms ConjectureLab.LogTwoThree.denominator
+#print axioms ConjectureLab.LogTwoThree.Series.primitive
+#print axioms ConjectureLab.LogTwoThree.kernel_series
+#print axioms ConjectureLab.LogTwoThree.kernel_factor
+#print axioms ConjectureLab.LogTwoThree.kernel_bound
+#print axioms ConjectureLab.LogTwoThree.form
+#print axioms ConjectureLab.LogTwoThree.lower_bound
+#print axioms split_readings
+#print axioms increment
+#print axioms Increment.collinear
+#print axioms Increment.separation
+#print axioms Increment.vertical
+#print axioms all_windows
+#print axioms ordinary_all_windows
+#print axioms shortcut_all_windows
+
+open ConjectureLab.Collatz.Products
+
+/-- One odd input followed by forty consecutive even inputs. -/
+example : (collisions {206323339880897445490939221, 281474976710657} 4).card ≤ 56623104 * 2^4 := by
+  let A : Finset ℕ := {206323339880897445490939221, 281474976710657}
+  have s : Sample 206323339880897445490939221 1 A := by
+    intro t ht
+    simp only [A, Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl
+    · exact ⟨0, by decide +kernel⟩
+    · exact ⟨41, by decide +kernel⟩
+  have high : ∀ t ∈ A, 6^(16*1) < t := by
+    intro t ht
+    simp only [A, Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl <;> decide +kernel
+  have h := s.eighth (by decide) high
+  rw [show A.card = 2 by unfold A; decide +kernel] at h
+  exact h
+
+#print axioms Products.remainder
+#print axioms Products.gcd_endpoint
+#print axioms Products.gcd_later
+#print axioms Products.Sample.separated
+#print axioms Products.gcd_prod_dvd
+#print axioms Products.small_cofactor
+#print axioms Products.Sample.pair
+#print axioms Products.lcm_bound
+#print axioms Products.bucket_bound
+#print axioms Products.Separated.bucket
+#print axioms Products.Separated.candidates_card
+#print axioms Products.tuples_card
+#print axioms Products.split_largest
+#print axioms Products.Separated.multiplicity
+#print axioms Products.Separated.moment
+#print axioms Products.Sample.multiplicity
+#print axioms Products.Sample.moment
+#print axioms Products.Sample.eighth
