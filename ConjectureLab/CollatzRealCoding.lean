@@ -111,7 +111,6 @@ theorem hasValue_of_trapped {w : Word} {x M : ℝ} (pos : 0 < M)
   rw [decay, le_div_iff₀ (by positivity)] at left
   linarith [(trap N).2]
 
-
 /-- Greedy real dynamics for the magnitude of a state. -/
 noncomputable def magnitude (s : ℝ) : ℕ → ℝ
   | 0 => s
@@ -168,7 +167,6 @@ theorem aperiodic_join {u v : Word} {k : ℕ} (aper : Aperiodic v) :
   apply aperiodic_of_drop (k := k)
   rwa [drop_join]
 
-
 theorem coding_of_nonOddDen {x : ℝ} (low : x < -1) (outside : ¬OddDen x) :
     ∃ w : Word, Aperiodic w ∧ HasValue w x := by
   have conv : HasValue (greedy (-x)) x := by
@@ -215,18 +213,20 @@ theorem aperiodic_range (x : ℝ) :
     obtain ⟨v, aper, conv⟩ := coding_below_two below
     exact ⟨_, aperiodic_join aper, join_value conv⟩
 
+theorem Aperiodic.drop {w : Word} (aper : Aperiodic w) (k : ℕ) :
+    Aperiodic (Bernstein.drop k w) := by
+  intro i j lt
+  rw [drop_add, drop_add]
+  exact aper _ _ (by omega)
+
 /-- The attainable real values in a fixed finite cylinder. -/
 theorem aperiodic_prefix_iff (u : Word) (k : ℕ) (x : ℝ) :
     (∃ w : Word, Aperiodic w ∧ HasValue w x ∧ ∀ r < k, w r = u r) ↔
       follow u k x < -1 := by
   constructor
   · rintro ⟨w, aper, conv, same⟩
-    have ap : Aperiodic (drop k w) := by
-      intro i j lt
-      rw [drop_add, drop_add]
-      exact aper _ _ (by omega)
     rw [← follow_prefix same]
-    exact ap.below (conv.tail k)
+    exact (aper.drop k).below (conv.tail k)
   · intro h
     obtain ⟨v, aper, conv⟩ := (aperiodic_range _).mpr h
     exact ⟨_, aperiodic_join aper, join_value conv, fun i hi => by simp [join, hi]⟩

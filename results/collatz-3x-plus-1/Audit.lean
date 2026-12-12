@@ -1,7 +1,10 @@
 import ConjectureLab.CollatzEscape
+import ConjectureLab.CollatzDyadic
+import ConjectureLab.CollatzCylinders
 import ConjectureLab.CollatzRunSparsity
+import Mathlib.Tactic.NormNum
 
-/-! Kernel-reduced instances of the sharp clocks and an axiom audit. -/
+/-! Concrete examples and an axiom audit for the structural results. -/
 
 open ConjectureLab.Collatz
 
@@ -57,3 +60,48 @@ example : Visit 40 1 82 11081578331610340975894689 8293847003860964673961983 := 
 #print axioms RunCut.spacing
 #print axioms earlyRun_count
 #print axioms earlyRun_zero_density
+
+open ConjectureLab.Collatz.Bernstein
+
+/-- The real target -5 can be prescribed after any finite prefix of
+the example of value -3/2. It cannot be prescribed after all at once. -/
+example :
+    (∀ k : ℕ, ∃ w : Word, Aperiodic w ∧ HasValue w (-5) ∧ ∀ i < k, w i = dyadic 3 i) ∧
+      ¬∃ w : Word, HasValue w (-5) ∧ ∀ k : ℕ, ∀ i < k, w i = dyadic 3 i :=
+  change_real_limit even_denominator.1 even_denominator.2.1 (by norm_num)
+
+/-- Both words give -5 in the reals. They disagree even modulo 2. -/
+example :
+    HasValue mismatch (-5) ∧ HasValue repeated (-5) ∧
+      Residue mismatch 1 0 1 ∧ Residue repeated 1 1 1 :=
+  ⟨mismatch_example.2.1, repeated_example.2.1, by unfold Residue; decide +kernel,
+    by unfold Residue; decide +kernel⟩
+
+#print axioms value_eq_sum
+#print axioms stable_residues
+#print axioms compatible_residues
+#print axioms represents_iff
+#print axioms Represents.converges_iff
+#print axioms noEscape_iff_no_integral_limit
+#print axioms noEscape_iff_offset
+#print axioms Seed.density
+#print axioms Seed.error_bound
+#print axioms even_denominator
+#print axioms mismatch_example
+#print axioms repeated_example
+#print axioms Aperiodic.eventually_distinct
+#print axioms Aperiodic.infinite_range
+#print axioms NegativeTrace.sparse
+#print axioms Aperiodic.no_lattice
+#print axioms commonValue_iff_periodic
+#print axioms Aperiodic.eventually_not_oddDen
+#print axioms aperiodic_range
+#print axioms aperiodic_prefix_iff
+#print axioms residue_iff_prefix
+#print axioms itinerary_aperiodic
+#print axioms attainable_iff
+#print axioms all_residues_iff
+#print axioms all_precisions_iff
+#print axioms finite_but_not_joint
+#print axioms change_real_limit
+#print axioms noEscape_iff_finite_exclusion

@@ -2,6 +2,8 @@ module
 
 public import ConjectureLab.Collatz
 public import ConjectureLab.CollatzEscape
+public import ConjectureLab.CollatzDyadic
+public import ConjectureLab.CollatzCylinders
 public import ConjectureLab.CollatzRunSparsity
 public import ConjectureLab.ShiftedArrays
 public import ConjectureLab.ShiftedArraysSeries
