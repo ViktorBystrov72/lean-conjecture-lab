@@ -34,7 +34,7 @@ theorem Cross.reaches (h : Cross s k n y) (pos : 0 < n) (hs : 0 < s) :
     pow_mul,← mul_assoc,← mul_pow] at le
   exact le
 
-private theorem margin (hs : 5 ≤ s) : 2*162^s ≤ 192^s := by
+theorem margin (hs : 5 ≤ s) : 2*162^s ≤ 192^s := by
   obtain ⟨u,rfl⟩ := Nat.exists_eq_add_of_le hs
   rw [pow_add,pow_add,← mul_assoc]
   exact Nat.mul_le_mul (by decide) (Nat.pow_le_pow_left (by decide) _)
