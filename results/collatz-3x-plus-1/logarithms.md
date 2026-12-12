@@ -2,6 +2,8 @@
 
 12 December 2026 · [Lean proof](../../ConjectureLab/LogTwoThree.lean) · [Use in counting Collatz periods](periods.md#4-a-power-bound-at-every-length)
 
+The [stronger logarithmic estimates](approximations.md) reuse the signed forms below with a smaller denominator. They give $1\le16p^{15}|p\log2-u\log3|$ for all $p>0$ and $u\ge0$ and exponent $3/2$ in place of 15 when $p<2^{2049}$.
+
 For all integers $p>0$ and $u\ge0$, we prove
 
 $$
