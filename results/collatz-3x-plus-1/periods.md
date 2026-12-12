@@ -2,7 +2,7 @@
 
 12 December 2026 · [Lean examples and axiom audit](Audit.lean)
 
-The [stronger estimates](windows.md) give $203H^{95/108}$ for all lengths and $203H^{19/39}$ for $H\le2^{4000}$ and on unbounded intervals of lengths. This page gives the original bounds and the rotation argument used in both versions.
+The [stronger estimates](windows.md) give $203H^{95/108}$ for all lengths and $203H^{19/39}$ for $H\le2^{4000}$ and on arbitrarily long finite intervals of lengths. This page gives the original bounds and the rotation argument used in both versions.
 
 **The least periods of positive Collatz cycles have zero upper Banach density.** This holds for the ordinary map and for the shortcut. We prove an effective bound of $6265H^{73/75}$ distinct least periods in every interval of $H$ consecutive integers. There are also arbitrarily large integers $Q$ such that **every** interval of $Q$ consecutive integers contains at most
 
