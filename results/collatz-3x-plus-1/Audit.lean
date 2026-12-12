@@ -11,6 +11,7 @@ import ConjectureLab.CollatzPartnerThreshold
 import ConjectureLab.CollatzUnscaledTest
 import ConjectureLab.CollatzRateEndpoint
 import ConjectureLab.CollatzSavingProfiles
+import ConjectureLab.CollatzPositionExample
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -1080,3 +1081,92 @@ example (D : ℕ) : ∃ L, ∀ l ≥ L, ∃ y, 0 < y ∧ ReachesOne step y ∧ y
 #print axioms Savings.copy_profile
 #print axioms Savings.fail_run
 #print axioms Savings.delayed_success
+
+/- At six prescribed ternary digits the last missing unit at
+time 198 appears with the new position 198. -/
+example : (3*2^177+2^198 : ℕ) % 6561 = 997 := by decide +kernel
+example : Positions.clock 6 2 = 199 := Positions.clock_six_two
+example : Positions.clock 6 1 = 1458 := by
+  rw [Positions.clock_one]
+  rfl
+
+#print axioms Positions.unit_return
+#print axioms Positions.quadratic
+#print axioms Positions.second_order
+#print axioms Positions.extend
+#print axioms Positions.shift
+#print axioms Positions.seed
+#print axioms Positions.fill
+#print axioms Positions.first_shift
+#print axioms Positions.second_shift
+#print axioms Positions.move
+#print axioms Positions.moments
+#print axioms Positions.weighted
+#print axioms Positions.power_lift
+#print axioms Positions.two_powers
+#print axioms Positions.Pattern.two
+#print axioms Positions.of_path
+#print axioms Positions.peel
+#print axioms Positions.Pattern.realize
+#print axioms Positions.path_iff
+#print axioms Positions.cover_iff
+#print axioms Positions.zero_precision
+#print axioms Positions.binary_iff
+#print axioms Positions.all_odd
+#print axioms Positions.one_iff
+#print axioms Positions.two_cover
+#print axioms Positions.Pattern.later
+#print axioms Positions.Cover.later
+#print axioms Positions.Cover.relax
+#print axioms Positions.Cover.join
+#print axioms Positions.trim
+#print axioms Positions.Cover.splice
+#print axioms Positions.Cover.lower
+#print axioms Positions.Cover.total
+#print axioms Positions.exists_cover
+#print axioms Positions.clock_covers
+#print axioms Positions.clock_le
+#print axioms Positions.clock_one
+#print axioms Positions.clock_bounds
+#print axioms Positions.clock_two
+#print axioms Positions.Pattern.bits
+#print axioms Positions.pattern_value
+#print axioms Positions.finite_test
+#print axioms Positions.Cover.binomial
+#print axioms Positions.clock_count
+#print axioms Positions.Present.later
+#print axioms Positions.realize_residue
+#print axioms Positions.one_position
+#print axioms Positions.two_positions
+#print axioms Positions.complete_of_can
+#print axioms Positions.Complete.saving
+#print axioms Positions.full_iff_complete
+#print axioms Positions.full_iff_dense
+#print axioms Positions.dense_iff
+#print axioms Positions.sparse_blocks
+#print axioms Positions.missing_block
+#print axioms Positions.complete_after_one
+#print axioms Positions.thin_after_one
+#print axioms Positions.many_paths
+#print axioms Positions.Family.saving
+#print axioms Positions.Family.nonempty
+#print axioms Positions.family_of_witness
+#print axioms Positions.family_near
+#print axioms Positions.full_iff_families
+#print axioms Positions.high_families
+#print axioms Positions.after_power
+#print axioms Positions.families_after_one
+#print axioms Positions.diagonal
+#print axioms Positions.same_head
+#print axioms Positions.head_windows
+#print axioms Positions.Family.later
+#print axioms Positions.wide_windows
+#print axioms Positions.wide_ends
+#print axioms Positions.two_iff
+#print axioms Positions.chain_spec
+#print axioms Positions.chain_cover
+#print axioms Positions.away_spec
+#print axioms Positions.away_miss
+#print axioms Positions.cover_199
+#print axioms Positions.miss_198
+#print axioms Positions.clock_six_two
