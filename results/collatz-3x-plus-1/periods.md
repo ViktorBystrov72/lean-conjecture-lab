@@ -22,7 +22,7 @@ $$
 L_{a,b}=\{a p + b u \mid (p,u)\text{ occurs on a lap}\}.
 $$
 
-All these bounds hold for $L_{a,b}$. In particular they hold for $p$, $u$ and $p+u$. The ordinary period is exactly $p+u$. To see minimality, rotate a lap to an odd start. The intermediate value omitted by a shortcut is even, so every return to the odd start occurs at the end of a shortcut step. Expanding a strictly shorter shortcut prefix takes strictly fewer ordinary steps. Every positive cycle admits an odd start, since a run of even steps strictly decreases the current value.
+Both period-count bounds above hold for $L_{a,b}$. In particular they hold for $p$, $u$ and $p+u$. The ordinary period is exactly $p+u$. To see minimality, rotate a lap to an odd start. The intermediate value omitted by a shortcut is even, so every return to the odd start occurs at the end of a shortcut step. Expanding a strictly shorter shortcut prefix takes strictly fewer ordinary steps. Every positive cycle admits an odd start, since a run of even steps strictly decreases the current value.
 
 Zero upper Banach density here means that for each integer $d>0$, all sufficiently long intervals $[A,A+N)$ contain at most $N/d$ elements of $L_{a,b}$, uniformly for $A\ge0$. This counts distinct readings. The large-gap bound below counts distinct cycles even when their readings agree.
 
