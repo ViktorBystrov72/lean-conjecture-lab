@@ -46,6 +46,8 @@ The [primitive classes](primitive.md) have no even member under the common-image
 
 In a single [partner class](families.md), either all binary residues occur at every precision or the fraction represented modulo $2^{839s}$ is at most $(1679/1680)^s$ for all sufficiently large $s$. When $n$ reaches 1, we can prescribe both binary ends of $y$ in the test $F^{4s}(n)=F^{4s}(y)$ with $y\ge2^s n$. The [position clock](positions.md) gives the least common exact times 1458 and 199 for covering all unit targets from any fixed class modulo $3^6$ with one and two odd inputs respectively.
 
+The [consecutive partner theorem](fusion.md) characterizes full classes by the existence of arbitrarily long intervals. On the component of 1, two starts are partners exactly when their visits to 1 have the same $t-2d$, with $t$ shortcuts and $d$ odd inputs. Every integer label occurs. For fixed interval data the uniform time for disjoint runs of first arrivals from above at targets prime to three has the same critical rate as $2^{W_d}$ after exponentiating the shortcut time.
+
 The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
 
 ## How far the computation reaches
