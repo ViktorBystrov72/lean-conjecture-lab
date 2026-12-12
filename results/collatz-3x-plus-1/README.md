@@ -40,6 +40,10 @@ A [uniform inverse construction](routing.md) gives an odd predecessor at any suf
 
 For $d>0$, the error $F^d(n)-3^d M_d(n)$ has [least eventual period](frontier.md) $2\cdot3^{d-1}$ under repeated doubling of any $n>0$, where $M_d(n)$ is the largest start with that image. The maximum error on any interval of this many doublings and $2^{W_d}$ have the same exponential rate. Here $W_d$ is the least time sufficient to reach every target prime to three with exactly $d$ odd inputs.
 
+The [saving test](savings.md) asks for $F^{420s}(n)=2^s F^{420s}(y)$ with $s,y>0$. A success at every positive input, allowing $s$ to depend on the input, is equivalent to Collatz. At positive depth $d$ a saving of $k>0$ steps has least period $2^{W_d+k}$ as a predicate of the start. [Prescribing both ends](binary-ends.md) of the binary expansion gives a localized test and explains why even a long initial run of failures cannot certify a counterexample.
+
+The [primitive classes](primitive.md) have no even member under the common-image relation. On an escaping component the forward and backward sequences of primitive classes obey opposite summability conditions. Each fixed leading binary block occurs in every sufficiently late forward window of a suitable length in odd depth.
+
 The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
 
 ## How far the computation reaches
