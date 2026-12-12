@@ -5,6 +5,7 @@ import ConjectureLab.CollatzChoiceCosts
 import ConjectureLab.CollatzPeriodPower
 import ConjectureLab.CollatzPhaseCount
 import ConjectureLab.CollatzBandWindows
+import ConjectureLab.CollatzClockStrips
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -447,3 +448,52 @@ example {A h : ℕ} {s : Finset ℕ}
 #print axioms Prefixes.starts_ten
 #print axioms Prefixes.high_clocks
 #print axioms Prefixes.band_window
+
+example : Nat.Coprime 2 1 ∧ Occurs 2 1 := by
+  have c : Lap 1 2 := by
+    apply (first_iff_lap 1 2).mp
+    refine ⟨by decide, by decide, by decide +kernel, fun q pos loop => ?_⟩
+    by_contra! lt
+    rw [show q = 1 by omega] at loop
+    exact (by decide : orbit shortcut 1 1 ≠ 1) loop
+  exact c.reduced
+
+example {H : ℕ} (hp : 0 < H) (s : Finset (ℕ × ℕ))
+    (hits : ∀ z ∈ s, Occurs z.1 z.2 ∧ Nat.Coprime z.1 z.2 ∧ z.1 ≤ H) :
+    s.card^39 ≤ 188^39 * H^19 := by
+  apply reduced_pairs (a := 1) (b := 0) (by decide) hp
+  simpa using hits
+
+example {H D : ℕ} {s : Finset ℕ} {n p u : ℕ → ℕ} (hp : 0 < H)
+    (h : ClockSample s n p u 1 1) (small : ∀ i ∈ s, p i + u i ≤ H)
+    (cap : ∀ i ∈ s, Nat.gcd (p i) (u i) ≤ D) :
+    s.card^39 ≤ 203^39 * H^19 ∨ (s.card-D)^39 ≤ 171^39 * H^19 :=
+  h.bounded_gcd (by decide) hp (by simpa using small) cap
+
+#print axioms Track.dyadic
+#print axioms gap_budget
+#print axioms count_large_gaps
+#print axioms Packing.spaced
+#print axioms Packing.spaced_le
+#print axioms Packing.area_or_line
+#print axioms Packing.direction_bound
+#print axioms slope_area
+#print axioms clock_grid
+#print axioms on_clock_line
+#print axioms lattice_strip
+#print axioms lattice_directions
+#print axioms lattice_cone
+#print axioms Lap.occurs
+#print axioms Lap.reduced
+#print axioms Occurs.pos
+#print axioms heavy_frequencies
+#print axioms frequency_scale
+#print axioms frequency_bound
+#print axioms reduced_pairs
+#print axioms Lap.odd_pos
+#print axioms Lap.reading_pos
+#print axioms samples_exist
+#print axioms ClockSample.split
+#print axioms ClockSample.window
+#print axioms ClockSample.initial
+#print axioms ClockSample.bounded_gcd
