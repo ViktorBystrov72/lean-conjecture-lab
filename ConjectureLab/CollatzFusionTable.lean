@@ -9,8 +9,8 @@ import Mathlib.Tactic.Positivity
 /-!
 # Long intervals in a single partner class
 
-A class is full exactly when it contains intervals of every finite
-length. In the full case all prescribed starting residues and
+For n > 0 the class of n is full exactly when it contains intervals of
+every finite length. In the full case all prescribed starting residues and
 multiplicities work in one binary interval of fixed length,
 arbitrarily far out. In the other case the rank bounds the length.
 -/
