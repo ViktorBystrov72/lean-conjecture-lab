@@ -10,7 +10,8 @@ import Mathlib.Tactic.Positivity
 # A two-choice rule on inverse Collatz paths
 
 Each of the two labels gives a unit predecessor in at most six shortcuts.
-The main label comes from a four-digit policy with mean gap 233/117.
+The main label has mean cost 233/117 after the potential adjustment
+when the next ternary digit is uniform.
 The second label makes every choice genuinely random while retaining
 a strict advantage over two under a fresh ternary digit.
 -/
