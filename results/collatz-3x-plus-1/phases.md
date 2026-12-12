@@ -38,7 +38,7 @@ $$
 3^w(3^c y)<3^a(3^w x+w).
 $$
 
-The first comparison forces $w=1$. Now $3^{c+1}y$ lies strictly between $3^a(3x)$ and $3^a(3x+1)$. There is no such multiple of $3^a$, giving $a\ge c+2$. Conversely the quotient identity $\lfloor y/3^a\rfloor=\lfloor x/2^q\rfloor$ implies $e\le a$ in (1). Take $c=a-e$. Since $3y$ and $3^e(3x+1)$ are multiples of three, $3y+v<3^e(3x+1)$. This more than suffices for the reversed comparison, including when $v=0$.
+Together with the first comparison this forces $w=1$. Now $3^{c+1}y$ lies strictly between $3^a(3x)$ and $3^a(3x+1)$. There is no such multiple of $3^a$, giving $a\ge c+2$. Conversely the quotient identity $\lfloor y/3^a\rfloor=\lfloor x/2^q\rfloor$ implies $e\le a$ in (1). Take $c=a-e$. Since $3y$ and $3^e(3x+1)$ are multiples of three, $3y+v<3^e(3x+1)$. This more than suffices for the reversed comparison, including when $v=0$.
 
 Both smallest offsets occur on finite shortcut segments. Lean checks $T^{54}(27)=244=9\cdot27+1$ with $c=34$ and $T^{27}(47)=425=9\cdot47+2$ with $c=17$. Neither segment is a cycle.
 
@@ -64,14 +64,14 @@ forces a crossing. More generally, in the absence of any marked pair the compari
 
 The smallest possibilities in (1) are $y=9x+1$ and $y=9x+2$. All others satisfy $y>27x$. Every shortcut vertex is at most $(3M+1)/2$, by considering the predecessor of a maximum.
 
-Suppose $M<16m+1$. The third possibility exceeds this cap. The first is even and congruent to one modulo three. Going backwards, the only possible chain under the cap is
+Suppose $M<16m+1$. The third possibility exceeds this cap. The first is even and congruent to one modulo three. Using the cap to eliminate the parent $36x+4$ of $18x+2$ forces the backward chain
 
 $$
 9x+1\ \leftarrow\ 18x+2\ \leftarrow\ 12x+1\
-\leftarrow\ 24x+2\ \leftarrow\ 16x+1 .
+\leftarrow\ 24x+2 .
 $$
 
-The final odd number exceeds $M$. Indeed at each step the possible parents of a vertex $z$ are $2z$ and, only when $z\equiv2\bmod3$, $(2z-1)/3$. Here and in the next chain the cap eliminates any other surviving branch, sometimes after one further forced doubling.
+The last number exceeds $(3M+1)/2$. At each step the possible parents of a vertex $z$ are $2z$ and, only when $z\equiv2\bmod3$, $(2z-1)/3$. Here and in the next chain the cap eliminates any other surviving branch, sometimes after one further forced doubling.
 
 The second possibility forces
 
@@ -113,7 +113,7 @@ Thus for each positive rank there is a time $t<r$ and an overtaken label $j$ at 
 
 Each target belongs to $[9m+1,9m+1+2\max(M-9m,0))$. For $9x+2$ use the odd cap. For $9x+1$ its doubled parent is compulsory, giving $4y\le3M+1$. For $y>27x$ combine $2y\le3M+1$ with $y\ge27m+1$.
 
-Different cycles have disjoint vertices. Apply the [translated interval estimate](intervals.md) to their combined targets, using injectivity of the shortcut map on all periodic points. The theorem `joint_gcd` gives the integer inequality obtained by taking twentieth powers.
+Different cycles have disjoint vertices. If $M\le 9m$ the target interval is empty, so every summand is zero. When $M>9m$, apply the [translated interval estimate](intervals.md) to their combined targets, using injectivity of the shortcut map on all periodic points. The theorem `joint_gcd` gives the integer inequality obtained by taking twentieth powers.
 
 [Window and combined count](../../ConjectureLab/CollatzPhaseCount.lean)
 
