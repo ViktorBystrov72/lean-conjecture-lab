@@ -49,7 +49,7 @@ The [optional deletions report](results/collatz-3x-plus-1/choices.md) gives a si
 
 The [path cost report](results/collatz-3x-plus-1/costs.md) bounds the number of distinct vertices on disjoint paths and cycles. A finite recursion has a uniform alternative for large starting values.
 
-The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. It includes a sub-square-root bound on intervals of selected lengths.
+The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. It gives a power bound on every interval and a sub-square-root bound at selected lengths, using an [elementary estimate for two logarithms](results/collatz-3x-plus-1/logarithms.md).
 
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
 

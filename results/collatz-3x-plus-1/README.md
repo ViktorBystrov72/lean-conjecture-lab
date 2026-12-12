@@ -26,7 +26,7 @@ The [optional deletions report](choices.md) proves a dichotomy for bounded reach
 
 The [path cost report](costs.md) bounds the sum of reciprocals over distinct vertices of disjoint paths and cycles. For paths with both deletion moves the minimum cost either grows without bound at each fixed start or tends to zero as the start increases, uniformly over all finite horizons.
 
-The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. For arbitrarily large $Q$, every interval of $Q$ consecutive integers contains at most $288Q^{22/45}$ distinct least periods. These statements apply to both the ordinary and the shortcut map.
+The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. Every interval of length $H$ contains at most $6265H^{73/75}$ distinct least periods, using an [elementary two-logarithm estimate](logarithms.md). For arbitrarily large $Q$, every interval of $Q$ consecutive integers contains at most $288Q^{22/45}$ distinct least periods. These statements apply to both the ordinary and the shortcut map.
 
 ## How far the computation reaches
 

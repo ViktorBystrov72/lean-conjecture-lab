@@ -2,7 +2,7 @@
 
 12 December 2026 · [Lean examples and axiom audit](Audit.lean)
 
-**The least periods of positive Collatz cycles have zero upper Banach density.** This holds for the ordinary map and for the shortcut. The proof also supplies arbitrarily large integers $Q$ such that **every** interval of $Q$ consecutive integers contains at most
+**The least periods of positive Collatz cycles have zero upper Banach density.** This holds for the ordinary map and for the shortcut. We prove an effective bound of $6265H^{73/75}$ distinct least periods in every interval of $H$ consecutive integers. There are also arbitrarily large integers $Q$ such that **every** interval of $Q$ consecutive integers contains at most
 
 $$
 288\,Q^{22/45}
@@ -20,7 +20,7 @@ $$
 L_{a,b}=\{a p + b u \mid (p,u)\text{ occurs on a lap}\}.
 $$
 
-Both statements above hold for $L_{a,b}$. In particular they hold for $p$, $u$ and $p+u$. The ordinary period is exactly $p+u$. To see minimality, rotate a lap to an odd start. The intermediate value omitted by a shortcut is even, so every return to the odd start occurs at the end of a shortcut step. Expanding a strictly shorter shortcut prefix takes strictly fewer ordinary steps. Every positive cycle admits an odd start, since a run of even steps strictly decreases the current value.
+All these bounds hold for $L_{a,b}$. In particular they hold for $p$, $u$ and $p+u$. The ordinary period is exactly $p+u$. To see minimality, rotate a lap to an odd start. The intermediate value omitted by a shortcut is even, so every return to the odd start occurs at the end of a shortcut step. Expanding a strictly shorter shortcut prefix takes strictly fewer ordinary steps. Every positive cycle admits an odd start, since a run of even steps strictly decreases the current value.
 
 Zero upper Banach density here means that for each integer $d>0$, all sufficiently long intervals $[A,A+N)$ contain at most $N/d$ elements of $L_{a,b}$, uniformly for $A\ge0$. This counts distinct readings. The large-gap bound below counts distinct cycles even when their readings agree.
 
@@ -93,8 +93,36 @@ Choose $k$ by $2^{45k}\le Q^{23}<2^{45(k+1)}$. Then $(97/50)^{23}\le2^{22}$ give
 
 [Record denominators](../../ConjectureLab/CollatzPeriodWindows.lean) · [Uniform interval count](../../ConjectureLab/CollatzPeriodCount.lean) · [Optimization](../../ConjectureLab/CollatzPeriodSparsity.lean)
 
+## 4. A power bound at every length
+
+Fix a window of integer length $H>0$. Put $Q=H^{1/75}$ and take $k$ with $4H<2^k\le8H$. The number of discarded readings with gap at least $2^{-k}$ is at most $2168Q^{73}$ by Section 2 and $(97/50)^{75}\le2^{73}$.
+
+For each remaining reading choose a lap. Its gap is in $(0,1/(4H))$. As the reading increases, **both** integer clocks $p,u$ strictly increase. Otherwise the gap would change by at least $\min(\log 2,\log 3)>1/2$. For any increment define
+
+$$
+P=\Delta p,\qquad U=\Delta u,\qquad
+d=aP+bU,\qquad e=P\log2-U\log3.
+$$
+
+Then $1\le d\le H$, $|e|<1/(4H)$ and $P\le 2d$. For the last inequality only $a=0$ needs an argument. If $P\ge2U+1$ then $e\ge\log2$.
+
+For any two increments the determinant $d e'-d'e$ has magnitude below $1/2$. It equals $(a\log 3+b\log 2)(P'U-PU')$, an integer multiple of a number greater than $1/2$. Thus it vanishes. All the chosen points $(p,u)$ in this strip are collinear.
+
+* If all $d\ge Q^2/4096$, horizontal spacing bounds the number of readings by $4096H/Q^2+1=4096Q^{73}+1$.
+* Otherwise fix an increment with $4096d\le Q^2$. The [two-logarithm estimate](logarithms.md) gives $1\le(2048P)^{74}|e|\le Q^{148}|e|$. Every other increment has $|e'|\ge Q^{-148}$ as well. For $d'\le d$ apply the same estimate directly. For $d'>d$ use collinearity. Vertical spacing in the gap interval bounds the number of readings by $Q^{148}/(4H)+1$, within the preceding bound.
+
+Adding back the discarded readings and using $Q\ge1$ gives
+
+$$
+|L_{a,b}\cap[A,A+H)|\le6265\,H^{73/75}.
+$$
+
+The result is uniform over all translates, all lengths and all the stated coefficients. It is a weak asymptotic bound. In particular it only beats the trivial count $H$ for $H>6265^{75/2}$. Lean states the equivalent integer inequality after raising to the 75th power.
+
+[Determinant and separation](../../ConjectureLab/CollatzPeriodLine.lean) · [Power count for all windows](../../ConjectureLab/CollatzPeriodPower.lean)
+
 ## Related work and scope
 
-The cycle product and the use of reciprocal sums are classical. See [Nikzad, Frinkle and Bagherzadeh](https://hexagonmath.org/pdf/2611.00033v1) for individual orbits. [rStation paper 217](https://rstation.ai/problems/collatz/papers/217) gives an explicit joint gap bound for additional cycles using a computational verification floor. Its summability result already implies a qualitative density-zero conclusion via irrational rotations. Our elementary estimates retain a variable lower cutoff and count large gaps at each scale. They give the power bound on selected window lengths in Lean. For sharper exponents for general interval compression see [rStation paper 28](https://rstation.ai/problems/collatz/papers/28). These sources are context only. None is imported as a mathematical assumption.
+The cycle product and the use of reciprocal sums are classical. See [Nikzad, Frinkle and Bagherzadeh](https://hexagonmath.org/pdf/2611.00033v1) for individual orbits. [rStation paper 217](https://rstation.ai/problems/collatz/papers/217) gives an explicit joint gap bound for additional cycles using a computational verification floor. Its summability result already implies a qualitative density-zero conclusion via irrational rotations. Our elementary estimates retain a variable lower cutoff and count large gaps at each scale. They give power bounds at all window lengths and a stronger bound at selected lengths in Lean. For sharper exponents for general interval compression see [rStation paper 28](https://rstation.ai/problems/collatz/papers/28). These sources are context only. None is imported as a mathematical assumption.
 
 [Reproduction commands](choices.md#reproduction)

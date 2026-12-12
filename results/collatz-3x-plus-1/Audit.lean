@@ -2,7 +2,7 @@ import ConjectureLab.CollatzEscape
 import ConjectureLab.CollatzGreen
 import ConjectureLab.CollatzChoiceDescent
 import ConjectureLab.CollatzChoiceCosts
-import ConjectureLab.CollatzOrdinaryPeriods
+import ConjectureLab.CollatzPeriodPower
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
 import ConjectureLab.CollatzCylinders
@@ -292,3 +292,25 @@ example (d : ℕ) :
 #print axioms ordinary_length
 #print axioms ordinary_strong_windows
 #print axioms ordinary_zero_density
+
+/-- The exponent is uniform over all translates, including short intervals. -/
+example (A H : ℕ) (s : Finset ℕ)
+    (hits : ∀ i ∈ s, A ≤ i ∧ i < A+H ∧ Length step i) :
+    s.card^75 ≤ 6265^75 * H^73 :=
+  ordinary_all_windows s hits
+
+#print axioms ConjectureLab.LogTwoThree.denominator
+#print axioms ConjectureLab.LogTwoThree.Series.primitive
+#print axioms ConjectureLab.LogTwoThree.kernel_series
+#print axioms ConjectureLab.LogTwoThree.kernel_factor
+#print axioms ConjectureLab.LogTwoThree.kernel_bound
+#print axioms ConjectureLab.LogTwoThree.form
+#print axioms ConjectureLab.LogTwoThree.lower_bound
+#print axioms split_readings
+#print axioms increment
+#print axioms Increment.collinear
+#print axioms Increment.separation
+#print axioms Increment.vertical
+#print axioms all_windows
+#print axioms ordinary_all_windows
+#print axioms shortcut_all_windows
