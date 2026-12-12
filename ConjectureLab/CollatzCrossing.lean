@@ -50,7 +50,9 @@ private theorem cut_bound {a b : ℕ} (lo : 3^a*x < 3^c*y)
   · have e : 2*shortcut x = 3*x+1 := by simp [shortcut, odd]; omega
     exact ⟨odd, by simpa [oddSteps, odd, e] using lt⟩
 
-private theorem cut_width {a : ℕ} (lo : 3^a*x < 3^c*y)
+/-- A point of a ternary grid strictly inside the first third
+of another cell must lie at least two levels deeper. -/
+theorem ternary_gap {a : ℕ} (lo : 3^a*x < 3^c*y)
     (hi : 3*(3^c*y) < 3^a*(3*x+1)) :
     ∃ r ≥ 2, a = c+r ∧ 3^r*x < y ∧ 3*y < 3^r*(3*x+1) := by
   have large : c+1 < a := by
@@ -83,7 +85,7 @@ theorem Crossing.digits (h : Crossing q c x) :
     change orbit shortcut q (orbit shortcut 1 x) = orbit shortcut 1 (orbit shortcut q x)
     rw [← shortcut_orbit_add, Nat.add_comm, shortcut_orbit_add]] at upper
   obtain ⟨odd, hi⟩ := cut_bound h.1 upper e
-  exact ⟨odd, cut_width h.1 hi⟩
+  exact ⟨odd, ternary_gap h.1 hi⟩
 
 theorem Crossing.mark (h : Crossing q c x) : Mark x (orbit shortcut q x) := by
   obtain ⟨odd, r, hr, _, a⟩ := h.digits
