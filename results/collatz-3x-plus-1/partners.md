@@ -57,6 +57,8 @@ For $n=3$ take $s=2$ and $y=5094$. Both 768 and 5094 are at 1 at shortcut time 2
 
 [Diagonal estimates](../../ConjectureLab/CollatzDiagonal.lean) · [Crossing test](../../ConjectureLab/CollatzPartnerThreshold.lean)
 
+A [faster inverse construction](routing.md) also gives an equivalent test **without any scaling**. Replace (3) by $F^{4s}(n)=F^{4s}(y)$ and $y\ge2^s n$. For example, at $s=3$ both 3 and 39 have image $2^{25}$. The proof below retains the scaled construction because it gives explicit error constants and a larger multiplicity bound.
+
 ## From two labels to one integer
 
 Scaling by $2^k$ commutes with $F$. Restoring the divisions at every shortcut step gives
