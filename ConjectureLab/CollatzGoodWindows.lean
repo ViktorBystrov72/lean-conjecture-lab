@@ -81,8 +81,8 @@ private theorem fixed_rotation : Nonresonant (Real.log 2 / Real.log 3) := by
   rw [LogTwoThree.diff,same,sub_self,abs_zero,mul_zero] at b
   norm_num at b
 
-/-- The same Q works for all coefficients, window lengths in the range
-and translates, in this order of quantifiers. -/
+/-- One Q works for every length in the range, every pair of
+coefficients and every translate. -/
 theorem good_ranges (N : ℕ) :
     ∃ Q > N, ∀ H : ℕ, Q ≤ 2*H → H^20 ≤ (8*Q)^39 →
       ∀ a b : ℕ, 0 < a+b → ∀ A : ℕ, ∀ s : Finset ℕ,
