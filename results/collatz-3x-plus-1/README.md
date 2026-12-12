@@ -14,6 +14,10 @@ After the first visit to 1 the orbit repeats $1,4,2,1$. A counterexample would e
 
 Some sources use $T(n)=n/2$ on even inputs and $T(n)=(3n+1)/2$ on odd inputs. An odd positive input produces an even $3n+1\ge4$. One shortcut step then traverses exactly two ordinary steps, and the omitted intermediate value cannot be 1. Expanding each shortcut step, or deleting each such intermediate value, preserves the visit to 1 in both directions. Even a convention requiring $k\ge1$ gives the same question at the starting value 1, since $T^2(1)=C^3(1)=1$. The number of steps does depend on the convention. [Erdős Problem 1135](https://www.erdosproblems.com/1135) · [Local Lean equivalence](../../ConjectureLab/Collatz.lean#L59-L65)
 
+## Structural results
+
+The [12 December 2026 report on competing paths](meetings.md) gives a necessary and sufficient condition for a smaller start to visit the end of an initial odd run, with the original start allowed to vary over a divisibility class. It proves sharp times on Mersenne families, a sparsity result for fast meetings and a separate criterion for escaping orbits. [Kernel examples and axiom audit](Audit.lean)
+
 ## How far the computation reaches
 
 Each upper endpoint below is **exclusive**. Showing that every new start $n>1$ reaches a positive value smaller than $n$ suffices: strong induction then supplies the rest of the trajectory to 1.

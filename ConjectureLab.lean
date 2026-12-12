@@ -1,6 +1,8 @@
 module
 
 public import ConjectureLab.Collatz
+public import ConjectureLab.CollatzEscape
+public import ConjectureLab.CollatzRunSparsity
 public import ConjectureLab.ShiftedArrays
 public import ConjectureLab.ShiftedArraysSeries
 public import ConjectureLab.SquarePacking

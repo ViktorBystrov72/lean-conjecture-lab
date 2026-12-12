@@ -39,6 +39,8 @@ python3 research/pack-18-squares/follow-up/verify_endpoint.py --workers 3
 
 [The classical Collatz conjecture](results/collatz-3x-plus-1/) remains open. The report distinguishes the verified range from results on the density of starting values and examines recent proof claims. [Lean](ConjectureLab/Collatz.lean) states the conjecture, proves that the ordinary and shortcut maps reach 1 from the same starts, and checks the trajectory of 27.
 
+The [odd-run meeting report](results/collatz-3x-plus-1/meetings.md) gives exact deadlines for competing paths in selected divisibility classes and an unconditional sparsity bound. It also characterizes the absence of escaping orbits by a family of finite tests. [Lean audit](results/collatz-3x-plus-1/Audit.lean)
+
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
 
 ## Verify the OEIS result
