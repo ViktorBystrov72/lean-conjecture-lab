@@ -35,6 +35,7 @@ import ConjectureLab.CollatzCurveReturns
 import ConjectureLab.CollatzRecordStepSearch
 import ConjectureLab.CollatzSparseExamples
 import ConjectureLab.CollatzABCGrowth
+import ConjectureLab.CollatzMidpointTests
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -3787,3 +3788,163 @@ example : ABC.valleys 24 47 = 6 ∧ orbit shortcut 24 47 = 377 := by decide +ker
 #print axioms ABC.LogInput.prefix_growth
 #print axioms ABC.LogInput.cycle_growth
 #print axioms ABC.LogInput.return_growth
+
+-- The last odd input in the run starting at 63 is followed by
+-- three halvings. Requiring one more binary digit in no_row matters.
+example : Midpoints.Window 63 6 2 :=
+  Midpoints.window (by decide +kernel) (by decide +kernel)
+
+example (d t u : ℕ) (p : 0 < u) (l : u+d ≤ 5) (v : u ≤ 2) :
+    ¬Midpoints.Row 63 d t u :=
+  Midpoints.no_row ((Nat.pow_dvd_pow 2 (show u+d+1 ≤ 6 by omega)).trans
+    (by decide +kernel)) ((Nat.pow_dvd_pow 3 v).trans (by decide +kernel)) (by decide) p
+
+example : Midpoints.Row 63 5 1 1 := by
+  apply Midpoints.of_paths (i := 8) (a := 94) (b := 41) (y := 91)
+  all_goals constructor <;> decide +kernel
+
+example : Midpoints.Row 47 0 1 1 := by
+  apply Midpoints.of_paths (i := 0) (a := 71) (b := 31) (y := 71)
+  all_goals constructor <;> decide +kernel
+
+example : Midpoints.Window 151551 10 4 ∧ ReachesOne step 151551 := by
+  refine ⟨Midpoints.window (by decide +kernel) (by decide +kernel),
+    (reachesOne_iff_shortcut _).mpr ⟨149,?_⟩⟩
+  set_option maxRecDepth 4096 in decide +kernel
+
+example : 27^5 ≤ 2^24 ∧ Midpoints.Row 27 (99*24) (2*24) 24 := by
+  refine ⟨by decide +kernel, Midpoints.Row.later (d := 41) ?_ (by decide)⟩
+  apply Midpoints.after_power (k := 70)
+  exact Frontier.image_of_path (show Partners.Path 70 41 27 1 from
+    by constructor <;> decide +kernel) |>.trans (Nat.mul_one _)
+
+example (n : ℕ) (p : 0 < n) :
+    InjectiveOrbit n ↔ Summable (fun j => (51/100:ℝ)^Midpoints.delay n j) :=
+  Midpoints.escape_iff_sum p (by norm_num) (by norm_num)
+
+#print axioms Midpoints.Row.later
+#print axioms Midpoints.Row.matching
+#print axioms Midpoints.Match.eventually
+#print axioms Midpoints.match_iff
+#print axioms Midpoints.origin
+#print axioms Midpoints.pos_of_image
+#print axioms Midpoints.left_pos
+#print axioms Midpoints.right_pos
+#print axioms Midpoints.Row.paths
+#print axioms Midpoints.of_paths
+#print axioms Midpoints.Match.paths
+#print axioms Midpoints.Linked.refl
+#print axioms Midpoints.Linked.trans
+#print axioms Midpoints.one_le_factor
+#print axioms Midpoints.powers_eq
+#print axioms Midpoints.factor_gt
+#print axioms Midpoints.left_weight
+#print axioms Midpoints.right_weight
+#print axioms Midpoints.Match.outer
+#print axioms Midpoints.outer_bound
+#print axioms Midpoints.threshold
+#print axioms Midpoints.some_threshold
+#print axioms Midpoints.lap_match
+#print axioms Midpoints.Isolated.escape
+#print axioms Midpoints.isolated_of_max
+#print axioms Midpoints.maximal
+#print axioms Midpoints.no_escape_iff
+#print axioms Midpoints.no_escape_iff_none
+#print axioms Midpoints.product_powers
+#print axioms Midpoints.direct_eq
+#print axioms Midpoints.crossed_eq
+#print axioms Midpoints.factor_eq
+#print axioms Midpoints.representatives
+#print axioms Midpoints.finite
+#print axioms Midpoints.count
+#print axioms Midpoints.total
+#print axioms Midpoints.radii_count
+#print axioms Midpoints.back_mono
+#print axioms Midpoints.between
+#print axioms Midpoints.zero_iff
+#print axioms Midpoints.Isolated.primitive
+#print axioms Midpoints.shifted_saves
+#print axioms Midpoints.lap_left
+#print axioms Midpoints.lap_right
+#print axioms Midpoints.lap_translate
+#print axioms Midpoints.lap_translate_many
+#print axioms Midpoints.multiples
+#print axioms Midpoints.escape_iff_bounded
+#print axioms Midpoints.escape_iff_finite
+#print axioms Midpoints.back_exact
+#print axioms Midpoints.section_iff
+#print axioms Midpoints.radius_iff
+#print axioms Midpoints.Match.bounds
+#print axioms Midpoints.back_full
+#print axioms Midpoints.quadrant_iff
+#print axioms Midpoints.seed_iff
+#print axioms Midpoints.Seed.bounds
+#print axioms Midpoints.rays
+#print axioms Midpoints.strip
+#print axioms Midpoints.direction
+#print axioms Midpoints.after_power
+#print axioms Midpoints.power_bound
+#print axioms Midpoints.contracts
+#print axioms Midpoints.diagonal_small
+#print axioms Midpoints.reaches_iff_diagonal
+#print axioms Midpoints.stabilizes
+#print axioms Midpoints.shorter
+#print axioms Midpoints.timed_path
+#print axioms Midpoints.price_iff
+#print axioms Midpoints.prices_iff
+#print axioms Midpoints.scale_read
+#print axioms Midpoints.tolerance_iff
+#print axioms Midpoints.close_iff
+#print axioms Midpoints.close_later
+#print axioms Midpoints.scaled_escape
+#print axioms Midpoints.close_count
+#print axioms Midpoints.escape_iff_close
+#print axioms Midpoints.escape_iff_excess
+#print axioms Midpoints.Close.mono
+#print axioms Midpoints.tolerance_exists
+#print axioms Midpoints.delay_iff
+#print axioms Midpoints.delay_zero_iff
+#print axioms Midpoints.delay_count
+#print axioms Midpoints.delay_growth
+#print axioms Midpoints.scale_pow
+#print axioms Midpoints.scale_nonneg
+#print axioms Midpoints.scale_bound
+#print axioms Midpoints.delay_level
+#print axioms Midpoints.series_tail
+#print axioms Midpoints.sum_of_escape
+#print axioms Midpoints.sum_bound
+#print axioms Midpoints.long_zero
+#print axioms Midpoints.escape_of_sum
+#print axioms Midpoints.escape_iff_sum
+#print axioms Midpoints.binary_sum
+#print axioms Midpoints.binary_bound
+#print axioms Midpoints.gain_eq
+#print axioms Midpoints.below_max
+#print axioms Midpoints.dominant
+#print axioms Midpoints.Dominant.optimal
+#print axioms Midpoints.Optimal.isolated
+#print axioms Midpoints.Optimal.strongest
+#print axioms Midpoints.optimal_iff
+#print axioms Midpoints.linked_escape
+#print axioms Midpoints.escape_iff_dominant
+#print axioms Midpoints.no_escape_iff_rival
+#print axioms Midpoints.extra_time
+#print axioms Midpoints.extra_loss
+#print axioms Midpoints.gain_run
+#print axioms Midpoints.run_mono
+#print axioms Midpoints.fewer_loss
+#print axioms Midpoints.same_loss
+#print axioms Midpoints.window
+#print axioms Midpoints.tight
+#print axioms Midpoints.terminating_residue
+#print axioms Midpoints.terminating_window
+#print axioms Midpoints.odd_endpoint
+#print axioms Midpoints.extra_price
+#print axioms Midpoints.obstruction
+#print axioms Midpoints.no_row
+#print axioms Midpoints.no_cutoff
+#print axioms Midpoints.image_lower
+#print axioms Midpoints.row_bounded
+#print axioms Midpoints.repeat_image
+#print axioms Midpoints.repeat_row
+#print axioms Midpoints.fixed_depth_iff
