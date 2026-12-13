@@ -48,6 +48,8 @@ In a single [partner class](families.md), either all binary residues occur at ev
 
 The [consecutive partner theorem](fusion.md) characterizes full classes by the existence of arbitrarily long intervals. On the component of 1, two starts are partners exactly when their visits to 1 have the same $t-2d$, with $t$ shortcuts and $d$ odd inputs. Every integer label occurs. For fixed interval data the uniform time for disjoint runs of first arrivals from above at targets prime to three has the same critical rate as $2^{W_d}$ after exponentiating the shortcut time.
 
+The [Fourier estimate](mixing.md) gives $C(a,D_k)\le3^{\lfloor a/k\rfloor+16\cdot2^{k-1}}$ at fixed odd count $D_k=2^{k+2}-2k-4$ for each integer $k\ge1$. In particular 22 odd inputs suffice for exponent $1/3$ and 52 for $1/4$. A quadratic construction gives $C(7h,4)\le1552\cdot3^{4h}$ for $h\ge1$.
+
 The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
 
 ## How far the computation reaches
