@@ -1,4 +1,8 @@
-import ConjectureLab.ShiftedArraysTransfer
+import ConjectureLab.ShiftedArraysRowSeries
+import ConjectureLab.ShiftedArraysPartitions
+import ConjectureLab.ShiftedArraysModular
+import ConjectureLab.ShiftedArraysCoprime
+import ConjectureLab.ShiftedArraysBinaryBound
 import ConjectureLab.ShiftedArraysSeries
 
 open ConjectureLab.ShiftedArraysTable
@@ -12,6 +16,8 @@ example (n : ℕ) :
 #print axioms valid_iff
 #print axioms column_three
 #print axioms inclusion_exclusion
+#print axioms Partitions.class_sum
+#print axioms Partitions.count_eq_partition_sum
 #print axioms count_eq_row
 #print axioms row_monic_degree
 #print axioms row_of_certificate
@@ -19,3 +25,74 @@ example (n : ℕ) :
 #print axioms count_eq_transfer
 #print axioms recurrence_of_certificate
 #print axioms characteristic_recurrence
+#print axioms stable_rank
+#print axioms charpoly_trailing
+#print axioms stable_matrix
+#print axioms stable_certificate
+#print axioms stable_recurrence
+#print axioms order_of_witness
+#print axioms boundary_identity
+#print axioms sharp_cutoff
+#print axioms row_generating_function
+#print axioms row_recurrence_cutoff
+#print axioms RowSeries.a250354
+#print axioms RowSeries.a250355
+#print axioms Orbit.adjoint
+#print axioms Orbit.stable_back
+#print axioms Orbit.moment_zero
+#print axioms Orbit.moment_vanish
+#print axioms Orbit.moment_count
+#print axioms Orbit.moment_recurrence
+#print axioms column_determinant
+#print axioms column_denominator
+#print axioms column_generating_function
+#print axioms column_order_lower_bound
+#print axioms Binary.kernel_step
+#print axioms Binary.prev_spec
+#print axioms Binary.tau_run
+#print axioms Binary.tau_one
+#print axioms Binary.seq_zero
+#print axioms Binary.seq_vanish
+#print axioms Binary.seq_count
+#print axioms Binary.column_tail
+#print axioms Binary.minor
+#print axioms odd_column_lower_bound
+#print axioms odd_binary_gap
+#print axioms Certificate.initial_rows
+#print axioms Certificate.row1
+#print axioms Certificate.row2
+#print axioms Certificate.row3
+#print axioms Certificate.row4
+#print axioms Certificate.row5
+#print axioms Certificate.row6
+#print axioms Certificate.row7
+#print axioms Certificate.column1
+#print axioms Certificate.column2
+#print axioms Certificate.column3
+#print axioms Certificate.column4
+#print axioms Certificate.column5
+#print axioms Certificate.column6
+#print axioms Certificate.column7
+#print axioms Certificate.minimal1
+#print axioms Certificate.minimal2
+#print axioms Certificate.minimal3
+#print axioms Certificate.minimal4
+#print axioms Certificate.minimal5
+#print axioms Certificate.minimal6
+#print axioms Certificate.minimal7
+#print axioms order_iff_coprime
+#print axioms column_order_formula
+#print axioms column_fraction_of_prefix
+#print axioms order_iff_hankel_rank
+#print axioms order_iff_hankel
+#print axioms hankel_square
+#print axioms order_iff_cyclic
+#print axioms Modular.det_bound
+#print axioms Modular.independent_iff
+#print axioms Modular.lift_order
+#print axioms Modular.prime_test
+#print axioms Modular.primes
+#print axioms Modular.full_order
+#print axioms Modular.exists_witness
+#print axioms Modular.order_iff_witness
+#print axioms Modular.minimal_iff_witness
