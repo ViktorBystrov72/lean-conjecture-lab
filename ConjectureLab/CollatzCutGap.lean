@@ -9,9 +9,9 @@ import Mathlib.Tactic.Positivity
 /-!
 # A gap in the set of net rise rates
 
-For all closed paths staying at least three, a single rate is isolated
-below 63/100. The low-rate case forces every vertex into the finite
-table, where the ordinary Collatz orbit of each vertex reaches one.
+For closed paths of positive binary length staying at least three,
+a single rate is isolated below 63/100. The low-rate case forces every vertex
+into the finite table, where the ordinary Collatz orbit of each vertex reaches one.
 -/
 
 @[expose] public section
