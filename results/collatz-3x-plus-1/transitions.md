@@ -29,7 +29,7 @@ Consider two **consecutive** visits $x$ and $y=T^t x$ with $t>0$. All $t+1$ stat
 | 95 | 183 | 26 | 17 |
 | 95 | 207 | 29 | 19 |
 
-Each row occurs at arbitrarily large heights, even if we prescribe the initial residue modulo any positive integer and require a later visit to any specified positive integer prime to three.
+Each row occurs at arbitrarily large heights, even if we prescribe the initial residue modulo any positive integer and require the trajectory to reach any prescribed positive target prime to three later.
 
 In particular each row occurs on trajectories reaching 1. If an escaping orbit exists, then **each row also occurs on an escaping orbit in every prescribed progression**. The starting orbit can depend on the row and the progression. The table describes individual transitions. It gives no guarantee that arbitrary sequences of its rows can occur.
 
@@ -50,7 +50,7 @@ $$
 
 The right hand side is positive for $t\ge4$. For $t=1,2,3$ the same holds whenever it is divisible by 27, by the phase table.
 
-For a floor $M>0$ on all states, the [two path estimates](cuts.md#the-finite-certificates-and-their-scope) give
+For a floor $M>0$ on all states, the [right endpoint bound](../../ConjectureLab/CollatzCutLoops.lean#L86) and the [growth bound](../../ConjectureLab/CollatzCutSpeed.lean#L37) give
 
 $$
 3^d(x+1)\le 2^t(y+1),\qquad
