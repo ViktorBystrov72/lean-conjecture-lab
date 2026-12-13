@@ -9,9 +9,9 @@ import Mathlib.Tactic.Positivity
 # Recovering every exit from a closed path
 
 A periodic odd point ending in 101 supplies a tied exit by deleting
-the last two bits. More generally every positive lift of an odd
-input that is periodic gives the same construction. Strict exits
-are precisely the earlier strict binary returns.
+the last two bits. More generally, lift any odd input one or more
+times. If the resulting point is periodic, the original input gives
+a tied exit. Strict exits are precisely the strict binary returns.
 -/
 
 @[expose] public section
