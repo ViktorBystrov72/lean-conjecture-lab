@@ -18,6 +18,7 @@ import ConjectureLab.CollatzMixingWitnesses
 import ConjectureLab.CollatzProgressionExamples
 import ConjectureLab.CollatzCutOrbits
 import ConjectureLab.CollatzMarkerExamples
+import ConjectureLab.CollatzSeparationExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -1793,3 +1794,122 @@ example : Markers.search 8 5 = false := by
 #print axioms Markers.only_27
 #print axioms Markers.first_records
 #print axioms Markers.last_failure
+
+#print axioms Markers.Last.down
+#print axioms Markers.Down.odd
+#print axioms Markers.Down.pair
+#print axioms Markers.Down.returns
+#print axioms Markers.Return.down
+#print axioms Markers.down_iff
+
+example : Separation.Base (Markers.track 47 24) 27 17 := Separation.base_27
+example : Separation.Sharp 65 41 := Separation.sharp_65
+example : ¬ Separation.Sharp 27 17 := Separation.not_sharp_27
+example : Markers.Down 27 17 47 := Markers.return_27.down
+
+#print axioms Separation.drift_sub
+#print axioms Separation.log_form
+#print axioms Separation.above_iff
+#print axioms Separation.compare_iff
+#print axioms Separation.nonzero
+#print axioms Separation.small_positive
+#print axioms Separation.small_negative
+#print axioms Separation.signed_minima
+#print axioms Separation.sharp_small
+#print axioms Separation.sharp_unbounded
+#print axioms Separation.ratio_pos
+#print axioms Separation.ratio_add
+#print axioms Separation.ratio_large
+#print axioms Separation.ratio_le
+#print axioms Separation.le_ratio
+#print axioms Separation.coord_zero
+#print axioms Separation.coord_link
+#print axioms Separation.coord_true
+#print axioms Separation.coord_drop
+#print axioms Separation.allowance
+#print axioms Separation.peak
+#print axioms Separation.endpoints
+#print axioms Separation.within
+#print axioms Separation.across
+#print axioms Separation.directed
+#print axioms Separation.arcs
+#print axioms Separation.Sharp.smaller
+#print axioms Separation.expand
+#print axioms Separation.Sharp.excludes
+#print axioms Separation.free_iff
+#print axioms Separation.track_pos
+#print axioms Separation.sharp_free
+#print axioms Separation.cycle_free
+#print axioms Separation.roll_initial
+#print axioms Separation.roll_circuit
+#print axioms Separation.roll_weight
+#print axioms Separation.Free.simple
+#print axioms Separation.Free.no_third
+#print axioms Separation.Free.primitive
+#print axioms Separation.drop_one
+#print axioms Separation.erase
+#print axioms Separation.Deletes.value
+#print axioms Separation.Clear.mixed
+#print axioms Separation.member
+#print axioms Separation.contained
+#print axioms Separation.cone_binary
+#print axioms Separation.cone_ternary
+#print axioms Separation.region
+#print axioms Separation.Clear.leaf
+#print axioms Separation.Clear.rule
+#print axioms Separation.cover_eq
+#print axioms Separation.cover_member
+#print axioms Separation.Base.region
+#print axioms Separation.Base.rim
+#print axioms Separation.Base.rate
+#print axioms Separation.Base.cofinite
+#print axioms Separation.Base.coprime
+#print axioms Separation.Base.minimal
+#print axioms Separation.Base.compare
+#print axioms Separation.Base.witness
+#print axioms Separation.head_over
+#print axioms Separation.enough
+#print axioms Separation.short_over
+#print axioms Separation.Fresh.excludes
+#print axioms Separation.Fresh.track
+#print axioms Separation.mixed_window
+#print axioms Separation.interior
+#print axioms Separation.initial_iff
+#print axioms Separation.track_tail
+#print axioms Separation.forward_free
+#print axioms Separation.backward_free
+#print axioms Separation.clean_iff
+#print axioms Separation.fresh_free
+#print axioms Separation.prior_down
+#print axioms Separation.prior
+#print axioms Separation.earlier_head
+#print axioms Separation.earlier_true
+#print axioms Separation.fresh_of_free
+#print axioms Separation.fresh_iff
+#print axioms Separation.sharp_initial
+#print axioms Separation.independence
+#print axioms Separation.Initial.split
+#print axioms Separation.Initial.record
+#print axioms Separation.first_hit
+#print axioms Separation.Initial.tail
+#print axioms Separation.earliest_record
+#print axioms Separation.track_over
+#print axioms Separation.location
+#print axioms Separation.earlier_return
+#print axioms Separation.clean_check
+#print axioms Separation.free_check
+#print axioms Separation.return_base
+#print axioms Separation.sharp_base
+#print axioms Separation.cycle_base
+#print axioms Separation.last_advances
+#print axioms Separation.first_escape
+#print axioms Separation.all_sharp
+#print axioms Separation.escape_iff_sharp
+#print axioms Separation.sharp_iff
+#print axioms Separation.not_sharp_27
+#print axioms Separation.sharp_65
+#print axioms Separation.clean_27
+#print axioms Separation.free_27
+#print axioms Separation.fresh_27
+#print axioms Separation.base_27
+#print axioms Separation.period_two
