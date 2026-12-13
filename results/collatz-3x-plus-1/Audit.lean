@@ -24,6 +24,7 @@ import ConjectureLab.CollatzTransitionTransfer
 import ConjectureLab.CollatzItineraryExample
 import ConjectureLab.CollatzReturnDetection
 import ConjectureLab.CollatzWheelEscape
+import ConjectureLab.CollatzStripExample
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -2433,3 +2434,188 @@ example : RecordWheel.readWord RecordWheel.exampleKey 2 1 0=207 ∧
 #print axioms RecordWheel.Listing.proper
 #print axioms RecordWheel.all_schedules
 #print axioms RecordWheel.example_words
+
+example : PrefixForest.Prefix 27 47 ∧ ¬PrefixForest.Prefix 27 71 :=
+  ⟨(PrefixForest.strict_sink Markers.return_27).member.ternary,
+    (PrefixForest.strict_sink Markers.return_27).no_copy⟩
+
+example : PrefixForest.tree 27 17 47 = {27,31,41,47,55,62,83,94,125,188} :=
+  PrefixForest.tree_47
+
+example (n : ℕ) (pos : 0 < n) :
+    InjectiveOrbit n ↔ ∀ m > 0, ∃ p j, m ∣ p ∧ m ≤ j ∧
+      PrefixForest.Prefix p (Tally.path n j) :=
+  PrefixForest.escape_iff_digits pos
+
+#print axioms PrefixForest.Strip.pos
+#print axioms PrefixForest.Strip.eq
+#print axioms PrefixForest.Strip.bounds
+#print axioms PrefixForest.Strip.rises
+#print axioms PrefixForest.Strip.time
+#print axioms PrefixForest.Strip.not_dvd
+#print axioms PrefixForest.Strip.shorter
+#print axioms PrefixForest.Strip.less
+#print axioms PrefixForest.Strip.unique
+#print axioms PrefixForest.double_image
+#print axioms PrefixForest.Strip.scale_iff
+#print axioms PrefixForest.excess_scale
+#print axioms PrefixForest.Strip.twice
+#print axioms PrefixForest.Strip.half
+#print axioms PrefixForest.odd_double
+#print axioms PrefixForest.odd_formula
+#print axioms PrefixForest.odd_balance
+#print axioms PrefixForest.Strip.back_odd
+#print axioms PrefixForest.Strip.digit
+#print axioms PrefixForest.Strip.small_digit
+#print axioms PrefixForest.Strip.odd_step
+#print axioms PrefixForest.Strip.odd_cap
+#print axioms PrefixForest.Strip.odd_mono
+#print axioms PrefixForest.Strip.digit_half
+#print axioms PrefixForest.Strip.odd_quarter
+#print axioms PrefixForest.Strip.below
+#print axioms PrefixForest.Strip.above
+#print axioms PrefixForest.Strip.back_half
+#print axioms PrefixForest.Strip.back_high
+#print axioms PrefixForest.Strip.refl
+#print axioms PrefixForest.Trail.first
+#print axioms PrefixForest.Trail.last
+#print axioms PrefixForest.Trail.prepend
+#print axioms PrefixForest.Trail.tail
+#print axioms PrefixForest.Trail.max_time
+#print axioms PrefixForest.Trail.unique
+#print axioms PrefixForest.even_eq
+#print axioms PrefixForest.Strip.next_even
+#print axioms PrefixForest.odd_bits
+#print axioms PrefixForest.Strip.terminal
+#print axioms PrefixForest.Sink.odd
+#print axioms PrefixForest.Sink.exit
+#print axioms PrefixForest.Sink.low
+#print axioms PrefixForest.Trail.join
+#print axioms PrefixForest.run_zero
+#print axioms PrefixForest.run_next
+#print axioms PrefixForest.Run.from_end
+#print axioms PrefixForest.Run.quarter
+#print axioms PrefixForest.Run.half
+#print axioms PrefixForest.Strip.divide
+#print axioms PrefixForest.fork_iff
+#print axioms PrefixForest.Strip.side
+#print axioms PrefixForest.Fork.trace
+#print axioms PrefixForest.Run.line
+#print axioms PrefixForest.Shape.trail
+#print axioms PrefixForest.Shape.prepend_odd
+#print axioms PrefixForest.Shape.prepend_even
+#print axioms PrefixForest.Trail.shape
+#print axioms PrefixForest.trail_iff_shape
+#print axioms PrefixForest.Code.At.divides
+#print axioms PrefixForest.Code.Valid.at_value
+#print axioms PrefixForest.Code.At.value_eq
+#print axioms PrefixForest.Code.Valid.trace
+#print axioms PrefixForest.Trail.encode
+#print axioms PrefixForest.Code.At.linear
+#print axioms PrefixForest.Code.same
+#print axioms PrefixForest.Strip.prefix
+#print axioms PrefixForest.Strip.lap
+#print axioms PrefixForest.Strip.large
+#print axioms PrefixForest.Strip.rate
+#print axioms PrefixForest.Strip.gap
+#print axioms PrefixForest.Strip.height
+#print axioms PrefixForest.row_gap
+#print axioms PrefixForest.row_bound
+#print axioms PrefixForest.periods_sum
+#print axioms PrefixForest.rows_bound
+#print axioms PrefixForest.Strip.dilation
+#print axioms PrefixForest.Code.Valid.limits
+#print axioms PrefixForest.Code.Valid.in_pool
+#print axioms PrefixForest.code_iff
+#print axioms PrefixForest.tree_iff
+#print axioms PrefixForest.Sink.tree_card
+#print axioms PrefixForest.pair_card
+#print axioms PrefixForest.pool_card
+#print axioms PrefixForest.Strip.tree_limit
+#print axioms PrefixForest.Strip.linear
+#print axioms PrefixForest.Strip.forest
+#print axioms PrefixForest.Trail.clock
+#print axioms PrefixForest.cut_digits
+#print axioms PrefixForest.Strip.digits
+#print axioms PrefixForest.Strip.ternary
+#print axioms PrefixForest.from_digits
+#print axioms PrefixForest.Prefix.depth
+#print axioms PrefixForest.prefix_iff
+#print axioms PrefixForest.Strip.strict
+#print axioms PrefixForest.scaled_iterates
+#print axioms PrefixForest.Tie.compare
+#print axioms PrefixForest.Tie.periodic
+#print axioms PrefixForest.Tie.lift
+#print axioms PrefixForest.Tie.at_five
+#print axioms PrefixForest.tie_of_lift
+#print axioms PrefixForest.tie_iff
+#print axioms PrefixForest.strict_sink
+#print axioms PrefixForest.Sink.kind
+#print axioms PrefixForest.nonempty_iff
+#print axioms PrefixForest.image_jump
+#print axioms PrefixForest.Strip.adjacent
+#print axioms PrefixForest.Strip.next_iff
+#print axioms PrefixForest.Sink.no_copy
+#print axioms PrefixForest.entry
+#print axioms PrefixForest.Copies.trail
+#print axioms PrefixForest.Trail.copies
+#print axioms PrefixForest.Copies.shape
+#print axioms PrefixForest.Copies.short
+#print axioms PrefixForest.Prefix.block
+#print axioms PrefixForest.Code.At.initial
+#print axioms PrefixForest.Code.At.initial_le
+#print axioms PrefixForest.Code.At.crest
+#print axioms PrefixForest.Trail.crest
+#print axioms PrefixForest.Trail.duration
+#print axioms PrefixForest.Copies.duration
+#print axioms PrefixForest.Sink.clearance
+#print axioms PrefixForest.Strip.clearance
+#print axioms PrefixForest.Strip.far
+#print axioms PrefixForest.absent
+#print axioms PrefixForest.late_records
+#print axioms PrefixForest.Tie.repeat
+#print axioms PrefixForest.Sink.return_of_injective
+#print axioms PrefixForest.near_top
+#print axioms PrefixForest.near_over
+#print axioms PrefixForest.last_none
+#print axioms PrefixForest.Final.unique
+#print axioms PrefixForest.final_of_last
+#print axioms PrefixForest.final_iff
+#print axioms PrefixForest.final_exists
+#print axioms PrefixForest.previous_gap
+#print axioms PrefixForest.trace_back
+#print axioms PrefixForest.Block.enter
+#print axioms PrefixForest.Block.long
+#print axioms PrefixForest.Block.pair
+#print axioms PrefixForest.block_forced
+#print axioms PrefixForest.blocks_at_records
+#print axioms PrefixForest.power_error
+#print axioms PrefixForest.dilate
+#print axioms PrefixForest.near_grid
+#print axioms PrefixForest.block_grid
+#print axioms PrefixForest.Prefix.greater
+#print axioms PrefixForest.no_prefix_on_period
+#print axioms PrefixForest.distant_pairs
+#print axioms PrefixForest.escape_iff_digits
+#print axioms PrefixForest.escape_iff_pairs
+#print axioms PrefixForest.split_miss
+#print axioms PrefixForest.after_index
+#print axioms PrefixForest.last_sum
+#print axioms PrefixForest.miss_multiple
+#print axioms PrefixForest.last_multiple
+#print axioms PrefixForest.final_multiple
+#print axioms PrefixForest.decreasing
+#print axioms PrefixForest.plateau
+#print axioms PrefixForest.some_miss
+#print axioms PrefixForest.plateau_end
+#print axioms PrefixForest.cycle_floor
+#print axioms PrefixForest.short_table
+#print axioms PrefixForest.Strip.short_pair
+#print axioms PrefixForest.short_strict
+#print axioms PrefixForest.short_exit
+#print axioms PrefixForest.table_eq
+#print axioms PrefixForest.excess_47
+#print axioms PrefixForest.tree_47
+#print axioms PrefixForest.short_strip
+#print axioms PrefixForest.short_copies
+#print axioms PrefixForest.five_copies
