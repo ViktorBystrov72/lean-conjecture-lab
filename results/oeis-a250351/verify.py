@@ -3,11 +3,14 @@
 from argparse import ArgumentParser
 from collections import Counter
 from itertools import product
-from math import factorial
+from math import factorial, isqrt
 from pathlib import Path
 import json
+import sys
 
 from arrays import Transfer, count, evaluate, partition_count, row, row_numerator
+from binaryproof import COEFFICIENTS, check_binary
+from spectrum import check_seven
 
 
 def check(condition, message):
@@ -87,12 +90,14 @@ def coprime(p, q, prime=1_000_000_007):
     return len(a) == 1
 
 
-def certify(transfer, q):
-    """Verify the integer vector identity by Horner's rule and return P."""
-    k = transfer.k
+def bound(k):
+    """A proved upper bound, also valid for the two degenerate widths."""
+    return 1 if k < 2 else 3 << (k - 2)
+
+
+def horner(transfer, q):
+    """Return the proposed numerator and the residual state."""
     d = len(q) - 1
-    check(d == (1 if k == 1 else 3 << (k - 2)), f"order at k={k}")
-    check(q[0] == 1 and abs(q[-1]) == (2 if k == 1 else 1), f"endpoints at k={k}")
     start = transfer.initial
     vector = start
     p = [vector[0]]
@@ -103,23 +108,83 @@ def certify(transfer, q):
         ]
         if j < d:
             p.append(vector[0])
+    return trim(p), vector
+
+
+def check_expansions(transfer, p, q):
+    """Compare both binary expansions with an exact column certificate."""
+    k = transfer.k
+    counts = list(transfer.terms(2 * k + 4))
+    if k % 2:
+        support = (0, 4, 6)
+        end = 2 * k - 4
+        gap = 4 * k - 2
+        precision = k - 1
+        offsets = [0, 2]
+    else:
+        support = (0, 1, 2, 4)
+        end = 2 * k
+        gap = 3 * k - 3
+        precision = 2 * k - 2
+        bits = COEFFICIENTS[k // 2 % 7]
+        offsets = [0, 2] + [k - 1 + 2 * i for i, bit in enumerate(bits) if bit == "1"]
+        if k % 14 == 12:
+            check(counts[2 * k] % 2 == 0, f"binary T(2k,k) at k={k}")
+        if k % 14 in (0, 4):
+            check(counts[-1] % 2 == 1, f"binary T(2k+3,k) at k={k}")
+
+    for n in range(end):
+        check(counts[n] % 2 == int(n in support), f"binary T({n},{k})")
+    # Reverse the nonzero parts of P and Q after reduction modulo two.
+    binary_degree = max(i for i, c in enumerate(p) if c % 2)
+    check(len(q) - 1 - binary_degree == gap, f"binary degree difference at k={k}")
+    for j in range(precision):
+        expected = sum(q[-1 - (j - i)] for i in offsets if 0 <= j - i < len(q))
+        actual = p[binary_degree - j] if j <= binary_degree else 0
+        check((actual - expected) % 2 == 0, f"binary offset {j} at k={k}")
+
+
+def certify(transfer, q):
+    """Verify the integer vector identity by Horner's rule and return P."""
+    k = transfer.k
+    d = len(q) - 1
+    check(d == bound(k), f"order at k={k}")
+    leading = -2 if k == 1 else (-1 if k in (3, 4) else 1)
+    check(q[0] == 1 and q[-1] == leading, f"endpoints at k={k}")
+    p, vector = horner(transfer, q)
     check(not any(vector), f"integer vector identity failed at k={k}")
-    trim(p)
     check(p[0] == 1 and coprime(p, q), f"coprimality at k={k}")
     if k >= 2:
         first = (-1) ** (k // 2) if k % 2 == 0 else 2 ** ((k - 3) // 2)
         check(d + 1 - len(p) == 3 * (k - 1), f"degree difference at k={k}")
         check(p[-1] == -first * q[-1], f"leading coefficient at k={k}")
+        # The leading coefficient of Q is a unit, so reduction preserves its
+        # degree. Cancelling a common factor preserves the degree difference.
+        if k != 3:
+            check_expansions(transfer, p, q)
     return p
 
 
-def candidate(transfer):
-    """Berlekamp-Massey supplies a candidate only. certify() checks it over Z."""
-    k = transfer.k
-    d = 1 if k == 1 else 3 << (k - 2)
-    # Known Mersenne primes large enough for the tested coefficients.
-    exponent = 127 if k <= 8 else {9: 521, 10: 521, 11: 607, 12: 1279}[k]
-    prime = (1 << exponent) - 1
+def first_prime(k):
+    # Known Mersenne primes. A small first modulus only costs extra passes.
+    exponent = 127 if k <= 8 else {9: 521, 10: 521, 11: 607, 12: 1279, 13: 2203}.get(k, 4423)
+    return (1 << exponent) - 1
+
+
+def primes(k):
+    first = first_prime(k)
+    yield first
+    # Distinct odd primes for Chinese remaindering if a single pass fails.
+    n = 1_000_000_007
+    while True:
+        if n != first and all(n % i for i in range(3, isqrt(n) + 1, 2)):
+            yield n
+        n += 2
+
+
+def candidate(transfer, prime):
+    """Berlekamp-Massey proposes coefficients. The proof checks them separately."""
+    d = bound(transfer.k)
     terms = []
     vector = transfer.initial
     for _ in range(2 * d):
@@ -139,7 +204,73 @@ def candidate(transfer):
                 previous, old_error = saved, error
                 length, shift = i + 1 - length, 0
         shift += 1
-    return [x if x <= prime // 2 else x - prime for x in q]
+    return [x if x <= prime // 2 else x - prime for x in trim(q)]
+
+
+def vanishes(transfer, residual):
+    # The scalar residual follows the proved order-d recurrence. Test d terms
+    # even if the vector identity fails, as some states may be unobservable.
+    for _ in range(bound(transfer.k)):
+        if residual[0]:
+            return False
+        if not any(residual):
+            return True
+        residual = transfer.advance(residual)
+    return True
+
+
+def minimal_fraction(transfer, moduli):
+    """Recover the reduced integer fraction, even if the order is below the bound."""
+    d = bound(transfer.k)
+    modulus, residues = 1, []
+    for prime in moduli:
+        current = candidate(transfer, prime)
+        if len(current) < len(residues):
+            continue  # Extra cancellation at this prime.
+        if len(current) > len(residues):
+            modulus, residues = 1, [0] * len(current)
+        inv = pow(modulus, -1, prime)
+        residues = [
+            a + modulus * (((b - a) * inv) % prime)
+            for a, b in zip(residues, current)
+        ]
+        modulus *= prime
+        q = [x if x <= modulus // 2 else x - modulus for x in residues]
+        check(2 <= len(q) <= d + 1 and q[0] == 1, "invalid candidate")
+        p, residual = horner(transfer, q)
+        if not vanishes(transfer, residual):
+            continue
+        # Try a small modulus before a potentially very large Mersenne prime.
+        # The last prime always preserves the candidate's denominator degree.
+        small = 1_000_000_007
+        if (q[-1] % small and coprime(p, q, small)) or coprime(p, q, prime):
+            return p, q
+    raise ArithmeticError("ran out of moduli before certifying a fraction")
+
+
+def check_recovery():
+    check(minimal_fraction(Transfer(0), primes(0)) == ([1], [1, -1]), "width zero")
+
+    # The second state is invisible in the scalar output.
+    class Hidden:
+        k, initial = 2, [1, 1]
+
+        def advance(self, v):
+            return [v[0], 2 * v[1]]
+
+    check(minimal_fraction(Hidden(), [3]) == ([1], [1, -1]), "hidden state")
+
+    # Modulo 101 the order drops to one. Three further primes still
+    # give too small a product to recover the coefficient -103.
+    class Retry:
+        k, initial = 2, [1, 1]
+
+        def advance(self, v):
+            return [v[1], 103 * v[1] - v[0]]
+
+    result = minimal_fraction(Retry(), [101, 3, 5, 7, 11])
+    check(result == ([1, -102], [1, -103, 1]), "reconstruction after cancellation")
+    print("Scalar cancellation and coefficient reconstruction checks passed.")
 
 
 def check_formulas():
@@ -178,8 +309,10 @@ def check_certificates(extended):
     print("All seven OEIS row polynomials agree coefficient by coefficient.")
     for k in range(1, 13 if extended else 9):
         transfer = Transfer(k)
-        q = candidate(transfer)
+        q = candidate(transfer, first_prime(k))
         if k <= 8:
+            check(minimal_fraction(transfer, primes(k)) == (data["columns"][str(k)]["P"], q),
+                  f"reduced fraction at k={k}")
             check(q == data["columns"][str(k)]["Q"], f"regenerated denominator at k={k}")
         if k <= 7:  # Already certified directly from the stored denominator.
             continue
@@ -242,18 +375,26 @@ def main():
     parser.add_argument("--oeis", type=Path, help="directory containing the OEIS b-files")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--formulas", action="store_true", help="only certify the 14 OEIS formulas")
-    modes.add_argument("--extended", action="store_true", help="also certify k=9 through 12")
-    modes.add_argument("--column", type=int, choices=range(1, 13), help="emit certified P and Q")
+    modes.add_argument("--extended", action="store_true", help="also certify k=9..12 and both stronger lower bounds")
+    modes.add_argument("--column", type=int, help="emit reduced P and Q for one width")
     args = parser.parse_args()
-    if (args.column or args.formulas) and args.oeis:
+    if (args.column is not None or args.formulas) and args.oeis:
         parser.error("--oeis cannot be combined with --column or --formulas")
-    if args.column:
-        transfer = Transfer(args.column)
-        q = candidate(transfer)
-        print(json.dumps({"P": certify(transfer, q), "Q": q}))
+    if args.column is not None:
+        if args.column < 0:
+            parser.error("--column requires a nonnegative width")
+        p, q = minimal_fraction(Transfer(args.column), primes(args.column))
+        # Only our own computed coefficients are converted to decimal here.
+        if hasattr(sys, "set_int_max_str_digits"):
+            sys.set_int_max_str_digits(0)
+        print(json.dumps({"P": p, "Q": q}))
     elif args.formulas:
         check_formulas()
     else:
+        check_recovery()
+        check_binary(args.extended)
+        if args.extended:
+            check_seven()
         check_entries()
         check_row_series()
         check_certificates(args.extended)
