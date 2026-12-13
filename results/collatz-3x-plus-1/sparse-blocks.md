@@ -85,7 +85,7 @@ Only finitely many coefficient vectors occur for fixed $K,L$. Each $v_i$ has no 
 
 ## The subspace step
 
-For $k>0$ fix a rational coefficient vector $b$ and a positive integer $h$. Consider points $(X,v_0,\ldots,v_{k-1})$ as above with $X>1$, with $v_i\le X$ and
+For $k>0$ fix a rational coefficient vector $b$ and a positive integer $h$. For the induction, allow any $X=3^uY>1$ with $Y$ a positive integer and any $v_i=2^{a_i}3^{b'_i}\le X$, all exponents nonnegative integers. These coordinates need not come from a chain. Consider the points $(X,v_0,\ldots,v_{k-1})$ satisfying
 
 $$
  X+\sum b_i v_i\in2^t\mathbb Z,\qquad Y^h X\le(2^t)^h. \tag{5}
