@@ -21,6 +21,7 @@ import ConjectureLab.CollatzMarkerExamples
 import ConjectureLab.CollatzSeparationExamples
 import ConjectureLab.CollatzTallySection
 import ConjectureLab.CollatzTransitionTransfer
+import ConjectureLab.CollatzItineraryExample
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -2083,3 +2084,113 @@ example : ∃ x, Transitions.Selects (183,189,38,24) 1024 7 1000000 x ∧ Reache
 #print axioms Transitions.selected_iff
 #print axioms Transitions.no_escape_iff
 #print axioms Transitions.selected_one
+
+example : (Itinerary.catalogue 100).card = 900 := Itinerary.catalogue_card 100
+
+example (x a : ℕ) : ¬Itinerary.Reads x a [891,95,243] := Itinerary.forbidden_891 x a
+
+example (v : List ℕ) (h : v.length=3) :
+    v ∈ Itinerary.catalogue 3 ↔ ∃ x, Itinerary.Reads x 109 v :=
+  Itinerary.exact_depth (n := 2) h (by decide)
+
+example (x : ℕ) (inj : InjectiveOrbit x) :
+    ∃ K J : ℕ, ∀ j ≥ J, ∀ v : List ℕ, v ∈ Itinerary.catalogue 5 ↔
+      v.length=5 ∧ ∃ t ≤ K, Itinerary.Begins (Tally.path x (j+t)) v :=
+  Itinerary.escape_windows inj 4
+
+#print axioms Itinerary.scale_pos
+#print axioms Itinerary.tile_forward
+#print axioms Itinerary.tile_backward
+#print axioms Itinerary.UnitAt.unique
+#print axioms Itinerary.Tile.contains
+#print axioms Itinerary.Tile.unique
+#print axioms Itinerary.Tile.cover
+#print axioms Itinerary.Tile.picked
+#print axioms Itinerary.Tile.select
+#print axioms Itinerary.onRow
+#print axioms Itinerary.label_spec
+#print axioms Itinerary.in_row
+#print axioms Itinerary.Inside.forward
+#print axioms Itinerary.Inside.backward
+#print axioms Itinerary.Inside.row_eq
+#print axioms Itinerary.Inside.move_eq
+#print axioms Itinerary.move_spec
+#print axioms Itinerary.Domain.move_mem
+#print axioms Itinerary.next_label
+#print axioms Itinerary.undo_move
+#print axioms Itinerary.undo_spec
+#print axioms Itinerary.Domain.undo_mem
+#print axioms Itinerary.move_undo
+#print axioms Itinerary.row_unique
+#print axioms Itinerary.left_inside
+#print axioms Itinerary.left_domain
+#print axioms Itinerary.small_words
+#print axioms Itinerary.exponents
+#print axioms Itinerary.grid_nat
+#print axioms Itinerary.Grid.extend
+#print axioms Itinerary.Grid.pull
+#print axioms Itinerary.Grid.gap
+#print axioms Itinerary.Grid.avoids
+#print axioms Itinerary.mem_starts
+#print axioms Itinerary.starts_card
+#print axioms Itinerary.starts_in
+#print axioms Itinerary.cuts_one
+#print axioms Itinerary.starts_sub
+#print axioms Itinerary.mem_cuts
+#print axioms Itinerary.cuts_disjoint
+#print axioms Itinerary.cuts_card
+#print axioms Itinerary.left_cut
+#print axioms Itinerary.label_clear
+#print axioms Itinerary.Clear.label_eq
+#print axioms Itinerary.Clear.row_eq
+#print axioms Itinerary.move_le
+#print axioms Itinerary.Clear.next
+#print axioms Itinerary.clear_of_next
+#print axioms Itinerary.route_length
+#print axioms Itinerary.route_eq_iff
+#print axioms Itinerary.route_inj
+#print axioms Itinerary.catalogue_card
+#print axioms Itinerary.route_mem
+#print axioms Itinerary.mem_catalogue
+#print axioms Itinerary.Cell.bounds
+#print axioms Itinerary.Cell.grid
+#print axioms Itinerary.Cell.distinct
+#print axioms Itinerary.Cell.read
+#print axioms Itinerary.route_cell
+#print axioms Itinerary.margin_large
+#print axioms Itinerary.margin_step
+#print axioms Itinerary.affine_margin
+#print axioms Itinerary.scaled
+#print axioms Itinerary.transport
+#print axioms Itinerary.transport_back
+#print axioms Itinerary.head_bounds
+#print axioms Itinerary.Chain.first
+#print axioms Itinerary.Chain.interval
+#print axioms Itinerary.Cell.positive
+#print axioms Itinerary.Chain.listed
+#print axioms Itinerary.consecutive
+#print axioms Itinerary.Cell.head
+#print axioms Itinerary.Cell.force
+#print axioms Itinerary.deep_high
+#print axioms Itinerary.Cell.seed
+#print axioms Itinerary.forcing_head
+#print axioms Itinerary.Reads.listed
+#print axioms Itinerary.exact_depth
+#print axioms Itinerary.realize_list
+#print axioms Itinerary.large_depth
+#print axioms Itinerary.high_iff
+#print axioms Itinerary.truncate_input
+#print axioms Itinerary.prefix_lift
+#print axioms Itinerary.bounded_head
+#print axioms Itinerary.bounded_list
+#print axioms Itinerary.bounded_set
+#print axioms Itinerary.window_exact
+#print axioms Itinerary.escape_windows
+#print axioms Itinerary.word_code
+#print axioms Itinerary.symbol_eq
+#print axioms Itinerary.Chain.record_eq
+#print axioms Itinerary.Chain.end_visit
+#print axioms Itinerary.Begins.record_eq
+#print axioms Itinerary.escape_iff_lists
+#print axioms Itinerary.Chain.advance
+#print axioms Itinerary.forbidden_891
