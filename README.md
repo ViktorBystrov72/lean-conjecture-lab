@@ -49,7 +49,7 @@ The [optional deletions report](results/collatz-3x-plus-1/choices.md) gives a si
 
 The [path cost report](results/collatz-3x-plus-1/costs.md) bounds the number of distinct vertices on disjoint paths and cycles. A finite recursion has a uniform alternative for large starting values.
 
-For the [optional deletion graph](results/collatz-3x-plus-1/cuts.md), every feasible positive floor admits a minimizing circuit with coprime length and rise count. Above 2 the least net rise rate is $17/27$, and all larger rates on closed walks exceed $63/100$. An escaping Collatz orbit would require circuits at every floor.
+For the [optional deletion graph](results/collatz-3x-plus-1/cuts.md), at every feasible positive floor a circuit with coprime length and rise count minimizes the net rise rate among closed walks of positive binary length. Above 2 the least net rise rate is $17/27$, and all larger rates on such walks exceed $63/100$. An escaping Collatz orbit would require circuits at every floor.
 
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
