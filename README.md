@@ -63,6 +63,8 @@ For every $n\ge1$, exactly [$9n$ lists of $n$ consecutive visits](results/collat
 
 The nine intervals fit together into [one rotation](results/collatz-3x-plus-1/rotation.md). A bit recording four of the eighteen transitions has exactly $n+1$ possible length-$n$ words at arbitrary height. On any escaping orbit the count error for each fixed word is eventually at most $4n$ in windows of any length.
 
+[Record circuits](results/collatz-3x-plus-1/record-schedules.md) longer than 27 have a fixed permutation of the marked phases. At each sharp record, one index and eight bits suffice to recover every visit time and ternary label after a cyclic shift. The 2304 candidate schedules leave the input parities undetermined.
+
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
 The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$. The bound does not require $p\le H$.
