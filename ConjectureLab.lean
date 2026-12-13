@@ -29,6 +29,7 @@ public import ConjectureLab.CollatzReturnDetection
 public import ConjectureLab.CollatzWheelEscape
 public import ConjectureLab.CollatzStripExample
 public import ConjectureLab.CollatzLeftOrbits
+public import ConjectureLab.CollatzInverseReject
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
