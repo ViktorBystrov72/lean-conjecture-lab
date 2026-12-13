@@ -32,6 +32,7 @@ import ConjectureLab.CollatzMixedFull
 import ConjectureLab.CollatzHarmonicExample
 import ConjectureLab.CollatzCycleRowJoint
 import ConjectureLab.CollatzCurveReturns
+import ConjectureLab.CollatzRecordStepSearch
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -3442,3 +3443,79 @@ example (h : CurveBounds.Sharp) (b : CurveBounds.PowerBound (51/100)) :
 #print axioms CurveBounds.cap_estimate
 #print axioms CurveBounds.Sharp.caps
 #print axioms CurveBounds.Sharp.escaping
+
+-- The same difference of 19 binary steps can precede either kind of record.
+example (n : ℕ) : RecordSteps.First n 27 17 ↔ 6 < n ∧ n ≤ 8 := by
+  have h : RecordSteps.Neighbor 27 17 8 5 :=
+    ⟨Markers.record_27,by decide,by decide,by decide,by decide⟩
+  exact h.interval
+
+example (n : ℕ) : RecordSteps.First n 65 41 ↔ 13 < n ∧ n ≤ 28 := by
+  have h : RecordSteps.Neighbor 65 41 46 29 :=
+    ⟨Separation.sharp_65.toRecord,by decide,by decide,by decide,by decide⟩
+  exact h.interval
+
+example (n : ℕ) (pn : 0 < n) (size : 3*n+1 ≤ 2^2047) :
+    ∃ p u, RecordSteps.First n p u ∧ p^2 < 1024*(2*(3*n+1))^3 ∧
+      (Markers.cap p u)^2 ≤ 33*(4*(3*n+1))^5 ∧ RecordSteps.Common n p u := by
+  obtain ⟨p,u,f⟩ := RecordSteps.first_exists pn
+  exact ⟨p,u,f,f.finite (size.trans (by decide +kernel)),f.finite_cap size,f.common⟩
+
+#print axioms RecordSteps.positive
+#print axioms RecordSteps.smaller
+#print axioms RecordSteps.good
+#print axioms RecordSteps.best
+#print axioms RecordSteps.sharp_best
+#print axioms RecordSteps.coprime
+#print axioms RecordSteps.gap_sub
+#print axioms RecordSteps.neighbor
+#print axioms RecordSteps.determinant
+#print axioms RecordSteps.Neighbor.log_det
+#print axioms RecordSteps.Neighbor.good
+#print axioms RecordSteps.Neighbor.larger
+#print axioms RecordSteps.Neighbor.shortest
+#print axioms RecordSteps.gap_ne
+#print axioms RecordSteps.Neighbor.previous
+#print axioms RecordSteps.Neighbor.no_middle
+#print axioms RecordSteps.Neighbor.opposite
+#print axioms RecordSteps.Neighbor.split
+#print axioms RecordSteps.Neighbor.sharp_iff
+#print axioms RecordSteps.Neighbor.sharp_gap
+#print axioms RecordSteps.log_upper
+#print axioms RecordSteps.gap_lower
+#print axioms RecordSteps.lower
+#print axioms RecordSteps.Neighbor.minimum
+#print axioms RecordSteps.Neighbor.sharp_minimum
+#print axioms RecordSteps.sharp_return
+#print axioms RecordSteps.first_exists
+#print axioms RecordSteps.First.long
+#print axioms RecordSteps.First.neighbor
+#print axioms RecordSteps.First.covers
+#print axioms RecordSteps.First.minimum
+#print axioms RecordSteps.First.previous_miss
+#print axioms RecordSteps.First.width
+#print axioms RecordSteps.Neighbor.product
+#print axioms RecordSteps.Neighbor.bound
+#print axioms RecordSteps.Neighbor.universal
+#print axioms RecordSteps.Neighbor.finite
+#print axioms RecordSteps.Neighbor.minimum_power
+#print axioms RecordSteps.First.period
+#print axioms RecordSteps.First.finite
+#print axioms RecordSteps.First.dichotomy
+#print axioms RecordSteps.First.cap
+#print axioms RecordSteps.First.finite_cap
+#print axioms RecordSteps.Neighbor.transfer
+#print axioms RecordSteps.First.least
+#print axioms RecordSteps.Neighbor.interval
+#print axioms RecordSteps.near_unique
+#print axioms RecordSteps.First.unique
+#print axioms RecordSteps.Neighbor.large
+#print axioms RecordSteps.short_steps
+#print axioms RecordSteps.large_first
+#print axioms RecordSteps.first_period
+#print axioms RecordSteps.minimum_bounds
+#print axioms RecordSteps.first_cap
+#print axioms RecordSteps.First.common
+#print axioms RecordSteps.First.empty
+#print axioms RecordSteps.simultaneous
+#print axioms RecordSteps.simultaneous_sharp
