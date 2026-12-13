@@ -26,6 +26,7 @@ import ConjectureLab.CollatzReturnDetection
 import ConjectureLab.CollatzWheelEscape
 import ConjectureLab.CollatzStripExample
 import ConjectureLab.CollatzLeftOrbits
+import ConjectureLab.CollatzInverseReject
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -2785,3 +2786,151 @@ example {n p : ℕ} (pos : 0 < n) (miss : ¬ReachesOne step n) (back : orbit sho
 #print axioms CutPairs.add_signals
 #print axioms CutPairs.one_wrap
 #print axioms CutPairs.all_wraps
+
+/-- The source for depth one at 5 is 3. At depth two a fastest
+path instead ends by halving 10. -/
+example : Savings.cost 2 5 = 5 := by
+  have upper := Savings.cost_le (show Partners.Path 5 2 17 5 by
+    unfold Partners.Path; decide +kernel)
+  refine upper.antisymm ?_
+  by_contra! short
+  obtain ⟨x,p⟩ := Savings.cost_spec 2 (by decide : ¬3 ∣ 5)
+  have q := p.pad (4-Savings.cost 2 5)
+  rw [Nat.sub_add_cancel (by omega : Savings.cost 2 5 ≤ 4)] at q
+  obtain ⟨a,b,_⟩ := shortcut_digit_split 4 (2^(4-Savings.cost 2 5)*x)
+  rw [q.1,q.2] at b
+  rw [q.2] at a
+  have h : ∀ i : Fin 16, oddSteps 4 i.val = 2 → orbit shortcut 4 i.val ≠ 5 := by
+    decide +kernel
+  exact h ⟨_,Nat.mod_lt _ (by decide : 0 < 2^4)⟩ a b
+
+example : Partners.Path 44 22 1 1 ∧ Partners.Path 43 22 251 1 := by
+  unfold Partners.Path
+  decide +kernel
+
+example (k : ℕ) : ¬Savings.Primitive (2^44*k+1) :=
+  InverseMass.skip_ones k
+
+example : 4 < InverseMass.total 1 := InverseMass.strict_one
+
+#print axioms InverseMass.gain_pos
+#print axioms InverseMass.best_pos
+#print axioms InverseMass.gain_add
+#print axioms InverseMass.gain_le
+#print axioms InverseMass.gain_bound
+#print axioms InverseMass.cost_zero
+#print axioms InverseMass.trim
+#print axioms InverseMass.cost_strict
+#print axioms InverseMass.transport
+#print axioms InverseMass.gain_balance
+#print axioms InverseMass.First.shift
+#print axioms InverseMass.First.time
+#print axioms InverseMass.First.separate
+#print axioms InverseMass.first_sparse
+#print axioms InverseMass.floor_one
+#print axioms InverseMass.initial_nonneg
+#print axioms InverseMass.initial_eq
+#print axioms InverseMass.cost_majorant
+#print axioms InverseMass.initial_sum
+#print axioms InverseMass.has_circuit
+#print axioms InverseMass.Circuit.below
+#print axioms InverseMass.transient_fresh
+#print axioms InverseMass.Circuit.remove
+#print axioms InverseMass.extension_nonneg
+#print axioms InverseMass.Circuit.renew
+#print axioms InverseMass.extension_sum
+#print axioms InverseMass.transient_sum
+#print axioms InverseMass.Circuit.bound
+#print axioms InverseMass.converges
+#print axioms InverseMass.transient_total
+#print axioms InverseMass.Circuit.total_bound
+#print axioms InverseMass.total_dom
+#print axioms InverseMass.total_one
+#print axioms InverseMass.total_pos
+#print axioms InverseMass.fixed_target
+#print axioms InverseMass.tail_sum
+#print axioms InverseMass.unit_next
+#print axioms InverseMass.unit_orbit
+#print axioms InverseMass.total_path
+#print axioms InverseMass.even_mass
+#print axioms InverseMass.excess_next
+#print axioms InverseMass.excess_path
+#print axioms InverseMass.cycle_mass
+#print axioms InverseMass.mass_nonneg
+#print axioms InverseMass.mass_le_ratio
+#print axioms InverseMass.mass_mono
+#print axioms InverseMass.chain_mono
+#print axioms InverseMass.off_cycle
+#print axioms InverseMass.ratio_bound
+#print axioms InverseMass.bounded
+#print axioms InverseMass.mass_tends
+#print axioms InverseMass.mass_le
+#print axioms InverseMass.limit_pos
+#print axioms InverseMass.ratio_tends
+#print axioms InverseMass.limit_tail
+#print axioms InverseMass.unit_start
+#print axioms InverseMass.short_list
+#print axioms InverseMass.choose_floor
+#print axioms InverseMass.late_time
+#print axioms InverseMass.eventually_periodic
+#print axioms InverseMass.late_targets
+#print axioms InverseMass.large_sources
+#print axioms InverseMass.tendsto_height
+#print axioms InverseMass.cluster_of_escape
+#print axioms InverseMass.transfer_often
+#print axioms InverseMass.limit_unique
+#print axioms InverseMass.Cluster.locate
+#print axioms InverseMass.cluster_iff
+#print axioms InverseMass.finite_above
+#print axioms InverseMass.unit_tail
+#print axioms InverseMass.no_escape_iff_cluster
+#print axioms InverseMass.no_escape_iff_decay
+#print axioms InverseMass.cycle_unit
+#print axioms InverseMass.cycle_ratio
+#print axioms InverseMass.bounded_cycles
+#print axioms InverseMass.decay_iff
+#print axioms InverseMass.known_only
+#print axioms InverseMass.Circuit.period_bound
+#print axioms InverseMass.collatz_iff_mass
+#print axioms InverseMass.share_nonneg
+#print axioms InverseMass.share_path
+#print axioms InverseMass.synced_price
+#print axioms InverseMass.exact_price
+#print axioms InverseMass.persistent
+#print axioms InverseMass.readings
+#print axioms InverseMass.Readings.path
+#print axioms InverseMass.Readings.unit
+#print axioms InverseMass.Readings.times
+#print axioms InverseMass.Readings.left_bound
+#print axioms InverseMass.Readings.left_exact
+#print axioms InverseMass.Readings.right_bound
+#print axioms InverseMass.Readings.right_exact
+#print axioms InverseMass.stable_sum
+#print axioms InverseMass.split_mass
+#print axioms InverseMass.Readings.front_limit
+#print axioms InverseMass.Readings.back_limit
+#print axioms InverseMass.component_formula
+#print axioms InverseMass.component_chains
+#print axioms InverseMass.part_succ
+#print axioms InverseMass.part_mono
+#print axioms InverseMass.part_limit
+#print axioms InverseMass.optimal
+#print axioms InverseMass.PrimitiveOdds.next
+#print axioms InverseMass.loss_even
+#print axioms InverseMass.loss_odd
+#print axioms InverseMass.losses
+#print axioms InverseMass.part_tail
+#print axioms InverseMass.budget
+#print axioms InverseMass.loss_zero_price
+#print axioms InverseMass.optimal_iff
+#print axioms InverseMass.zero_along
+#print axioms InverseMass.primitive_along
+#print axioms InverseMass.primitive_upper
+#print axioms InverseMass.cycle_equality
+#print axioms InverseMass.strict_one
+#print axioms InverseMass.skip
+#print axioms InverseMass.short_visit
+#print axioms InverseMass.skip_ones
+#print axioms InverseMass.skip_five
+#print axioms InverseMass.primitive_gap
+#print axioms InverseMass.strict_cycle
