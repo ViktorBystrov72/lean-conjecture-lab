@@ -30,6 +30,11 @@ def Near (x p u : ℕ) : Prop := 3^u < 2^p ∧ 3*x*2^p ≤ (3*x+1)*3^u
 
 def Over (p u x : ℕ) : Prop := 2^p*x ≤ orbit grow u x
 
+/-- A local threshold crossing, with no restriction beyond the next step. -/
+structure Down (p u x : ℕ) : Prop where
+  over : Over p u x
+  next : orbit grow u (shortcut x) < 2^p*shortcut x
+
 structure Last (p u x : ℕ) : Prop where
   over : Over p u x
   after : ∀ i > 0, ¬Over p u (orbit shortcut i x)
@@ -103,13 +108,17 @@ theorem crossing (inj : InjectiveOrbit n) (pn : 0 < n) (near : Near n p u) :
 theorem Last.next (h : Last p u x) : orbit grow u (shortcut x) < 2^p*shortcut x :=
   lt_of_not_ge (h.after 1 (by decide))
 
-theorem Last.odd (h : Last p u x) : x%2 = 1 := by
+theorem Last.down (h : Last p u x) : Down p u x := ⟨h.over,h.next⟩
+
+theorem Down.odd (h : Down p u x) : x%2 = 1 := by
   by_contra bad
   have e : x = 2^1*shortcut x := by unfold shortcut; rw [pow_one]; split <;> omega
   have o := h.over
   unfold Over at o
   rw [e,grow_scale,Nat.mul_left_comm] at o
   exact not_lt_of_ge (Nat.le_of_mul_le_mul_left o (Nat.two_pow_pos 1)) h.next
+
+theorem Last.odd (h : Last p u x) : x%2 = 1 := h.down.odd
 
 theorem Last.high (h : Last p u x) (hu : 0 < u) (i : ℕ) (hi : 0 < i) :
     (3*orbit shortcut i x+1)*3^u < 3*orbit shortcut i x*2^p := by
