@@ -75,7 +75,7 @@ At each positive odd count $d$, take the [first three moments of the largest inv
 
 The [mean square of the sum through depth $n$](results/collatz-3x-plus-1/mixed-slopes.md), divided by $n$, tends to a finite constant $\kappa\ge7/3200$ uniformly over intervals of at least $3^n$ consecutive nonnegative integers. For the full series the mean square grows at least logarithmically with the interval length, uniformly in its location. Multiples of three contribute zero.
 
-The [sum of inverse slopes divided by their odd targets](results/collatz-3x-plus-1/harmonic.md) over the first ternary block has a finite limit. It is positive exactly when some positive orbit escapes. The proof gives strictly decreasing rational upper bounds. Whether their limit is zero remains open.
+The [sum of the largest inverse slopes divided by their targets](results/collatz-3x-plus-1/harmonic.md) over the odd targets prime to three in the first ternary block has a finite limit. It is positive exactly when some positive orbit escapes. The proof gives strictly decreasing rational upper bounds. Whether their limit is zero remains open.
 
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
