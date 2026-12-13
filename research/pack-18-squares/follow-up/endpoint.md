@@ -4,7 +4,7 @@ With arbitrary real centres and rotations, and with boundary contacts allowed, t
 $$
 s(18)=H=\frac{7+\sqrt7}{2}=4.822875655532295\ldots.
 $$
-Pekka Hämäläinen constructed a packing at this side in 1980. On November 20, 2026, Mira Cult posted a computer-assisted proof of optimality. The verification here uses Mira Cult's rack, case division and endpoint geometry. The [Lean proof](../../../ConjectureLab/SquarePacking18.lean) checks the full minimum, including the passage from arbitrary real packings to the finite cases. A separate C++ and Python implementation also verifies the optimum.
+Pertti Hämäläinen constructed a packing at this side in 1980. On November 20, 2026, Mira Cult posted a computer-assisted proof of optimality. The verification here uses Mira Cult's rack, case division and endpoint geometry. The [Lean proof](../../../ConjectureLab/SquarePacking18.lean) checks the full minimum, including the passage from arbitrary real packings to the finite cases. A separate C++ and Python implementation also verifies the optimum.
 
 [Historical construction](https://erich-friedman.github.io/papers/squares/squares.html#figure7) · [Original optimality claim](https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18) · [Prior external audit](https://github.com/jlevy/squares/issues/1050#issuecomment-7059935258)
 
