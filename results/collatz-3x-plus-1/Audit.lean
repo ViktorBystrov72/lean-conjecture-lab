@@ -16,6 +16,7 @@ import ConjectureLab.CollatzArrivalClasses
 import ConjectureLab.CollatzPatchBudget
 import ConjectureLab.CollatzMixingWitnesses
 import ConjectureLab.CollatzProgressionExamples
+import ConjectureLab.CollatzCutOrbits
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -1533,3 +1534,128 @@ example : ¬Progressions.Routes 7 2 1000000 := Progressions.seven _
 #print axioms Progressions.five_switch
 #print axioms Progressions.five_period
 #print axioms Progressions.ten_period
+
+example : ∃ X, Cuts.Rim (Cuts.Live 47) X 27 ∧ Cuts.weight X 27 = 17 :=
+  Cuts.plateau_exists (by decide) le_rfl
+example : 377 ∈ Cuts.keys ∧ 46 ∉ Cuts.keys := by decide +kernel
+example (n : ℕ) (inj : InjectiveOrbit n) (B : ℕ) :
+    ∃ X p, Cuts.Circuit X p ∧ (∀ i, B ≤ X i) ∧ B < p ∧
+      63*p < 100*Cuts.weight X p ∧ 3^Cuts.weight X p < 2^p ∧
+        Nat.Coprime p (Cuts.weight X p) := Cuts.escape_limit inj (by decide +kernel) B
+
+#print axioms Cuts.Region.extend_two
+#print axioms Cuts.Region.extend_three
+#print axioms Cuts.Region.cofinite
+#print axioms Cuts.Region.leaf_exists
+#print axioms Cuts.Region.finite_cut
+#print axioms Cuts.Leaf.excludes
+#print axioms Cuts.Leaf.move
+#print axioms Cuts.choose_of_half
+#print axioms Cuts.Leaf.forced
+#print axioms Cuts.weight_next
+#print axioms Cuts.rise_bounds
+#print axioms Cuts.Circuit.loop
+#print axioms Cuts.Rim.alive
+#print axioms Cuts.Rim.lower
+#print axioms Cuts.Region.circuit
+#print axioms Cuts.Circuit.sum_next
+#print axioms Cuts.Leaf.round
+#print axioms Cuts.compare_step
+#print axioms Cuts.compare_drop
+#print axioms Cuts.Leaf.separated
+#print axioms Cuts.exists_scale
+#print axioms Cuts.scale_spec
+#print axioms Cuts.scale_le
+#print axioms Cuts.scale_add_le
+#print axioms Cuts.scale_self
+#print axioms Cuts.scale_mono
+#print axioms Cuts.scale_exact
+#print axioms Cuts.scale_gap
+#print axioms Cuts.below_offset
+#print axioms Cuts.Circuit.below_next
+#print axioms Cuts.potential_mono
+#print axioms Cuts.potential_add
+#print axioms Cuts.potential_strict
+#print axioms Cuts.Rim.binary_step
+#print axioms Cuts.Rim.ternary_step
+#print axioms Cuts.along
+#print axioms Cuts.Rim.estimate
+#print axioms Cuts.Rim.rate
+#print axioms Cuts.Rim.attains
+#print axioms Cuts.Rim.minimum
+#print axioms Cuts.Rim.unique_rate
+#print axioms Cuts.Rim.accumulate
+#print axioms Cuts.Rim.exact
+#print axioms Cuts.potential_order
+#print axioms Cuts.Rim.compare
+#print axioms Cuts.Rim.no_tie
+#print axioms Cuts.Rim.coprime
+#print axioms Cuts.Rim.same_period
+#print axioms Cuts.Live.floor
+#print axioms Cuts.Live.next
+#print axioms Cuts.Live.prepend
+#print axioms Cuts.Live.extend
+#print axioms Cuts.live_region
+#print axioms Cuts.live_of_run
+#print axioms Cuts.Circuit.live
+#print axioms Cuts.Rim.region
+#print axioms Cuts.Rim.high
+#print axioms Cuts.floor_optimum
+#print axioms Cuts.live_iff_circuit
+#print axioms Cuts.Rim.monotone
+#print axioms Cuts.Passage.head
+#print axioms Cuts.Passage.tail
+#print axioms Cuts.Passage.change
+#print axioms Cuts.Passage.then_path
+#print axioms Cuts.Passage.support
+#print axioms Cuts.Passage.prefix_live
+#print axioms Cuts.Passage.closed_live
+#print axioms Cuts.Passage.scale_le
+#print axioms Cuts.Passage.strict
+#print axioms Cuts.Live.unmarked
+#print axioms Cuts.cold_check
+#print axioms Cuts.Live.jump
+#print axioms Cuts.entries
+#print axioms Cuts.key_count
+#print axioms Cuts.cover
+#print axioms Cuts.Live.small
+#print axioms Cuts.exits
+#print axioms Cuts.key_reaches
+#print axioms Cuts.read_exit
+#print axioms Cuts.read_binary
+#print axioms Cuts.read_ternary
+#print axioms Cuts.upper_step
+#print axioms Cuts.Passage.upper
+#print axioms Cuts.Passage.lower_rate
+#print axioms Cuts.above_gap
+#print axioms Cuts.Passage.labels
+#print axioms Cuts.Passage.inside
+#print axioms Cuts.Passage.outside
+#print axioms Cuts.gap
+#print axioms Cuts.gap_iff
+#print axioms Cuts.Link.same
+#print axioms Cuts.Link.join
+#print axioms Cuts.Link.one
+#print axioms Cuts.follow_links
+#print axioms Cuts.tour_check
+#print axioms Cuts.key_loop
+#print axioms Cuts.key_iff
+#print axioms Cuts.sample_period
+#print axioms Cuts.sample_steps
+#print axioms Cuts.sample_circuit
+#print axioms Cuts.sample_weight
+#print axioms Cuts.sample_live
+#print axioms Cuts.plateau
+#print axioms Cuts.plateau_exists
+#print axioms Cuts.higher_floors
+#print axioms Cuts.soft_power
+#print axioms Cuts.clears
+#print axioms Cuts.Rim.under
+#print axioms Cuts.Rim.above
+#print axioms Cuts.Rim.longer
+#print axioms Cuts.future_live
+#print axioms Cuts.miss_live
+#print axioms Cuts.miss_forces
+#print axioms Cuts.sufficient
+#print axioms Cuts.escape_forces
+#print axioms Cuts.escape_limit
