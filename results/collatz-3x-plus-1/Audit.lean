@@ -23,6 +23,7 @@ import ConjectureLab.CollatzTallySection
 import ConjectureLab.CollatzTransitionTransfer
 import ConjectureLab.CollatzItineraryExample
 import ConjectureLab.CollatzReturnDetection
+import ConjectureLab.CollatzWheelEscape
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -2317,3 +2318,118 @@ example (x : ℕ) (m : ReturnRotation.Marked x) :
 #print axioms ReturnRotation.high_profile
 #print axioms ReturnRotation.patterns_iff
 #print axioms ReturnRotation.escape_iff_patterns
+
+example (p u : ℕ) : (RecordWheel.alternatives p u).card ≤ 2304 :=
+  RecordWheel.limit p u
+
+example : RecordWheel.readWord RecordWheel.exampleKey 2 1 0=207 ∧
+    RecordWheel.readWord RecordWheel.exampleKey 2 1 1=95 :=
+  ⟨RecordWheel.example_words.1, RecordWheel.example_words.2.1⟩
+
+#print axioms RecordWheel.at_mark
+#print axioms RecordWheel.ends
+#print axioms RecordWheel.bounds
+#print axioms RecordWheel.scale_table
+#print axioms RecordWheel.scale_log
+#print axioms RecordWheel.calibrated
+#print axioms RecordWheel.Arc.nonneg
+#print axioms RecordWheel.phase_residue
+#print axioms RecordWheel.Arc.integral
+#print axioms RecordWheel.two_log
+#print axioms RecordWheel.Arc.equation
+#print axioms RecordWheel.Arc.count
+#print axioms RecordWheel.drift_change
+#print axioms RecordWheel.drift_size
+#print axioms RecordWheel.count_relation
+#print axioms RecordWheel.parameters
+#print axioms RecordWheel.Schedule.test
+#print axioms RecordWheel.Crossing.order
+#print axioms RecordWheel.Crossing.tight
+#print axioms RecordWheel.Crossing.adjust
+#print axioms RecordWheel.periodic
+#print axioms RecordWheel.Tour.lap
+#print axioms RecordWheel.weight_add
+#print axioms RecordWheel.Tour.rotate
+#print axioms RecordWheel.Tour.above_two
+#print axioms RecordWheel.Tour.high
+#print axioms RecordWheel.Tour.count
+#print axioms RecordWheel.Tour.parameters
+#print axioms RecordWheel.Tour.number
+#print axioms RecordWheel.Tour.grid
+#print axioms RecordWheel.Grid.turn
+#print axioms RecordWheel.visits_add
+#print axioms RecordWheel.visits_mono
+#print axioms RecordWheel.visits_strict
+#print axioms RecordWheel.Tour.arc
+#print axioms RecordWheel.Grid.cross
+#print axioms RecordWheel.visits_succ
+#print axioms RecordWheel.visits_zero
+#print axioms RecordWheel.enumerate
+#print axioms RecordWheel.order_times
+#print axioms RecordWheel.same_time
+#print axioms RecordWheel.Grid.listing
+#print axioms RecordWheel.Listing.first
+#print axioms RecordWheel.Listing.last
+#print axioms RecordWheel.Listing.strict
+#print axioms RecordWheel.Listing.complete
+#print axioms RecordWheel.Schedule.floor
+#print axioms RecordWheel.Schedule.weight_le
+#print axioms RecordWheel.Listing.time
+#print axioms RecordWheel.Listing.pair
+#print axioms RecordWheel.slot_eq
+#print axioms RecordWheel.slot_lt
+#print axioms RecordWheel.Listing.ordered
+#print axioms RecordWheel.Listing.order_iff
+#print axioms RecordWheel.Listing.unique
+#print axioms RecordWheel.Listing.full
+#print axioms RecordWheel.Listing.coprime
+#print axioms RecordWheel.Grid.margin
+#print axioms RecordWheel.Listing.neighbor
+#print axioms RecordWheel.Listing.sharp_size
+#print axioms RecordWheel.Listing.variation
+#print axioms RecordWheel.include_cut
+#print axioms RecordWheel.Listing.rank_test
+#print axioms RecordWheel.cut_le
+#print axioms RecordWheel.Listing.error_gap
+#print axioms RecordWheel.Listing.error_range
+#print axioms RecordWheel.Listing.left
+#print axioms RecordWheel.Listing.right
+#print axioms RecordWheel.Listing.upper
+#print axioms RecordWheel.Listing.interval
+#print axioms RecordWheel.Listing.cut_zero
+#print axioms RecordWheel.Listing.estimate
+#print axioms RecordWheel.endpoint
+#print axioms RecordWheel.terminal
+#print axioms RecordWheel.order_table
+#print axioms RecordWheel.point_cut
+#print axioms RecordWheel.before_cut
+#print axioms RecordWheel.Listing.final_cut
+#print axioms RecordWheel.minimum
+#print axioms RecordWheel.Listing.relative
+#print axioms RecordWheel.signature_card
+#print axioms RecordWheel.stop_pos
+#print axioms RecordWheel.ratio_pos
+#print axioms RecordWheel.ratio_log
+#print axioms RecordWheel.rational_test
+#print axioms RecordWheel.check_iff
+#print axioms RecordWheel.check_unique
+#print axioms RecordWheel.Listing.bit
+#print axioms RecordWheel.small_count
+#print axioms RecordWheel.Listing.shifted
+#print axioms RecordWheel.Listing.offset
+#print axioms RecordWheel.Listing.recover
+#print axioms RecordWheel.selected_unique
+#print axioms RecordWheel.Listing.select
+#print axioms RecordWheel.Listing.read_word
+#print axioms RecordWheel.Listing.read_time
+#print axioms RecordWheel.limit
+#print axioms RecordWheel.Listing.assemble_eq
+#print axioms RecordWheel.Listing.decode_eq
+#print axioms RecordWheel.Listing.member
+#print axioms RecordWheel.schedules
+#print axioms RecordWheel.Listing.hop
+#print axioms RecordWheel.Listing.wrap
+#print axioms RecordWheel.Listing.wraps_sum
+#print axioms RecordWheel.Listing.proper
+#print axioms RecordWheel.all_schedules
+#print axioms RecordWheel.example_words
