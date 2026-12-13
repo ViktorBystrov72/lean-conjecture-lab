@@ -13,6 +13,8 @@ import ConjectureLab.CollatzRateEndpoint
 import ConjectureLab.CollatzSavingProfiles
 import ConjectureLab.CollatzPositionExample
 import ConjectureLab.CollatzArrivalClasses
+import ConjectureLab.CollatzPatchBudget
+import ConjectureLab.CollatzMixingWitnesses
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -1273,3 +1275,131 @@ example : Fusion.Label 4 0 16 := ⟨4,0,⟨rfl,rfl⟩,rfl⟩
 #print axioms Fusion.depth_width
 #print axioms Fusion.label_rows
 #print axioms Fusion.all_labels
+
+example : Mixing.copies 0 = 2 ∧ Mixing.copies 1 = 8 ∧
+    Mixing.copies 2 = 22 ∧ Mixing.copies 3 = 52 := by decide +kernel
+example : Positions.clock 300 22 ≤ 3^164 := Mixing.third 300
+set_option exponentiation.threshold 512 in
+example : Positions.clock 800 52 ≤ 3^328 := Mixing.fourth 800
+
+#print axioms Patches.append
+#print axioms Patches.Patch.cover
+#print axioms Patches.bend
+#print axioms Patches.compare_moments
+#print axioms Patches.high_block
+#print axioms Patches.two_patch
+#print axioms Patches.raise_two
+#print axioms Patches.recurrence
+#print axioms Patches.four
+#print axioms Patches.four_clock
+#print axioms Patches.Enough.bound
+#print axioms Patches.Enough.prev
+#print axioms Patches.base_time
+#print axioms Patches.worst_mono_two
+#print axioms Patches.budget
+#print axioms Patches.half
+#print axioms Mixing.four_eq_one
+#print axioms Mixing.four_return
+#print axioms Mixing.four_inj
+#print axioms Mixing.slot_value
+#print axioms Mixing.slots
+#print axioms Mixing.cancel_sum
+#print axioms Mixing.complete
+#print axioms Mixing.norm_mean
+#print axioms Mixing.square_mean
+#print axioms Mixing.mean_conj
+#print axioms Mixing.average_square
+#print axioms Mixing.diagonal
+#print axioms Mixing.differencing
+#print axioms Mixing.lower_order
+#print axioms Mixing.detect
+#print axioms Mixing.rotate
+#print axioms Mixing.conjugate_test
+#print axioms Mixing.scale_return
+#print axioms Mixing.scale_injection
+#print axioms Mixing.drop
+#print axioms Mixing.base
+#print axioms Mixing.smoothed
+#print axioms Mixing.low
+#print axioms Mixing.corr
+#print axioms Mixing.square_step
+#print axioms Mixing.advance
+#print axioms Mixing.sample
+#print axioms Mixing.legal
+#print axioms Mixing.factor
+#print axioms Mixing.decay
+#print axioms Mixing.translate
+#print axioms Mixing.root_test
+#print axioms Mixing.root_order
+#print axioms Mixing.orthogonal
+#print axioms Mixing.bound_sum
+#print axioms Mixing.nonzero
+#print axioms Mixing.support
+#print axioms Mixing.inversion
+#print axioms Mixing.small_power
+#print axioms Mixing.represent
+#print axioms Mixing.both_classes
+#print axioms Mixing.cover
+#print axioms Mixing.clock_bound
+#print axioms Mixing.loss_eq
+#print axioms Mixing.loss_large
+#print axioms Mixing.depth_pos
+#print axioms Mixing.parameters
+#print axioms Mixing.arbitrary_rate
+#print axioms Mixing.fixed_depth
+#print axioms Mixing.Primitive.order
+#print axioms Mixing.Primitive.norm
+#print axioms Mixing.Primitive.lower
+#print axioms Mixing.Primitive.separate
+#print axioms Mixing.pair_sum
+#print axioms Mixing.cast_mean
+#print axioms Mixing.pairs
+#print axioms Mixing.lift_energy
+#print axioms Mixing.Primitive.shift
+#print axioms Mixing.transform_norm
+#print axioms Mixing.transform_one
+#print axioms Mixing.packet_words
+#print axioms Mixing.Words.join
+#print axioms Mixing.join_transform
+#print axioms Mixing.join_le
+#print axioms Mixing.join_high
+#print axioms Mixing.multiples
+#print axioms Mixing.split_sum
+#print axioms Mixing.Primitive.high
+#print axioms Mixing.raise
+#print axioms Mixing.repeated_sum
+#print axioms Mixing.repeated_energy
+#print axioms Mixing.tail_norm
+#print axioms Mixing.pair_bound
+#print axioms Mixing.tail_not_zero
+#print axioms Mixing.pair_nonzero
+#print axioms Mixing.double
+#print axioms Mixing.block_flat
+#print axioms Mixing.error_bound
+#print axioms Mixing.error_one
+#print axioms Mixing.attenuate
+#print axioms Mixing.add_error
+#print axioms Mixing.add_layer
+#print axioms Mixing.choose_sample
+#print axioms Mixing.extra_pos
+#print axioms Mixing.extra_eq
+#print axioms Mixing.sites_eq
+#print axioms Mixing.sites_pos
+#print axioms Mixing.sites_le
+#print axioms Mixing.Words.later
+#print axioms Mixing.width_even
+#print axioms Mixing.tower
+#print axioms Mixing.copies_eq
+#print axioms Mixing.copies_pos
+#print axioms Mixing.energy_cover
+#print axioms Mixing.block_count
+#print axioms Mixing.absorb
+#print axioms Mixing.short_cover
+#print axioms Mixing.short_clock
+#print axioms Mixing.fixed
+#print axioms Mixing.third
+#print axioms Mixing.fourth
+#print axioms Mixing.binary
+#print axioms Mixing.all_bits
+#print axioms Mixing.after_visit
+#print axioms Mixing.growing
