@@ -9,7 +9,7 @@ Proofs and counterexamples to published mathematical questions. Each entry links
 | 1 | [OEIS A250346](#oeis-a250346) · Arrays with bounded entries and multiplicity | [Proof of Hardin’s recurrence for every length and Barker’s generating function](results/oeis-a250346/) | [aiXiv:2612.04087](https://aixiv.online/abs/2612.04087) | ✅ [Recurrence](ConjectureLab/ShiftedArrays.lean) · [Generating function](ConjectureLab/ShiftedArraysSeries.lean) |
 | 2 | [Packing eighteen unit squares](#packing-eighteen-unit-squares) | Minimum container side $(7+\sqrt{7})/2$ · [Independent verification](research/pack-18-squares/follow-up/endpoint.md) | [aiXiv:2612.04117](https://aixiv.online/abs/2612.04117) | ✅ [Minimum for arbitrary real rotations](ConjectureLab/SquarePacking18.lean) |
 | 3 | [O’Rourke’s three-dimensional sofa](#orourkes-three-dimensional-sofa) · Two distant turns | [Exact series for the volume supremum](results/orourke-3d-sofa/) for $M\ge6$ | — | ✅ [Series and error bound](ConjectureLab/Orourke/Distant.lean) · 🟢 [Numerical bounds](results/orourke-3d-sofa/#numerical-bounds) |
-| 4 | [OEIS A250351](#oeis-a250351) · Shifted intervals of any width | [Exact count and sharp row cutoff](results/oeis-a250351/) · Recurrences of order $3\cdot 2^{k-2}$ for $k\ge2$ | — | 🟡 [Counting formula and row polynomials](ConjectureLab/ShiftedArraysRows.lean) · [Subset transfer and recurrence](ConjectureLab/ShiftedArraysTransfer.lean) |
+| 4 | [OEIS A250351](#oeis-a250351) · Shifted intervals of any width | [All 14 empirical formulas proved](results/oeis-a250351/#the-14-oeis-formulas) · Recurrences of order $3\cdot 2^{k-2}$ for $k\ge2$ | — | ✅ [Exact count](results/oeis-a250351/#lean) · 🟢 [Seven rows and seven columns](results/oeis-a250351/#the-14-oeis-formulas) · 🟡 [Sharp cutoff and general order](results/oeis-a250351/A250351.pdf) |
 
 ### Verification symbols
 
@@ -106,8 +106,10 @@ python3 results/orourke-3d-sofa/verify.py
 
 ## OEIS A250351
 
-[R. H. Hardin’s table](https://oeis.org/A250351) counts length-$n$ arrays with $i\le x_i\le i+k$ in which each value occurs at most twice. For every $n\ge3$ the row agrees with a monic polynomial of degree $n$ from $k=n-2$ onward. One step earlier the polynomial always overcounts.
+[R. H. Hardin’s table](https://oeis.org/A250351) counts length-$n$ arrays with $i\le x_i\le i+k$ in which each value occurs at most twice. The [finite certificates](results/oeis-a250351/#the-14-oeis-formulas) prove **all seven row polynomials and all seven column recurrences** listed as empirical in OEIS throughout their stated ranges.
+
+For every $n\ge3$ the row agrees with a monic polynomial of degree $n$ from $k=n-2$ onward. One step earlier the polynomial always overcounts.
 
 For a fixed width, process the possible values in order. A subset records which of the last $k$ positions are filled. For $k\ge2$ the resulting matrix has $2^k$ states, and its powers have rank $3\cdot 2^{k-2}$ from step $\lfloor k/2\rfloor$ onward. This proves recurrences of orders $3,6,12,24,48,96$ for the six columns starting at width 2. The [earlier result for width 3](#oeis-a250346) is one of these.
 
-Lean verifies the count, polynomial agreement, the subset transfer and a recurrence from the characteristic polynomial. The [paper](results/oeis-a250351/A250351.pdf) proves the exact cutoff, rank and generating function degrees. The [integer certificates](results/oeis-a250351/#verification) establish minimality for widths 1 through 12.
+Lean verifies the [count and row polynomials](ConjectureLab/ShiftedArraysRows.lean), the [subset transfer](ConjectureLab/ShiftedArraysTransfer.lean) and both certificate criteria. Python checks the finite identities. The [paper](results/oeis-a250351/A250351.pdf) proves the exact cutoff, rank and generating function degrees. The [minimal orders](results/oeis-a250351/#a-recurrence-for-every-column) are certified through width 12. Minimality at every width is a separate question beyond the OEIS formulas.
