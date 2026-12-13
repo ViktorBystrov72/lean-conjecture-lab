@@ -129,7 +129,7 @@ Only the following refinement uses an external hypothesis. Assuming [irrationali
 
 ## A limitation for a different map
 
-**This example changes the odd rule.** Replace 1 in the odd numerator by $C=5\,077\,565=2^{27}-3^{17}$. Denote the new map by $T_C$ and keep the same definition of slope. The example gives no cycle of the original map. The comparisons leading to (4) use only the path slopes, positivity of the affine increments, determinism and the record condition, which hold for this modified rule too.
+**This example changes the odd rule.** Replace 1 in the odd numerator by $C=5\,077\,565=2^{27}-3^{17}$. Denote the new map by $T_C$ and keep the same definition of slope. The example gives no cycle of the original map. The comparisons leading to (4) use only the path slopes, a zero affine increment on even steps and a positive one on odd steps, determinism and the record condition, which hold for this modified rule too.
 
 The cycle from $m=200\,957\,807$ under $T_C$ has least period 27 with 17 odd inputs. The next record is $(46,29)$, giving $h=19$. At time allowance $20=h+1$, no source realizes the two maxima at $m$ and $T_C m=303\,975\,493$ simultaneously.
 
