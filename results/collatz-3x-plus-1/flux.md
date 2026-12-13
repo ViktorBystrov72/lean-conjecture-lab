@@ -143,7 +143,7 @@ $$
 
 Every path ending above $B$ had at least as much mass at its first crossing, strictly more if that crossing was earlier. If it started above $B$, its initial mass was at most $s(B+1)$. Otherwise the first crossing belongs to a tree in (3). All the candidates in (4) are attained, and every path attaining the maximum crosses for the first time at its endpoint. In particular $E_B\le K_B$ and $E_B=\max(v(B+1),E_{B+1})$.
 
-Write $g_*=\max_{x>0}G(x)$ as in the [harmonic sum](harmonic.md). Then $E_B>g_*^2$ for every $B$ and $E_B\downarrow g_*^2$, allowing flat portions. Indeed a path from a positive maximizer of $G$ crosses any cutoff with mass strictly above its limit. For the upper bound use $v(y)\le (J(y)/y)^2$ and the [classification of high values](peaks.md). For any $c>g_*$ it leaves only finitely many $y$ with $J(y)/y\ge c$.
+Write $g_*=\max_{x>0}G(x)$ as in the [harmonic sum](harmonic.md). Then $E_B>g_*^2$ for every $B$ and $E_B\downarrow g_*^2$, allowing flat portions. If $g_*=0$, we have $E_B\ge s(B+1)>0$. If $g_*>0$, a path from a maximizer of $G$ crosses any cutoff with mass strictly above its limit. For the upper bound use $v(y)\le (J(y)/y)^2$ and the [classification of high values](peaks.md). For any $c>g_*$ it leaves only finitely many $y$ with $J(y)/y\ge c$.
 
 The [excursion report](excursions.md) compares $E_B$ with $1/m_B^2$, gives a certificate for whole ranges of $B$, and proves an obstruction to power bounds using Mersenne starts.
 
