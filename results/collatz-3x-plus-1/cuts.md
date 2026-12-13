@@ -4,7 +4,7 @@
 
 Use the shortcut $T(2x)=x$, $T(2x+1)=3x+2$. In the [optional deletion graph](choices.md) $R$, one may always take $D(x)=\lfloor x/2\rfloor$ instead. In $R^+$ one may also take $E(x)=\lfloor x/3\rfloor$. Count a binary move whenever the walk uses $D$ or the odd branch of $T$. Write $t$ for their total number, $d$ for the number of odd rises and $b$ for the number of $E$ moves. The **net rise rate** is $(d-b)/t$ when $t>0$.
 
-For any positive integer $m$, suppose some infinite $R^+$ path stays at least $m$. Then a finite $R$ circuit staying at least $m$ attains the minimum net rise rate over all $R^+$ paths with $t>0$ staying at least $m$ and ending at or above their start. A deterministic rule on a finite set realizes this minimum. Its least period $p$ and rise count $u$ are coprime.
+For any positive integer $m$, suppose some infinite $R^+$ path stays at least $m$. Then a finite $R$ circuit staying at least $m$ attains the minimum net rise rate over all closed $R^+$ walks with $t>0$ staying at least $m$. A deterministic rule on a finite set realizes this minimum. Its least period $p$ and rise count $u$ are coprime.
 
 | Lower bound on vertices | Minimum |
 | --- | --- |
@@ -17,7 +17,7 @@ These are necessary conditions on a possible counterexample. It remains open whe
 
 ## Finding the reference circuit
 
-Call $x$ live at floor $m$ if it belongs to a set of integers at least $m$ in which every point has an $R^+$ successor. Any infinite path above the floor, including a repeated closed walk, witnesses liveness. Write $A$ for the set of live vertices. It is closed under taking children in either digit tree. If $D(x)$ or $E(x)$ is in $A$, then $x$ can start by moving there.
+Call $x$ live at floor $m$ if it belongs to a set of integers at least $m$ in which every point has an $R^+$ successor. Any infinite path above the floor, including a repeated nonempty closed walk, witnesses liveness. Write $A$ for the set of live vertices. It is closed under taking children in either digit tree. If $D(x)$ or $E(x)$ is in $A$, then $x$ can start by moving there.
 
 Suppose $A$ is nonempty. The [smooth prefix lemma](choices.md#proof) implies that $A$ contains all sufficiently large integers. The ternary boundary
 
@@ -65,9 +65,17 @@ P(y)+tu+pb\le P(x)+pd.
 \tag{1}
 $$
 
-For $y\ge x$, this proves $tu\le p(d-b)$. The reference circuit attains equality, hence the minimum cannot decrease as the floor increases.
+For $y\ge x$, this proves $tu\le p(d-b)$ provided the path lies in $A$. It suffices that all its vertices are at least $m$ and that the endpoint is live. Every earlier vertex then has a live continuation by following the path. This condition holds automatically for a nonempty closed walk. The reference circuit attains equality, hence the minimum cannot decrease as the floor increases.
 
 [Order and rounding](../../ConjectureLab/CollatzCutOrder.lean) · [Scales](../../ConjectureLab/CollatzCutScale.lean) · [Potential](../../ConjectureLab/CollatzCutPotential.lean) · [Path inequality](../../ConjectureLab/CollatzCutPaths.lean)
+
+The endpoint condition matters for open paths. For example
+
+$$
+9\to14\to7\to11\to17\to26\to13\to20\to10
+$$
+
+stays above 2 and ends higher than it starts, yet its rate is $5/8<17/27$. Its endpoint is not live at floor 3.
 
 ### Why the fraction is reduced
 
@@ -83,7 +91,7 @@ A mask starts with the integers below a floor marked. To add $x$, verify that ev
 
 At floor 3 another mask and a [table of 81 labels](../../ConjectureLab/CollatzCutLabels.lean) cover all integers below 48. From a table entry, every move to a live vertex stays in the table. Its label changes by $+10$ on a rise, $-17$ on a binary deletion and $-27$ on a ternary deletion. The table checks that each entry is at 1 or 2 after 72 true shortcut steps.
 
-A closed walk through a table entry therefore satisfies $27d=17t+27b$. A [single tour](../../ConjectureLab/CollatzCutTour.lean) visits every entry, so each really occurs. Any other closed walk with vertices at least 3 avoids the table entirely, hence stays at least 48. Repeating the walk shows that all its vertices are live at floor 48 and therefore at least 512.
+A closed walk with $t>0$ staying at least 3 and passing through a table entry therefore satisfies $27d=17t+27b$. A [single tour](../../ConjectureLab/CollatzCutTour.lean) visits every entry, so each really occurs. Any other closed walk with $t>0$ and vertices at least 3 avoids the table entirely, hence stays at least 48. Repeating the walk shows that all its vertices are live at floor 48 and therefore at least 512.
 
 For any closed walk of positive integers at least $M>0$ with $t>0$,
 
