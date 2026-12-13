@@ -31,6 +31,7 @@ import ConjectureLab.CollatzSlopeCubic
 import ConjectureLab.CollatzMixedFull
 import ConjectureLab.CollatzHarmonicExample
 import ConjectureLab.CollatzCycleRowJoint
+import ConjectureLab.CollatzCurveReturns
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -3377,3 +3378,67 @@ example (bad : ¬CollatzConjecture) :
 #print axioms CycleRows.subtotal_sum
 #print axioms CycleRows.joint_weighted
 #print axioms CycleRows.joint_periods
+
+-- The integral and the irrationality assertion need no external hypotheses.
+example : (∫ t in (0 : ℝ)..1, CurveBounds.path 2 t CurveBounds.recip *
+    deriv (fun s => CurveBounds.path 2 s CurveBounds.coord) t) = (Real.log 2 : ℂ) :=
+  CurveBounds.log_integral 2
+
+example : Irrational (Real.log 2 / Real.log 3) := CurveBounds.alpha_irrational
+
+-- The next two examples keep the exponent-two premise explicit.
+example (h : CurveBounds.Sharp) :
+    ∀ᶠ p : ℕ in Filter.atTop, ∀ u : ℕ, 1 ≤ (p:ℝ)^(1+(1:ℝ)/10) * |gap p u| :=
+  h.gap_lower (by norm_num)
+
+example (h : CurveBounds.Sharp) (b : CurveBounds.PowerBound (51/100)) :
+    NoEscape ∧ ∃ k, CurveBounds.BoundedDepth k ∧
+      (CollatzConjecture ↔ CycleRows.FiniteTest k) :=
+  h.reduction b (by norm_num)
+
+#print axioms CurveBounds.smooth_line
+#print axioms CurveBounds.rank_line
+#print axioms CurveBounds.coord_recip
+#print axioms CurveBounds.point_poly
+#print axioms CurveBounds.point_coord
+#print axioms CurveBounds.point_recip
+#print axioms CurveBounds.fraction
+#print axioms CurveBounds.param_ne
+#print axioms CurveBounds.param_smooth
+#print axioms CurveBounds.path_smooth
+#print axioms CurveBounds.point_algebraic
+#print axioms CurveBounds.start
+#print axioms CurveBounds.finish
+#print axioms CurveBounds.pulled
+#print axioms CurveBounds.log_integral
+#print axioms CurveBounds.log_mem
+#print axioms CurveBounds.alpha_mem
+#print axioms CurveBounds.alpha_pos
+#print axioms CurveBounds.alpha_irrational
+#print axioms CurveBounds.sharp_of_curve_estimate
+#print axioms CurveBounds.log_three
+#print axioms CurveBounds.expo_le
+#print axioms CurveBounds.outside
+#print axioms CurveBounds.gap_distance
+#print axioms CurveBounds.gap_lower
+#print axioms CurveBounds.Sharp.below
+#print axioms CurveBounds.Sharp.gap_lower
+#print axioms CurveBounds.Sharp.cubic
+#print axioms CurveBounds.obstruction_size
+#print axioms CurveBounds.Sharp.windows
+#print axioms CurveBounds.depth_estimate
+#print axioms CurveBounds.size_at_depth
+#print axioms CurveBounds.lower_at_depth
+#print axioms CurveBounds.large_period
+#print axioms CurveBounds.Decays.no_escape
+#print axioms CurveBounds.bounded_of_scales
+#print axioms CurveBounds.Decays.bound
+#print axioms CurveBounds.exponent_obstruction
+#print axioms CurveBounds.scaled_nonneg
+#print axioms CurveBounds.PowerBound.weaken
+#print axioms CurveBounds.Sharp.bounded
+#print axioms CurveBounds.finite_iff
+#print axioms CurveBounds.Sharp.reduction
+#print axioms CurveBounds.cap_estimate
+#print axioms CurveBounds.Sharp.caps
+#print axioms CurveBounds.Sharp.escaping
