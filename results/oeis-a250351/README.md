@@ -4,24 +4,22 @@ Viktor Bystrov · [Paper (PDF)](A250351.pdf) · [LaTeX source](A250351.tex) · [
 
 Let $T(n,k)$ count arrays of length $n$ with $i\le x_i\le i+k$ and at most two copies of each integer. Include the empty array, so $T(0,k)=1$. For example, $T(3,4)=5^3-3=122$ because the only forbidden arrays are constant with value 3, 4 or 5. [A250346](../oeis-a250346/) is the column $k=3$.
 
-**Rows.** For each $n$, the count agrees with a monic polynomial $R_n(k)$ of degree $n$ for $k\ge n-2$. If $n\ge3$, the polynomial strictly overcounts at $k=n-3$. All coefficients can be computed in $O(n^4)$ arithmetic operations.
+**Rows.** A monic polynomial $R_n(k)$ of degree $n$ gives the exact count once $k\ge n-2$. For $n\ge3$ it strictly overcounts at $k=n-3$. The paper gives an algorithm for all coefficients using $O(n^4)$ arithmetic operations.
 
-**Columns.** For each $k\ge2$ there is an integer recurrence of order $3\cdot2^{k-2}$ valid from the first possible index. The degree of the generating function denominator exceeds that of the numerator by exactly $3(k-1)$. The recurrences are minimal for $1\le k\le12$. Minimality for arbitrary $k$ remains open in this work.
+**Columns.** For every $k\ge2$ there is an integer recurrence of order $d=3\cdot2^{k-2}$ valid from the first possible index. The denominator degree of the generating function exceeds the numerator degree by exactly $3(k-1)$. We prove minimality through width 22. Whether the order is minimal for every width remains open here.
 
 ## The 14 OEIS formulas
 
-The FORMULA section of [A250351, revision 10](https://oeis.org/A250351/internal) lists seven empirical row polynomials and seven empirical column recurrences. **All 14 hold for every index in the stated ranges.** To verify them from the repository root, run
+The FORMULA section of [A250351, revision 10](https://oeis.org/A250351/internal) lists seven empirical row polynomials and seven empirical column recurrences. **All 14 hold for every index in the stated ranges.** The [Lean kernel](#lean) checks the general arguments and the finite calculations in [ShiftedArraysFormulas.lean](../../ConjectureLab/ShiftedArraysFormulas.lean).
+
+- **Rows 1 through 7.** Two polynomials of degree at most $n$ that agree at $n+1$ distinct widths coincide. Starting at $\max(1,n-2)$ gives a total of 35 exact comparisons with the subset transfer.
+- **Columns 1 through 7.** For each proposed denominator, a single [integer vector identity](#verification) on all $2^k$ coordinates gives the recurrence at every length. The minimal orders are $1,3,6,12,24,48,96$. For widths 2 through 7 the kernel checks an additional lower bound modulo 5.
+
+For a separate offline check using [the stored coefficients](coefficients.json), run this command from the repository root.
 
 ~~~sh
 python3 results/oeis-a250351/verify.py --formulas
 ~~~
-
-This short check reads [the coefficients](coefficients.json) directly. It needs neither network access nor recurrence discovery.
-
-- **Rows 1 through 7.** For each $n$, the true row agrees with a polynomial of degree $n$ from $k=n-2$ onward. The verifier evaluates the proposed polynomial at $n+1$ consecutive widths starting at $\max(1,n-2)$ and compares it with the subset transfer. These 35 integer equalities suffice because a nonzero polynomial of degree at most $n$ has at most $n$ roots.
-- **Columns 1 through 7.** For each proposed denominator the verifier checks the [integer vector identity](#verification) on all $2^k$ coordinates. Further powers of the same matrix give the recurrence at every length. The orders are $1,3,6,12,24,48,96$.
-
-Lean proves both implications in `row_of_certificate` and `recurrence_of_certificate`. Python performs the finite calculations. The separate question of minimality for arbitrary widths does not enter either proof.
 
 ## Formula for any length and width
 
@@ -54,7 +52,50 @@ T(n+d,k)=-\sum_{j=1}^d q_jT(n+d-j,k)\quad(n\ge0),\qquad
 \sum_{n\ge0} T(n,k)z^n=\frac{P_k(z)}{Q_k(z)}.
 $$
 
-Cancelling a common factor preserves the degree difference $3(k-1)$. Since the reduced numerator has nonnegative degree, the minimal order lies between $3(k-1)$ and $3\cdot 2^{k-2}$ for every $k\ge2$. The bounds coincide at $k=2,3$.
+Here $P_k(0)=Q_k(0)=1$, $\deg Q_k=d$ and $\deg P_k=d-3(k-1)$. The leading coefficient of $Q_k$ is $-1$ for $k=3,4$ and $1$ for every other $k\ge2$. This sign refers to the determinant representation before cancellation.
+
+Write $L_k$ for the least order of a homogeneous linear recurrence over $\mathbb Q$, even if it is only required from some index onward. Let $g_k=\gcd_{\mathbb Q[z]}(P_k,Q_k)$. Cancelling this factor preserves the degree difference, so
+
+$$
+3(k-1)\le L_k=d-\deg g_k\le d.
+$$
+
+The bounds coincide at $k=2,3$. For every $k\ge5$ we obtain the stronger result
+
+$$
+L_k\ge\max\left(\frac{24k}{5},\,5k-799\right).
+$$
+
+The coefficient $24/5$ is optimal on this range because $L_5=24$. The inequality $5L_k>24k$ follows from the second bound for $k\ge3996$ and from binary certificates for $6\le k\le3995$.
+
+Section 7 first proves $L_k\ge4k-2$ for odd $k\ge5$ and $L_k\ge4k-11$ for even widths. For the bound $5k-799$ we compare longer expansions at zero and infinity. Appendix A reduces both expansions to finitely many matrix identities over $\mathbb F_2$, checked by [binaryproof.py](binaryproof.py).
+
+Appendix B proves the asymptotic bound $L_k\ge 7k-O(1)$. Writing the positions in rows of length $k+1$ gives a second transfer along the columns. The [spectral calculation](spectrum.py) isolates a pole of degree 702 over $\mathbb F_2$. This gives seven independent blocks of shifts, each containing $k-O(1)$ terms.
+
+### When is the order minimal?
+
+Any $2d-1$ consecutive counts determine the exact minimal order. Section 8 proves that for every $s\ge0$,
+
+$$
+L_k=\operatorname{rank}_{\mathbb Q}\big(T(s+i+j,k)\big)_{0\le i,j<d}.
+$$
+
+For $H_k=(T(i+j,k))_{0\le i,j<d}$ the following conditions are equivalent.
+
+- $L_k=d$.
+- $P_k$ and $Q_k$ are coprime over $\mathbb Q$.
+- $\det H_k\ne0$.
+- The vectors $e,M_ke,\ldots,M_k^{d-1}e$ span the stable image of $M_k$ over $\mathbb Q$.
+
+In fact, for an integer $a_k$,
+
+$$
+\det H_k=(-1)^{(d-\sigma_k)/2}a_k^2,\qquad \sigma_k=2^{\lfloor(k-1)/2\rfloor}.
+$$
+
+The sign factor is negative exactly at widths 2 and 4. For example, $\det H_4=-99856=-316^2$. Proving $a_k\ne0$ for every width would settle the remaining question.
+
+### Certified minimal orders
 
 The table uses the empty-array convention. Subtract one from the generating function to start at length one. At widths zero and one the counts are $1$ and $2^n$.
 
@@ -72,6 +113,16 @@ The table uses the empty-array convention. Subtract one from the generating func
 | 10 | 768 | 741 | Extended check |
 | 11 | 1536 | 1506 | Extended check |
 | 12 | 3072 | 3039 | Extended check |
+| 13 | 6144 | 6108 | [Convolution](#larger-widths) |
+| 14 | 12288 | 12249 | [Convolution](#larger-widths) |
+| 15 | 24576 | 24534 | [Convolution](#larger-widths) |
+| 16 | 49152 | 49107 | [Convolution](#larger-widths) |
+| 17 | 98304 | 98256 | [Convolution](#larger-widths) |
+| 18 | 196608 | 196557 | [Convolution](#larger-widths) |
+| 19 | 393216 | 393162 | [Convolution](#larger-widths) |
+| 20 | 786432 | 786375 | [Convolution](#larger-widths) |
+| 21 | 1572864 | 1572804 | [Convolution](#larger-widths) |
+| 22 | 3145728 | 3145665 | [Convolution](#larger-widths) |
 
 ## Verification
 
@@ -86,11 +137,11 @@ python3 results/oeis-a250351/verify.py --extended
 python3 results/oeis-a250351/verify.py --column 9
 ~~~
 
-The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check compares direct enumeration, the partition formula, the row algorithm and the transfer. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
+The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check compares direct enumeration, the partition formula, the row algorithm and the transfer. It also verifies the binary identities in [binaryproof.py](binaryproof.py) and compares both expansions with the exact fractions at even widths. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
 
 For a single entry, the calculator uses row polynomials at $k\ge n-3$, including the correction at $k=n-3$. Below that range it builds the $2^k$-state transfer. Memory grows exponentially with $k$ in this regime. Computing $V_n$ also requires the early entries.
 
-The extended check also certifies widths 9 through 12 and can take several minutes. The last command prints the certified $P$ and $Q$ for a single width. The finite-field calculation proposes a denominator. For each candidate the verifier evaluates
+The extended check certifies widths 9 through 12 and verifies the lower bound $5L_k>24k$ for $6\le k\le3995$. It can take several minutes. Run `python3 -B results/oeis-a250351/binaryproof.py` to check the explicit binary bounds, including all 3,990 intermediate widths. The extended check also runs `python3 -B results/oeis-a250351/spectrum.py` for the asymptotic bound. For the default and extended checks, the verifier proposes a denominator by a finite-field calculation and evaluates
 
 $$
 (M_k^d+q_1M_k^{d-1}+\cdots+q_d I) M_k^k e=0
@@ -98,23 +149,69 @@ $$
 
 over the integers. Applying further powers proves the recurrence for every length. The verifier then checks coprimality of $P$ and $Q$ modulo $1\,000\,000\,007$, preserving the degree of $Q$. This certifies minimality over the rationals independently of how the candidate was found.
 
+The `--column k` command accepts any nonnegative width and prints the reduced numerator and denominator. Time and memory grow exponentially with the width. The search uses Berlekamp–Massey on the first $2d$ terms modulo successive primes. It keeps the largest order seen and combines coefficients of that order by Chinese remaindering. The algorithm allows cancellation at individual primes and over the rationals.
+
+For a proposed denominator $B$ of degree $r$, take $A$ to be the terms of $BF_k$ below degree $r$. The verifier checks the next $d$ coefficients of $BF_k$ over the integers. If they vanish, $BP_k-AQ_k$ is divisible by $z^{d+r}$ and has degree less than $d+r$, hence is zero. The verifier also checks coprimality modulo a prime preserving the degree of $B$. Together these tests certify the reduced fraction even when $r<d$. Section 9 explains why this search terminates.
+
+### Larger widths
+
+The [C++17 program](orders.cpp) certifies orders without reconstructing the full integer denominator. For $\ell<d$ it finds coefficients $c_j$ such that
+
+$$
+b_i=\sum_{j=0}^\ell c_jT(i+\ell-j,k)
+$$
+
+vanishes modulo $p$ for $0\le i<d-1$ and is nonzero at $i=d-1$. The matrix $(b_{d-1-i+j})_{0\le i,j<d}$ is then upper triangular modulo $p$ with nonzero diagonal. It is nonsingular over $\mathbb Q$, ruling out a shorter recurrence. Berlekamp–Massey proposes the coefficients. A separate convolution verifies the required residues.
+
+The test is complete for every width. Write $\Delta_t=\det(T(i+j,k))_{0\le i,j<t}$ and $L=L_k$. The order drops modulo $p$ exactly when $p$ divides $\Delta_L$. At width 4 the only exceptional primes are 2 and 79, since $\Delta_{12}=-316^2$. For a set of distinct primes with product $m$, the largest modular order equals $L$ whenever
+
+$$
+m>d!\,(k+1)^{d(d-1)}.
+$$
+
+For the single test $L=d$, it suffices that $m^2$ exceed the same bound, since $|\Delta_d|$ is a square. These bounds guarantee that the search ends. A single successful witness at any prime already proves minimality.
+
+~~~sh
+build=$(mktemp -d)
+c++ -std=c++17 -O3 results/oeis-a250351/orders.cpp -o "$build/orders"
+"$build/orders"
+"$build/orders" 13 22
+~~~
+
+The default range is 2 through 12. A single argument selects one width. The second run covers widths 13 through 22 and can take several hours. The program uses $p=65521$ through width 18 and $p=251$ at width 21. At widths 19, 20 and 22 it packs 64 coefficients per word over $\mathbb F_2$. Section 9 of the paper gives the final nonzero residues.
+
 ### Lean
 
-[ShiftedArraysRows.lean](../../ConjectureLab/ShiftedArraysRows.lean) starts from all offset words. It proves the multiplicity condition, agreement with the previous count at $k=3$, a finite inclusion-exclusion formula for every entry, and polynomial agreement with leading coefficient one and degree $n$. Its sum indexes sets of forbidden triples. The paper groups the equalities by blocks. The theorem `row_of_certificate` shows why $n+1$ consecutive values suffice to identify a proposed row polynomial.
+The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays in the OEIS definition. They require no generated files from Python or C++.
 
-[ShiftedArraysTransfer.lean](../../ConjectureLab/ShiftedArraysTransfer.lean) proves the same matrix entry formula at exponent $n+k$ as the paper. Lean records pending positions and indexes rows by input states, so it complements the subsets and transposes the matrix. It proves a recurrence of order $2^k$ by Cayley–Hamilton. The theorem `recurrence_of_certificate` uses $c_i=q_{d-i}$ with $q_0=1$ to turn the forward vector identity above into a recurrence for every length.
+- **Counting and rows.** [Rows](../../ConjectureLab/ShiftedArraysRows.lean) proves inclusion–exclusion on forbidden triples, the polynomial theorem and agreement with the earlier width-three count. [Partitions](../../ConjectureLab/ShiftedArraysPartitions.lean) proves the weighted sum for all $n,k$ by recursively choosing the block of the least position. [Cutoff](../../ConjectureLab/ShiftedArraysCutoff.lean) proves the exact boundary identity and strict overcount. [RowSeries](../../ConjectureLab/ShiftedArraysRowSeries.lean) proves the reduced generating function, the start of the finite-difference recurrence and both of Barker’s generating functions.
+- **Transfer and rank.** [Transfer](../../ConjectureLab/ShiftedArraysTransfer.lean) proves the matrix formula at exponent $n+k$. Lean records pending positions and indexes rows by input states, so it complements the subsets and transposes the matrix. [Rank](../../ConjectureLab/ShiftedArraysRank.lean) proves the stable rank over every field. [Recurrence](../../ConjectureLab/ShiftedArraysRecurrence.lean) derives the order-$d$ integer recurrence from the first possible index and proves the lower-bound test used above.
+- **Column series.** [Orbit](../../ConjectureLab/ShiftedArraysOrbit.lean) constructs the pairing and backward steps. [Moments](../../ConjectureLab/ShiftedArraysMoments.lean) identifies the first nonzero term at infinity. [ColumnSeries](../../ConjectureLab/ShiftedArraysColumnSeries.lean) proves $Q_k=\det(I-zM_k)$, the generating function with both degrees and the bound $L_k\ge3(k-1)$.
+- **Minimality.** [Coprime](../../ConjectureLab/ShiftedArraysCoprime.lean) proves the exact order formula, the coprimality criterion and the finite test for a candidate fraction. [Hankel](../../ConjectureLab/ShiftedArraysHankel.lean) proves the rank formula at every starting index, the cyclicity criterion and the square identity up to sign. [Modular](../../ConjectureLab/ShiftedArraysModular.lean) proves the exceptional-prime criterion, both bounds on the product of primes and completeness of the witnesses. [Formulas](../../ConjectureLab/ShiftedArraysFormulas.lean) proves the seven rows, the seven recurrences and their minimal orders. It evaluates the finite certificates using `decide +kernel`.
+- **Odd widths.** [Binary](../../ConjectureLab/ShiftedArraysBinary.lean) proves one-step stabilization over $\mathbb F_2$. [BinaryPairs](../../ConjectureLab/ShiftedArraysBinaryPairs.lean) proves the identities for inserting and contracting pairs. [BinaryMoments](../../ConjectureLab/ShiftedArraysBinaryMoments.lean) finds the first nonzero term at infinity. [BinaryBound](../../ConjectureLab/ShiftedArraysBinaryBound.lean) proves the exact binary degree gap and $L_k\ge4k-2$ over the rationals for every odd $k\ge5$.
 
-The sharper rank, exact cutoff, fast row algorithm and degree difference have written proofs. Python checks the individual certificates.
+The paper gives separate proofs for the fast row algorithm and the exact signs of the leading denominator coefficient and the Hankel square. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge7k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
 
 ~~~sh
 lake exe cache get
-lake build ConjectureLab.ShiftedArraysTransfer ConjectureLab.ShiftedArraysSeries
+lake build
 lake env lean results/oeis-a250351/Audit.lean
-lake env leanchecker ConjectureLab.ShiftedArraysRows
-lake env leanchecker ConjectureLab.ShiftedArraysTransfer
+for part in Rows Partitions Transfer Rank Recurrence Formulas Cutoff RowSeries Orbit Moments \
+    ColumnSeries Hankel Modular Coprime Binary BinaryPairs BinaryMoments BinaryBound
+do
+  lake env leanchecker "ConjectureLab.ShiftedArrays$part"
+done
 ~~~
 
-[Audit.lean](Audit.lean) checks the specialization to the order-six recurrence and lists the axioms used by the general theorems. The repository pins Lean and Mathlib to 4.36.0.
+[Audit.lean](Audit.lean) checks the specialization to the order-six recurrence and lists the axioms used by the theorems. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+### Rebuilding the paper
+
+Tectonic 0.17.0 built the [PDF](A250351.pdf) from [A250351.tex](A250351.tex). The fixed build timestamp makes repeated runs with the same TeX bundle reproducible.
+
+~~~sh
+(cd results/oeis-a250351 && SOURCE_DATE_EPOCH=1797120000 tectonic A250351.tex)
+~~~
 
 ### Optional comparison with OEIS
 
