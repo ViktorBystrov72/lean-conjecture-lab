@@ -14,7 +14,7 @@ At each of the $p$ inputs write its [marked ternary prefix](tally.md) in decimal
 
 **At each fixed sharp record, at most 2304 timetables are possible, independently of the period.** There is an explicit decoder using integer arithmetic and rational comparisons. Its inputs are $p,u$, one index in a set of nine, and eight bits. The exact rank permutation and clock below hold at all records with $p>27$.
 
-This bounds the possible **positions and labels of visits**. It leaves the intervening parities and the heights of the vertices undetermined. It gives no bound of 2304 on the number of integer paths. Whether any such circuit exists remains open.
+This bounds the possible **positions and labels of visits**. The decoder does not recover input parities or vertex heights. It gives no bound of 2304 on the number of integer paths. Whether any such circuit exists remains open.
 
 ## The right endpoint
 
