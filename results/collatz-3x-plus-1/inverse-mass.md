@@ -20,7 +20,7 @@ These conclusions leave the ordinary conjecture open. In particular, convergence
 
 ## First arrivals
 
-Fix $y$. All depths occur by the [inverse construction](routing.md). The minimum times increase strictly, since a path with $d+1$ odd inputs can drop its prefix through the first odd step. For each $d$ admitting a shortest path that reaches $y$ for the **first time** at its end, choose such a start $x_d$. For the other indices put $x_d=32^{d+1+k}$, where $k\ge0$ is fixed.
+Fix $y$. All depths occur by the [inverse construction](routing.md). The minimum times increase strictly, since a path with $d+1$ odd inputs can drop its prefix through the first odd step. For each $d$ admitting a shortest path that reaches $y$ for the **first time** at its end, choose such a start $x_d$. For the other indices put $x_d=32^{d+1}+32^k$, where $k\ge0$ is fixed.
 
 Suppose all ancestors of $y$, including $y$ itself, are at least $32^k$. We claim
 
