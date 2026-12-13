@@ -11,7 +11,8 @@ import Mathlib.Tactic.Positivity
 
 Take the unchanged coordinates at infinity and at 3. Use the altered
 first row at 2. The power of 3 multiplying the first coordinate
-cancels at the third place, leaving x divided by the binary power.
+cancels in the 3-adic norm. The remaining product is at most x
+divided by the binary power.
 -/
 
 @[expose] public section
