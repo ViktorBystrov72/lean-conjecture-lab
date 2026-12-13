@@ -22,6 +22,7 @@ public import ConjectureLab.CollatzProgressionExamples
 public import ConjectureLab.CollatzCutOrbits
 public import ConjectureLab.CollatzMarkerExamples
 public import ConjectureLab.CollatzSeparationExamples
+public import ConjectureLab.CollatzTallySection
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
