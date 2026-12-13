@@ -28,6 +28,8 @@ The [path cost report](costs.md) bounds the sum of reciprocals over distinct ver
 
 The [boundary circuit report](cuts.md) minimizes the net rise rate at each feasible positive floor. With both optional deletions, a closed walk above 2 with positive binary length either has rate $17/27$ or has rate above $63/100$ and stays at least 512. Exactly 81 vertices occur in the first case, and each reaches 1 under the ordinary map.
 
+The [return criterion](markers.md) detects escape on a single orbit. Each sufficiently large record requires a true segment followed by binary deletions that close a simple lap. The minimum and two lengths determine the entire lap. A polynomial bound on their ranges gives a finite search at each pair. Lean classifies all record returns through binary length 46.
+
 The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. The [updated estimates](windows.md) give at most $203H^{95/108}$ distinct least periods in **every** interval of $H$ consecutive integers, for both the ordinary and the shortcut map. For $H\le2^{4000}$ the bound improves to $203H^{19/39}$ by a [certificate for two logarithms](approximations.md). The smaller exponent also holds for all lengths from $\lceil Q/2\rceil$ to $(8Q)^{39/20}$ for arbitrarily large $Q$.
 
 The [odd frequency report](frequencies.md) bounds the number of realized fractions $u/p$ with reduced denominator at most $H\ge1$ by $188H^{19/39}$. In any interval of length $H$, choose one cycle for each distinct least shortcut period $p$. If there are more than $203H^{19/39}$ such periods, all but at most $171H^{19/39}$ of the chosen pairs $(p,u)$ lie on a single affine line.
