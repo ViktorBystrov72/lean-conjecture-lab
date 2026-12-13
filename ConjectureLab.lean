@@ -31,6 +31,7 @@ public import ConjectureLab.CollatzStripExample
 public import ConjectureLab.CollatzLeftOrbits
 public import ConjectureLab.CollatzInverseReject
 public import ConjectureLab.CollatzSlopeCubic
+public import ConjectureLab.CollatzMixedFull
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
