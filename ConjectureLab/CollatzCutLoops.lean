@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Closed paths and their vertex sets
 
-Every vertex of a closed path can continue indefinitely under the
+Every vertex of a nonempty closed path can continue indefinitely under the
 same lower bound. The path need not be simple.
 -/
 
