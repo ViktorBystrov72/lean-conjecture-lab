@@ -30,6 +30,7 @@ import ConjectureLab.CollatzInverseReject
 import ConjectureLab.CollatzSlopeCubic
 import ConjectureLab.CollatzMixedFull
 import ConjectureLab.CollatzHarmonicExample
+import ConjectureLab.CollatzCycleRowJoint
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -3279,3 +3280,100 @@ example (r : ℕ) : ¬OddMass.Active 100 (2^36*r+15166603265) :=
 #print axioms OddMass.doubled_weight
 #print axioms OddMass.binary_skip
 #print axioms OddMass.skipped
+
+-- The known shortcut cycle contributes at its own dyadic sample.
+example : 1 ≤ CycleRows.score CycleRows.factor (2^CycleRows.sample 2 1) := by
+  have h : Periods.Lap 1 2 := by
+    apply (Periods.first_iff_lap _ _).mp
+    refine ⟨by decide,by decide,rfl,?_⟩
+    intro q pos e
+    by_contra! l
+    have : q = 1 := by omega
+    subst q
+    exact (by decide : orbit shortcut 1 1 ≠ 1) e
+  have q := CycleRows.dyadic_score h
+  rw [show oddSteps 2 1 = 1 by decide] at q
+  exact q
+
+-- The first implication requires a bound on an infinite tail of rows.
+example (h : CycleRows.Test 14) : CollatzConjecture := CycleRows.sufficient h
+
+example {n p : ℕ} (a : Periods.Lap n p) (t : CycleRows.Test 18) : p < 2^19 :=
+  (CycleRows.cutoffs a t).1
+
+example (bad : ¬CollatzConjecture) :
+    ∃ j ≥ 14, 1 ≤ CycleRows.score CycleRows.factor (2^j) :=
+  CycleRows.obstruction bad
+
+#print axioms CycleRows.step_charge
+#print axioms CycleRows.segment_charge
+#print axioms CycleRows.odd_charge
+#print axioms CycleRows.slope_cap
+#print axioms CycleRows.time_bound
+#print axioms CycleRows.gap_cap
+#print axioms CycleRows.odd_arrival_le
+#print axioms CycleRows.odd_arrival
+#print axioms CycleRows.charge_to_block
+#print axioms CycleRows.sum_in_row
+#print axioms CycleRows.path_mul
+#print axioms CycleRows.loop_at
+#print axioms CycleRows.gain_gap
+#print axioms CycleRows.lap_weight
+#print axioms CycleRows.odds_less
+#print axioms CycleRows.cheap_odds
+#print axioms CycleRows.subtotal_laps
+#print axioms CycleRows.small_properties
+#print axioms CycleRows.subtotal_le_row
+#print axioms CycleRows.row_from_laps
+#print axioms CycleRows.lap_bounds
+#print axioms CycleRows.laps_pos
+#print axioms CycleRows.depth_ge
+#print axioms CycleRows.depth_pos
+#print axioms CycleRows.laps_le
+#print axioms CycleRows.depth_le
+#print axioms CycleRows.laps_finite
+#print axioms CycleRows.depth_finite
+#print axioms CycleRows.band.pos
+#print axioms CycleRows.band.period
+#print axioms CycleRows.power_bound
+#print axioms CycleRows.band.product
+#print axioms CycleRows.band.net
+#print axioms CycleRows.subtotal_in_band
+#print axioms CycleRows.period_in_band
+#print axioms CycleRows.common_bound
+#print axioms CycleRows.exp_bound
+#print axioms CycleRows.small_gap
+#print axioms CycleRows.row_nonneg
+#print axioms CycleRows.narrow_bound
+#print axioms CycleRows.high_bound
+#print axioms CycleRows.small_given_gap
+#print axioms CycleRows.sampled
+#print axioms CycleRows.score_le
+#print axioms CycleRows.finite_score_le
+#print axioms CycleRows.in_band
+#print axioms CycleRows.in_narrow_band
+#print axioms CycleRows.in_finite_band
+#print axioms CycleRows.in_narrow_finite_band
+#print axioms CycleRows.factor_pos
+#print axioms CycleRows.factor_le
+#print axioms CycleRows.score_mono
+#print axioms CycleRows.dyadic_score
+#print axioms CycleRows.dyadic_depth
+#print axioms CycleRows.test_repeats
+#print axioms CycleRows.test_of_rate
+#print axioms CycleRows.odd_count
+#print axioms CycleRows.odds_card
+#print axioms CycleRows.minimum_le
+#print axioms CycleRows.small_vertex
+#print axioms CycleRows.depth_lt
+#print axioms CycleRows.cutoffs
+#print axioms CycleRows.check_of_reach
+#print axioms CycleRows.small_check
+#print axioms CycleRows.lap_reaches
+#print axioms CycleRows.collatz_of_tests
+#print axioms CycleRows.test_iff
+#print axioms CycleRows.sufficient
+#print axioms CycleRows.obstruction
+#print axioms CycleRows.subtotal_sum
+#print axioms CycleRows.joint_weighted
+#print axioms CycleRows.joint_periods
