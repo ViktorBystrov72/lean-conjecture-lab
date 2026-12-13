@@ -68,6 +68,10 @@ The [three-path test](midpoints.md) counts displacements in shortcut time and od
 
 The [maximum slope to each target](peaks.md) gives a uniform interval sum and an exact description of each positive superlevel set outside a finite interval. On a cycle with record parameters, the times of all maximizing arrivals are distinct across vertices. Each extra strict improvement costs at least the distance to the next record in the span of these times. A separate example with odd numerator $3x+5\,077\,565$ tests the bound for a different map.
 
+The [mass surviving first exits](flux.md) is the sum of squared maximal balance weights over escaping components. It equals a variational infimum, the asymptotic growth rate of an iteration, and the limit of strictly decreasing finite minima. First-exit trees compute each minimum and the largest transported mass above a cutoff.
+
+The [excursion report](excursions.md) transfers power bounds with the same asymptotic coefficient to finite maxima. After the initial run and three halvings from $2^{2i}-1$, the states on every block of $2^m$ successive indices $i$ permute the residues modulo $2^m$. This rules out a uniform excursion bound with exponent $\log_2 3$.
+
 The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. The [updated estimates](windows.md) give at most $203H^{95/108}$ distinct least periods in **every** interval of $H$ consecutive integers, for both the ordinary and the shortcut map. For $H\le2^{4000}$ the bound improves to $203H^{19/39}$ by a [certificate for two logarithms](approximations.md). The smaller exponent also holds for all lengths from $\lceil Q/2\rceil$ to $(8Q)^{39/20}$ for arbitrarily large $Q$.
 
 The [odd frequency report](frequencies.md) bounds the number of realized fractions $u/p$ with reduced denominator at most $H\ge1$ by $188H^{19/39}$. In any interval of length $H$, choose one cycle for each distinct least shortcut period $p$. If there are more than $203H^{19/39}$ such periods, all but at most $171H^{19/39}$ of the chosen pairs $(p,u)$ lie on a single affine line.
