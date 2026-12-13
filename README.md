@@ -57,6 +57,8 @@ For [an unbounded sequence of records](results/collatz-3x-plus-1/separation.md),
 
 Every 38 consecutive shortcut states at least 8192 include a number with [one of nine ternary prefixes](results/collatz-3x-plus-1/tally.md). This window is sharp at arbitrarily large heights. The conjecture is equivalent to eventual strict descent on the resulting first-return map at visits above the small verified range.
 
+Exactly [18 transitions](results/collatz-3x-plus-1/transitions.md) occur between consecutive visits on shortcut segments staying at least 8192. Each transition can precede a visit to any prescribed positive target prime to three from any chosen starting progression.
+
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
 The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$. The bound does not require $p\le H$.
