@@ -10,8 +10,8 @@ import Mathlib.Tactic.Positivity
 # Time spacing at a record lap
 
 If the second vertex has at least the age of the first, then
-its age increases by the arc length. Any strict gain on the arc
-requires at least the distance to the next record in extra time.
+the age difference equals the arc length when there is no gain.
+A strict gain adds at least the distance to the next record.
 -/
 
 @[expose] public section
