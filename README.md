@@ -51,6 +51,8 @@ The [path cost report](results/collatz-3x-plus-1/costs.md) bounds the number of 
 
 For the [optional deletion graph](results/collatz-3x-plus-1/cuts.md), at every feasible positive floor a circuit with coprime length and rise count minimizes the net rise rate among closed walks of positive binary length. Above 2 the least net rise rate is $17/27$, and all larger rates on such walks exceed $63/100$. An escaping Collatz orbit would require circuits at every floor.
 
+An escaping orbit would contain [arbitrarily long segments](results/collatz-3x-plus-1/markers.md) that return to their start by discarding low binary digits at the end. At each record ratio of powers of two and three the possible segments can be reconstructed from a polynomial number of triples.
+
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
 The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$. The bound does not require $p\le H$.
