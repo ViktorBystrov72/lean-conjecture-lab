@@ -8,6 +8,21 @@ Let $T(n,k)$ count arrays of length $n$ with $i\le x_i\le i+k$ and at most two c
 
 **Columns.** For each $k\ge2$ there is an integer recurrence of order $3\cdot2^{k-2}$ valid from the first possible index. The degree of the generating function denominator exceeds that of the numerator by exactly $3(k-1)$. The recurrences are minimal for $1\le k\le12$. Minimality for arbitrary $k$ remains open in this work.
 
+## The 14 OEIS formulas
+
+The FORMULA section of [A250351, revision 10](https://oeis.org/A250351/internal) lists seven empirical row polynomials and seven empirical column recurrences. **All 14 hold for every index in the stated ranges.** To verify them from the repository root, run
+
+~~~sh
+python3 results/oeis-a250351/verify.py --formulas
+~~~
+
+This short check reads [the coefficients](coefficients.json) directly. It needs neither network access nor recurrence discovery.
+
+- **Rows 1 through 7.** For each $n$, the true row agrees with a polynomial of degree $n$ from $k=n-2$ onward. The verifier evaluates the proposed polynomial at $n+1$ consecutive widths starting at $\max(1,n-2)$ and compares it with the subset transfer. These 35 integer equalities suffice because a nonzero polynomial of degree at most $n$ has at most $n$ roots.
+- **Columns 1 through 7.** For each proposed denominator the verifier checks the [integer vector identity](#verification) on all $2^k$ coordinates. Further powers of the same matrix give the recurrence at every length. The orders are $1,3,6,12,24,48,96$.
+
+Lean proves both implications in `row_of_certificate` and `recurrence_of_certificate`. Python performs the finite calculations. The separate question of minimality for arbitrary widths does not enter either proof.
+
 ## Formula for any length and width
 
 For a set partition $\pi$ of the positions, put $s(B)=\max B-\min B$ for each block. Define $c_1=1$, $c_2=0$ and $c_m=-(m-1)c_{m-1}-\binom{m-1}{2}c_{m-2}$ for $m\ge3$. Then
@@ -85,7 +100,7 @@ over the integers. Applying further powers proves the recurrence for every lengt
 
 ### Lean
 
-[ShiftedArraysRows.lean](../../ConjectureLab/ShiftedArraysRows.lean) starts from all offset words. It proves the multiplicity condition, agreement with the previous count at $k=3$, a finite inclusion-exclusion formula for every entry, and polynomial agreement with leading coefficient one and degree $n$. Its sum indexes sets of forbidden triples. The paper groups the equalities by blocks.
+[ShiftedArraysRows.lean](../../ConjectureLab/ShiftedArraysRows.lean) starts from all offset words. It proves the multiplicity condition, agreement with the previous count at $k=3$, a finite inclusion-exclusion formula for every entry, and polynomial agreement with leading coefficient one and degree $n$. Its sum indexes sets of forbidden triples. The paper groups the equalities by blocks. The theorem `row_of_certificate` shows why $n+1$ consecutive values suffice to identify a proposed row polynomial.
 
 [ShiftedArraysTransfer.lean](../../ConjectureLab/ShiftedArraysTransfer.lean) proves the same matrix entry formula at exponent $n+k$ as the paper. Lean records pending positions and indexes rows by input states, so it complements the subsets and transposes the matrix. It proves a recurrence of order $2^k$ by Cayley–Hamilton. The theorem `recurrence_of_certificate` uses $c_i=q_{d-i}$ with $q_0=1$ to turn the forward vector identity above into a recurrence for every length.
 
