@@ -18,7 +18,7 @@ The denominator is the size of the whole period. Multiples of three contribute z
 | $2$ | $S_1=15/16$, and $S_d$ decreases strictly to a limit $L\ge7/8000$ |
 | $3$ | $M_3(d)\ge(7/16000)^3(25/24)^{2d}$ |
 
-The exact decrease records a competition between two predecessors. In particular, at the second moment the contribution from any fixed bounded range $A_d(y)\le B$ goes to zero, since it is at most $\sqrt B\,M_{3/2}(d)$. The remaining large values have vanishing relative frequency by the first moment estimate.
+The exact decrease records a competition between two predecessors. For every fixed $B>0$, the contribution to the second moment from $A_d(y)\le B$ goes to zero, since it is at most $\sqrt B\,M_{3/2}(d)$. The remaining large values have vanishing relative frequency by the first moment estimate.
 
 These are statements about the distribution over a full period. They leave open how the [sum of slopes](inverse-mass.md) compares with $y$ as $y$ grows. They neither exclude escape nor rule out additional cycles.
 
