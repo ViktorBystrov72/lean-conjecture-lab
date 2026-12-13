@@ -27,6 +27,7 @@ public import ConjectureLab.CollatzTransitionTransfer
 public import ConjectureLab.CollatzItineraryExample
 public import ConjectureLab.CollatzReturnDetection
 public import ConjectureLab.CollatzWheelEscape
+public import ConjectureLab.CollatzStripExample
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
