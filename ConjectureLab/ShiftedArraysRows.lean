@@ -3,6 +3,7 @@ module
 public import ConjectureLab.ShiftedArrays
 public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Pi
@@ -270,5 +271,21 @@ theorem row_monic_degree (n : ℕ) :
         mul_zero]
   exact ⟨monic_of_natDegree_le_of_coeff_eq_one n degree coeff,
     natDegree_eq_of_le_of_coeff_ne_zero degree (by simp [coeff])⟩
+
+/-- To certify a proposed row polynomial, check n+1 consecutive widths
+in the polynomial range. The first width may be chosen freely there. -/
+theorem row_of_certificate {n first : ℕ} (p : ℤ[X]) (hp : p.natDegree ≤ n)
+    (hfirst : n ≤ first + 2)
+    (h : ∀ i : Fin (n+1), (count n (first+i.val) : ℤ) = p.eval (↑(first+i.val : ℕ))) :
+    rowPolynomial n = p := by
+  apply eq_of_natDegree_lt_card_of_eval_eq _ _
+    (f := fun i : Fin (n+1) => ((first+i.val : ℕ) : ℤ))
+  · intro i j hij
+    exact Fin.ext (Nat.add_left_cancel (Int.ofNat_inj.mp hij))
+  · intro i
+    rw [← count_eq_row n (first+i.val) (by omega)]
+    exact h i
+  · rw [Fintype.card_fin, (row_monic_degree n).2]
+    omega
 
 end ConjectureLab.ShiftedArraysTable
