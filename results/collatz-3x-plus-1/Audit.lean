@@ -22,6 +22,7 @@ import ConjectureLab.CollatzSeparationExamples
 import ConjectureLab.CollatzTallySection
 import ConjectureLab.CollatzTransitionTransfer
 import ConjectureLab.CollatzItineraryExample
+import ConjectureLab.CollatzReturnDetection
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -2194,3 +2195,125 @@ example (x : ℕ) (inj : InjectiveOrbit x) :
 #print axioms Itinerary.escape_iff_lists
 #print axioms Itinerary.Chain.advance
 #print axioms Itinerary.forbidden_891
+
+example : (ReturnRotation.binary 100).card = 101 := ReturnRotation.binary_card 100
+
+example : ReturnRotation.carry 189 243 = 1 ∧ ReturnRotation.carry 189 95 = 0 := by
+  decide +kernel
+
+example : ReturnRotation.Wide 100 125000000 := by
+  right
+  constructor <;> decide +kernel
+
+example (x : ℕ) (m : ReturnRotation.Marked x) :
+    InjectiveOrbit x ↔ ∃ j : ℕ, ∀ n : ℕ,
+      |(ReturnRotation.ticks n (ReturnRotation.state j x):ℝ) - n*ReturnRotation.meanTime| < 21/2 :=
+  ReturnRotation.Marked.escape_iff m
+
+#print axioms ReturnRotation.factors
+#print axioms ReturnRotation.radix_one
+#print axioms ReturnRotation.radix_pos
+#print axioms ReturnRotation.stride_pos
+#print axioms ReturnRotation.tiles
+#print axioms ReturnRotation.disjoint
+#print axioms ReturnRotation.initial
+#print axioms ReturnRotation.rows
+#print axioms ReturnRotation.carry_le
+#print axioms ReturnRotation.piece
+#print axioms ReturnRotation.inside
+#print axioms ReturnRotation.coord_band
+#print axioms ReturnRotation.coord_injective
+#print axioms ReturnRotation.coord_surjective
+#print axioms ReturnRotation.multiplier
+#print axioms ReturnRotation.conjugacy
+#print axioms ReturnRotation.depth_eq
+#print axioms ReturnRotation.at_head
+#print axioms ReturnRotation.location_band
+#print axioms ReturnRotation.position_bounds
+#print axioms ReturnRotation.Marked.segment
+#print axioms ReturnRotation.Marked.next
+#print axioms ReturnRotation.Marked.time
+#print axioms ReturnRotation.lift_identity
+#print axioms ReturnRotation.gain_one
+#print axioms ReturnRotation.gain_pos
+#print axioms ReturnRotation.gain_add
+#print axioms ReturnRotation.Marked.lift
+#print axioms ReturnRotation.state_succ
+#print axioms ReturnRotation.state_add
+#print axioms ReturnRotation.wraps_add
+#print axioms ReturnRotation.ticks_spec
+#print axioms ReturnRotation.Marked.iterate
+#print axioms ReturnRotation.Marked.elapsed
+#print axioms ReturnRotation.Marked.cumulative
+#print axioms ReturnRotation.width_pos
+#print axioms ReturnRotation.angle_pos
+#print axioms ReturnRotation.angle_lt
+#print axioms ReturnRotation.angle_ne
+#print axioms ReturnRotation.phase_range
+#print axioms ReturnRotation.drift_nonneg
+#print axioms ReturnRotation.Marked.equation
+#print axioms ReturnRotation.Marked.wrap_formula
+#print axioms ReturnRotation.drift_lt
+#print axioms ReturnRotation.finite_drift
+#print axioms ReturnRotation.late_drift
+#print axioms ReturnRotation.power_bounds
+#print axioms ReturnRotation.coordinate_bounds
+#print axioms ReturnRotation.delay_bounds
+#print axioms ReturnRotation.mean_identity
+#print axioms ReturnRotation.Marked.timeline
+#print axioms ReturnRotation.mean_bounds
+#print axioms ReturnRotation.Marked.lower
+#print axioms ReturnRotation.Marked.precise
+#print axioms ReturnRotation.late_precise
+#print axioms ReturnRotation.Marked.escape_of_subsequence
+#print axioms ReturnRotation.Marked.escape_iff
+#print axioms ReturnRotation.point_range
+#print axioms ReturnRotation.model_step
+#print axioms ReturnRotation.route_bits
+#print axioms ReturnRotation.route_profile
+#print axioms ReturnRotation.bits_of_chain
+#print axioms ReturnRotation.actual_profile
+#print axioms ReturnRotation.border_zero
+#print axioms ReturnRotation.border_mem
+#print axioms ReturnRotation.borders_distinct
+#print axioms ReturnRotation.border_injective
+#print axioms ReturnRotation.rational_border
+#print axioms ReturnRotation.threshold
+#print axioms ReturnRotation.model_eq_iff
+#print axioms ReturnRotation.model_border
+#print axioms ReturnRotation.model_distinct
+#print axioms ReturnRotation.binary_set
+#print axioms ReturnRotation.binary_card
+#print axioms ReturnRotation.profile_model
+#print axioms ReturnRotation.actual_mem
+#print axioms ReturnRotation.realize_profile
+#print axioms ReturnRotation.Marked.chain
+#print axioms ReturnRotation.Marked.listed
+#print axioms ReturnRotation.Marked.late
+#print axioms ReturnRotation.Marked.stable
+#print axioms ReturnRotation.wraps_sum
+#print axioms ReturnRotation.swap
+#print axioms ReturnRotation.Stable.bound
+#print axioms ReturnRotation.Stable.vote_bound
+#print axioms ReturnRotation.next_edge
+#print axioms ReturnRotation.Slice.member
+#print axioms ReturnRotation.thresholdAt_eq
+#print axioms ReturnRotation.Slice.indicator
+#print axioms ReturnRotation.Stable.edge_bound
+#print axioms ReturnRotation.Slice.discrepancy
+#print axioms ReturnRotation.frequency
+#print axioms ReturnRotation.Marked.uniform_frequencies
+#print axioms ReturnRotation.width_small
+#print axioms ReturnRotation.angle_form
+#print axioms ReturnRotation.spaced_form
+#print axioms ReturnRotation.upper_le
+#print axioms ReturnRotation.ordered_gap
+#print axioms ReturnRotation.Slice.spacing
+#print axioms ReturnRotation.frequency_lower
+#print axioms ReturnRotation.Wide.enough
+#print axioms ReturnRotation.Stable.sees
+#print axioms ReturnRotation.Marked.all_profiles
+#print axioms ReturnRotation.chain_high
+#print axioms ReturnRotation.high_profile
+#print axioms ReturnRotation.patterns_iff
+#print axioms ReturnRotation.escape_iff_patterns
