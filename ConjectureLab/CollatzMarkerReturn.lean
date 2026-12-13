@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 /-!
-# The odd endpoints at the last crossing
+# The odd endpoints at a local crossing
 
 At fixed odd count the next shortcut step moves the threshold across
 the value of the restored image. Factoring the image gives an actual
@@ -38,7 +38,7 @@ theorem grow_commute (x u : ℕ) : grow (orbit grow u x) = orbit grow u (grow x)
   change orbit grow 1 (orbit grow u x) = orbit grow u (orbit grow 1 x)
   rw [← grow_add,← grow_add, Nat.add_comm]
 
-theorem Last.pair (h : Last p u x) (r : Read u x k y) :
+theorem Down.pair (h : Down p u x) (r : Read u x k y) :
     2^p*x ≤ 2^k*y ∧ 2^k*(3*y+1) < 2^p*(3*x+1) := by
   have eq : grow x = 2^1*shortcut x := by
     rw [grow_odd h.odd,shortcut,h.odd,pow_one]
@@ -53,7 +53,7 @@ theorem Last.pair (h : Last p u x) (r : Read u x k y) :
   rw [← mul,← r.1,grow_commute,← grow_odd h.odd,eq,grow_scale,Nat.mul_left_comm (2^p)]
   exact Nat.mul_lt_mul_of_pos_left h.next (Nat.two_pow_pos _)
 
-theorem Last.returns (h : Last p u x) : ∃ k l y, Return p u x k l y := by
+theorem Down.returns (h : Down p u x) : ∃ k l y, Return p u x k l y := by
   have px : 0 < x := by have := h.odd; omega
   obtain ⟨k,y,r⟩ := read_exists px u
   obtain ⟨low,high⟩ := h.pair r
@@ -72,6 +72,35 @@ theorem Last.returns (h : Last p u x) : ∃ k l y, Return p u x k l y := by
   have dv : 2 ∣ 2^l*x := dvd_mul_of_dvd_left (dvd_pow_self 2 (by omega)) _
   rw [e] at dv
   omega
+
+theorem Last.pair (h : Last p u x) (r : Read u x k y) :
+    2^p*x ≤ 2^k*y ∧ 2^k*(3*y+1) < 2^p*(3*x+1) := h.down.pair r
+
+theorem Last.returns (h : Last p u x) : ∃ k l y, Return p u x k l y := h.down.returns
+
+theorem Return.down (a : Return p u x k l y) : Down p u x := by
+  have root : orbit grow u x = 2^k*y := by
+    rw [← a.segment.2,restore,a.segment.1]
+  have eq : grow x = 2^1*shortcut x := by
+    rw [grow_odd a.odd,shortcut,a.odd,pow_one]
+    simp
+    have := a.odd
+    omega
+  have mul : grow (2^k*y) = 2^k*(3*y+1) := by
+    have e := grow_scale 1 k y
+    change grow _ = 2^k*grow y at e
+    rwa [grow_odd a.end_odd] at e
+  constructor
+  · unfold Over
+    rw [root,← a.length,pow_add,Nat.mul_assoc]
+    exact Nat.mul_le_mul_left _ a.low.le
+  · have high := Nat.mul_lt_mul_of_pos_left a.high (Nat.two_pow_pos k)
+    rw [← Nat.mul_assoc (2^k) (2^l),← pow_add,a.length,← mul,← root,grow_commute,
+      ← grow_odd a.odd,eq,grow_scale,Nat.mul_left_comm (2^p)] at high
+    exact Nat.lt_of_mul_lt_mul_left high
+
+theorem down_iff : Down p u x ↔ ∃ k l y, Return p u x k l y :=
+  ⟨Down.returns,fun ⟨_,_,_,r⟩ => r.down⟩
 
 theorem Return.tail (a : Return p u x k l y) : 3 ≤ l := by
   have b : 4 < 2^l := by nlinarith only [a.low,a.high]
