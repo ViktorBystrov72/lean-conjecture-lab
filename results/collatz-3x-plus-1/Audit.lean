@@ -29,6 +29,7 @@ import ConjectureLab.CollatzLeftOrbits
 import ConjectureLab.CollatzInverseReject
 import ConjectureLab.CollatzSlopeCubic
 import ConjectureLab.CollatzMixedFull
+import ConjectureLab.CollatzHarmonicExample
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -3161,3 +3162,120 @@ example : Filter.Eventually (fun m : ℕ => ∀ b : ℕ,
 #print axioms MixedSlopes.full_window
 #print axioms MixedSlopes.full_lower
 #print axioms MixedSlopes.full_mean_square
+
+example : OddMass.row 1 = 3/4 := by
+  rw [OddMass.row,show OddMass.block 1 = {1} by
+    unfold OddMass.block SlopeLaw.units
+    decide +kernel]
+  norm_num [InverseMass.best,InverseMass.gain,SlopeLaw.first_cost.1]
+
+example : 769544219 ∈ OddMass.block 20 := by
+  exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr
+    ⟨Finset.mem_range.mpr (by decide),by decide⟩,by decide⟩
+
+example (r : ℕ) : ¬OddMass.Active 100 (2^36*r+15166603265) :=
+  OddMass.skipped r (by decide)
+#print axioms OddMass.Leader.earlier
+#print axioms OddMass.Leader.odd
+#print axioms OddMass.Leader.unique
+#print axioms OddMass.Head.leader
+#print axioms OddMass.head_iff
+#print axioms OddMass.Head.unique
+#print axioms OddMass.head_exists
+#print axioms OddMass.head_weight
+#print axioms OddMass.Chosen.read
+#print axioms OddMass.Chosen.start
+#print axioms OddMass.Chosen.target
+#print axioms OddMass.chosen_exists
+#print axioms OddMass.Chosen.short_start
+#print axioms OddMass.Leader.active
+#print axioms OddMass.Eligible.pos
+#print axioms OddMass.Eligible.early
+#print axioms OddMass.Eligible.separate
+#print axioms OddMass.low_labels
+#print axioms OddMass.shell_count
+#print axioms OddMass.shell_charge
+#print axioms OddMass.finite_tail
+#print axioms OddMass.envelope_nonneg
+#print axioms OddMass.envelope_tail
+#print axioms OddMass.envelope_sum
+#print axioms OddMass.envelope_summable
+#print axioms OddMass.weight_eq
+#print axioms OddMass.weight_nonneg
+#print axioms OddMass.weight_pos
+#print axioms OddMass.weight_zero
+#print axioms OddMass.weight_strict
+#print axioms OddMass.weight_le
+#print axioms OddMass.survival_lt
+#print axioms OddMass.path_weight
+#print axioms OddMass.Chosen.weight_eq
+#print axioms OddMass.height_identity
+#print axioms OddMass.height_limit
+#print axioms OddMass.weight_limit
+#print axioms OddMass.source_chosen
+#print axioms OddMass.source_inj
+#print axioms OddMass.active_iff
+#print axioms OddMass.term_nonneg
+#print axioms OddMass.term_le
+#print axioms OddMass.term_sum
+#print axioms OddMass.row_eq
+#print axioms OddMass.atom_nonneg
+#print axioms OddMass.Head.active
+#print axioms OddMass.inactive
+#print axioms OddMass.term_limit
+#print axioms OddMass.atom_le
+#print axioms OddMass.atom_sum
+#print axioms OddMass.mass_nonnegative
+#print axioms OddMass.mass_bounded
+#print axioms OddMass.atom_bound
+#print axioms OddMass.row_limit
+#print axioms OddMass.survival_mass
+#print axioms OddMass.mass_zero_iff
+#print axioms OddMass.mass_positive_iff
+#print axioms OddMass.no_escape_iff
+#print axioms OddMass.vanishing_subsequence
+#print axioms OddMass.small_rows_iff
+#print axioms OddMass.term_later
+#print axioms OddMass.error_pos
+#print axioms OddMass.error_zero
+#print axioms OddMass.prefix_le
+#print axioms OddMass.row_le
+#print axioms OddMass.prefix_later
+#print axioms OddMass.row_later
+#print axioms OddMass.limit_le
+#print axioms OddMass.upper_band
+#print axioms OddMass.upper_later
+#print axioms OddMass.upper_converges
+#print axioms OddMass.prefix_step
+#print axioms OddMass.upper_strict
+#print axioms OddMass.limit_lt_upper
+#print axioms OddMass.no_escape_iff_upper
+#print axioms OddMass.sources_card
+#print axioms OddMass.mem_sources
+#print axioms OddMass.sources_small
+#print axioms OddMass.sources_later
+#print axioms OddMass.count_later
+#print axioms OddMass.threshold_exists
+#print axioms OddMass.source_test
+#print axioms OddMass.sources_stable
+#print axioms OddMass.stable_count
+#print axioms OddMass.heavy_sub
+#print axioms OddMass.heavy_iff
+#print axioms OddMass.one_mem
+#print axioms OddMass.one_weight
+#print axioms OddMass.binary_weight
+#print axioms OddMass.global_weight
+#print axioms OddMass.peak_spec
+#print axioms OddMass.weight_peak
+#print axioms OddMass.peak_source
+#print axioms OddMass.peak_lt
+#print axioms OddMass.peak_pos
+#print axioms OddMass.peak_converges
+#print axioms OddMass.survival_le_peak
+#print axioms OddMass.peak_attained
+#print axioms OddMass.peak_zero_iff
+#print axioms OddMass.slow_path
+#print axioms OddMass.fast_path
+#print axioms OddMass.doubled_weight
+#print axioms OddMass.binary_skip
+#print axioms OddMass.skipped
