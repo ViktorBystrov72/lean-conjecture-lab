@@ -1,8 +1,8 @@
 """Type-check our implication against the pinned curve period statements.
 
 Pass the local path to OpenAI's ApproximationAndSubspace.lean. Only the
-definitions and type of the irrationality theorem enter the comparison.
-The external proof remains an explicit argument to the Lean theorem.
+definitions and the types of the irrationality and integer subspace
+theorems enter the comparison. Both proofs remain explicit parameters.
 """
 
 import hashlib
@@ -14,6 +14,7 @@ from pathlib import Path
 SHA256 = "a99f8f718fae925555f4c2f2bd1e98b755d791c5ee09ec4e12c5d27d84601227"
 
 HEADER = """import ConjectureLab.CollatzCurveRatio
+import ConjectureLab.CollatzSparseSubspace
 namespace CurveInput
 open KaehlerDifferential Filter ConjectureLab.Collatz.CurveBounds
 noncomputable section
@@ -37,6 +38,29 @@ theorem transfer (external : ∀ __SIGNATURE__) :
 #print axioms field_contains
 #print axioms transfer
 
+open ConjectureLab.Collatz.Sparse
+attribute [local instance] ConjectureLab.Collatz.Sparse.primeFact
+
+theorem rational (external : ∀ __SUBSPACE__) : RationalCase := by
+  classical
+  intro k pk c ε he
+  let I := Fin (k+1)
+  let A : Matrix I I ℂ := 1
+  have ha : LinearIndependent ℂ A.row := by
+    apply Matrix.linearIndependent_rows_of_det_ne_zero
+    simp [A]
+  have ha' (i j : I) : A i j ∈ curvePeriodField := by
+    rw [show A = 1 by rfl, Matrix.one_apply]
+    split <;> simp
+  have hd : 2 ≤ Fintype.card I := by simp [I]; omega
+  obtain ⟨U,proper,cover⟩ := external places I hd A (fun p => localMatrix c p.val) ha
+    (fun _ => independent _) ha' (fun _ i j => algebraic _ i j) ε he
+  refine ⟨U,proper,fun w nz h => cover w nz ?_⟩
+  simp only [A,Matrix.one_mulVec]
+  exact h
+
+#print axioms rational
+
 end
 end CurveInput
 """
@@ -51,7 +75,11 @@ def comparison(data: bytes) -> str:
     # Convert the declaration to the type of a parameter. Only proof binder
     # names change, to satisfy the unused-variable linter on the new type.
     signature = signature.replace("(hξ :", "(_hξ :").replace("(hi : Irrational ξ) :", "(_hi : Irrational ξ),")
-    return HEADER + definitions + BRIDGE.replace("__SIGNATURE__", signature)
+    subspace = source.split("theorem integer_subspace ", 1)[1].split(" := by", 1)[0]
+    for name in ("hd", "ha", "hb", "hA", "hB", "hε"):
+        subspace = subspace.replace(f"({name} :", f"(_{name} :")
+    subspace = subspace.replace("(_hε : 0 < ε) :", "(_hε : 0 < ε),")
+    return HEADER + definitions + BRIDGE.replace("__SIGNATURE__", signature).replace("__SUBSPACE__", subspace)
 
 
 if __name__ == "__main__":
