@@ -1,0 +1,650 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rows and columns of OEIS A250351},
+  pdfauthor={Viktor Bystrov},pdfsubject={Enumerative combinatorics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\wt}{\operatorname{span}}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{A#1}}
+\title{Rows and columns of OEIS A250351\\[3pt]
+  \large Shifted intervals with at most two occurrences of each value}
+\author{Viktor Bystrov}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T(n,k)$ count arrays with $i\le x_i\le i+k$ and with each value
+appearing at most twice. A sum over set partitions gives every entry and
+a monic polynomial of degree $n$ for $k\ge n-2$. We prove that this
+cutoff is sharp and compute the polynomial in $O(n^4)$ arithmetic
+operations. For fixed $k\ge2$ we
+prove a recurrence of order $3\cdot 2^{k-2}$ by computing the stable rank
+of a transfer matrix over every field. The denominator of the column
+generating function has degree exactly $3(k-1)$ more than its numerator.
+We verify the individual empirical formulas in R.~H.~Hardin's table and
+give finite certificates for the minimal orders of the first columns.
+\end{abstract}
+
+\section{The counting problem}
+
+Hardin's table \oeis{250351}~\cite{hardin} lists
+\[
+ T(n,k)=\#\{(x_1,\ldots,x_n)\in\mathbb Z^n:
+ i\le x_i\le i+k,\quad \#\{i:x_i=v\}\le2\ \text{for all }v\}.
+\]
+We include $T(0,k)=T(n,0)=1$ and write $F_k(z)=\sum_{n\ge0}T(n,k)z^n$.
+For example, $T(3,k)=(k+1)^3-\max(0,k-1)$ since the only excluded
+arrays are constant. For $k=1$ each value has at most two possible
+positions, so $F_1(z)=1/(1-2z)$.
+
+The formulas recorded as empirical in \oeis{250351} have two distinct
+forms. The rows eventually agree with polynomials, while the columns
+satisfy linear recurrences. In particular, the orders listed for
+$k=2,\ldots,7$ are $3,6,12,24,48,96$. The proof for $k=3$ in
+\cite{bystrov} records the multiplicities of three possible values.
+Here we process values in increasing order and record which positions
+have already been filled. This change makes the doubling of the orders
+accessible to a rank calculation.
+
+\begin{theorem}\label{thm:main}
+For each $n\ge0$, the function $k\mapsto T(n,k)$ agrees for $k\ge n-2$
+with a monic polynomial in $\mathbb Z[k]$ of degree $n$.
+For $k\ge2$ put $d_k=3\cdot2^{k-2}$. There exist polynomials
+$P_k,Q_k\in\mathbb Z[z]$ such that
+\[
+ F_k(z)=\frac{P_k(z)}{Q_k(z)},\qquad
+ P_k(0)=Q_k(0)=1,\qquad
+ \deg Q_k=d_k,\qquad \deg P_k=d_k-3(k-1).
+\]
+The leading coefficient of $Q_k$ is $1$ or $-1$. In particular, with
+$q_j=[z^j]Q_k$, we have
+\begin{equation}\label{eq:rec}
+ T(n+d_k,k)=-\sum_{j=1}^{d_k}q_jT(n+d_k-j,k)
+ \qquad(n\ge0).
+\end{equation}
+\end{theorem}
+
+The degree difference survives cancellation. The separate degree formulas
+refer to the determinant representation below. A claim that $d_k$ is
+minimal for all $k$ would also require ruling out common factors for all
+$k$. Section~\ref{sec:checks} handles this issue for specific columns.
+
+\section{A formula for every entry}
+
+Write $[n]=\{1,\ldots,n\}$, let $\Pi_n$ denote its set partitions, and put
+$\wt(B)=\max B-\min B$ for a nonempty block. Define integers $c_m$ by
+\[
+ \log(1+t+t^2/2)=\sum_{m\ge1}c_m\frac{t^m}{m!}.
+\]
+Differentiating and multiplying by $1+t+t^2/2$ gives
+\[
+ c_1=1,\qquad c_2=0,\qquad
+ c_m=-(m-1)c_{m-1}-\binom{m-1}{2}c_{m-2}\quad(m\ge3).
+\]
+
+\begin{lemma}\label{lem:partition}
+For all $n,k\ge0$,
+\begin{equation}\label{eq:partition}
+ T(n,k)=\sum_{\pi\in\Pi_n}\prod_{B\in\pi}
+ c_{|B|}\bigl(k+1-\wt(B)\bigr)_+,\qquad a_+=\max(0,a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a prescribed partition, give all positions of each block the same
+value. Different blocks may receive the same value. The choices for $B$
+are exactly the integers in $[\max B,\min B+k]$, giving the factor in
+parentheses. For a fixed array the partitions contributing its weight
+refine the partition into sets of equal entries. A set of size $b$
+therefore contributes
+\[
+ \sum_{\pi\in\Pi_b}\prod_{B\in\pi}c_{|B|}
+ =b![t^b]\exp\left(\sum_{m\ge1}c_m t^m/m!\right)
+ =\begin{cases}1& b\le2,\\0& b>2.\end{cases}
+\]
+The first equality follows by expanding the exponential, distributing
+$b$ labels among the blocks and dividing by the factorial of the number
+of blocks. Multiplication over the distinct values gives exactly the
+required indicator, including the empty product at $n=0$.
+\end{proof}
+
+Since $\wt(B)\le n-1$, every positive part can be removed when $k\ge n-2$.
+The singleton partition contributes $(k+1)^n$, and every other term has
+degree at most $n-2$ because $c_2=0$. This proves the row assertion.
+For example, at $n=4$ the triples have spans $2,2,3,3$ and $c_4=3$.
+Consequently, for $k\ge2$ the answer is
+\[
+ (k+1)^4-2(k+1)(k-1)-2(k+1)(k-2)+3(k-2)
+ =k^4+4k^3+2k^2+9k+1.
+\]
+At $k=1$ the polynomial gives $17$ while the count is $16$.
+
+\section{The exact start of each polynomial row}\label{sec:cutoff}
+
+Let $R_n(k)$ be the polynomial obtained by removing the positive parts
+in \eqref{eq:partition}. We give another expression for $R_n$ that also
+leads to a polynomial-time algorithm for a whole row.
+
+For commuting indeterminates $x_1,\ldots,x_n$ put
+$X_j=x_1+\cdots+x_j$, $X_0=0$, $S=X_n$ and $g(y)=1+y+y^2/2$.
+For each possible value take the factor $g$ of the sum of the variables
+of the positions eligible for it. The coefficient of $x_1\cdots x_n$
+in the product is the count. Indeed a value can fill zero, one or two
+positions, and the $2!$ orders of a pair cancel the factor $1/2$.
+
+Suppose $n\ge1$ and $k\ge n-2$. Values $1,\ldots,n-1$ can fill
+prefixes of lengths $1,\ldots,n-1$. The last $n-1$ values give
+suffixes of these lengths. The other $t=k+2-n$ values can fill every
+position. Thus
+\begin{equation}\label{eq:ramps}
+ R_n(k)=[x_1\cdots x_n]\,g(S)^t
+        \prod_{j=1}^{n-1} g(X_j)g(S-X_j).
+\end{equation}
+Only $0\le i\le n$ in the binomial expansion
+$g(S)^t=\sum_i\binom ti(S+S^2/2)^i$ affect this coefficient. The right
+side is therefore polynomial in $k$. Agreement for infinitely many
+$k$ proves \eqref{eq:ramps} even at negative integer arguments, with
+negative powers interpreted as formal power series.
+
+\begin{theorem}\label{thm:cutoff}
+For every $n\ge3$ the row polynomial first agrees permanently at
+$k=n-2$. More precisely,
+\[
+ D_n:=R_n(n-3)-T(n,n-3)
+     =R_{n-2}(n-4)-R_{n-2}(n-5)>0 .
+\]
+\end{theorem}
+\begin{proof}
+At $k=n-3$ the prefix and suffix lists share the single value $n-1$.
+It can fill any interior position, but neither endpoint. Write
+$x=x_1$, $y=x_n$, $Z=x_2+\cdots+x_{n-1}$. The true factor for this
+value is $g(Z)$. Formula \eqref{eq:ramps} counts it in both lists and
+has $t=-1$, giving $g(x+Z)g(Z+y)/g(x+Z+y)$ instead.
+Modulo $x^2,y^2$ the difference is
+\[
+ \frac{g(x+Z)g(Z+y)}{g(x+Z+y)}-g(Z)
+ =xy\,\frac{g'(Z)^2-g(Z)g''(Z)}{g(Z)}
+ =xy\big(1-g(Z)^{-1}\big).
+\]
+We can now set both endpoint variables to zero in all the other factors.
+These leave exactly the prefix and suffix products for $m=n-2$ interior
+positions, with the two empty factors equal to $1$. Applying
+\eqref{eq:ramps} at $t=0,-1$ proves the identity.
+
+Directly $D_3=1$, $D_4=1$, $D_5=6$. For $m\ge4$ the identity gives
+\[
+ D_{m+2}=T(m,m-2)-T(m,m-3)-D_m .
+\]
+We prove $0<D_n\le T(n-2,n-4)$ for $n\ge4$ by induction in steps of two.
+The initial values at $4,5$ satisfy the bound.
+For each array counted by $T(m-2,m-4)$, append one of $2m-4,2m-3$
+and then $2m-2$. The old entries are at most $2m-6$, so these two
+extensions are legal at width $m-2$. Their last entry rules them out
+at width $m-3$. Thus the difference of the two counts is at least
+$2T(m-2,m-4)>D_m$. Subtracting $D_m$ gives a positive result bounded
+above by $T(m,m-2)$, as required.
+\end{proof}
+
+\begin{corollary}\label{cor:rowgf}
+For $n\ge3$ the generating function over positive widths satisfies
+\[
+ \sum_{k\ge1} T(n,k)y^k=\frac{V_n(y)}{(1-y)^{n+1}},
+ \qquad \deg V_n=2n-2,\qquad V_n(1)=n!.
+\]
+The fraction is reduced. The order-$(n+1)$ finite-difference recurrence
+holds for every $k\ge2n-1$ and fails at $k=2n-2$ if the series
+coefficient at zero is taken as zero.
+\end{corollary}
+\begin{proof}
+Expand $R_n(k)$ in the basis $\binom{k}{j}$. The top coefficient is
+$n!$ since $R_n$ is monic. The identity
+$\sum_{k\ge0}\binom{k}{j}y^k=y^j/(1-y)^{j+1}$ gives a numerator of
+degree at most $n$ with value $n!$ at $1$. Correcting the finitely many
+initial terms adds $(1-y)^{n+1}$ times a polynomial of degree $n-3$.
+Its leading coefficient is $-D_n$ for $n\ge4$ by
+Theorem~\ref{thm:cutoff}, and $-R_3(0)=-2$ for $n=3$.
+This proves the degree and the exact starting index of the recurrence
+by coefficient comparison.
+\end{proof}
+
+The corollary also settles Colin Barker's conjectures on \oeis{250354}
+and \oeis{250355}. For example, multiplying the first $2n-2$ positive
+terms by $(1-y)^{n+1}$ and retaining degrees through $2n-2$ gives
+\begin{align*}
+ V_5(y)&=32y+24y^2+72y^3-4y^4+36y^5-66y^6+32y^7-6y^8,\\
+ V_6(y)&=64y+174y^2+339y^3+113y^4+204y^5+168y^6\\
+       &\qquad-847y^7+783y^8-336y^9+58y^{10}.
+\end{align*}
+R.~J.~Mathar gave direct counts for rows three and four in
+\oeis{250352} and \oeis{250353} in 2020.
+
+\subsection*{Computing all coefficients in a row}
+
+In ordinary polynomial variables $a,z,v$, define
+\[
+ H_0=v,\qquad H_{j+1}=(v+\partial_a)\big(g(a)g(z-a)H_j\big).
+\]
+Then for $n\ge1$
+\begin{equation}\label{eq:algorithm}
+ R_n(k)=\sum_{m=1}^n m!\,[z^m v^m]\,g(z)^{k+2-n} H_{n-1}(0,z,v).
+\end{equation}
+To prove this, replace $S$ by an independent variable $z$ in
+\eqref{eq:ramps} before taking the mixed derivative at zero.
+Restoring $z=S$ changes each derivative to $\partial_{x_i}+\partial_z$.
+Use $v$ to record the choice $\partial_z$ and postpone all such
+derivatives. The derivative for $x_n$ must choose $v$. Process the
+remaining variables from $x_{n-1}$ down to $x_1$, setting each to
+zero after differentiation. At position $i$ the accumulated expression
+depends on $X_i$ through $g(X_i)g(z-X_i)H_{n-1-i}(X_i,z,v)$.
+The earlier prefix factors are independent of $x_i$. Differentiating
+or choosing $v$ and then setting $x_i=0$ replaces $X_i$ by $X_{i-1}$
+and gives precisely the next $H$. Finally $m$ postponed derivatives
+give $m![z^m]$, proving \eqref{eq:algorithm}.
+
+Each of the three degrees in $H_j$ is $O(n)$ and each monomial has a
+bounded number of successors. Thus $O(n^4)$ arithmetic operations and
+$O(n^3)$ storage suffice, including expansion in the binomial basis
+and conversion to powers of $k$. To keep integer coefficients one may
+use $4g(a)g(z-a)$ at each step and divide by $4^{n-1}$ at the end.
+The coefficient of $\binom ti$ counts assignments using each of $i$
+specified common values. Permuting their labels acts freely, so this
+coefficient is a multiple of $i!$.
+
+\section{A transfer on subsets}\label{sec:transfer}
+
+At value $j$, the eligible positions are $j-k,\ldots,j$.
+Immediately before this step, a subset of the first $k$ positions
+is already filled. Treat all positions at most zero as filled from the
+start. Add the new position $j$, assign value $j$ to any subset of at
+most two unfilled positions, require that $j-k$ is now filled, and drop
+it. The resulting subset is the next state. Let $M=M_k$ be the matrix
+of this operation, with input states indexing columns. The entries are
+zero or one because the next subset and the old subset determine the
+choice.
+
+Let $e$ denote the vector for the full subset and let $\ct$ read the
+empty-subset coordinate. Then
+\begin{equation}\label{eq:T}
+ T(n,k)=\ct M^{n+k} e.
+\end{equation}
+Indeed, the $n+k$ steps cover all possible values. At the end, every
+position through $n$ has left the window filled, and requiring the empty
+state prevents any of the $k$ extra positions from being used. Each
+admissible array gives exactly one such path by grouping its positions
+according to their values.
+
+For the rank calculation, identify a subset $I$ with the monomial
+$x_I=\prod_{i\in I}x_i$ in the commutative algebra
+\[
+ \mathcal A_k(K)=K[x_1,\ldots,x_k]/(x_1^2,\ldots,x_k^2)
+\]
+over a field $K$. For a list $Z$ of variables let $s(Z)$ and $b(Z)$
+be the sum of the variables and the sum of all products of two distinct
+variables, each unordered pair counted once. Put $f(Z)=1+s(Z)+b(Z)$.
+Then
+\begin{equation}\label{eq:operator}
+ (Mp)(x_2,\ldots,x_k,y)=[x_1]\,p(x_1,\ldots,x_k)f(x_1,\ldots,x_k,y).
+\end{equation}
+The square relations forbid filling a position twice. Extraction of
+$x_1$ enforces the deadline. After the step we relabel the variables in
+their displayed order.
+
+\section{The rank after several steps}\label{sec:rank}
+
+\begin{theorem}\label{thm:rank}
+For every field $K$ and every $k\ge2$,
+\[
+ \rank_K M_k^r=3\cdot 2^{k-2}\qquad
+ \forall r\ge\lfloor k/2\rfloor .
+\]
+\end{theorem}
+
+We first remove the variables that stay in the window during $r$ steps.
+The following computation uses a formal parameter $u$. It avoids
+division by $2$, so it also applies in characteristic two.
+
+\begin{lemma}\label{lem:block}
+Take $r\ge2$ and $a\in K[[u]]$ with $a(0)=1$. Put
+\[
+ f_{u,a}(Z)=a^2-u+a\,s(Z)+b(Z).
+\]
+Starting with $x_1,\ldots,x_r$, replace $x_i$ by $y_i$ at step $i$,
+multiplying by $f_{u,a}$ on the $r+1$ variables present at that step
+and extracting $x_i$. Let $H$ be the $2^r$ by $2^r$ matrix of these
+$r$ steps. It is equivalent by invertible row and column operations
+over $K[[u]]$ to a block diagonal matrix
+\[
+ I_{3\cdot 2^{r-2}}\ \oplus\ u^{r+2}E
+\]
+for a matrix $E$ over $K[[u]]$. The same statement holds with $a=1+v$
+over $K[[v]][[u]]$.
+\end{lemma}
+
+\begin{proof}
+Let $Z_i=(x_{i+1},\ldots,x_r,y_1,\ldots,y_{i-1})$ be the unchanged
+variables at step $i$. Over their square-zero algebra write
+\[
+ A_i=a^2-u+a\,s(Z_i)+b(Z_i),\qquad B_i=a+s(Z_i).
+\]
+In the two coordinates for the absence or presence of the moving
+variable the step and its determinant are
+\[
+ \begin{pmatrix}B_i&A_i\\1&B_i\end{pmatrix},
+ \qquad D_i=B_i^2-A_i=u+a\,s(Z_i)+b(Z_i).
+\]
+Ordering the monomials in $Z_i$ by degree gives a block triangular
+matrix with $2^{r-1}$ diagonal blocks of determinant $u$. Permutations
+of coordinates can affect the sign. Thus
+\begin{equation}\label{eq:det}
+ \det H=\pm u^{r2^{r-1}}.
+\end{equation}
+
+Invert $u$ temporarily. The inverse of one step sends $q(y_i)$ to
+\[
+ [y_i]\,q(y_i)\,\frac{-A_i+B_i(x_i+y_i)-x_i y_i}{D_i}.
+\]
+Reversing the steps gives
+\[
+ H^{-1}q=[y_1\cdots y_r]\,G(x,y)q(y),
+\]
+where
+\begin{equation}\label{eq:inverse}
+ G(x,y)=\prod_{i=1}^r\frac{-A_i+B_i(x_i+y_i)-x_i y_i}{D_i}.
+\end{equation}
+In fact after reversing step $i$, none of the remaining inverse factors
+involves $y_i$, so the extractions can be postponed until the end.
+The entry of $H^{-1}$ in row $I$ and column $[r]\setminus J$ is
+$[x_Iy_J]G$.
+
+Set $m=2^{r-2}$ and take the $m$ by $m$ submatrix $R$ of $H^{-1}$
+specified by
+\[
+ 1\notin I,\quad 2\in I,\qquad r\notin J,\quad r-1\in J.
+\]
+Scaling every variable by $u$ in \eqref{eq:inverse} shows that
+\[
+ L_{I,J}=u^{r+|I|+|J|}R_{I,[r]\setminus J}
+\]
+has power series entries. Here we keep the original column labels on
+$R$. On setting $u=0$ (and $v=0$ in the two-parameter case), $L$ is
+the selected coefficient matrix of
+\[
+ (-1)^r\prod_{i=1}^r(1+s(Z_i))^{-1}.
+\]
+Indeed each numerator has constant term $-1$, and each scaled
+denominator divided by $u$ becomes $1+s(Z_i)$.
+
+To see that $L$ is invertible, extract $x_2$ and $y_{r-1}$.
+The first occurs only in the first factor, the second only in the last.
+Up to sign the remaining expression is
+\[
+ \frac{1}{(1+x_3+\cdots+x_r)^2(1+y_1+\cdots+y_{r-2})^2}
+ \prod_{i=2}^{r-1}\frac{1}{1+s(Z_i)}.
+\]
+The two outside factors act by invertible multiplications on the two
+sets of variables. The product in the middle is the kernel of $r-2$
+successive replacements of $x_3,\ldots,x_r$ by $y_1,\ldots,y_{r-2}$
+with local factor $(1+s)^{-1}$. For one such replacement, write
+$h=1+s(\text{unchanged variables})$. The local factor expands as
+\[
+ (h+x+y)^{-1}=h^{-1}-h^{-2}(x+y)+2h^{-3}xy.
+\]
+Its two by two transfer matrix has determinant $-h^{-4}$, a unit.
+Complementing the input subsets merely permutes columns. This proves
+invertibility, including $r=2$ where the middle product is empty.
+
+There are $m$ selected sets on each side, with mean size $r/2$.
+Factoring the powers of $u$ out of the rows and columns gives
+\[
+ \det R=u^{-2rm}\cdot\text{unit},\qquad
+ (R^{-1})_{[r]\setminus J,I}\in u^{r+|I|+|J|}K[[u]].
+\]
+These statements hold over the two-parameter ring as well. Partition
+$H$ into blocks so that $R$ is the bottom right block of its inverse.
+By the complementary minor identity the top left block of $H$ has
+determinant $\pm\det H\det R$, a unit by \eqref{eq:det}.
+Block elimination leaves its Schur complement $R^{-1}$, whose entries
+are all divisible by $u^{r+2}$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Suppose $\lfloor k/2\rfloor\le r\le k$ and $r\ge2$. The $t=k-r$ variables
+$W=(x_{r+1},\ldots,x_k)$ occur in all $r$ steps and are never extracted.
+Work over their square-zero algebra. In Lemma~\ref{lem:block} substitute
+\[
+ v=s(W),\qquad a=1+s(W),\qquad u=s(W)+b(W).
+\]
+These nilpotent substitutions are well defined since $s(W)^2=2b(W)$
+and all products of $t+1$ positive-degree elements vanish. We get
+$f_{u,a}(Z)=f(W,Z)$, exactly the original step with the variables $W$
+retained. Since $t\le r+1$, the block $u^{r+2}E$ vanishes. The identity
+block gives rank $3\cdot2^{r-2}2^t=3\cdot2^{k-2}$ over $K$.
+
+For $r=1$ we only need $k=2,3$. The one-step matrix over the unchanged
+variables reduces by its unit entry to $\operatorname{diag}(1,s(W)+b(W))$
+up to sign. Multiplication by the second entry has rank one for one
+unchanged variable and rank two for two unchanged variables. In the
+latter case its image has basis $x_2+x_3+x_2x_3,x_2x_3$. The ranks are
+therefore $3$ and $6$. Finally two successive equal ranks imply equality
+of the corresponding nested images, and all later ranks are equal.
+\end{proof}
+
+\begin{corollary}\label{cor:det}
+For $k\ge2$ the polynomial $Q_k(z)=\det(I-zM_k)$ has degree $d_k$
+and leading coefficient $\pm1$. It is a denominator for $F_k$.
+\end{corollary}
+\begin{proof}
+Let $U=\im M_k^{\lfloor k/2\rfloor}$ and $S=M_k|_U$. The restriction
+is invertible and the induced map on the quotient is nilpotent.
+Thus $Q_k=\det(I-zS)$ has degree $d_k$ over every field.
+Its integer leading coefficient is divisible by no prime, hence is
+$\pm1$. By \eqref{eq:T} we have
+\[
+ F_k(z)=\ct (I-zS)^{-1}M_k^k e .
+\]
+The adjugate formula gives a numerator of degree less than $d_k$.
+Its coefficients are integers since they are coefficients of $Q_kF_k$.
+This also proves \eqref{eq:rec}.
+\end{proof}
+
+\section{The degree of the numerator}\label{sec:gap}
+
+We now work over $\mathbb Q$. Write $M=M_k$ and keep $S,U,e$ as above.
+Reversing the order of the variables in the second argument gives
+the symmetric bilinear form
+\[
+ \langle p,q\rangle=[x_1\cdots x_k]\,p(x_1,\ldots,x_k)q(x_k,\ldots,x_1).
+\]
+It satisfies $\langle e,q\rangle=\ct q$ and
+$\langle Mp,q\rangle=\langle p,Mq\rangle$. For the second identity
+use \eqref{eq:operator} and reverse all $k+1$ variables under the
+coefficient extraction. The factor $f$ is symmetric.
+
+Put $C(a,b)=b-a+ab$. The relations $(a+b)C(a,b)=abC(a,b)=0$
+allow us to remove a pair of variables from $f$ whenever the pair
+carries a factor $C$. For $0\le i\le k-1$ define
+\begin{align*}
+ p_{2j}&=\prod_{h=1}^j C(x_{2h-1},x_{2h})
+                \prod_{\ell=2j+1}^k x_\ell,\\
+ p_{2j+1}&=-(1-x_1)(1+x_k)\prod_{h=1}^j C(x_{2h},x_{2h+1})
+                \prod_{\ell=2j+2}^{k-1} x_\ell .
+\end{align*}
+Then $p_0=e$ and
+\begin{equation}\label{eq:back}
+ M p_i=p_{i-1}\qquad(1\le i\le k-1).
+\end{equation}
+For even $i>0$, extracting $x_1$ from the first pair leaves
+$-1+x_2$, and the new variable contributes $1+y$.
+For odd $i$, the only variables left in $f$ are $x_1,x_k,y$,
+and $[x_1](x_1-1)(1+x_k)f(x_1,x_k,y)=x_k y$.
+
+\begin{lemma}\label{lem:stable}
+The vectors $p_0,\ldots,p_{k-2}$ lie in $U$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:back} it suffices to treat $p_{k-2}$.
+For $k=2,3,5$ the polynomials below satisfy
+$M^{\lfloor k/2\rfloor}q_k=p_{k-2}$ by direct substitution in
+\eqref{eq:operator}, where
+\begin{align*}
+ q_2&=x_1-1,\qquad q_3=x_1x_3(2x_2-1),\\
+ q_5&=x_4\big((x_1-1)(1-2x_2)-x_2x_3\big)\\
+    &\quad+x_5\big((1-x_1)(1-x_2-x_3)+x_1x_2x_3\big).
+\end{align*}
+For even $k\ge4$ the first pair in $p_{k-2}$ occupies slots $1,2$.
+For odd $k\ge7$ it occupies slots $2,3$. Removing that pair leaves
+the corresponding vector $p_{k-4}$ for width $k-2$.
+Let $h=\lfloor k/2\rfloor$. By induction the smaller vector belongs
+to the stable image of $M_{k-2}$, hence has a preimage under
+$M_{k-2}^h$. Insert two variables in this preimage $h$ slots to the
+right of the desired output pair and multiply by their factor $C$.
+There is room because the desired second slot is at most $k-h$.
+For $h$ steps neither variable leaves the window, and their contributions
+to every local factor vanish by the two relations for $C$. The other
+variables undergo exactly the smaller transfer. This gives a preimage
+under $M_k^h$ and proves the lemma.
+\end{proof}
+
+Since $e\in U$, we can extend the column to negative indices by
+$a_n=\langle e,S^{n+k}e\rangle$. Expansion of the resolvent at infinity
+gives
+\[
+ F_k(z)=-\sum_{\ell\ge1} a_{-\ell}z^{-\ell}.
+\]
+For $1\le\ell<k$ we have $a_{-\ell}=0$ because some of the original
+filled positions remain. For $0\le i\le k-2$ and $0\le j\le k-1$,
+\begin{equation}\label{eq:pair}
+ a_{-k-i-j}=\langle p_i,p_j\rangle.
+\end{equation}
+Indeed $p_i=S^{-i}e$ for $i\le k-2$. Even if $p_{k-1}$ is outside
+$U$, its difference from $S^{-(k-1)}e$ lies in $\ker M$, orthogonal
+to $\im M$ and hence to $U$.
+
+For $0\le q\le2k-4$ write $q=i+j$ with $i$ even, $0\le i\le k-2$,
+$0\le j\le k-1$, taking the smallest possible $i$.
+If $i\le k-3$, the last three variables are factors of $p_i$.
+In reversed $p_j$ at least one of those three variables occurs in
+every monomial, by the initial pair or the single factors when $j<2$.
+The product vanishes. The remaining case $i=k-2$ has $k$ even and
+$j$ even. The last two variables already suffice, also when $k=2$.
+
+At $q=2k-3$ the surviving coefficient is
+\begin{equation}\label{eq:first}
+ a_{-3(k-1)}=\langle p_{k-2},p_{k-1}\rangle
+ =\begin{cases}
+ (-1)^{k/2},& k\text{ even},\\
+ 2^{(k-3)/2},& k\text{ odd}.
+ \end{cases}
+\end{equation}
+For $k=2m$, $p_{k-2}$ contains $x_{k-1}x_k$. The pairs from both
+sides form a chain along slots $1,\ldots,k-1$. Starting at $k-1$,
+each pair must supply its left endpoint. The $m-1$ forward pairs
+each supply a minus sign, and the odd-index vector supplies one more.
+For $k=2m+1$, use $p_{k-1}$ in forward order. Its $x_k$ and the
+reversed vector's $x_2$ force $-x_1$ from the first pair. The other
+$m-1$ pairs give $C(a,b)C(b,a)=2ab$, and the two minus signs cancel.
+This proves \eqref{eq:first}. The first nonzero power at infinity now
+gives $\deg Q_k-\deg P_k=3(k-1)$, completing Theorem~\ref{thm:main}.
+
+\section{Individual recurrences and row formulas}\label{sec:checks}
+
+For $k=2,3$ the numerator is $1$ and the denominators are
+\[
+ Q_2=1-3z+z^3,\qquad Q_3=1-4z+2z^3+5z^4-z^6.
+\]
+The fourth column has generating function
+\[
+ F_4(z)=
+ \frac{1+z^3}
+ {1-5z+4z^3+9z^4+36z^5-7z^6-23z^7-13z^8-2z^9+5z^{10}-z^{12}}.
+\]
+The convention of starting at $n=1$ gives $F_k-1$. For example
+$F_3-1$ recovers Colin Barker's formula in \oeis{250346}.
+
+For a proposed denominator $Q(z)=1+\sum_{j=1}^d q_jz^j$ it suffices
+to verify the single integer vector identity
+\begin{equation}\label{eq:certificate}
+ \left(M^d+\sum_{j=1}^d q_j M^{d-j}\right)M^k e=0.
+\end{equation}
+Multiplication by $\ct M^n$ gives \eqref{eq:rec} with $d$ in place of
+$d_k$. The coefficients below degree $d$ in $QF_k$ then give the entire
+numerator. If the two polynomials are coprime modulo a prime and the
+leading coefficient of $Q$ is a unit, they are coprime over $\mathbb Q$
+by Gauss's lemma. A shorter recurrence, even one beginning later,
+would give a denominator of smaller degree.
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$k$ & $2^k$ & $\deg Q_k$ & $\deg P_k$ & Column \\
+\midrule
+1 & 2   & 1   & 0   & \oeis{000079}\\
+2 & 4   & 3   & 0   & \oeis{076264}\\
+3 & 8   & 6   & 0   & \oeis{250346}\\
+4 & 16  & 12  & 3   & \oeis{250347}\\
+5 & 32  & 24  & 12  & \oeis{250348}\\
+6 & 64  & 48  & 33  & \oeis{250349}\\
+7 & 128 & 96  & 78  & \oeis{250350}\\
+8 & 256 & 192 & 171 & \oeis{250351}, column 8\\
+9 & 512 & 384 & 360 & column 9\\
+10 & 1024 & 768 & 741 & column 10\\
+11 & 2048 & 1536 & 1506 & column 11\\
+12 & 4096 & 3072 & 3039 & column 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each displayed column the verifier \cite{code} checks
+\eqref{eq:certificate} over the integers and coprimality modulo
+$1\,000\,000\,007$. The leading coefficient is $-2$ at $k=1$ and
+$\pm1$ otherwise. Thus the orders in the table are minimal.
+The coefficients for widths through $8$ are tabulated with the code.
+For $9\le k\le12$ the verifier regenerates them. It uses
+Berlekamp--Massey over a finite field to propose coefficients and
+checks the resulting integer vector identity independently of that
+proposal. For larger $k$ Theorem~\ref{thm:main} supplies a recurrence
+without any computation.
+
+For completeness the row polynomials from \eqref{eq:partition} for
+$n=1,\ldots,7$ are
+\begin{align*}
+ &k+1,\\
+ &(k+1)^2,\\
+ &k^3+3k^2+2k+2,\\
+ &k^4+4k^3+2k^2+9k+1,\\
+ &k^5+5k^4+25k^2+5k,\\
+ &k^6+6k^5-5k^4+55k^3+25k^2-61k+98,\\
+ &k^7+7k^6-14k^5+105k^4+105k^3-532k^2+1252k-744.
+\end{align*}
+These give the row formulas in \oeis{250351} and \oeis{250352}
+through \oeis{250356} throughout the indicated ranges.
+The positive parts in \eqref{eq:partition} handle all earlier entries.
+
+\paragraph{Acknowledgments.}
+R.~H.~Hardin posed the question and provided the recurrence data.
+The author used AI assistance to develop and check the proofs and computations.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{hardin}
+R.~H.~Hardin, \emph{Number of length $n$ arrays with $x(i)$ in
+$i,\ldots,i+k$ and no value appearing more than twice},
+The On-Line Encyclopedia of Integer Sequences, \oeis{250351} (2014).
+See also the \href{https://oeis.org/A250350/a250350.txt}{order-96 recurrence}.
+\bibitem{bystrov}
+V.~Bystrov, \emph{A Proof of the Recurrence for OEIS A250346},
+\href{https://aixiv.online/abs/2612.04087}{aiXiv:2612.04087} (2026).
+\bibitem{code}
+V.~Bystrov, \emph{OEIS A250351, proofs and verification files},
+\href{https://github.com/ViktorBystrov72/math/tree/main/results/oeis-a250351}
+{ViktorBystrov72/math, results/oeis-a250351}.
+\end{thebibliography}
+\end{document}
