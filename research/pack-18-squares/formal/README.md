@@ -1,5 +1,14 @@
 # Packing 18 unit squares in Lean
 
+**Optimal Packing of 18 Unit Squares in a Square: A Complete Lean Formalization**
+
+Viktor Bystrov (2026) · [aiXiv:2612.04117](https://aixiv.online/abs/2612.04117) · [Paper (PDF)](pack18.pdf) · [LaTeX source](pack18.tex)
+
+[Lean theorem](../../../ConjectureLab/SquarePacking18.lean) · [Verification script](verify.py) · [Verification record](verification.txt) · [Certificates](https://github.com/ViktorBystrov72/math/releases/tag/pack18-lean-v1.0.0)
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [MIT license](../../../LICENSE) covers the proof and verification software.
+
 The public statement is in [SquarePacking18.lean](../../../ConjectureLab/SquarePacking18.lean).
 For every real side length $L$, the theorem `ConjectureLab.Pack18.exact_side` states
 
@@ -56,7 +65,7 @@ For a second kernel replay of every project module used by the proof, add
 
 ### Use the prepared certificates
 
-The [Pack18 release](https://github.com/ViktorBystrov72/lean-conjecture-lab/releases/tag/pack18-lean-v1.0.0)
+The [Pack18 release](https://github.com/ViktorBystrov72/math/releases/tag/pack18-lean-v1.0.0)
 includes a copy of the source tree with all 276 certificates. GitHub's
 automatic source archives omit these files. Download `packing18-lean.tar.xz`
 and `packing18-lean.tar.xz.sha256` into an empty directory, then run
