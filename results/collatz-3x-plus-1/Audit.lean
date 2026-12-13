@@ -17,6 +17,7 @@ import ConjectureLab.CollatzPatchBudget
 import ConjectureLab.CollatzMixingWitnesses
 import ConjectureLab.CollatzProgressionExamples
 import ConjectureLab.CollatzCutOrbits
+import ConjectureLab.CollatzMarkerExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -1663,3 +1664,132 @@ example (n : ℕ) (inj : InjectiveOrbit n) (B : ℕ) :
 #print axioms Cuts.sufficient
 #print axioms Cuts.escape_forces
 #print axioms Cuts.escape_limit
+
+example : Markers.Simple (Markers.track 47 24) 27 :=
+  Markers.return_27.simple Markers.record_27
+example : Markers.good 27 17 47 24 3 = true := by decide +kernel
+example : Markers.good 27 17 31 26 3 = false := by decide +kernel
+example : Markers.cap 4701 2966 = 1166893 := by decide +kernel
+example : Markers.search 8 5 = false := by
+  cases s : Markers.search 8 5 with
+  | false => rfl
+  | true =>
+    obtain ⟨x,k,l,y,h⟩ := (Markers.search_iff (by decide : 3^5 < 2^8)).mp s
+    have e := Markers.first_records (by decide : 8 ≤ 46)
+      (Markers.record_iff.mpr (by decide +kernel : Markers.recordCheck 8 5 = true)) h
+    omega
+
+#print axioms Markers.Near.long
+#print axioms Markers.Near.rises
+#print axioms Markers.Near.smaller
+#print axioms Markers.first_increment
+#print axioms Markers.Near.initial
+#print axioms Markers.eventually_under
+#print axioms Markers.last_index
+#print axioms Markers.crossing
+#print axioms Markers.Last.next
+#print axioms Markers.Last.odd
+#print axioms Markers.Last.high
+#print axioms Markers.grow_commute
+#print axioms Markers.Last.pair
+#print axioms Markers.Last.returns
+#print axioms Markers.Return.tail
+#print axioms Markers.Return.head
+#print axioms Markers.Return.exception
+#print axioms Markers.forced
+#print axioms Markers.near_exists
+#print axioms Markers.record_near
+#print axioms Markers.Near.large
+#print axioms Markers.Near.deep
+#print axioms Markers.Record.shorter
+#print axioms Markers.Record.dominate
+#print axioms Markers.Record.nested
+#print axioms Markers.Last.excludes
+#print axioms Markers.powers_ne
+#print axioms Markers.Record.compare
+#print axioms Markers.comparison_high
+#print axioms Markers.Record.sign
+#print axioms Markers.Record.separated
+#print axioms Markers.Lap.slice
+#print axioms Markers.Lap.split
+#print axioms Markers.Lap.order
+#print axioms Markers.Lap.separated
+#print axioms Markers.Lap.simple
+#print axioms Markers.Lap.bounded
+#print axioms Markers.track_first
+#print axioms Markers.track_last
+#print axioms Markers.track_early
+#print axioms Markers.track_late
+#print axioms Markers.track_steps
+#print axioms Markers.true_rise
+#print axioms Markers.track_weight
+#print axioms Markers.Return.lap
+#print axioms Markers.Return.simple
+#print axioms Markers.Return.departs
+#print axioms Markers.track_bound
+#print axioms Markers.Return.large
+#print axioms Markers.Return.count
+#print axioms Markers.Last.above
+#print axioms Markers.Record.later
+#print axioms Markers.records_unbounded
+#print axioms Markers.all_records
+#print axioms Markers.escape_iff
+#print axioms Markers.all_iff
+#print axioms Markers.segment_charge
+#print axioms Markers.Return.discrepancy
+#print axioms Markers.Return.charge
+#print axioms Markers.Return.below
+#print axioms Markers.Return.bottom
+#print axioms Markers.Bottom.initial
+#print axioms Markers.Bottom.next
+#print axioms Markers.Bottom.odd
+#print axioms Markers.Bottom.top
+#print axioms Markers.Bottom.prev
+#print axioms Markers.Return.final_half
+#print axioms Markers.Bottom.previous
+#print axioms Markers.Lap.half
+#print axioms Markers.Bottom.band
+#print axioms Markers.Band.lower
+#print axioms Markers.Band.upper
+#print axioms Markers.gap_log
+#print axioms Markers.polynomial_gap
+#print axioms Markers.finite_gap
+#print axioms Markers.binary_longer
+#print axioms Markers.cap_bound
+#print axioms Markers.finite_cap
+#print axioms Markers.good_iff
+#print axioms Markers.Bottom.code
+#print axioms Markers.found_iff
+#print axioms Markers.search_iff
+#print axioms Markers.search_size
+#print axioms Markers.near_iff
+#print axioms Markers.forces_search
+#print axioms Markers.empty
+#print axioms Markers.no_escape_of_empty
+#print axioms Markers.escape_iff_hit
+#print axioms Markers.escaping_minimum
+#print axioms Markers.settled_of_no_escape
+#print axioms Markers.no_escape_iff
+#print axioms Markers.Bounds.then_bounds
+#print axioms Markers.transfer
+#print axioms Markers.cycle_window
+#print axioms Markers.Window.prefix
+#print axioms Markers.Window.skip
+#print axioms Markers.Window.slice
+#print axioms Markers.Return.window
+#print axioms Markers.Record.no_prefix
+#print axioms Markers.Window.no_prefix
+#print axioms Markers.Window.antichain
+#print axioms Markers.Return.antichain
+#print axioms Markers.cycle_antichain
+#print axioms Markers.Lap.path
+#print axioms Markers.Bottom.floor
+#print axioms Markers.Return.small
+#print axioms Markers.record_iff
+#print axioms Markers.first_candidates
+#print axioms Markers.table_check
+#print axioms Markers.return_27
+#print axioms Markers.record_27
+#print axioms Markers.only_27
+#print axioms Markers.first_records
+#print axioms Markers.last_failure
