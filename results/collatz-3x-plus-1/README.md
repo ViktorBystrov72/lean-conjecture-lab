@@ -50,6 +50,8 @@ The [consecutive partner theorem](fusion.md) characterizes full classes by the e
 
 The [Fourier estimate](mixing.md) gives $C(a,D_k)\le3^{\lfloor a/k\rfloor+16\cdot2^{k-1}}$ at fixed odd count $D_k=2^{k+2}-2k-4$ for each integer $k\ge1$. In particular 22 odd inputs suffice for exponent $1/3$ and 52 for $1/4$. A quadratic construction gives $C(7h,4)\le1552\cdot3^{4h}$ for $h\ge1$.
 
+The [progression test](progressions.md) restricts both input and witness to the same prescribed class modulo any $M>0$. For $J=\lceil\log_3 M\rceil$ and odd count $d\ge2J+6$, all starting classes and all unit targets admit a common time $W_d+(370669+16J)M$. The exact period of a saving test in an odd progression follows from the least common time when it exists. With two odd inputs that time is 16 modulo 5 and does not exist modulo 7.
+
 The [local products report](products.md) bounds the number of representations of any product of $k$ odd states by $8^k(k!)^3$ when the sampled states exceed $6^{4kL}$ within $L$ odd transitions. This gives a bound on every fixed multiplicative moment, without limiting the lengths of the even runs.
 
 ## How far the computation reaches
