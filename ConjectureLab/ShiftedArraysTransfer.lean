@@ -518,4 +518,105 @@ theorem characteristic_recurrence (k : ℕ) :
     Finset.sum_mul, smul_mul_assoc, Matrix.smul_apply, ← pow_add, zero_mul, Matrix.zero_apply,
     Pi.zero_apply] using ej
 
+/-! ## Splitting a transition at its expiring bit
+
+The finite certificates and the general rank proof use this decomposition.
+-/
+
+namespace Window
+
+def prepend (b : Bool) (s : State k) : State (k+1) := Fin.cons b s
+
+theorem sum_states {R : Type*} [AddCommMonoid R] (f : State (k+1) → R) :
+    ∑ s, f s = ∑ s : State k, f (prepend false s) + ∑ s : State k, f (prepend true s) := by
+  rw [← Equiv.sum_comp (Fin.consEquiv (fun _ : Fin (k+1) => Bool)), Fintype.sum_prod_type]
+  simp [Fin.consEquiv_apply, prepend, add_comm]
+
+@[simp] theorem pending_zero (b : Bool) (s : State k) :
+    pending (prepend b s) 0 ↔ b = true := by
+  simp [pending, prepend]
+
+@[simp] theorem pending_succ (b : Bool) (s : State k) (i : ℕ) :
+    pending (prepend b s) (i+1) ↔ pending s i := by
+  simp [pending, prepend, Fin.cons]
+
+@[simp] theorem offered_zero (b : Bool) (s : State k) :
+    offered (prepend b s) 0 ↔ b = true := by
+  simp [offered]
+
+@[simp] theorem offered_succ (b : Bool) (s : State k) (i : ℕ) :
+    offered (prepend b s) (i+1) ↔ offered s i := by
+  simp [offered]
+
+noncomputable def total (m : ℕ) (p : ℕ → Prop) :=
+  ∑ i ∈ range m, if p i then 1 else 0
+
+theorem total_succ (m : ℕ) (p : ℕ → Prop) :
+    total (m+1) p = (if p 0 then 1 else 0) + total m (fun i => p (i+1)) := by
+  rw [total, sum_range_succ', add_comm]
+  rfl
+
+theorem capacity_iff (m : ℕ) (p : ℕ → Prop) (h : ∀ i, p i → i < m) :
+    capacity p ↔ total m p ≤ 2 := by
+  rw [total, ← card_filter]
+  let a := (range m).filter p
+  constructor
+  · intro hc
+    change a.card ≤ 2
+    by_cases ha : a.Nonempty
+    · apply le_trans _ (card_le_two (a := a.min' ha) (b := a.max' ha))
+      apply card_le_card
+      intro i hi
+      by_contra hne
+      simp only [mem_insert, mem_singleton, not_or] at hne
+      have hl := lt_of_le_of_ne (min'_le a i hi) (Ne.symm hne.1)
+      have hr := lt_of_le_of_ne (le_max' a i hi) hne.2
+      exact hc _ _ _ hl hr (mem_filter.mp (min'_mem a ha)).2
+        (mem_filter.mp hi).2 (mem_filter.mp (max'_mem a ha)).2
+    · simp [not_nonempty_iff_eq_empty.mp ha]
+  · intro he i j l hij hjl hi hj hl
+    have hm (u) (hu : p u) : u ∈ a := mem_filter.mpr ⟨mem_range.mpr (h u hu), hu⟩
+    exact (not_lt.mpr he) (two_lt_card_iff.mpr
+      ⟨i, j, l, hm i hi, hm j hj, hm l hl, hij.ne, (hij.trans hjl).ne, hjl.ne⟩)
+
+/-- Once the expiring bit is removed there are k other old bits and one new bit. -/
+def fits (c : ℕ) (s : State k) (t : State (k+1)) : Prop :=
+  (∀ i, pending t i → offered s i) ∧
+    total (k+1) (fun i => offered s i ∧ ¬ pending t i) ≤ c
+
+theorem allowed_iff (b : Bool) (s : State k) (t : State (k+1)) :
+    allowed (prepend b s) t ↔ fits (if b then 1 else 2) s t := by
+  have h (i) (hi : served (prepend b s) t i) : i < k+1+1 := by
+    rcases hi.1 with ⟨h, _⟩ | h <;> omega
+  rw [allowed, capacity_iff _ _ h, total_succ, fits]
+  cases b <;> simp [served]
+  omega
+
+theorem fits_cons (b d : Bool) (s : State k) (t : State (k+1)) (c : ℕ) :
+    fits c (prepend b s) (prepend d t) ↔
+      (d = true → b = true) ∧
+      if b && !d then 0 < c ∧ fits (c-1) s t else fits c s t := by
+  have split (p : ℕ → Prop) : (∀ i, p i) ↔ p 0 ∧ ∀ i, p (i+1) :=
+    ⟨fun h => ⟨h 0, fun i => h (i+1)⟩, fun h i => by cases i; exact h.1; exact h.2 _⟩
+  rw [fits, total_succ, split]
+  cases b <;> cases d <;> simp [fits]
+  constructor
+  · rintro ⟨h, e⟩
+    exact ⟨by omega, h, by omega⟩
+  · rintro ⟨h₁, h, h₂⟩
+    exact ⟨h, by omega⟩
+
+theorem fits_zero (d : Bool) (s t : State 0) (c : ℕ) :
+    fits c s (prepend d t) ↔ d = true ∨ 0 < c := by
+  have ht (i : ℕ) : ¬ pending t i := by simp [pending]
+  have h (j) (hj : pending (prepend d t) j) : offered s j := by
+    cases j with
+    | zero => exact Or.inr rfl
+    | succ i => exact (ht i ((pending_succ d t i).mp hj)).elim
+  rw [fits, and_iff_right h, total_succ]
+  cases d <;> simp [total, offered]
+  omega
+
+end Window
+
 end ConjectureLab.ShiftedArraysTable
