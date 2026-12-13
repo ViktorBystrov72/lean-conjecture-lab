@@ -36,6 +36,7 @@ public import ConjectureLab.CollatzHarmonicExample
 public import ConjectureLab.CollatzCycleRowJoint
 public import ConjectureLab.CollatzCurveReturns
 public import ConjectureLab.CollatzRecordStepSearch
+public import ConjectureLab.CollatzSparseExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
