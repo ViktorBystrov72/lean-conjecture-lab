@@ -36,7 +36,7 @@ $$
  n<m,\qquad N\le2(m+1).
 $$
 
-The segment follows the shortcut map $T$ up to an odd departure point. Its last $\ell$ steps discard binary digits and can leave the true orbit. Empty lists of successful triples would exclude escape from the indicated range. A successful triple alone proves neither escape nor the existence of a cycle. These estimates do not bound the time needed for the orbit of $x$ to reach $m$.
+In a [successful triple](../../ConjectureLab/CollatzMarkerSearch.lean), $j$ counts true shortcut steps from $m$ to the odd departure point $y=T^j m$. The true segment starts at $\lfloor y/2^\ell\rfloor$ and ends at $y$. Its last $\ell$ steps discard binary digits and can leave the true orbit. Empty lists of successful triples would exclude escape from the indicated range. A successful triple alone proves neither escape nor the existence of a cycle. These estimates do not bound the time needed for the orbit of $x$ to reach $m$.
 
 ## One modular inverse identifies the predecessor
 
