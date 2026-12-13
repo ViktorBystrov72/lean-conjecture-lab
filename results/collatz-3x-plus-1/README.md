@@ -40,6 +40,8 @@ For consecutive visits along shortcut segments staying at least 8192, there are 
 
 [The rotation of the nine intervals](rotation.md) gives a binary coding of consecutive visits. On any escaping orbit, the elapsed shortcut time of every sufficiently late run of $n$ transitions differs from $n\log3/(27\log2-17\log3)$ by less than $10.5$, simultaneously for all $n$. For each fixed length, the binary words have positive frequencies and polynomial waiting bounds sufficiently far along the orbit.
 
+[Timed visits on record circuits](record-schedules.md) follow an exact rational clock after adjustment for the two endpoint labels. At each sharp record with $p>27$, at most 2304 timetables of ternary visits occur up to cyclic shift. The decoder uses rational comparisons. It applies to the closed tracks forced by a hypothetical escape.
+
 The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. The [updated estimates](windows.md) give at most $203H^{95/108}$ distinct least periods in **every** interval of $H$ consecutive integers, for both the ordinary and the shortcut map. For $H\le2^{4000}$ the bound improves to $203H^{19/39}$ by a [certificate for two logarithms](approximations.md). The smaller exponent also holds for all lengths from $\lceil Q/2\rceil$ to $(8Q)^{39/20}$ for arbitrarily large $Q$.
 
 The [odd frequency report](frequencies.md) bounds the number of realized fractions $u/p$ with reduced denominator at most $H\ge1$ by $188H^{19/39}$. In any interval of length $H$, choose one cycle for each distinct least shortcut period $p$. If there are more than $203H^{19/39}$ such periods, all but at most $171H^{19/39}$ of the chosen pairs $(p,u)$ lie on a single affine line.
