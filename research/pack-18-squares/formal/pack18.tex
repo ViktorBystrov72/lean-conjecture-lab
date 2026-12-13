@@ -1,0 +1,467 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=23mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{tilt}{HTML}{A4DFD5}
+\definecolor{parallelTile}{HTML}{ECF1F5}
+\definecolor{guide}{HTML}{AABAC6}
+\definecolor{accent}{HTML}{B3481E}
+\definecolor{deep}{HTML}{006657}
+\hypersetup{colorlinks=true,urlcolor=deep,linkcolor=ink,citecolor=deep,
+  pdftitle={Optimal Packing of 18 Unit Squares in a Square: A Complete Lean Formalization},
+  pdfauthor={Viktor Bystrov},
+  pdfsubject={Metric geometry and formal verification of the minimum side length},
+  pdfkeywords={unit squares, square packing, Lean 4, formal verification, discrete geometry}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\src}[2]{\href{https://github.com/ViktorBystrov72/math/blob/b8287deda6c948f3b35261734ecb865404a672c3/ConjectureLab/Pack18/#1.lean}{\code{#2}}}
+\newcommand{\pub}[1]{\href{https://github.com/ViktorBystrov72/math/blob/b8287deda6c948f3b35261734ecb865404a672c3/ConjectureLab/SquarePacking18.lean}{\code{#1}}}
+\newcommand{\how}[2]{\href{https://github.com/ViktorBystrov72/math/blob/b8287deda6c948f3b35261734ecb865404a672c3/research/pack-18-squares/formal/#1}{#2}}
+\newcommand{\release}[1]{\href{https://github.com/ViktorBystrov72/math/releases/tag/pack18-lean-v1.0.0}{#1}}
+\newcommand{\subhead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\renewcommand{\figurename}{Figure}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Optimal Packing of 18 Unit Squares in a Square: A Complete Lean Formalization}
+\author{Viktor Bystrov}
+\date{13 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+  {\LARGE\bfseries\color{ink}Optimal Packing of 18 Unit Squares in a Square\\[4pt]
+  A Complete Lean Formalization\par}
+  \vspace{9pt}
+  {\large\@author}\quad{\color{guide}\textbar}\quad\@date
+  \end{center}}
+\makeatother
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We formalize in Lean 4 the exact minimum side length $(7+\sqrt{7})/2$
+of a square containing 18 unit squares. The tiles may rotate and translate
+independently, and their boundaries may touch. We verify the construction
+of Pertti H\"am\"al\"ainen and formalize the unrestricted lower bound from
+Mira Cult's computer-assisted proof. A set of 21 points reduces the continuous
+problem to 187 symmetry classes. Lean checks coverage, geometric exclusions,
+and the endpoint inequalities for a family of 428 regions. The Lean kernel
+checks the proof terms constructed from the search certificates. To the best of our knowledge, this is the first complete Lean formalization of the optimality of packing 18 unit squares in a square.
+\end{abstract}
+
+\section{The packing problem}
+Let $B=[-1/2,1/2]^2$. Write $R_\theta$ for rotation through $\theta$ about
+the origin. A packing of side $L$ consists of 18 sets
+$T_i=z_i+R_{\theta_i}B\subseteq[0,L]^2$ whose interiors are pairwise
+disjoint. Both the centers $z_i\in\R^2$ and the angles $\theta_i\in\R$
+are arbitrary. Edge and vertex contacts are allowed.
+
+\begin{theorem}\label{th:main}
+For every $L\in\R$, such a packing exists if and only if
+\[
+             H=\frac{7+\sqrt{7}}2\le L.
+\]
+In particular the minimum is attained.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.065cm,y=1.065cm,line join=round,tile/.style={draw=ink,line width=.46pt}]
+\path[tile,fill=parallelTile] (0.0000002,0.0000002) -- (1.0000002,0.0000002) -- (1.0000002,1.0000002) -- (0.0000002,1.0000002) -- cycle;
+\path[tile,fill=parallelTile] (0.0000002,1.0000002) -- (1.0000002,1.0000002) -- (1.0000002,2.0000002) -- (0.0000002,2.0000002) -- cycle;
+\path[tile,fill=parallelTile] (0.0000002,2.0000002) -- (1.0000002,2.0000002) -- (1.0000002,3.0000002) -- (0.0000002,3.0000002) -- cycle;
+\path[tile,fill=parallelTile] (1.0000002,0.0000002) -- (2.0000002,0.0000002) -- (2.0000002,1.0000002) -- (1.0000002,1.0000002) -- cycle;
+\path[tile,fill=parallelTile] (0.0000002,3.8228758) -- (1.0000002,3.8228758) -- (1.0000002,4.8228758) -- (0.0000002,4.8228758) -- cycle;
+\path[tile,fill=tilt] (3.2200164,0.7278596) -- (4.1314542,1.1392975) -- (3.7200164,2.0507353) -- (2.8085785,1.6392975) -- cycle;
+\path[tile,fill=tilt] (2.8085785,1.6392975) -- (3.7200164,2.0507353) -- (3.3085785,2.9621731) -- (2.3971407,2.5507353) -- cycle;
+\path[tile,fill=tilt] (2.3164218,2.5142975) -- (3.2278596,2.9257353) -- (2.8164218,3.8371731) -- (1.9049840,3.4257353) -- cycle;
+\path[tile,fill=tilt] (1.9049840,3.4257353) -- (2.8164218,3.8371731) -- (2.4049840,4.7486109) -- (1.4935461,4.3371731) -- cycle;
+\path[tile,fill=parallelTile] (3.8228758,3.8228758) -- (4.8228758,3.8228758) -- (4.8228758,4.8228758) -- (3.8228758,4.8228758) -- cycle;
+\path[tile,fill=parallelTile] (3.8228758,2.8228758) -- (4.8228758,2.8228758) -- (4.8228758,3.8228758) -- (3.8228758,3.8228758) -- cycle;
+\path[tile,fill=parallelTile] (3.8228758,1.8228758) -- (4.8228758,1.8228758) -- (4.8228758,2.8228758) -- (3.8228758,2.8228758) -- cycle;
+\path[tile,fill=parallelTile] (2.8228758,3.8228758) -- (3.8228758,3.8228758) -- (3.8228758,4.8228758) -- (2.8228758,4.8228758) -- cycle;
+\path[tile,fill=parallelTile] (3.8228758,0.0000002) -- (4.8228758,0.0000002) -- (4.8228758,1.0000002) -- (3.8228758,1.0000002) -- cycle;
+\path[tile,fill=tilt] (1.1028596,2.7721407) -- (2.0142975,3.1835785) -- (1.6028596,4.0950164) -- (0.6914218,3.6835785) -- cycle;
+\path[tile,fill=tilt] (1.5142975,1.8607029) -- (2.4257353,2.2721407) -- (2.0142975,3.1835785) -- (1.1028596,2.7721407) -- cycle;
+\path[tile,fill=tilt] (2.0064542,0.9857029) -- (2.9178920,1.3971407) -- (2.5064542,2.3085785) -- (1.5950164,1.8971407) -- cycle;
+\path[tile,fill=tilt] (2.4178920,0.0742651) -- (3.3293299,0.4857029) -- (2.9178920,1.3971407) -- (2.0064542,0.9857029) -- cycle;
+\draw[ink,line width=.8pt] (0,0) rectangle (4.822876,4.822876);
+\end{tikzpicture}
+\hspace{1.15cm}
+\begin{tikzpicture}[x=1.065cm,y=1.065cm,line join=round,tile/.style={draw=ink,line width=.46pt}]
+\path[draw=guide,line width=.38pt] (0.0000002,0.0000002) -- (1.0000002,0.0000002) -- (1.0000002,1.0000002) -- (0.0000002,1.0000002) -- cycle;
+\path[draw=guide,line width=.38pt] (0.0000002,1.0000002) -- (1.0000002,1.0000002) -- (1.0000002,2.0000002) -- (0.0000002,2.0000002) -- cycle;
+\path[draw=guide,line width=.38pt] (0.0000002,2.0000002) -- (1.0000002,2.0000002) -- (1.0000002,3.0000002) -- (0.0000002,3.0000002) -- cycle;
+\path[draw=guide,line width=.38pt] (1.0000002,0.0000002) -- (2.0000002,0.0000002) -- (2.0000002,1.0000002) -- (1.0000002,1.0000002) -- cycle;
+\path[draw=guide,line width=.38pt] (0.0000002,3.8228758) -- (1.0000002,3.8228758) -- (1.0000002,4.8228758) -- (0.0000002,4.8228758) -- cycle;
+\path[draw=guide,line width=.38pt] (3.2200164,0.7278596) -- (4.1314542,1.1392975) -- (3.7200164,2.0507353) -- (2.8085785,1.6392975) -- cycle;
+\path[draw=guide,line width=.38pt] (2.8085785,1.6392975) -- (3.7200164,2.0507353) -- (3.3085785,2.9621731) -- (2.3971407,2.5507353) -- cycle;
+\path[draw=guide,line width=.38pt] (2.3164218,2.5142975) -- (3.2278596,2.9257353) -- (2.8164218,3.8371731) -- (1.9049840,3.4257353) -- cycle;
+\path[draw=guide,line width=.38pt] (1.9049840,3.4257353) -- (2.8164218,3.8371731) -- (2.4049840,4.7486109) -- (1.4935461,4.3371731) -- cycle;
+\path[draw=guide,line width=.38pt] (3.8228758,3.8228758) -- (4.8228758,3.8228758) -- (4.8228758,4.8228758) -- (3.8228758,4.8228758) -- cycle;
+\path[draw=guide,line width=.38pt] (3.8228758,2.8228758) -- (4.8228758,2.8228758) -- (4.8228758,3.8228758) -- (3.8228758,3.8228758) -- cycle;
+\path[draw=guide,line width=.38pt] (3.8228758,1.8228758) -- (4.8228758,1.8228758) -- (4.8228758,2.8228758) -- (3.8228758,2.8228758) -- cycle;
+\path[draw=guide,line width=.38pt] (2.8228758,3.8228758) -- (3.8228758,3.8228758) -- (3.8228758,4.8228758) -- (2.8228758,4.8228758) -- cycle;
+\path[draw=guide,line width=.38pt] (3.8228758,0.0000002) -- (4.8228758,0.0000002) -- (4.8228758,1.0000002) -- (3.8228758,1.0000002) -- cycle;
+\path[draw=guide,line width=.38pt] (1.1028596,2.7721407) -- (2.0142975,3.1835785) -- (1.6028596,4.0950164) -- (0.6914218,3.6835785) -- cycle;
+\path[draw=guide,line width=.38pt] (1.5142975,1.8607029) -- (2.4257353,2.2721407) -- (2.0142975,3.1835785) -- (1.1028596,2.7721407) -- cycle;
+\path[draw=guide,line width=.38pt] (2.0064542,0.9857029) -- (2.9178920,1.3971407) -- (2.5064542,2.3085785) -- (1.5950164,1.8971407) -- cycle;
+\path[draw=guide,line width=.38pt] (2.4178920,0.0742651) -- (3.3293299,0.4857029) -- (2.9178920,1.3971407) -- (2.0064542,0.9857029) -- cycle;
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (0.8657062,1.9219161) {0};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (0.8657062,2.9009599) {1};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (0.9404608,0.9404608) {2};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (0.9404608,3.8824152) {3};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=white,draw=accent,text=accent,line width=.85pt] at (1.4878572,1.4878572) {4};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (1.4878572,3.3350188) {5};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (1.7265896,2.4114380) {6};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (1.9219161,0.8657062) {7};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (1.9219161,3.9571698) {8};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (2.4114380,1.7265896) {9};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=white,draw=accent,text=accent,line width=.85pt] at (2.4114380,2.4114380) {10};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (2.4114380,3.0962864) {11};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (2.9009599,0.8657062) {12};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (2.9009599,3.9571698) {13};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (3.0962864,2.4114380) {14};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (3.3350188,1.4878572) {15};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=white,draw=accent,text=accent,line width=.85pt] at (3.3350188,3.3350188) {16};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (3.8824152,0.9404608) {17};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (3.8824152,3.8824152) {18};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (3.9571698,1.9219161) {19};
+\node[circle,inner sep=0pt,minimum size=12pt,font=\sffamily\bfseries\scriptsize,fill=ink,text=white] at (3.9571698,2.9009599) {20};
+\draw[ink,line width=.8pt] (0,0) rectangle (4.822876,4.822876);
+\end{tikzpicture}
+\caption{Left, the exact construction, with eight tilted tiles shaded in green.
+Right, the same packing with the 21 control points used in the lower bound.
+Each tile selects one nearest point in its own coordinates. The three
+unselected points, $4,10,16$, identify class 53.}
+\label{fig:marks}
+\end{figure}
+
+\noindent
+H\"am\"al\"ainen found the construction in 1980~\cite{friedman}.
+Evan Daniel proved the upper bound in Lean~\cite{daniel}.
+Mira Cult gave a computer-assisted proof of the matching lower bound
+in November 2026~\cite{cult}. Our contribution is the formal verification
+of the full equivalence, including the reduction from real packings to
+the finite cases. The public theorem is \pub{exact\_side}~\cite{artifact}.
+The priority statement in the abstract refers to the full Lean theorem
+and reflects a search of public sources through 13 December 2026.
+
+\newpage
+\section{Construction and the finite reduction}
+
+\subhead{A compact description of the witness.}
+Put $r=\sqrt7$, $e=((1+r)/4,(r-1)/4)$ and $f=(-e_2,e_1)$.
+Take five axis-parallel unit squares centered at
+\[
+ (1/2,1/2),\quad (1/2,3/2),\quad (1/2,5/2),\quad
+ (3/2,1/2),\quad (1/2,H-1/2).
+\]
+Define two more points
+\[
+ A=\tfrac1{16}(37+7r,9+5r),\qquad
+ D=\tfrac1{16}(49-3r,27+9r).
+\]
+Place four tiles with side directions $e,f$ at centers $A,A+f,D,D+f$.
+Rotate these nine squares by $\pi$ about $(H/2,H/2)$ to obtain
+the other nine. Figure~\ref{fig:marks} shows the result.
+
+For a tile with orthonormal axes $u,v$, its projection onto a unit axis $d$
+has half-width $\rho(d)=(|d\cdot u|+|d\cdot v|)/2$. Wall containment
+follows by comparing the two coordinate projections with $[0,H]$.
+For each pair, a direction $d$ along an axis of one of the tiles satisfies
+\begin{equation}\label{eq:sep}
+  |d\cdot(z_i-z_j)|\ge \rho_i(d)+\rho_j(d).
+\end{equation}
+Equality allows contact. In \src{Construction}{Construction},
+Lean verifies the four wall bounds for each tile and finds a separating
+axis for each of the $\binom{18}{2}=153$ pairs. Multiplication by 16
+puts all center and direction coordinates in $\mathbb Z[\sqrt7]$,
+so the checks use exact arithmetic. Enlarging the container gives
+the upper bound for every $L\ge H$.
+
+\subhead{A finite set of control points.}
+Set $U=4.822876$, an exact rational number with $9/2<H<U$.
+For $L\le U$ translate the container by $(m,m)$, where $m=(U-L)/2$.
+The actual walls are at $m$ and $U-m$ in each coordinate.
+In the test square $[0,U]^2$ take the orbits under the eight symmetries
+of five points obtained by multiplying these pairs by $U/2000$.
+\[
+(390,390),\quad (617,617),\quad (797,359),\quad
+(1000,716),\quad (1000,1000).
+\]
+Their union $M$ has 21 points. We number them from 0 in lexicographic order.
+For a tile with center $z$ and axes $u,v$, set
+$g(p)=\max\{|u\cdot(p-z)|,|v\cdot(p-z)|\}$.
+
+\begin{lemma}\label{lem:cover}
+Every closed unit square contained in $[0,U]^2$ has
+$\min_{p\in M}g(p)\le 0.499995$.
+\end{lemma}
+
+\begin{proof}
+A quarter-turn of the axes preserves $g$, so we can choose
+\[
+ u=\left(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\right),
+ \qquad v=(-u_2,u_1),\qquad 0\le t\le1.
+\]
+The two center coordinates lie between $(u_1+u_2)/2$ and
+$U-(u_1+u_2)/2$. The proof in \src{RackGeometry}{Rack.cover} divides
+$[0,1]$ into 78 closed intervals. In the frame at each interval's midpoint,
+it covers the possible centers by columns and checks a chain of vertical
+intervals within each column. Each link comes from one mark.
+
+Write $g_t$ for $g$ at parameter $t$. On an interval of width
+$\delta$ and midpoint $t_0$, the relative rotation angle $\alpha$ satisfies
+$|\sin\alpha|\le 2|t-t_0|\le\delta$. Thus
+$g_t(p)\le (|\cos\alpha|+|\sin\alpha|)g_{t_0}(p)\le(1+\delta)g_{t_0}(p)$.
+The checker requires $(1+\delta)g_{t_0}(p)\le0.499995$ for the assigned
+mark throughout each link. The \src{RackData}{RackData} certificate supplies
+1,344 columns and 5,276 links. Lean checks the wall bounds, the frame
+change, the ends of every chain and all overlaps.
+\end{proof}
+
+\newpage
+\section{From 21 marks to 428 terminal regions}
+
+Choose a minimizing mark for each tile. Lemma~\ref{lem:cover} places the
+mark strictly inside the tile, so two tiles cannot select the same mark.
+Exactly three marks remain unselected. An unselected mark may still lie
+inside a tile. In a tie, one can transport the chosen minimizer along
+with the tile under a symmetry, since the transformed point is again a
+minimizer. This is why the proof needs no symmetric tie-breaking rule.
+
+\subhead{Counting the classes.}
+There are $\binom{21}{3}=1330$ triples. The two quarter-turns fix no
+triple. A half-turn fixes the center and exchanges ten pairs, giving
+ten invariant triples. Each horizontal or vertical reflection fixes
+three marks, and each diagonal reflection fixes five. A reflection
+with $j$ fixed marks leaves $\binom{j}{3}+j(21-j)/2$ triples invariant.
+Burnside's lemma therefore gives the orbit count
+\[
+ \frac{1330+10+2\cdot28+2\cdot50}{8}=187.
+\]
+Lean checks the reduction for each individual triple.
+\src{OrbitData}{OrbitData} supplies a symmetry taking each triple to a listed
+representative. The theorem \src{Reduction}{canonical} uses these checked
+maps to move an arbitrary packing into one of the 187 classes.
+
+\subhead{Preserving real packings.}
+In a class we index the tiles by their selected marks. Each tile still
+has three real variables $x,y,t$. A cut at a rational threshold $q$ on a
+variable $z$ uses $z\le q$ and $z\ge q$. Keeping both boundaries permits
+ties and exact contact. The theorem \src{Partition}{reaches\_terminal}
+shows that every centered packing with $L\le U$ reaches a listed region.
+The regions form a cover and may overlap.
+
+For each required tile the checker keeps a list of closed parameter
+intervals $I_a$ and outer polygons $P_a$ for the possible centers.
+The invariant in \src{Ledger}{Ledger} states that for every feasible
+pose $(z,t)$ of that tile,
+\[
+             \exists a,\qquad t\in I_a\quad\text{and}\quad z\in P_a.
+\]
+In particular a pose at a shared endpoint need only survive in one cell.
+
+Wall bounds, nearest-mark comparisons and the region's own constraints
+allow the checker to trim polygons. Pairwise disjointness gives another
+restriction. By \src{Separation}{Separation}, equation~\eqref{eq:sep}
+must hold along at least one of the four tile axes. To exclude a pair
+of cells by this test, one must rule out all four possibilities.
+The lemmas in \src{Step}{Step} and \src{Ledger}{Ledger} preserve the
+invariant under each polygon edit and interval split. If every cell for
+one required tile is empty, the region is impossible.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+How the argument rules out $4<L<H$ & Regions \\
+\midrule
+A required subset of marks is impossible, covering 169 classes & 178 \\
+A required tile loses every possible position & 151 \\
+Two full chords imply $H\le L$ & 39 \\
+The possible separating faces imply $H\le L$ & 60 \\
+\midrule
+Total & 428 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The first row uses 45 shared obstructions. The remaining 18 classes
+account for $151+39+60=250$ regions. For example, in class 53,
+\src{Verified/Leaf53_1}{Leaf53\_1} applies one contradiction to regions
+1 through 4, proving separately that each region implies the required
+conditions. The theorem \pub{all\_428\_regions} combines the count with
+a proof for every entry. The final two rows require an exact bound even
+when the outer polygons remain nonempty.
+
+\newpage
+\section{How the exact endpoint arises}
+
+We give the common calculation behind the last 99 regions. The input
+to this step consists of verified enclosures of the surviving centers
+and orientations. A direction belongs to the relevant cone if its two
+coordinates are positive and their ratio $w_2/w_1$ lies in a specified
+closed interval. The cone may vary with the region.
+
+\begin{lemma}\label{lem:bridge}
+Let $L>4$. Suppose that for two points $P,Q$ and every direction $w$
+in the cone, the wall estimates are
+\begin{align*}
+ w\cdot P &\ge (m+h)w_1+(m+v)w_2,\\
+ w\cdot\big((U,U)-Q\big)&\ge (m+j)w_1+(m+k)w_2,
+\end{align*}
+where $(h+j,v+k)$ equals $(3,4)$ or $(4,3)$.
+Suppose the cone contains a unit vector $w$ with
+$w\cdot(Q-P)\ge2$. Then $H\le L$.
+\end{lemma}
+
+\begin{proof}
+Add the two estimates for this same $w$. Since $U-2m=L$, after
+exchanging the coordinates of $w$ if necessary we have
+\begin{equation}\label{eq:end}
+ 2\le (L-3)w_1+(L-4)w_2
+ \le \sqrt{(L-3)^2+(L-4)^2}.
+\end{equation}
+The second inequality is Cauchy--Schwarz. Squaring and simplifying gives
+$(2L-7)^2\ge7$. Since $L>4$, this implies $2L-7\ge\sqrt7$.
+\end{proof}
+
+\subhead{Verifying the hypotheses.}
+The points $P,Q$ are vertices of tiles near opposite corners. A line
+through a row cuts out disjoint open intervals, each of length at least
+one under the checked transverse bounds. The resulting horizontal and
+vertical counts give the wall estimates in \src{RowSupport}{RowSupport}.
+The proof \src{Span}{Span.sound} checks the counts, tile identities and
+cone bounds before applying \src{Bridge}{Bridge.lower}. There are two
+ways to find the required unit direction.
+
+In the chord case, the segment from $P$ to $Q$ crosses two distinct tiles
+between opposite faces. If its length were less than two, the midpoint
+would be in both open tiles. Indeed, for each tile the endpoints lie on
+opposite sides of a strip of width one. A projected span less than two
+places the midpoint strictly between those faces. The transverse bounds
+place it strictly between the other two faces. This contradiction gives
+$\|Q-P\|\ge2$, and \src{Chord}{two\_chords} takes the direction of $Q-P$.
+
+In the face case let $F,G$ be the intermediate tile centers and $a,b$
+their forward unit normals. Put $c=a\cdot b>0$, $s=a\cdot b^\perp$,
+where $b^\perp=(-b_2,b_1)$. The verified bounds rule out transverse and
+backward separation. If $a$ separates, the three projections satisfy
+\[
+ a\cdot(F-P)\ge\tfrac12,\quad
+ a\cdot(G-F)\ge\tfrac{1+c+|s|}{2},\quad
+ a\cdot(Q-G)\ge\tfrac c2+1-c-\tfrac{|s|}{2}.
+\]
+For the last bound, expand $a=cb+sb^\perp$. The certificate gives
+$b\cdot(Q-G)\ge1/2$ and
+$s\,b^\perp\cdot(Q-G)\ge s^2/(1+c)-|s|/2$.
+Since $s^2=1-c^2$, the three bounds sum to two.
+The other normal gives the reversed argument in \src{Faces}{faces\_reach}.
+In \src{Verified/Leaf53_14}{Leaf53\_14} the intermediate tiles have marks
+15 and 9, and the wall estimates use marks 2, 7, 18, 19 and 20.
+
+\subhead{Completion of the proof.}
+The checked exclusions give $H\le L$ throughout $4<L\le U$.
+A packing with $L\le4$ would also fit at $9/2<H$, a contradiction.
+For $L>U$ the bound is immediate. This proves Theorem~\ref{th:main}
+together with Section~2. The direction $e$ of the tilted squares in
+Section~2 equals $((H-3)/2,(H-4)/2)$. It attains equality in
+\eqref{eq:end} at $H$ and works for every $L\ge H$. Lean thus proves
+\pub{centered\_support} with no unproved premise.
+
+\newpage
+\section{What the kernel checks}
+
+For every real $L$, the Lean theorem \pub{exact\_side} states
+\[
+ \big(\exists x,y,\theta:\{0,\ldots,17\}\to\R,\quad
+ \mathrm{Admissible}(L,x,y,\theta)\big)
+ \quad\Longleftrightarrow\quad H\le L.
+\]
+Here \src{Coordinates}{Admissible} requires containment for every point of
+the closed local square and forbids coincident images of two interior
+points from distinct tiles. The theorem \pub{minimum\_coordinates}
+expresses the result as a least element.
+
+The C++ search uses floating-point arithmetic to suggest cuts. Python
+prepares rational bounds and writes the certificates. The proof
+constructors turn each instruction into applications of proved lemmas,
+including the conditions needed to reuse earlier bounds. The
+search supplies no axiom. The 276 certificate files comprise 45 subset
+obstructions, 8 common starting systems and 223 further certificates.
+The proof checks coverage independently of these file counts.
+
+The \how{verification.txt}{verification record} reports Lean 4.36.0 and
+the pinned Mathlib revision. The kernel replay with \code{leanchecker}
+covered the public module and its 389 local dependencies individually.
+The axiom report for \pub{exact\_side} lists only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+A \how{reject.py}{negative test} supplies a spurious empty-region
+certificate. The kernel rejects it for both representations of the rows.
+
+\subhead{Reproduction.}
+Download \code{packing18-lean.tar.xz} and its \code{.sha256} file from
+the \release{versioned release} into an empty directory.
+Use Python 3.10 or later and the Lean toolchain specified in the archive.
+With the pinned dependencies available, run
+\begin{small}
+\begin{verbatim}
+shasum -a 256 -c packing18-lean.tar.xz.sha256
+tar -xJf packing18-lean.tar.xz
+shasum -a 256 -c packing18-inputs.sha256
+cd packing18
+python3 -B research/pack-18-squares/formal/verify.py \
+  --prepared --replay-all --jobs 1
+\end{verbatim}
+\end{small}
+\noindent
+A first build may take many hours. The \how{README.md}{proof guide}
+also explains how to obtain the Mathlib cache and regenerate the inputs
+from source. The \how{FORMAT.md}{certificate guide} follows the two
+examples from class 53.
+
+\subhead{Use of AI.}
+The author chose the problem and requested verification of the full
+optimality theorem. AI agents developed the Lean proofs and verification
+software, ran the checks and drafted this paper. The point set, case
+division and endpoint geometry come from Mira Cult~\cite{cult}.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\small
+\bibitem{friedman}
+Erich Friedman.
+\href{https://erich-friedman.github.io/papers/squares/squares.html\#figure7}{\emph{Packing Unit Squares in Squares: A Survey and New Results}}.
+Electronic Journal of Combinatorics, Dynamic Survey 7, 2009. See Figure 7.
+
+\bibitem{daniel}
+Evan Daniel.
+\href{https://github.com/evand/square-packing/blob/1b9dd3536c419a87a7ec93042323bb28df7774cd/lean/Sqpack/Exact/Packs/N18.lean\#L22-L28}{\emph{Square packing}, Lean proof for 18 squares}.
+October 2026. See \code{packs\_closed} and \code{minSide\_le\_closed}.
+
+\bibitem{cult}
+Mira Cult.
+\href{https://github.com/Mira-Cult/math/blob/9d5c99ff896949410832ebc16bf4aa6358bce99e/notes/geometry/unit-square-packing-18/README.md}{\emph{The smallest square that holds 18 unit squares}}.
+November 2026.
+\href{https://github.com/Mira-Cult/math/blob/9d5c99ff896949410832ebc16bf4aa6358bce99e/notes/geometry/unit-square-packing-18/proof.md}{Proof}
+and \href{https://github.com/Mira-Cult/math/blob/9c789d6b554f2b7b43e919b4c0e5ef26b6371eca/notes/geometry/unit-square-packing-18/verification.md}{verification scope}.
+
+\bibitem{artifact}
+Viktor Bystrov.
+\release{\emph{Packing 18 unit squares in Lean}}.
+Release \code{pack18-lean-v1.0.0}, 13 December 2026.
+\href{https://github.com/ViktorBystrov72/math/tree/b8287deda6c948f3b35261734ecb865404a672c3}{Source tree}
+and \how{Audit.lean}{axiom audit}.
+\end{thebibliography}
+\end{document}
