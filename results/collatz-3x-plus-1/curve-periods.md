@@ -4,7 +4,7 @@
 
 Set $\alpha=\log 2/\log 3$ and let $\mu(\alpha)$ denote its irrationality exponent. The three results below are **conditional on $\mu(\alpha)=2$**, the proposition `CurveBounds.Sharp` in this library.
 
-* For all sufficiently large integers $H$, the number of distinct [period readings](windows.md) in any interval of $H$ consecutive nonnegative integers is at most $203 H^{19/39}$. The threshold is uniform in the left endpoint and the choice of reading.
+* For all sufficiently large integers $H$, for each fixed choice of coefficients the number of distinct [period readings](windows.md) in any interval of $H$ consecutive nonnegative integers is at most $203 H^{19/39}$. The threshold is uniform in the left endpoint and the choice of reading.
 * For any fixed $\delta>0$, the minimum in a [return forced by escape](markers.md) is at most $\frac23 p^{2+\delta}$ at every sufficiently large record of binary length $p$. This controls one coordinate of the search.
 * If for **some** $\beta>1/2$ the [harmonic sums](harmonic.md) satisfy $B_d=O(d^{-\beta})$ along powers of two, every positive orbit repeats and the question of extra cycles reduces to a finite check.
 
@@ -49,7 +49,7 @@ Indeed $|g(p,u)|=p\log 3\,|\alpha-u/p|$ and $\log 3>1$. The threshold depends on
 
 ## Period readings
 
-Use $p$ for a least shortcut period and $u$ for its odd count. Read $ap+bu$ with nonnegative integer coefficients, at least one positive. This includes the ordinary period $p+u$. A violation of the stated count at length $H$ would give [integers](../../ConjectureLab/CollatzGoodWindows.lean) $P>0,U\ge0$ with
+Use $p$ for a least shortcut period and $u$ for its odd count. Read $ap+bu$ with nonnegative integer coefficients, at least one positive. Count distinct values separately for each pair $(a,b)$. This includes the ordinary period $p+u$. A violation of the stated count at length $H$ would give [integers](../../ConjectureLab/CollatzGoodWindows.lean) $P>0,U\ge0$ with
 
 $$
  (8P)^{39}<H^{20},\qquad 8H|g(P,U)|<1 .
@@ -85,6 +85,6 @@ There is always a power of two in the interval. The unconditional bound $D\le16p
 
 This also gives an implication **without** the external input. If the depths are unbounded and $d^\gamma B_d\to0$ along powers of two, then $\mu(\alpha)\ge 2+\delta$ for each $\delta\ge0$ with $\gamma\ge1-1/(2+\delta)$.
 
-Finally assume $\mu(\alpha)=2$ and the power bound in the third result. Choose $1/2<\gamma<\beta$ and then $\delta>0$ small enough for (2). We have $d^\gamma B_d\to0$ along powers of two. This excludes escape by [the limit theorem](harmonic.md), independently of the value of $\mu(\alpha)$. Now (2) gives a finite depth cutoff. For some $k$ the conjecture is equivalent to testing odd starts $y>2$ with $3y<2^k$ for returns in fewer than $2^{k+1}$ positive shortcut steps. Neither the threshold $k$ nor a conclusion at the endpoint $\beta=1/2$ follows from the approximation theorem alone.
+Finally assume $\mu(\alpha)=2$ and the power bound in the third result. Choose $1/2<\gamma<\beta$ and then $\delta>0$ small enough for (2). We have $d^\gamma B_d\to0$ along powers of two. This excludes escape by [the limit theorem](harmonic.md), independently of the value of $\mu(\alpha)$. Now (2) gives a finite depth cutoff. For some $k$ the conjecture is equivalent to testing odd starts $y>2$ with $3y<2^k$ for returns in fewer than $2^{k+1}$ positive shortcut steps. This argument supplies no numerical threshold $k$. At $\beta=1/2$ the assumed power bound would still exclude escape, since $B_d$ would tend to zero along powers of two. The step bounding the cycle depths uses $\beta>1/2$.
 
 [Depth estimate](../../ConjectureLab/CollatzCurveDepth.lean) · [Thresholds and the converse obstruction](../../ConjectureLab/CollatzCurveScale.lean) · [Finite reduction](../../ConjectureLab/CollatzCurveReduction.lean)
