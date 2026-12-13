@@ -18,6 +18,7 @@ public import ConjectureLab.CollatzPositionExample
 public import ConjectureLab.CollatzArrivalClasses
 public import ConjectureLab.CollatzPatchBudget
 public import ConjectureLab.CollatzMixingWitnesses
+public import ConjectureLab.CollatzProgressionExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
