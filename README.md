@@ -85,6 +85,8 @@ The [first record for a starting range](results/collatz-3x-plus-1/record-steps.m
 
 The [parity word estimates](results/collatz-3x-plus-1/sparse-blocks.md) use the rational case of Schlickewei's subspace theorem as a parameter. On any fixed escaping orbit, every predictor with a fixed bound on its number of states would eventually make more than $A\log_2 t$ mistakes in $t$ shortcut steps for each fixed $A>0$. The estimates also apply to long least periods and record returns.
 
+Assuming the [explicit logarithmic abc inequality](results/collatz-3x-plus-1/abc-blocks.md), a shortcut prefix of length $t$ from each fixed positive start has more than $3\log_2 t$ even-to-odd transitions above an explicit threshold. A uniform version covers least periods and record returns. The thresholds are too large for practical enumeration.
+
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
 The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$. The bound does not require $p\le H$.
