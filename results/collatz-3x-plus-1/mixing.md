@@ -82,7 +82,7 @@ $$
 
 where $U'$ is an independent copy. The identity follows from orthogonality because the differences are divisible by three. Thus $E_c\ge1$, $E_{c+N}\le3^N E_c$, and multiplying by a power of two leaves the collision probability unchanged.
 
-Assume $U$ has depth $d\le c$. Add an earlier packet $V$ of $q$ positions from (2), with precision at least $c+N$ and $b>0$. For its reserved even length $t$,
+Assume $U$ has depth $d\le c$. Independently of $U$, sample an earlier packet $V$ of $q$ positions from (2), with precision at least $c+N$ and $b>0$. For its reserved even length $t$,
 
 $$
  E_{c+N}(3^d V+2^t U)
