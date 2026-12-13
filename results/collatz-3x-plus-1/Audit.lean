@@ -34,6 +34,7 @@ import ConjectureLab.CollatzCycleRowJoint
 import ConjectureLab.CollatzCurveReturns
 import ConjectureLab.CollatzRecordStepSearch
 import ConjectureLab.CollatzSparseExamples
+import ConjectureLab.CollatzABCGrowth
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -3682,3 +3683,107 @@ example : Sparse.Blocks 4 5 47 24 := by
 #print axioms Sparse.constant_word
 #print axioms Sparse.sharp
 #print axioms Sparse.cycle_example
+
+-- Two odd runs and the intermediate halvings, with and without an odd cofactor.
+example : ABC.Runs 47 4 1 1 121 := by constructor <;> decide +kernel
+example : ABC.Runs 31 5 1 1 121 := by constructor <;> decide +kernel
+example : ABC.Runs 255 8 5 1 205 := by constructor <;> decide +kernel
+
+-- A single gap separates 1^4 from (1011)^2 on the genuine path from 47.
+set_option maxRecDepth 4096 in
+example : ABC.Pair 47 1 4 4 4 2 := by
+  constructor
+  all_goals try unfold Sparse.Power
+  all_goals decide +kernel
+
+-- Count the edge whose right endpoint is the last vertex.
+example : ABC.valleys 0 2 = 0 ∧ ABC.valleys 1 2 = 1 := by decide +kernel
+
+set_option maxRecDepth 4096 in
+example : ABC.valleys 24 47 = 6 ∧ orbit shortcut 24 47 = 377 := by decide +kernel
+
+#print axioms Sparse.translate_at
+#print axioms Sparse.Power.translated_at
+#print axioms Sparse.moved_at
+#print axioms ABC.cutoff_eq
+#print axioms ABC.cutoff_pos
+#print axioms ABC.rad_pos
+#print axioms ABC.log_cutoff
+#print axioms ABC.LogInput.bound
+#print axioms ABC.rad_dvd
+#print axioms ABC.rad_le
+#print axioms ABC.prime_rad
+#print axioms ABC.rad_support
+#print axioms ABC.RadicalBound.all
+#print axioms ABC.RadicalBound.lift
+#print axioms ABC.RadicalBound.difference
+#print axioms ABC.RadicalBound.increase
+#print axioms ABC.RadicalBound.near
+#print axioms ABC.RadicalBound.powers
+#print axioms ABC.leading_bound
+#print axioms ABC.RadicalBound.spaced
+#print axioms ABC.absorb
+#print axioms ABC.code_split
+#print axioms ABC.RadicalBound.code
+#print axioms ABC.RadicalBound.copies
+#print axioms ABC.LogInput.copies
+#print axioms ABC.unscale
+#print axioms ABC.translation_cost
+#print axioms ABC.bridge
+#print axioms ABC.RadicalBound.links
+#print axioms ABC.cost_le
+#print axioms ABC.budget_pos
+#print axioms ABC.budget_bounds
+#print axioms ABC.RadicalBound.window
+#print axioms ABC.denom_pos
+#print axioms ABC.denom_le
+#print axioms ABC.pair_shift
+#print axioms ABC.pair_link
+#print axioms ABC.size_eq
+#print axioms ABC.Pair.estimate
+#print axioms ABC.Pair.explicit
+#print axioms ABC.Runs.positive
+#print axioms ABC.Runs.factors
+#print axioms ABC.Runs.first_gap
+#print axioms ABC.Runs.odd_pair
+#print axioms ABC.Runs.together
+#print axioms ABC.Runs.next
+#print axioms ABC.Runs.climb
+#print axioms ABC.Runs.head
+#print axioms ABC.Runs.fixed
+#print axioms ABC.Runs.mersenne
+#print axioms ABC.Ready.mono
+#print axioms ABC.Runs.budget
+#print axioms ABC.Runs.gain
+#print axioms ABC.gain_bits
+#print axioms ABC.round_budget
+#print axioms ABC.Runs.grow
+#print axioms ABC.rate
+#print axioms ABC.Rate.pay
+#print axioms ABC.Rate.pay_pair
+#print axioms ABC.Rate.pay_last
+#print axioms ABC.Runs.pair
+#print axioms ABC.Hills.bound
+#print axioms ABC.valleys_add
+#print axioms ABC.Runs.odd
+#print axioms ABC.Runs.even
+#print axioms ABC.empty
+#print axioms ABC.cover
+#print axioms ABC.RadicalBound.segment
+#print axioms ABC.rescale
+#print axioms ABC.orbit_bits
+#print axioms ABC.time_bits
+#print axioms ABC.time_close
+#print axioms ABC.RadicalBound.duration
+#print axioms ABC.RadicalBound.arcs
+#print axioms ABC.RadicalBound.closed
+#print axioms ABC.cancel_time
+#print axioms ABC.log_power
+#print axioms ABC.cancel_log
+#print axioms ABC.RadicalBound.prefix
+#print axioms ABC.low_bits
+#print axioms ABC.RadicalBound.uniform
+#print axioms ABC.ready
+#print axioms ABC.LogInput.prefix_growth
+#print axioms ABC.LogInput.cycle_growth
+#print axioms ABC.LogInput.return_growth
