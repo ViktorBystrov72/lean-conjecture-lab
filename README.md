@@ -73,6 +73,8 @@ The [sum of the largest inverse slopes](results/collatz-3x-plus-1/inverse-mass.m
 
 At each positive odd count $d$, take the [first three moments of the largest inverse slope](results/collatz-3x-plus-1/slope-moments.md) over one period of length $3^d$, with zero at multiples of three. The mean decays exponentially, the mean square decreases strictly to a limit at least $7/8000$, and the mean cube grows exponentially.
 
+The [mean square of the sum through depth $n$](results/collatz-3x-plus-1/mixed-slopes.md), divided by $n$, tends to a finite constant $\kappa\ge7/3200$ uniformly over intervals of at least $3^n$ consecutive nonnegative integers. For the full series the mean square grows at least logarithmically with the interval length, uniformly in its location. Multiples of three contribute zero.
+
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
 The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$. The bound does not require $p\le H$.
