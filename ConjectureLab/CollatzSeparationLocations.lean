@@ -9,9 +9,9 @@ import Mathlib.Tactic.Positivity
 # The exact positions of earlier hits
 
 At each intermediate position of a record return, a hit for a
-shorter threshold, a local crossing and a ternary prefix of the
-initial value are equivalent. Only the first q ternary depths need
-to be inspected at time q.
+shorter threshold, a local crossing and the initial value as a
+ternary prefix of the current vertex are equivalent. It suffices
+to test the depths from zero through q at position q.
 -/
 
 @[expose] public section
