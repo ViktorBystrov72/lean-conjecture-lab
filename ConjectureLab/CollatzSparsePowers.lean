@@ -33,27 +33,38 @@ def Power (x p n : ℕ) : Prop :=
 def Block (l x t : ℕ) : Prop :=
   ∃ p n, 0 < p ∧ p ≤ l ∧ 0 < n ∧ t = p*n ∧ Power x p n
 
-theorem Power.translated (e : Power x p n)
-    (c : ((3:ℤ)^oddSteps p x - 2^p)*a = scale l * intercept x p) :
-    (2:ℤ)^(p*n) * (↑(scale l * orbit shortcut (p*n) x : ℕ)+a) =
-      3^(oddSteps p x * n) * (↑(scale l*x:ℕ)+a) := by
+theorem Power.translated_at {A : ℕ} (e : Power x p n)
+    (c : ((3:ℤ)^oddSteps p x - 2^p)*a = A * intercept x p) :
+    (2:ℤ)^(p*n) * (↑(A * orbit shortcut (p*n) x : ℕ)+a) =
+      3^(oddSteps p x * n) * (↑(A*x:ℕ)+a) := by
   induction n with
   | zero => simp [orbit]
   | succ n ih =>
-    have b := translate c (e n (Nat.lt_succ_self n))
+    have b := translate_at c (e n (Nat.lt_succ_self n))
     have prev := ih (fun j lt => e j (lt.trans (Nat.lt_succ_self n)))
     rw [Nat.mul_succ,Nat.mul_succ,shortcut_orbit_add,pow_add,mul_assoc,b,
       mul_left_comm,prev,← mul_assoc,← pow_add,add_comm (oddSteps p x)]
 
-theorem moved (diff : orbit shortcut p x ≠ x)
+theorem Power.translated (e : Power x p n)
     (c : ((3:ℤ)^oddSteps p x - 2^p)*a = scale l * intercept x p) :
-    (↑(scale l * x : ℕ):ℤ)+a ≠ 0 := by
+    (2:ℤ)^(p*n) * (↑(scale l * orbit shortcut (p*n) x : ℕ)+a) =
+      3^(oddSteps p x * n) * (↑(scale l*x:ℕ)+a) :=
+  e.translated_at c
+
+theorem moved_at {A : ℕ} (pos : 0 < A) (diff : orbit shortcut p x ≠ x)
+    (c : ((3:ℤ)^oddSteps p x - 2^p)*a = A * intercept x p) :
+    (↑(A * x : ℕ):ℤ)+a ≠ 0 := by
   intro z
-  have b := translate c (y:=x) (fun _ _ => rfl)
+  have b := translate_at c (y:=x) (fun _ _ => rfl)
   rw [z,mul_zero] at b
   have w := (mul_eq_zero.mp b).resolve_left (by positivity)
-  have eq : scale l * orbit shortcut p x = scale l * x := by omega
-  exact diff (Nat.eq_of_mul_eq_mul_left (scale_pos l) eq)
+  have eq : A * orbit shortcut p x = A * x := by omega
+  exact diff (Nat.eq_of_mul_eq_mul_left pos eq)
+
+theorem moved (diff : orbit shortcut p x ≠ x)
+    (c : ((3:ℤ)^oddSteps p x - 2^p)*a = scale l * intercept x p) :
+    (↑(scale l * x : ℕ):ℤ)+a ≠ 0 :=
+  moved_at (scale_pos l) diff c
 
 theorem Power.link (e : Power x p n) (px : 0 < x) (pp : 0 < p) (pl : p ≤ l)
     (diff : orbit shortcut p x ≠ x) :
