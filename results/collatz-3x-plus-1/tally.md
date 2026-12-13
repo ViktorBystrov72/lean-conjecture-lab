@@ -1,4 +1,4 @@
-# Nine ternary prefixes in every 38 steps
+# A visit to one of nine ternary prefixes in every 38 high states
 
 13 December 2026 · [Lean audit and examples](Audit.lean) · [Reproduction](choices.md#reproduction)
 
@@ -58,7 +58,7 @@ for some $a\ge0$. This requires even $x$ and is equivalent to $\lfloor z/3^a\rfl
 
 ## Separation and time differences
 
-Assume from now on that $X$ is positive and [separated](separation.md), so no vertex before closure is a ternary prefix of another. The reference walk from 47 has this property. If $X_i+1$ occurs at depth $a$ in $z$ and $z\to w$ has indicator $r$, then $\lfloor w/3^{a+r}\rfloor=X_{i+1}$. Two such successors would be comparable as ternary prefixes. Thus at most one index is counted per input.
+Assume from now on that $X$ is positive and [separated](separation.md), so no vertex before closure is a ternary prefix of another. The reference walk from 47 has this property. If $X_i$ is even, $X_i+1$ occurs at depth $a$ in $z$, and $z\to w$ has indicator $r$, then $\lfloor w/3^{a+r}\rfloor=X_{i+1}$. Two such successors would be comparable as ternary prefixes. Thus at most one index is counted per input.
 
 Write $u_i$ for the rise count before position $i$. The reference levels satisfy
 
@@ -117,7 +117,7 @@ For $a\ge1$ take $Y_i=2^{38-i}189\cdot3^a$ for $0\le i\le38$. These are true hal
 
 Every positive start below 8192 reaches 1. For the small auxiliary check it suffices to prove strict descent for starts greater than 1. Even inputs and those congruent to 1 modulo 4 descend within two steps. Lean checks descent within 81 shortcuts for the other 2048 inputs. Strong induction gives the assertion.
 
-Define $J(n)$ by taking the first **positive** number of shortcuts that leads below 8192 or to a visit. This takes between 1 and 38 shortcuts, by applying the window bound starting at $T(n)$. For every positive $n$, reaching 1 in the ordinary map is equivalent to $J^k(n)<8192$ for some $k\ge0$. Indeed the elapsed shortcut time after $k$ jumps lies in $[k,38k]$, and once the shortcut orbit reaches 1 it stays in $\{1,2\}$.
+Let $\tau(n)$ be the first **positive** number of shortcuts that leads below 8192 or to a visit. Define $J(n)=T^{\tau(n)}(n)$. This takes between 1 and 38 shortcuts, by applying the window bound starting at $T(n)$. For every positive $n$, reaching 1 in the ordinary map is equivalent to $J^k(n)<8192$ for some $k\ge0$. Indeed the elapsed shortcut time after $k$ jumps lies in $[k,38k]$, and once the shortcut orbit reaches 1 it stays in $\{1,2\}$.
 
 It follows that the ordinary conjecture is equivalent to
 
