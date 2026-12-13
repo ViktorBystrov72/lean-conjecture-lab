@@ -2787,8 +2787,8 @@ example {n p : ℕ} (pos : 0 < n) (miss : ¬ReachesOne step n) (back : orbit sho
 #print axioms CutPairs.one_wrap
 #print axioms CutPairs.all_wraps
 
-/-- The source for depth one at 5 is 3. At depth two a fastest
-path instead ends by halving 10. -/
+/-- The fastest start at depth one for target 5 is 3. At depth two
+a fastest path ends by halving 10. -/
 example : Savings.cost 2 5 = 5 := by
   have upper := Savings.cost_le (show Partners.Path 5 2 17 5 by
     unfold Partners.Path; decide +kernel)
