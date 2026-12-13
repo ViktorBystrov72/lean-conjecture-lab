@@ -2,7 +2,7 @@
 
 13 December 2026 · [Lean audit and examples](Audit.lean) · [Reproduction](choices.md#reproduction)
 
-Use the shortcut map $T(2z)=z$, $T(2z+1)=3z+2$ on positive integers. Say that $x$ has a **copy at displacement $p$** if the ternary expansion of $T^p x$ begins with the entire ternary expansion of $x$ and has at least one more digit. Equivalently,
+Use the shortcut map $T(2z)=z$, $T(2z+1)=3z+2$ on positive integers. All displacements use this clock. In ordinary time even a single odd step $x\mapsto3x+1$ would append a ternary digit. Say that $x$ has a **copy at displacement $p$** if the ternary expansion of $T^p x$ begins with the entire ternary expansion of $x$ and has at least one more digit. Equivalently,
 
 $$
 \left\lfloor T^p x/3^r\right\rfloor=x\quad\text{for some integer }r>0.
@@ -30,7 +30,7 @@ $$
 H(x)=\frac{F^u(x)}{2^p}-x,\qquad E(x)=2^p H(x).
 $$
 
-The **strip** for $(p,u)$ consists of points with $0<H(x)<1$. Lean compares integers, using natural subtraction for $E$ only where the difference is nonnegative.
+The **strip** for $(p,u)$ consists of points with $0<H(x)<1$. Lean compares integers and defines `excess` by truncated subtraction, so it represents $\max(E(x),0)$. For example, at $(p,u,x)=(27,17,71)$ it is zero even though $E(x)=-2^{25}$.
 
 A copy at $p$ is equivalent to membership in a strip for a **unique** $u$. Its extra length in ternary digits is $r=a_p(x)-u$. In fact
 
@@ -133,7 +133,7 @@ Conversely every such return with odd $z,y$ gives a strict exit. Its binary clos
 
 For an equality exit $H(Tz)=0$, the second comparison becomes an equality. Then $\ell=2j$ for $j>0$ by reduction modulo three, and $y$ comes from $z$ by iterating $w\mapsto 4w+1$ exactly $j$ times. Hence $y\equiv5\bmod8$. Since $F(y)=2^\ell F(z)$ and $u>0$, we get $F^u(y)=2^p y$. The odd endpoint lemma now gives a genuine $T^p y=y$ with $u$ odd inputs.
 
-Conversely, if $u>0$ and a point $y\equiv5\bmod8$ returns to itself with these labels, write $y=4z+1$. The point $z$ is odd. The same scaling gives $H(z)=1/4$ and $H(Tz)=0$. A positive iterate of the lift works as well. Thus for $u>0$ a nonempty strip is equivalent to the existence of a strict return or a periodic point with the indicated residue and labels. The alternatives classify individual exits. A cycle with no point of residue five modulo eight is outside the equality test.
+Conversely, if $u>0$ and a point $y\equiv5\bmod8$ returns to itself with these labels, write $y=4z+1$. The point $z$ is odd. The same scaling gives $H(z)=1/4$ and $H(Tz)=0$. More generally, if the point $y$ reached by $j>0$ lifts from an odd $z$ returns to itself with these labels, then $H(z)=(1-4^{-j})/3$ and $H(Tz)=0$. Thus for $u>0$ a nonempty strip is equivalent to the existence of a strict return or a periodic point with the indicated residue and labels. The alternatives classify individual exits. A cycle with no point of residue five modulo eight is outside the equality test.
 
 [Equality](../../ConjectureLab/CollatzStripTie.lean) · [Both converses](../../ConjectureLab/CollatzStripRoots.lean)
 
