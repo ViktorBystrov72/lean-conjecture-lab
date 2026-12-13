@@ -10,7 +10,7 @@ import Mathlib.Tactic.Positivity
 
 The equation for an initial run of odd steps determines the whole
 run. Every such inverse run stays inside the strip. Its first state
-lies above the bottom quarter, and two odd steps put it above half.
+lies above the bottom quarter, and two odd steps put it at least at half.
 -/
 
 @[expose] public section
