@@ -73,6 +73,8 @@ The [consecutive partner theorem](results/collatz-3x-plus-1/fusion.md) allows a 
 
 For each integer $k\ge1$, a [Fourier estimate](results/collatz-3x-plus-1/mixing.md) gives a common time of $O_k(3^{a/k})$ shortcuts to reach any positive target prime to three from any prescribed residue modulo $3^a$. The number of odd inputs is fixed at $2^{k+2}-2k-4$, independently of $a$.
 
+In the [saving test on a progression](results/collatz-3x-plus-1/progressions.md), the start and witness can both be restricted to any one prescribed residue class. At an individual $n>0$, reaching 1 is equivalent to $F^{420s}(n)=2^sF^{420s}(nq)$ for some positive integers $s,q$. The existence of such witnesses for all starts remains open.
+
 The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
 
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
