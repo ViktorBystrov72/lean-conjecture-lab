@@ -38,7 +38,7 @@ For consecutive visits along shortcut segments staying at least 8192, there are 
 
 [Lists of consecutive visits](itinerary.md) of length $n\ge1$ have exactly $9n$ possibilities at arbitrarily large heights. Each occurs in every sufficiently high window of start positions of a suitable length depending on $n$, and each occurs on a trajectory that later reaches 1.
 
-[The rotation of the nine intervals](rotation.md) gives a binary coding of consecutive visits. On any escaping orbit, the elapsed shortcut time of every sufficiently late run of $n$ transitions differs from $n\log3/(27\log2-17\log3)$ by less than $10.5$, simultaneously for all $n$. The binary words have positive frequencies and polynomial waiting bounds on such a tail.
+[The rotation of the nine intervals](rotation.md) gives a binary coding of consecutive visits. On any escaping orbit, the elapsed shortcut time of every sufficiently late run of $n$ transitions differs from $n\log3/(27\log2-17\log3)$ by less than $10.5$, simultaneously for all $n$. For each fixed length, the binary words have positive frequencies and polynomial waiting bounds sufficiently far along the orbit.
 
 The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. The [updated estimates](windows.md) give at most $203H^{95/108}$ distinct least periods in **every** interval of $H$ consecutive integers, for both the ordinary and the shortcut map. For $H\le2^{4000}$ the bound improves to $203H^{19/39}$ by a [certificate for two logarithms](approximations.md). The smaller exponent also holds for all lengths from $\lceil Q/2\rceil$ to $(8Q)^{39/20}$ for arbitrarily large $Q$.
 
