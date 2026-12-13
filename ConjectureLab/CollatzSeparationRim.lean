@@ -10,7 +10,8 @@ import Mathlib.Tactic.Positivity
 
 A finite simple lap with disjoint ternary cylinders is the boundary
 circuit of the smallest region containing its vertices. This gives
-a minimum rate for arbitrary paths confined to that region.
+a minimum rate for paths of positive binary length in the region
+whose endpoint is at or above the start.
 -/
 
 @[expose] public section
