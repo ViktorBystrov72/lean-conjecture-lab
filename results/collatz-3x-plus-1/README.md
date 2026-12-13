@@ -32,6 +32,8 @@ The [return criterion](markers.md) detects escape on a single orbit. If the orbi
 
 The [prefix separation test](separation.md) checks just the starting point against the rest of a record lap. At arbitrarily large records all returns pass this test. Each separated lap minimizes the net rise rate of closed walks of positive binary length on its set of binary and ternary descendants.
 
+Every 38 consecutive shortcut states at least 8192 include [one of nine ternary prefixes](tally.md). A cycle missing 1 with period $t$ and $d$ odd inputs must have exactly $27d-17t$ such visits per period. The proof also gives arbitrarily high true segments with 37 consecutive misses and a first-return test equivalent to the ordinary conjecture.
+
 The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. The [updated estimates](windows.md) give at most $203H^{95/108}$ distinct least periods in **every** interval of $H$ consecutive integers, for both the ordinary and the shortcut map. For $H\le2^{4000}$ the bound improves to $203H^{19/39}$ by a [certificate for two logarithms](approximations.md). The smaller exponent also holds for all lengths from $\lceil Q/2\rceil$ to $(8Q)^{39/20}$ for arbitrarily large $Q$.
 
 The [odd frequency report](frequencies.md) bounds the number of realized fractions $u/p$ with reduced denominator at most $H\ge1$ by $188H^{19/39}$. In any interval of length $H$, choose one cycle for each distinct least shortcut period $p$. If there are more than $203H^{19/39}$ such periods, all but at most $171H^{19/39}$ of the chosen pairs $(p,u)$ lie on a single affine line.
