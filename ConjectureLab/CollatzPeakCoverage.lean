@@ -10,7 +10,7 @@ import Mathlib.Tactic.Positivity
 # All first visits and every competing source
 
 The distinguished source reaches each vertex by time t+p-1.
-Every choice of a path to that vertex, including paths that make
+Every path from a source in S to that vertex, including paths with
 additional laps, has slope at most that of this first visit.
 -/
 
