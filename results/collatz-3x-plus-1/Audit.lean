@@ -25,6 +25,7 @@ import ConjectureLab.CollatzItineraryExample
 import ConjectureLab.CollatzReturnDetection
 import ConjectureLab.CollatzWheelEscape
 import ConjectureLab.CollatzStripExample
+import ConjectureLab.CollatzLeftOrbits
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -2619,3 +2620,168 @@ example (n : ℕ) (pos : 0 < n) :
 #print axioms PrefixForest.short_strip
 #print axioms PrefixForest.short_copies
 #print axioms PrefixForest.five_copies
+
+example : CutPairs.LowerCycle (Cuts.Live 3) CutPairs.cell CutPairs.digit 19 ∧
+    CutPairs.levels CutPairs.digit 19 = 12 :=
+  ⟨CutPairs.cycle19,CutPairs.twelves⟩
+
+example (M : ℕ) : ∃ n a, (∀ i ≤ 84, M < orbit shortcut i n) ∧
+    n/3^(a+53)=432 ∧ orbit shortcut 84 n/3^a=432 ∧
+    CutPairs.Signal n ∧ CutPairs.Signal (orbit shortcut 84 n) ∧
+    ∀ i, 0 < i → i < 84 → ¬CutPairs.Signal (orbit shortcut i n) :=
+  CutPairs.sharp (.inr (.inr rfl)) M
+
+example {x : ℕ} (f : ReturnRotation.Marked x) (n : ℕ) :
+    CutPairs.signals (Tally.path x) (ReturnRotation.ticks n x) = ReturnRotation.wraps n x :=
+  CutPairs.all_wraps f n
+
+example {n p : ℕ} (pos : 0 < n) (miss : ¬ReachesOne step n) (back : orbit shortcut p n=n) :
+    p=19*Tally.visits (Tally.path n) p + 27*CutPairs.signals (Tally.path n) p ∧
+    oddSteps p n=12*Tally.visits (Tally.path n) p + 17*CutPairs.signals (Tally.path n) p :=
+  CutPairs.cycle_counts pos miss back
+
+#print axioms CutPairs.quotient_zero
+#print axioms CutPairs.quotient_next
+#print axioms CutPairs.quotient_more
+#print axioms CutPairs.exists_lower
+#print axioms CutPairs.Lower.exact
+#print axioms CutPairs.Lower.unique
+#print axioms CutPairs.Lower.zero
+#print axioms CutPairs.Lower.forced
+#print axioms CutPairs.Lower.bounds
+#print axioms CutPairs.Lower.rounding
+#print axioms CutPairs.levels_next
+#print axioms CutPairs.lower_cycle
+#print axioms CutPairs.LowerCycle.loop
+#print axioms CutPairs.LowerCycle.label
+#print axioms CutPairs.LowerCycle.inside
+#print axioms CutPairs.LowerCycle.positive
+#print axioms CutPairs.LowerCycle.sum_next
+#print axioms CutPairs.LowerCycle.simple
+#print axioms CutPairs.LowerCycle.basic
+#print axioms CutPairs.LowerCycle.over
+#print axioms CutPairs.LowerCycle.nonzero
+#print axioms CutPairs.Lower.loss
+#print axioms CutPairs.LowerCycle.loss
+#print axioms CutPairs.LowerCycle.cap
+#print axioms CutPairs.LowerCycle.below
+#print axioms CutPairs.LowerCycle.gap
+#print axioms CutPairs.rank_le
+#print axioms CutPairs.rank_add_le
+#print axioms CutPairs.compare_back
+#print axioms CutPairs.compare_ahead
+#print axioms CutPairs.change_bounds
+#print axioms CutPairs.prefix_iff
+#print axioms CutPairs.contact_forces
+#print axioms CutPairs.contact_depth
+#print axioms CutPairs.prefix_move
+#print axioms CutPairs.forces_contact
+#print axioms CutPairs.event_one
+#print axioms CutPairs.event_zero
+#print axioms CutPairs.change
+#print axioms CutPairs.LowerCycle.next_safe
+#print axioms CutPairs.LowerCycle.next_below
+#print axioms CutPairs.LowerCycle.step_count
+#print axioms CutPairs.LowerCycle.path
+#print axioms CutPairs.LowerCycle.determinant
+#print axioms CutPairs.Contact.drop
+#print axioms CutPairs.Contact.half
+#print axioms CutPairs.Contact.same
+#print axioms CutPairs.LowerCycle.next_inj
+#print axioms CutPairs.LowerCycle.unique
+#print axioms CutPairs.LowerCycle.score_one
+#print axioms CutPairs.score_zero
+#print axioms CutPairs.mem_positions
+#print axioms CutPairs.LowerCycle.size
+#print axioms CutPairs.contact_leaf
+#print axioms CutPairs.meet_iff
+#print axioms CutPairs.meet_exact
+#print axioms CutPairs.strict_rate
+#print axioms CutPairs.meet_count
+#print axioms CutPairs.must_contact
+#print axioms CutPairs.meet
+#print axioms CutPairs.feeds_live
+#print axioms CutPairs.table19
+#print axioms CutPairs.cell_mod
+#print axioms CutPairs.cell_leaf
+#print axioms CutPairs.cycle19
+#print axioms CutPairs.region3
+#print axioms CutPairs.twelves
+#print axioms CutPairs.code_table
+#print axioms CutPairs.signal_iff
+#print axioms CutPairs.signal_count
+#print axioms CutPairs.safe19
+#print axioms CutPairs.eleven
+#print axioms CutPairs.nine
+#print axioms CutPairs.parameters
+#print axioms CutPairs.closed_parameters
+#print axioms CutPairs.rank_interval
+#print axioms CutPairs.calibration_table
+#print axioms CutPairs.shift_eq
+#print axioms CutPairs.left_value
+#print axioms CutPairs.calibration
+#print axioms CutPairs.separate_table
+#print axioms CutPairs.disjoint
+#print axioms CutPairs.visit_clock
+#print axioms CutPairs.one_clock
+#print axioms CutPairs.signal_le
+#print axioms CutPairs.carry_eq
+#print axioms CutPairs.signal_one
+#print axioms CutPairs.wrap_detected
+#print axioms CutPairs.start_separated
+#print axioms CutPairs.starts_order
+#print axioms CutPairs.left_step
+#print axioms CutPairs.LowerCycle.advance
+#print axioms CutPairs.LowerCycle.along
+#print axioms CutPairs.LowerCycle.common
+#print axioms CutPairs.height_add
+#print axioms CutPairs.height_mono
+#print axioms CutPairs.height_strict
+#print axioms CutPairs.height_order
+#print axioms CutPairs.LowerCycle.track
+#print axioms CutPairs.LowerCycle.exact
+#print axioms CutPairs.LowerCycle.distinct
+#print axioms CutPairs.LowerCycle.coprime
+#print axioms CutPairs.LowerCycle.sector
+#print axioms CutPairs.binary_growth
+#print axioms CutPairs.contradict_row
+#print axioms CutPairs.LowerCycle.window
+#print axioms CutPairs.height_compare
+#print axioms CutPairs.LowerCycle.power
+#print axioms CutPairs.cover_84
+#print axioms CutPairs.longer_checks
+#print axioms CutPairs.longer
+#print axioms CutPairs.two_signals
+#print axioms CutPairs.left_round
+#print axioms CutPairs.LowerCycle.tile
+#print axioms CutPairs.tag_iff
+#print axioms CutPairs.LowerCycle.tag_value
+#print axioms CutPairs.LowerCycle.schedule
+#print axioms CutPairs.signal_schedule
+#print axioms CutPairs.same_label
+#print axioms CutPairs.same_depth
+#print axioms CutPairs.room
+#print axioms CutPairs.room_table
+#print axioms CutPairs.long_gap
+#print axioms CutPairs.seeds
+#print axioms CutPairs.wide_label
+#print axioms CutPairs.section_step
+#print axioms CutPairs.section_true
+#print axioms CutPairs.section_large
+#print axioms CutPairs.section_admissible
+#print axioms CutPairs.section_codes
+#print axioms CutPairs.section_only
+#print axioms CutPairs.sharp
+#print axioms CutPairs.LowerCycle.same_period
+#print axioms CutPairs.high_test
+#print axioms CutPairs.LowerCycle.approach
+#print axioms CutPairs.LowerCycle.longer
+#print axioms CutPairs.escape_pairs
+#print axioms CutPairs.orbit_count
+#print axioms CutPairs.cycle_counts
+#print axioms CutPairs.orbit_safe
+#print axioms CutPairs.every_84
+#print axioms CutPairs.orbit_block
+#print axioms CutPairs.add_signals
+#print axioms CutPairs.one_wrap
+#print axioms CutPairs.all_wraps
