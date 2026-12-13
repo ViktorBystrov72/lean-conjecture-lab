@@ -15,6 +15,7 @@ import ConjectureLab.CollatzPositionExample
 import ConjectureLab.CollatzArrivalClasses
 import ConjectureLab.CollatzPatchBudget
 import ConjectureLab.CollatzMixingWitnesses
+import ConjectureLab.CollatzProgressionExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -1403,3 +1404,132 @@ example : Positions.clock 800 52 ≤ 3^328 := Mixing.fourth 800
 #print axioms Mixing.all_bits
 #print axioms Mixing.after_visit
 #print axioms Mixing.growing
+
+example : Progressions.Repeats 5 3 3 2 1 131072 :=
+  (Progressions.five_period 3 3 _ (by decide : 0 < 1)).mpr (by decide)
+example : ¬Progressions.Repeats 10 0 0 2 1 65536 :=
+  mt (Progressions.ten_period _ (by decide : 0 < 1)).mp (by decide)
+example : ¬Progressions.Routes 7 2 1000000 := Progressions.seven _
+
+#print axioms Progressions.step_rough
+#print axioms Progressions.rough
+#print axioms Progressions.solve
+#print axioms Progressions.rough_mod
+#print axioms Progressions.Turn.returns
+#print axioms Progressions.Turn.repeats
+#print axioms Progressions.Turn.cube
+#print axioms Progressions.Turn.lift
+#print axioms Progressions.short_return
+#print axioms Progressions.stride
+#print axioms Progressions.linear
+#print axioms Progressions.Turn.digit
+#print axioms Progressions.Turn.walk
+#print axioms Progressions.Turn.place
+#print axioms Progressions.Turn.two
+#print axioms Progressions.Rough.order
+#print axioms Progressions.Turn.spans
+#print axioms Progressions.Spans.divide
+#print axioms Progressions.Spans.later
+#print axioms Progressions.odd_spans
+#print axioms Progressions.odd_budget
+#print axioms Progressions.exact_path
+#print axioms Progressions.Spans.routes
+#print axioms Progressions.spans_iff
+#print axioms Progressions.Routes.divide
+#print axioms Progressions.Routes.extra
+#print axioms Progressions.odd_routes
+#print axioms Progressions.Sweep.later
+#print axioms Progressions.Sweep.weaker
+#print axioms Progressions.Sweep.finish
+#print axioms Progressions.Sweep.join
+#print axioms Progressions.Sweep.spans
+#print axioms Progressions.Sweep.attach
+#print axioms Progressions.coprime_three
+#print axioms Progressions.Turn.more
+#print axioms Progressions.multiply_unit
+#print axioms Progressions.Turn.pair
+#print axioms Progressions.Turn.upper
+#print axioms Progressions.Turn.shifted_pair
+#print axioms Progressions.Turn.lower
+#print axioms Progressions.Turn.budget
+#print axioms Progressions.odd_prod
+#print axioms Progressions.Turn.four
+#print axioms Progressions.delay
+#print axioms Progressions.four_pattern
+#print axioms Progressions.Turn.many
+#print axioms Progressions.Turn.patch
+#print axioms Progressions.precision
+#print axioms Progressions.mixed
+#print axioms Progressions.prefix_path
+#print axioms Progressions.Routes.binary
+#print axioms Progressions.general
+#print axioms Progressions.four_blocks
+#print axioms Progressions.binary_cost
+#print axioms Progressions.binary_depth
+#print axioms Progressions.schedule
+#print axioms Progressions.Routes.join
+#print axioms Progressions.Routes.later
+#print axioms Progressions.Routes.splice
+#print axioms Progressions.clock
+#print axioms Progressions.Routes.bound
+#print axioms Progressions.residue_rate
+#print axioms Progressions.residue_endpoint
+#print axioms Progressions.Routes.many
+#print axioms Progressions.interior
+#print axioms Progressions.Box.construct
+#print axioms Progressions.box
+#print axioms Progressions.box_after_one
+#print axioms Progressions.Batch.routes
+#print axioms Progressions.batch_of_tight
+#print axioms Progressions.batch_uniform
+#print axioms Progressions.batch_ordinary
+#print axioms Progressions.Test.pass
+#print axioms Progressions.many_tests
+#print axioms Progressions.tests_after_one
+#print axioms Progressions.test_iff_late
+#print axioms Progressions.sufficient
+#print axioms Progressions.collatz_iff_test
+#print axioms Progressions.Sharp.positive
+#print axioms Progressions.Sharp.exists
+#print axioms Progressions.sharp_eventually
+#print axioms Progressions.read_iff
+#print axioms Progressions.Routes.enough
+#print axioms Progressions.transport
+#print axioms Progressions.read_add
+#print axioms Progressions.Routes.block
+#print axioms Progressions.Sharp.miss
+#print axioms Progressions.Sharp.switch
+#print axioms Progressions.Repeats.multiple
+#print axioms Progressions.Sharp.period
+#print axioms Progressions.prefix_out
+#print axioms Progressions.strip
+#print axioms Progressions.extend_class
+#print axioms Progressions.strip_image
+#print axioms Progressions.strip_test
+#print axioms Progressions.strip_add
+#print axioms Progressions.shifted
+#print axioms Progressions.strip_period
+#print axioms Progressions.period
+#print axioms Progressions.ToClass.later
+#print axioms Progressions.run_read
+#print axioms Progressions.run_fails
+#print axioms Progressions.obstruction
+#print axioms Progressions.fails_block
+#print axioms Progressions.diagonal
+#print axioms Progressions.reaches_in_class
+#print axioms Progressions.no_cutoff
+#print axioms Progressions.long_delay
+#print axioms Progressions.BatchRate.clock
+#print axioms Progressions.batch_rate
+#print axioms Progressions.batch_endpoint
+#print axioms Progressions.depth_le
+#print axioms Progressions.label_batch
+#print axioms Progressions.period_pow
+#print axioms Progressions.seven
+#print axioms Progressions.five_cover
+#print axioms Progressions.missing_residue
+#print axioms Progressions.five_miss
+#print axioms Progressions.five
+#print axioms Progressions.five_switch
+#print axioms Progressions.five_period
+#print axioms Progressions.ten_period
