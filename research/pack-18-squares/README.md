@@ -1,22 +1,28 @@
 # Eighteen unit squares
 
-**Result, November 27, 2026.** The minimum side of a square container for eighteen unit squares is $H=(7+\sqrt7)/2$. Hämäläinen's 1980 construction attains this side. We independently verified the continuous geometry in Mira Cult's 2026 computer-assisted optimality proof. All translations and rotations are allowed, and tiles may meet along their boundaries. Our counterexample searches led to the full verification described below. [Proof, attribution and reproduction](follow-up/endpoint.md) · [Full-side replay output](follow-up/endpoint-replay.txt)
+**Result verified in Lean on December 12, 2026.** The minimum side of a square container for eighteen unit squares is $H=(7+\sqrt7)/2$. Hämäläinen's 1980 construction attains this side. We independently verified the continuous geometry in Mira Cult's 2026 computer-assisted optimality proof. All translations and rotations are allowed, and tiles may meet along their boundaries. Lean proves the minimum in the real plane, including existence at equality. [Lean theorem](../../ConjectureLab/SquarePacking18.lean) · [Proof guide and reproduction](formal/README.md) · [Attribution and independent verification](follow-up/endpoint.md)
 
 ![Hämäläinen's construction, with the 21 rack marks](layouts/hamalainen-rack.svg)
 
 In the pictured packing, a dot is the rack mark assigned to a tile. Crosses show the three unassigned marks. This example belongs to class 53. The proof covers all 187 symmetry classes of unused triples and arbitrary real tile poses inside every class. [Exact coordinates and provenance](layouts/)
 
-## Verification and earlier bounds
+## Formal proof
 
-Separate programs exclude all 181 ordinary classes even at the larger test side $U=4.822876$. In the other six classes, every one of the 193 terminal regions is either empty or forces the actual container side to satisfy $L\ge H$. The complete replay begins with the exact upper construction and finishes by checking the identities and coverage of the regions. [Ordinary classes](follow-up/ordinary-empty/) · [All six exceptional classes](follow-up/endpoint.md) · [Composite verifier](follow-up/verify_endpoint.py)
+The theorem `exact_side` characterizes exactly which real side lengths admit a packing. The [coordinate definition](../../ConjectureLab/Pack18/Coordinates.lean) uses a separate real angle for every tile. The kernel checks the 21-point cover and the reduction from 1,330 unused triples to 187 symmetry classes. Shared obstructions exclude 169 classes, covering 178 regions. The proofs for the other 18 classes cover 250 more regions. Together these establish `CenteredSupport`. The upper bound uses exact arithmetic in $\mathbb Q(\sqrt7)$ for all 153 pairs.
 
-C++ and Python verify the continuous enclosures and their terminal conditions. Lean verifies the endpoint support inequalities, the chord lemmas, and the specific declarations cited in the search sections below. [Formal endpoint lemmas](../../ConjectureLab/PackingEndpoint.lean) · [Wall probes](follow-up/endpoint-guards/WallProbes.lean)
+[Public statements](../../ConjectureLab/SquarePacking18.lean) · [Build instructions](formal/README.md) · [Axiom audit](formal/Audit.lean) · [Recorded output](formal/verification.txt)
+
+## Independent computation and earlier bounds
+
+In the November 27, 2026 verification, separate programs exclude all 181 ordinary classes even at the larger test side $U=4.822876$. In the other six classes, every one of the 193 terminal regions is either empty or forces the actual container side to satisfy $L\ge H$. The complete replay begins with the exact upper construction and finishes by checking the identities and coverage of the regions. [Ordinary classes](follow-up/ordinary-empty/) · [All six exceptional classes](follow-up/endpoint.md) · [Composite verifier](follow-up/verify_endpoint.py)
+
+The C++ and Python verification uses a different grouping of the same classes. The following files record the earlier formal checks of individual steps. [Formal endpoint lemmas](../../ConjectureLab/PackingEndpoint.lean) · [Wall probes](follow-up/endpoint-guards/WallProbes.lean)
 
 Earlier unrestricted computations separately ruled out every packing at side 4.75 and then at side 4.80. The 4.80 verification includes a full replay and a separate aggregation audit. [Bound 4.75](follow-up/global-bound/) · [Bound 4.80](follow-up/global-bound/at480/) · [Audit](follow-up/global-bound/at480-review/)
 
 ## Prior claim
 
-Hämäläinen's 1980 construction attains $H$. On November 20, 2026, Mira Cult published a computer-assisted proof claiming the matching unrestricted lower bound. The Squares Project records an independent AI audit: it confirmed the construction, the covering by 21 marks, and the 187 symmetry classes. The author's implementation accepted all 428 terminal regions. The independent implementation was inconclusive on its six sampled terminals. The verdict was *partially verified, no gap found*. The project still records $4.705\le s(18)\le H$. This distinction matters for any priority claim. [Survey and historical layouts](https://erich-friedman.github.io/papers/squares/squares.html#figure7) · [Mira Cult's proof](https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18) · [Independent audit](https://github.com/jlevy/squares/issues/1050#issuecomment-7059935258) · [Case register](https://squaremath.org/cases/18.html)
+Hämäläinen's 1980 construction attains $H$. On November 20, 2026, Mira Cult published a computer-assisted proof claiming the matching unrestricted lower bound. An independent AI audit recorded by the Squares Project confirmed the construction, the covering by 21 marks, and the 187 symmetry classes. The author's implementation accepted all 428 terminal regions. The independent implementation was inconclusive on its six sampled terminals. The verdict was *partially verified, no gap found*. The earlier bounds $4.705\le s(18)\le H$ come from the Squares Project case register. The Lean proof here establishes $s(18)=H$. [Survey and historical layouts](https://erich-friedman.github.io/papers/squares/squares.html#figure7) · [Mira Cult's proof](https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18) · [Independent audit](https://github.com/jlevy/squares/issues/1050#issuecomment-7059935258) · [Case register](https://squaremath.org/cases/18.html)
 
 ## Continuous search
 
@@ -75,9 +81,9 @@ These constraints have the form $Aq\ge0$, where $q$ consists of 36 centre veloci
 
 We tried to route actual packings to branches where the published case analysis rules out a packing. In an independent calculation over the quadratic field, the Gustafson reconstruction lands in case 82, the Cantrell reconstruction in 137 and the other three in 53. The Gustafson packing follows the retained leaf 9.1 in case 82. Two symmetric representatives of Cantrell's packing reach leaves 2 and 0 in case 137. All 18 exact centres and their angle rows survive the enclosing polygons produced by the original kernel on these three routes. We also checked every rigid translation of the two exact layouts within the rational test box. Further feasible moves reached cases 92 and 115. No tested packing was falsely excluded. This is a check of specific witnesses, not independent verification of the 428 terminal implications. [Targeted audit and reproduction](audit/README.md) · [Exact routes](audit/receipts/exact-routes.txt) · [Rigid-translation checks](audit/receipts/rigid-slides.json)
 
-## Reproduce
+## Reproduce the earlier searches
 
-From the research worktree with the pinned Lean toolchain on PATH:
+The following checks use the pinned Lean toolchain and the search data. The [complete theorem](formal/README.md) has its own verification command.
 
 ~~~sh
 lake build ConjectureLab.SquarePacking
@@ -88,4 +94,4 @@ python3 research/pack-18-squares/certify_candidate.py research/pack-18-squares/s
 python3 research/pack-18-squares/contact_stress.py research/pack-18-squares/layouts/gustafson-exact.json --check research/pack-18-squares/gustafson-stress.json
 ~~~
 
-The Lean checker verifies individual rational witnesses over the real plane. The Python stress checker verifies the field arithmetic for the first-order argument. Neither checker asserts a global lower bound for arbitrary packings.
+These commands check individual rational witnesses and the field arithmetic for the first-order argument. The unrestricted lower bound is proved in [SquarePacking18.lean](../../ConjectureLab/SquarePacking18.lean).

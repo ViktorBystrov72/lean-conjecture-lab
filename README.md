@@ -7,7 +7,7 @@ Proofs and counterexamples to published mathematical questions. Each entry links
 | No. | Question | Result | Publication | Lean verification |
 | ---: | --- | --- | --- | --- |
 | 1 | [OEIS A250346](#oeis-a250346) · Arrays with bounded entries and multiplicity | [Proof of Hardin’s recurrence for every length and Barker’s generating function](results/oeis-a250346/) | [aiXiv:2612.04087](https://aixiv.online/abs/2612.04087) | ✅ [Recurrence](ConjectureLab/ShiftedArrays.lean) · [Generating function](ConjectureLab/ShiftedArraysSeries.lean) |
-| 2 | [Packing eighteen unit squares](#packing-eighteen-unit-squares) | Minimum container side $(7+\sqrt{7})/2$ · [Independent verification](research/pack-18-squares/follow-up/endpoint.md) | — | 🟢 [Supporting lemmas](ConjectureLab/PackingEndpoint.lean) |
+| 2 | [Packing eighteen unit squares](#packing-eighteen-unit-squares) | Minimum container side $(7+\sqrt{7})/2$ · [Independent verification](research/pack-18-squares/follow-up/endpoint.md) | — | ✅ [Minimum for arbitrary real rotations](ConjectureLab/SquarePacking18.lean) |
 | 3 | [O’Rourke’s three-dimensional sofa](#orourkes-three-dimensional-sofa) · Two distant turns | [Exact series for the volume supremum](results/orourke-3d-sofa/) for $M\ge6$ | — | ✅ [Series and error bound](ConjectureLab/Orourke/Distant.lean) · 🟢 [Numerical bounds](results/orourke-3d-sofa/#numerical-bounds) |
 
 ### Verification symbols
@@ -63,13 +63,18 @@ The Python check runs offline. To compare the counts with the 210 published valu
 
 The dots and crosses explain how the proof covers every arrangement. Each tile can be assigned a distinct point from the same set of 21. The three unused points, shown as crosses here, determine one of 187 cases up to rotation and reflection.
 
-We used Mira Cult’s points, division into cases and geometric argument. Our C++ and Python programs independently recomputed the possible positions and orientations of the tiles. They excluded 181 cases outright and checked all 193 regions of the other six. Together those checks rule out every smaller container. Lean verifies the supporting chord and separating-line inequalities. [Proof and scope](research/pack-18-squares/follow-up/endpoint.md) · [Verification output](research/pack-18-squares/follow-up/endpoint-replay.txt) · [Lean lemmas](ConjectureLab/PackingEndpoint.lean)
+Lean checks Hämäläinen's exact construction and the lower bound for every real centre and angle. The proof uses Mira Cult's points, division into cases and geometric argument. It rules out a smaller container in all 428 regions. C++ and Python propose geometric cuts and bounds. The Lean kernel checks that they preserve every admissible position, including boundary contacts.
 
-To replay the packing result from the repository root with Python 3.10 or later and a C++17 compiler, run
+- [Theorems](ConjectureLab/SquarePacking18.lean) · [Packing definition](ConjectureLab/Pack18/Coordinates.lean) · [Proof guide](research/pack-18-squares/formal/README.md) · [Axiom report](research/pack-18-squares/formal/verification.txt)
+- [Independent C++ and Python verification](research/pack-18-squares/follow-up/endpoint.md) · [Recorded output](research/pack-18-squares/follow-up/endpoint-replay.txt)
 
-```sh
-python3 research/pack-18-squares/follow-up/verify_endpoint.py --workers 3
-```
+The default `lake build` omits `ConjectureLab.SquarePacking18`. To check the proof using Python 3.10 or later and the pinned Lean dependencies, follow the [prepared certificate instructions](research/pack-18-squares/formal/README.md#use-the-prepared-certificates). To generate the certificates locally with a C++20 compiler supporting signed 128-bit integers, run
+
+~~~sh
+python3 -B research/pack-18-squares/formal/verify.py --jobs 2
+~~~
+
+The full check generates about 870 MiB of proof hints and takes many CPU hours. Floating-point differences can change the proposed cuts. If the generated Lean files differ from the checked-in sources, the script stops before overwriting them. The [proof guide](research/pack-18-squares/formal/README.md#reproduce-the-proof) covers the Mathlib cache and replay of all local dependencies.
 
 ## O’Rourke’s three-dimensional sofa
 

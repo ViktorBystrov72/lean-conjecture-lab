@@ -1,0 +1,64 @@
+module
+
+public import ConjectureLab.Pack18.Access512
+public import ConjectureLab.Pack18.Verified.Seed53Tight
+
+/-! Terminal domain 57 of rack class 53. -/
+@[expose] public section
+namespace ConjectureLab.Pack18.Verified.Leaf53_57
+open Clip Guard
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 3000000000
+set_option Elab.async false
+
+private def tile0 : Ticket := ⟨0,512,[
+  ⟨0,8,⟨499999998,1065656909,1499871621,1513911696⟩⟩,
+  ⟨506,512,⟨499999998,1064822480,1499342162,1509994085⟩⟩]⟩
+
+private def tile1 : Ticket := ⟨1,512,[
+  ⟨0,8,⟨499999998,513785338,2496587999,2509767760⟩⟩,
+  ⟨509,512,⟨499999998,503954767,2499340239,2507620000⟩⟩]⟩
+
+private def tile2 : Ticket := ⟨2,512,[
+  ⟨0,3,⟨499999998,505316927,499999998,511944549⟩⟩,
+  ⟨509,512,⟨499999998,505212565,499999998,512265644⟩⟩]⟩
+
+private def tile5 : Ticket := ⟨5,512,[
+  ⟨115,123,⟨1342388119,1357113811,3419999998,3425000002⟩⟩,
+  ⟨123,130,⟨1336052339,1347327877,3419999998,3425000002⟩⟩]⟩
+
+private def tile11 : Ticket := ⟨11,512,[
+  ⟨109,117,⟨2532595385,2572095736,3182047669,3257656294⟩⟩,
+  ⟨117,125,⟨2538655619,2579497995,3193739184,3262375718⟩⟩,
+  ⟨125,133,⟨2550943051,2585475248,3208808600,3265333749⟩⟩,
+  ⟨133,136,⟨2580871175,2587329257,3224729429,3234430051⟩⟩]⟩
+
+private def tile13 : Ticket := ⟨13,512,[
+  ⟨0,5,⟨3316680777,3322925651,4308705400,4322876002⟩⟩,
+  ⟨509,512,⟨3318220138,3322899464,4313119235,4322876002⟩⟩]⟩
+
+private def tile18 : Ticket := ⟨18,512,[
+  ⟨0,4,⟨4316770833,4322876002,4311032158,4322876002⟩⟩,
+  ⟨509,512,⟨4317193306,4322876002,4310596119,4322876002⟩⟩]⟩
+
+private def witness : Witness :=
+  ⟨[],
+    ⟨tile1,[tile2, tile0],[],⟨⟨984134730731,1013785338000,1000000000000⟩,⟨2996343917965,3025388946234,1000000000000⟩⟩,0,2005249847500,765311433650,false⟩,
+    ⟨tile13,[tile18],[],⟨⟨997053094071,1023935293767,1000000000000⟩,⟨1990090296896,2007594132421,1000000000000⟩⟩,0,1002050968227,786260036151,false⟩,
+    true,tile5,tile11,445994813456,571578670870,
+    .faces ⟨⟨224609375000,253906250000,1000000000000⟩,[⟨⟨1336052339000,1357113811000,1000000000000⟩,⟨3419999998000,3425000002000,1000000000000⟩⟩]⟩ ⟨⟨212890625000,265625000000,1000000000000⟩,[⟨⟨2532595385000,2587329257000,1000000000000⟩,⟨3182047669000,3265333749000,1000000000000⟩⟩]⟩⟩
+
+private theorem checked : witness.span.check := by decide +kernel
+
+#corners18 ConjectureLab.Pack18.Verified.Seed53Tight "research/pack-18-squares/formal/certificates/Leaf53_57.p18" [0, 1, 2, 5, 11, 13, 18]
+
+private def domain : Input := ⟨0x1efbef,[⟨.y 5 3420000,false⟩, ⟨.x 15 3420000,false⟩, ⟨.x 5 1402876,true⟩, ⟨.y 15 1402876,true⟩, ⟨.y 5 3425000,true⟩, ⟨.x 15 3438000,false⟩, ⟨.x 5 1384876,true⟩, ⟨.y 15 1384876,false⟩, ⟨.angle 5 29 128,false⟩, ⟨.angle 9 30 128,false⟩, ⟨.angle 15 26 128,true⟩]⟩
+
+private theorem ready : witness.valid domain := ⟨⟨covered1,⟨covered2,⟨covered0,trivial⟩⟩,trivial⟩,⟨covered13,⟨covered18,trivial⟩,trivial⟩,covered5,covered11⟩
+
+theorem done : Leaf 53 57 :=
+  leaf (i:=53) (cs:=(regions 53).getD 57 []) (guarded ready checked)
+    (by decide +kernel) (by decide +kernel)
+
+end ConjectureLab.Pack18.Verified.Leaf53_57

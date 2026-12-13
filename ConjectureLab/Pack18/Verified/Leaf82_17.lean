@@ -1,0 +1,21 @@
+module
+
+public import ConjectureLab.Pack18.Access64
+public import ConjectureLab.Pack18.SparseRead
+
+/-! Terminal domain 17 of rack class 82. -/
+@[expose] public section
+namespace ConjectureLab.Pack18.Verified.Leaf82_17
+open Clip Guard
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 3000000000
+set_option Elab.async false
+
+#exclude18 bad "research/pack-18-squares/formal/certificates/Leaf82_17.p18"
+
+theorem done : Leaf 82 17 :=
+  leaf (i:=82) (cs:=(regions 82).getD 17 []) (empty_resolves bad)
+    (by decide +kernel) (by decide +kernel)
+
+end ConjectureLab.Pack18.Verified.Leaf82_17

@@ -1,0 +1,116 @@
+Packing 18 unit squares in Lean
+Verification summary with selected build and replay output
+
+The public theorem and its axiom audit were checked on 2026-12-12 UTC.
+The build reused previously checked modules. The recorded checks all completed successfully.
+
+$ lean --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Python 3.13.18
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+
+Last line of the independent regeneration check
+$ python3.13 -B research/pack-18-squares/formal/prepare.py --check
+Compared 571 files, updated 0.
+
+$ python3.13 -B research/pack-18-squares/formal/reject.py
+Build completed successfully (3279 jobs).
+Lean's kernel rejected the false conclusion for both dense and sparse rows.
+
+$ lake build ConjectureLab.SquarePacking18
+✔ [4770/4773] Built ConjectureLab.Pack18.AllClasses (17s)
+✔ [4772/4773] Built ConjectureLab.SquarePacking18 (6.9s)
+Build completed successfully (4773 jobs).
+
+$ lake env lean research/pack-18-squares/formal/Audit.lean
+def ConjectureLab.Pack18.place : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ :=
+fun x y θ u v => (x + u * Real.cos θ - v * Real.sin θ, y + u * Real.sin θ + v * Real.cos θ)
+def ConjectureLab.Pack18.Admissible : ℝ → (Fin 18 → ℝ) → (Fin 18 → ℝ) → (Fin 18 → ℝ) → Prop :=
+fun L x y θ =>
+  (∀ (i : Fin 18) (u v : ℝ),
+      |u| ≤ 1 / 2 →
+        |v| ≤ 1 / 2 → (place (x i) (y i) (θ i) u v).1 ∈ Set.Icc 0 L ∧ (place (x i) (y i) (θ i) u v).2 ∈ Set.Icc 0 L) ∧
+    ∀ (i j : Fin 18),
+      i ≠ j →
+        ∀ (u v a b : ℝ),
+          |u| < 1 / 2 →
+            |v| < 1 / 2 → |a| < 1 / 2 → |b| < 1 / 2 → place (x i) (y i) (θ i) u v ≠ place (x j) (y j) (θ j) a b
+def ConjectureLab.Pack18.point : Tile → ℝ → ℝ → ℝ × ℝ :=
+fun p u v => (p.x + (p.c * u - p.s * v) / 2, p.y + (p.s * u + p.c * v) / 2)
+def ConjectureLab.Pack18.interior : Tile → Set (ℝ × ℝ) :=
+fun p => {z | ∃ u v, |u| < 1 ∧ |v| < 1 ∧ point p u v = z}
+def ConjectureLab.Pack18.isPacking : ℝ → (Fin 18 → Tile) → Prop :=
+fun L p =>
+  (∀ (i : Fin 18), (p i).c ^ 2 + (p i).s ^ 2 = 1) ∧
+    (∀ (i : Fin 18) (u v : ℝ),
+        |u| ≤ 1 → |v| ≤ 1 → (point (p i) u v).1 ∈ Set.Icc 0 L ∧ (point (p i) u v).2 ∈ Set.Icc 0 L) ∧
+      ∀ (i j : Fin 18), i ≠ j → Disjoint (ConjectureLab.Pack18.interior (p i)) (ConjectureLab.Pack18.interior (p j))
+def ConjectureLab.Pack18.H : ℝ :=
+(7 + √7) / 2
+def ConjectureLab.Pack18.U : ℝ :=
+4822876 / 1000000
+def ConjectureLab.Pack18.margin : ℝ → ℝ :=
+fun L => (U - L) / 2
+def ConjectureLab.Pack18.Centered : ℝ → (Fin 18 → Tile) → Prop :=
+fun L q =>
+  (∀ (i : Fin 18), (q i).c ^ 2 + (q i).s ^ 2 = 1) ∧
+    (∀ (i : Fin 18) (u v : ℝ),
+        |u| ≤ 1 →
+          |v| ≤ 1 →
+            (point (q i) u v).1 ∈ Set.Icc (margin L) (margin L + L) ∧
+              (point (q i) u v).2 ∈ Set.Icc (margin L) (margin L + L)) ∧
+      ∀ (i j : Fin 18), i ≠ j → Disjoint (ConjectureLab.Pack18.interior (q i)) (ConjectureLab.Pack18.interior (q j))
+def ConjectureLab.Pack18.CenteredSupport : Prop :=
+∀ (L : ℝ) (q : Fin 18 → Tile),
+  4 < L →
+    L ≤ U →
+      Centered L q →
+        ∃ w,
+          ConjectureLab.PackingEndpoint.dot w w = 1 ∧
+            (2 ≤ (L - 3) * w.1 + (L - 4) * w.2 ∨ 2 ≤ (L - 4) * w.1 + (L - 3) * w.2)
+ConjectureLab.Pack18.all_428_regions :
+  (List.map List.length regionsTable).sum = 428 ∧ ∀ (i : ClassId), ∀ cs ∈ regions i, Terminal i cs
+ConjectureLab.Pack18.centered_support : CenteredSupport
+ConjectureLab.Pack18.lower_bound {L : ℝ} {p : Fin 18 → Tile} (h : isPacking L p) : (7 + √7) / 2 ≤ L
+ConjectureLab.Pack18.exact_side (L : ℝ) : (∃ x y θ, Admissible L x y θ) ↔ (7 + √7) / 2 ≤ L
+ConjectureLab.Pack18.minimum_coordinates : IsLeast {L | ∃ x y θ, Admissible L x y θ} ((7 + √7) / 2)
+ConjectureLab.Pack18.minimum : IsLeast {L | ∃ p, isPacking L p} ((7 + √7) / 2)
+'ConjectureLab.Pack18.square_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.Rack.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.terminal_count' depends on axioms: [propext]
+'ConjectureLab.Pack18.reaches_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.all_terminals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.all_428_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.all_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.centered_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.fits_angles_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.minimum_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.exact_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.minimum_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.no_rational_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env leanchecker -v ConjectureLab.SquarePacking18
+replaying ConjectureLab.SquarePacking18
+
+A second run on the prepared build produced the same axiom report.
+First and last lines of its output
+$ python3.13 -B research/pack-18-squares/formal/verify.py --prepared --jobs 1
+Found 276 traces for 390 local modules.
+...
+Kernel replay completed for 1 module.
+
+Separate kernel replay of project declarations
+
+The public module and all 389 of its local dependencies passed individual
+leanchecker -v invocations.
+The source and compiled module hashes were checked after the replay.
+This count excludes the Lean and Mathlib libraries. To repeat the checks with
+prepared inputs, run the following from the repository root.
+
+python3 -B research/pack-18-squares/formal/verify.py --prepared --replay-all --jobs 2
