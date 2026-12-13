@@ -19,6 +19,7 @@ import ConjectureLab.CollatzProgressionExamples
 import ConjectureLab.CollatzCutOrbits
 import ConjectureLab.CollatzMarkerExamples
 import ConjectureLab.CollatzSeparationExamples
+import ConjectureLab.CollatzTallySection
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -1913,3 +1914,92 @@ example : Markers.Down 27 17 47 := Markers.return_27.down
 #print axioms Separation.fresh_27
 #print axioms Separation.base_27
 #print axioms Separation.period_two
+
+example : Tally.Visit (189*3^10) := by
+  exact ⟨10,by decide +kernel⟩
+
+example : ReachesOne step 8191 := Tally.small_reaches (by decide) (by decide)
+
+example (n : ℕ) (hn : 0 < n) (h : ¬ ReachesOne step n) (i : ℕ) :
+    ∃ j < 38, Tally.Visit (orbit shortcut (i+j) n) := Tally.each_window hn h i
+
+example : CollatzConjecture ↔
+    ∀ n, 8192 ≤ n → Tally.Visit n → ∃ k, orbit Tally.nextVisit k n < n :=
+  Tally.descent_iff
+
+#print axioms Tally.bounds
+#print axioms Tally.top_edge
+#print axioms Tally.top_le
+#print axioms Tally.code_iff
+#print axioms Tally.bit_one
+#print axioms Tally.bit_zero
+#print axioms Tally.drop_exact
+#print axioms Tally.unshift
+#print axioms Tally.compare_next
+#print axioms Tally.change
+#print axioms Tally.cycle_sum
+#print axioms Tally.step_count
+#print axioms Tally.count
+#print axioms Tally.determinant
+#print axioms Tally.comparison
+#print axioms Tally.even_step
+#print axioms Tally.next_prefix
+#print axioms Tally.edge_leaf
+#print axioms Tally.leaves_unique
+#print axioms Tally.unique
+#print axioms Tally.one
+#print axioms Tally.zero
+#print axioms Tally.size
+#print axioms Tally.positions
+#print axioms Tally.same_offset
+#print axioms Tally.same_potential
+#print axioms Tally.level
+#print axioms Tally.cylinder
+#print axioms Tally.code_level
+#print axioms Tally.schedule
+#print axioms Tally.consecutive
+#print axioms Tally.unique_time
+#print axioms Tally.reference
+#print axioms Tally.table
+#print axioms Tally.visit_iff
+#print axioms Tally.ceiling
+#print axioms Tally.high_ref
+#print axioms Tally.visit_count
+#print axioms Tally.nine
+#print axioms Tally.between
+#print axioms Tally.upper_step
+#print axioms Tally.upper
+#print axioms Tally.bracket
+#print axioms Tally.shift_eq
+#print axioms Tally.different
+#print axioms Tally.sector
+#print axioms Tally.window
+#print axioms Tally.certificate
+#print axioms Tally.cover_38
+#print axioms Tally.block_step
+#print axioms Tally.block_true
+#print axioms Tally.block_large
+#print axioms Tally.block_code
+#print axioms Tally.block_only
+#print axioms Tally.block_endpoints
+#print axioms Tally.block_gap
+#print axioms Tally.falls_spec
+#print axioms Tally.small_test
+#print axioms Tally.small_drop
+#print axioms Tally.small_reaches
+#print axioms Tally.high_miss
+#print axioms Tally.path_step
+#print axioms Tally.path_weight
+#print axioms Tally.miss_high
+#print axioms Tally.orbit_count
+#print axioms Tally.cycle_count
+#print axioms Tally.each_window
+#print axioms Tally.optimal
+#print axioms Tally.some_hit
+#print axioms Tally.jump_spec
+#print axioms Tally.jump_first
+#print axioms Tally.elapsed
+#print axioms Tally.on_section
+#print axioms Tally.past_one
+#print axioms Tally.reaches_iff
+#print axioms Tally.descent_iff
