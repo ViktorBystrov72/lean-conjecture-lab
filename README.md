@@ -71,6 +71,8 @@ The [binary block test](results/collatz-3x-plus-1/families.md) lets us prescribe
 
 The [consecutive partner theorem](results/collatz-3x-plus-1/fusion.md) allows a whole interval of witnesses in the binary block test. For every positive target prime to three, we can also construct disjoint intervals of starts with prescribed lengths and trailing residues of the initial members. All their members first reach the target from above at one common time. At fixed interval data this has the same critical exponential rate in the odd count as the unrestricted inverse problem.
 
+For each integer $k\ge1$, a [Fourier estimate](results/collatz-3x-plus-1/mixing.md) gives a common time of $O_k(3^{a/k})$ shortcuts to reach any positive target prime to three from any prescribed residue modulo $3^a$. The number of odd inputs is fixed at $2^{k+2}-2k-4$, independently of $a$.
+
 The [local products report](results/collatz-3x-plus-1/products.md) proves an explicit bound for the number of ordered representations of any product on a high segment of an odd trajectory. It depends only on the number of factors once the height hypothesis holds.
 
 [Rust and Metal experiments](tools/collatz-search/) provide shared range assignments, exact trajectory checks, and cycle screening on Apple Silicon.
