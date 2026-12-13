@@ -28,6 +28,7 @@ import ConjectureLab.CollatzStripExample
 import ConjectureLab.CollatzLeftOrbits
 import ConjectureLab.CollatzInverseReject
 import ConjectureLab.CollatzSlopeCubic
+import ConjectureLab.CollatzMixedFull
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -3035,3 +3036,128 @@ example : SlopeLaw.square 2 < 15/16 ∧ 7/8000 ≤ SlopeLaw.square 2 :=
 #print axioms SlopeLaw.square_balance
 #print axioms SlopeLaw.cubic_bound
 #print axioms SlopeLaw.cubic_diverges
+
+/-- Include the empty path and the first positive depth. The
+complete period has values 0, 7/4 and 5/2. -/
+example : MixedSlopes.second 1 = 149/48 := by
+  rw [MixedSlopes.second_full (by decide),MixedSlopes.expect,
+    show SlopeLaw.units 1 = {1,2} by unfold SlopeLaw.units; decide +kernel]
+  norm_num [MixedSlopes.sectionSum,InverseMass.best,InverseMass.gain,
+    SlopeLaw.first_cost.1,SlopeLaw.first_cost.2]
+
+example : Filter.Eventually (fun m : ℕ => ∀ b : ℕ,
+    (1/500:ℝ)*m*(Nat.log 3 m : ℝ) <
+      MixedSlopes.window b m (fun y => InverseMass.total y ^ 2)) Filter.atTop :=
+  MixedSlopes.full_lower ((by norm_num : (1/500:ℝ) < 7/3200).trans_le
+    MixedSlopes.coefficient_lower)
+#print axioms MixedSlopes.fiber_bound
+#print axioms MixedSlopes.factor_pos
+#print axioms MixedSlopes.factor_small
+#print axioms MixedSlopes.fiber_sum
+#print axioms MixedSlopes.fees_le
+#print axioms MixedSlopes.bill_nonneg
+#print axioms MixedSlopes.bill_sum
+#print axioms MixedSlopes.bills_le
+#print axioms MixedSlopes.fees_bound
+#print axioms MixedSlopes.fees_normalized
+#print axioms MixedSlopes.reduce_unit
+#print axioms MixedSlopes.reduce_best
+#print axioms MixedSlopes.suffix_exists
+#print axioms MixedSlopes.Suffix.binary
+#print axioms MixedSlopes.Suffix.target
+#print axioms MixedSlopes.Suffix.cost_eq
+#print axioms MixedSlopes.Suffix.same
+#print axioms MixedSlopes.fits_exists
+#print axioms MixedSlopes.Fits.unique
+#print axioms MixedSlopes.ratio_time
+#print axioms MixedSlopes.weight_nonneg
+#print axioms MixedSlopes.Fits.product
+#print axioms MixedSlopes.sum_codes
+#print axioms MixedSlopes.weight_sum
+#print axioms MixedSlopes.fraction_le
+#print axioms MixedSlopes.expect_le
+#print axioms MixedSlopes.expect_nonneg
+#print axioms MixedSlopes.expect_add
+#print axioms MixedSlopes.expect_scale
+#print axioms MixedSlopes.expect_sum
+#print axioms MixedSlopes.lift_mem
+#print axioms MixedSlopes.block_sum
+#print axioms MixedSlopes.Reads.sum_add
+#print axioms MixedSlopes.Reads.same
+#print axioms MixedSlopes.same_depth
+#print axioms MixedSlopes.slope_mean
+#print axioms MixedSlopes.slope_square
+#print axioms MixedSlopes.decay_pos
+#print axioms MixedSlopes.decay_lt
+#print axioms MixedSlopes.pair_zero
+#print axioms MixedSlopes.pair_nonneg
+#print axioms MixedSlopes.pair_period
+#print axioms MixedSlopes.split_product
+#print axioms MixedSlopes.pair_ineq
+#print axioms MixedSlopes.pair_bound
+#print axioms MixedSlopes.supported_sum
+#print axioms MixedSlopes.from_lift
+#print axioms MixedSlopes.row_lower
+#print axioms MixedSlopes.pair_lower
+#print axioms MixedSlopes.last_step
+#print axioms MixedSlopes.gap_nonneg
+#print axioms MixedSlopes.odd_nonneg
+#print axioms MixedSlopes.one_side
+#print axioms MixedSlopes.local_bound
+#print axioms MixedSlopes.gap_reads
+#print axioms MixedSlopes.even_total
+#print axioms MixedSlopes.prior_inj
+#print axioms MixedSlopes.odd_total
+#print axioms MixedSlopes.distance_nonneg
+#print axioms MixedSlopes.contract
+#print axioms MixedSlopes.dist_converges
+#print axioms MixedSlopes.polarization
+#print axioms MixedSlopes.corr_converges
+#print axioms MixedSlopes.corr_zero
+#print axioms MixedSlopes.corr_le
+#print axioms MixedSlopes.corr_lower
+#print axioms MixedSlopes.mean_pos
+#print axioms MixedSlopes.corr_pos
+#print axioms MixedSlopes.corr_summable
+#print axioms MixedSlopes.section_eq
+#print axioms MixedSlopes.section_next
+#print axioms MixedSlopes.section_converges
+#print axioms MixedSlopes.section_reads
+#print axioms MixedSlopes.first_full
+#print axioms MixedSlopes.second_full
+#print axioms MixedSlopes.first_eq
+#print axioms MixedSlopes.first_converges
+#print axioms MixedSlopes.with_last
+#print axioms MixedSlopes.second_step
+#print axioms MixedSlopes.line_limit
+#print axioms MixedSlopes.line_le
+#print axioms MixedSlopes.cross_eq
+#print axioms MixedSlopes.cross_limit
+#print axioms MixedSlopes.coefficient_gt
+#print axioms MixedSlopes.increments
+#print axioms MixedSlopes.linear_growth
+#print axioms MixedSlopes.coefficient_pos
+#print axioms MixedSlopes.second_large
+#print axioms MixedSlopes.second_unbounded
+#print axioms MixedSlopes.positive_depth_law
+#print axioms MixedSlopes.window_sub
+#print axioms MixedSlopes.window_mono
+#print axioms MixedSlopes.Reads.periodic
+#print axioms MixedSlopes.Reads.full
+#print axioms MixedSlopes.Reads.discrepancy
+#print axioms MixedSlopes.section_pos
+#print axioms MixedSlopes.delta_nonneg
+#print axioms MixedSlopes.delta_reads
+#print axioms MixedSlopes.delta_mean
+#print axioms MixedSlopes.delta_window
+#print axioms MixedSlopes.zero_window
+#print axioms MixedSlopes.uniform_error
+#print axioms MixedSlopes.scaled_error
+#print axioms MixedSlopes.uniform_limit
+#print axioms MixedSlopes.all_shifts
+#print axioms MixedSlopes.logarithmic_limit
+#print axioms MixedSlopes.first_mean
+#print axioms MixedSlopes.coefficient_lower
+#print axioms MixedSlopes.full_window
+#print axioms MixedSlopes.full_lower
+#print axioms MixedSlopes.full_mean_square
