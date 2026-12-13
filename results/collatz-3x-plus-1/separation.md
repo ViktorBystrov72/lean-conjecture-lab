@@ -50,7 +50,7 @@ $$
 
 If $\lfloor X_j/3^a\rfloor=z$, the preceding argument at $z$ supplies $v+a=d$ and $3^v<2^{t+b}$. Also $2^b3^a z\le w$, hence $3^{e+a}<2^{p-t-b}$ by the second comparison and parity. This splits the record into two shorter positive gaps, which is impossible.
 
-Two positions in the final decreasing suffix cannot give a later vertex with an earlier prefix. For the other direction, positions 1 through $k$ were already [handled](markers.md#ternary-prefixes). A prefix relation from $X_0$ down to $X_j$ with $j\le k$ is covered by using $X_p=X_0$ in the preceding argument. Finally, if $i<j$, $j>k$ and $\lfloor X_i/3^a\rfloor=X_j$, apply the last $p-j$ deletions to both sides. Following the lap from $i$ and cancelling the intervening rises then makes $x$ a prefix of $X_{i+p-j}$ with $0<i+p-j<p$.
+Two positions in the final decreasing suffix cannot give a later vertex with an earlier prefix. For the other direction, positions 1 through $k$ were already [handled](markers.md#ternary-prefixes). A prefix relation from $X_0$ down to $X_j$ with $j\le k$ is covered by using $X_p=X_0$ in the preceding argument. Finally, if $i<j<p$, $j>k$ and $\lfloor X_i/3^a\rfloor=X_j$, apply the last $p-j$ deletions to both sides. Following the lap from $i$ and cancelling the intervening rises then makes $x$ a prefix of $X_{i+p-j}$ with $0<i+p-j<p$.
 
 Thus for a record return, separation is equivalent to having no shorter hit at the input. [Interior arcs](../../ConjectureLab/CollatzSeparationInterior.lean) · [Reduction to one input](../../ConjectureLab/CollatzSeparationFirst.lean)
 
