@@ -33,6 +33,7 @@ import ConjectureLab.CollatzHarmonicExample
 import ConjectureLab.CollatzCycleRowJoint
 import ConjectureLab.CollatzCurveReturns
 import ConjectureLab.CollatzRecordStepSearch
+import ConjectureLab.CollatzSparseExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -3519,3 +3520,165 @@ example (n : ℕ) (pn : 0 < n) (size : 3*n+1 ≤ 2^2047) :
 #print axioms RecordSteps.First.empty
 #print axioms RecordSteps.simultaneous
 #print axioms RecordSteps.simultaneous_sharp
+
+-- Constant words at the bit-length threshold and the true length-two return.
+example (h : ℕ) : Sparse.Blocks 1 1 (2^(h+1)-1) (h+1) :=
+  (Sparse.sharp (Nat.succ_pos h)).2
+
+example (n : ℕ) : Sparse.Short 2 1 (2*(n+1)) :=
+  (Sparse.cycle_example (Nat.succ_pos n)).2
+
+-- The 24 true inputs on the return from 47 have twelve changes of parity.
+set_option maxRecDepth 4096 in
+example : (Sparse.breaks 1 47 24).card = 12 := by
+  unfold Sparse.breaks
+  decide +kernel
+
+-- 1111 | 0101 | 10111011 | 1101 | 0011
+set_option maxRecDepth 4096 in
+example : Sparse.Blocks 4 5 47 24 := by
+  have a : Sparse.Block 4 47 4 :=
+    ⟨1,4,by decide,by decide,by decide,rfl,by unfold Sparse.Power; decide +kernel⟩
+  have b : Sparse.Block 4 (orbit shortcut 4 47) 4 :=
+    ⟨2,2,by decide,by decide,by decide,rfl,by unfold Sparse.Power; decide +kernel⟩
+  have c : Sparse.Block 4 (orbit shortcut 8 47) 8 :=
+    ⟨4,2,by decide,by decide,by decide,rfl,by unfold Sparse.Power; decide +kernel⟩
+  have d := ((a.piece.step b).step c).step (Sparse.one_block (by decide : 0 < 4) le_rfl _)
+  exact d.step (Sparse.one_block (by decide : 0 < 4) le_rfl _)
+
+#print axioms Sparse.Smooth.scale
+#print axioms Sparse.point_zero
+#print axioms Sparse.point_succ
+#print axioms Sparse.form_point
+#print axioms Sparse.Saving.short
+#print axioms Sparse.Saving.nonempty
+#print axioms Sparse.Terms.small
+#print axioms Sparse.form_bound
+#print axioms Sparse.off_hyperplane
+#print axioms Sparse.substitute
+#print axioms Sparse.pivot
+#print axioms Sparse.descend
+#print axioms Sparse.Input.exclude
+#print axioms Sparse.Input.uniform
+#print axioms Sparse.prod_places
+#print axioms Sparse.independent
+#print axioms Sparse.algebraic
+#print axioms Sparse.on_tail
+#print axioms Sparse.on_head
+#print axioms Sparse.local_nonneg
+#print axioms Sparse.local_mul
+#print axioms Sparse.local_pow
+#print axioms Sparse.local_self
+#print axioms Sparse.local_unit
+#print axioms Sparse.local_int
+#print axioms Sparse.Smooth.product
+#print axioms Sparse.initial
+#print axioms Sparse.Divides.local_bound
+#print axioms Sparse.factor_point
+#print axioms Sparse.product_point
+#print axioms Sparse.product_le
+#print axioms Sparse.height_eq
+#print axioms Sparse.hyperplane
+#print axioms Sparse.Saving.real_bound
+#print axioms Sparse.RationalCase.input
+#print axioms Sparse.Link.abs
+#print axioms Sparse.Link.time
+#print axioms Sparse.Link.growth
+#print axioms Sparse.Link.bounded
+#print axioms Sparse.Chain.pos
+#print axioms Sparse.Chain.size
+#print axioms Sparse.Chain.count
+#print axioms Sparse.Chain.growth
+#print axioms Sparse.trim
+#print axioms Sparse.form_append
+#print axioms Sparse.Link.append
+#print axioms Sparse.Chain.pos_of_target
+#print axioms Sparse.Chain.term_bound
+#print axioms Sparse.Terms.append
+#print axioms Sparse.Chain.expansion
+#print axioms Sparse.in_coefficients
+#print axioms Sparse.Chain.sparse
+#print axioms Sparse.Chain.source
+#print axioms Sparse.Chain.first
+#print axioms Sparse.large_saving
+#print axioms Sparse.Input.high
+#print axioms Sparse.Input.fixed
+#print axioms Sparse.Input.length
+#print axioms Sparse.Input.eventual
+#print axioms Sparse.scale_pos
+#print axioms Sparse.evaluate
+#print axioms Sparse.intercept_le
+#print axioms Sparse.equal_coefficients
+#print axioms Sparse.clear_denominator
+#print axioms Sparse.shift_exists
+#print axioms Sparse.translate
+#print axioms Sparse.Power.translated
+#print axioms Sparse.moved
+#print axioms Sparse.Power.link
+#print axioms Sparse.Block.dichotomy
+#print axioms Sparse.Short.extend
+#print axioms Sparse.Short.prepend
+#print axioms Sparse.Blocks.chain
+#print axioms Sparse.Blocks.split
+#print axioms Sparse.injective_no_short
+#print axioms Sparse.single_no_short
+#print axioms Sparse.RationalCase.bound
+#print axioms Sparse.RationalCase.threshold
+#print axioms Sparse.RationalCase.runs
+#print axioms Sparse.RationalCase.short
+#print axioms Sparse.RationalCase.groups
+#print axioms Sparse.increase
+#print axioms Sparse.GroupBound.estimate
+#print axioms Sparse.GroupBound.power_plus
+#print axioms Sparse.GroupBound.power
+#print axioms Sparse.RationalCase.escape
+#print axioms Sparse.square_log
+#print axioms Sparse.shift_bit
+#print axioms Sparse.Power.repeats
+#print axioms Sparse.Repeats.fragment
+#print axioms Sparse.Repeats.power
+#print axioms Sparse.one_block
+#print axioms Sparse.Block.piece
+#print axioms Sparse.Repeats.pieces
+#print axioms Sparse.Blocks.join
+#print axioms Sparse.Block.cut
+#print axioms Sparse.Blocks.cut
+#print axioms Sparse.Blocks.rotate
+#print axioms Sparse.GroupBound.two_arcs
+#print axioms Sparse.GroupBound.closed
+#print axioms Sparse.small_bits
+#print axioms Sparse.square_bits
+#print axioms Sparse.GroupBound.polynomial
+#print axioms Sparse.RationalCase.closed
+#print axioms Sparse.lap_no_short
+#print axioms Sparse.lap_small
+#print axioms Sparse.RationalCase.cycles
+#print axioms Sparse.return_no_short
+#print axioms Sparse.return_small
+#print axioms Sparse.RationalCase.returns
+#print axioms Sparse.remove_constant
+#print axioms Sparse.RationalCase.escape_growth
+#print axioms Sparse.RationalCase.cycle_growth
+#print axioms Sparse.RationalCase.return_growth
+#print axioms Sparse.breaks_mem
+#print axioms Sparse.suffix_repeats
+#print axioms Sparse.before_break
+#print axioms Sparse.Repeats.cost
+#print axioms Sparse.breaks_cover
+#print axioms Sparse.Predictor.errors_mem
+#print axioms Sparse.Predictor.read
+#print axioms Sparse.machine_repeat
+#print axioms Sparse.short_cover
+#print axioms Sparse.Predictor.final
+#print axioms Sparse.Predictor.cover
+#print axioms Sparse.cost_lower
+#print axioms Sparse.many_errors
+#print axioms Sparse.many_breaks
+#print axioms Sparse.RationalCase.escape_errors
+#print axioms Sparse.RationalCase.cycle_errors
+#print axioms Sparse.RationalCase.return_errors
+#print axioms Sparse.zero_bit
+#print axioms Sparse.one_bit
+#print axioms Sparse.constant_word
+#print axioms Sparse.sharp
+#print axioms Sparse.cycle_example
