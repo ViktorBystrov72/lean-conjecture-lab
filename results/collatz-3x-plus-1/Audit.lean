@@ -20,6 +20,7 @@ import ConjectureLab.CollatzCutOrbits
 import ConjectureLab.CollatzMarkerExamples
 import ConjectureLab.CollatzSeparationExamples
 import ConjectureLab.CollatzTallySection
+import ConjectureLab.CollatzTransitionTransfer
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -2003,3 +2004,82 @@ example : CollatzConjecture ↔
 #print axioms Tally.past_one
 #print axioms Tally.reaches_iff
 #print axioms Tally.descent_iff
+
+example : Transitions.entries.length = 18 := by decide +kernel
+
+example : (183,189,38,24) ∈ Transitions.entries := by decide +kernel
+
+example : (207,95,36,22) ∉ Transitions.entries := by decide +kernel
+
+example : CollatzConjecture ↔ ∀ x,
+    Transitions.Selects (95,243,24,16) 1024 7 1000000 x → ReachesOne step x :=
+  Transitions.selected_iff (by decide +kernel) (by decide) _ _
+
+example : ∃ x, Transitions.Selects (183,189,38,24) 1024 7 1000000 x ∧ ReachesOne step x :=
+  Transitions.selected_one (by decide +kernel) (by decide) _ _
+
+#print axioms Transitions.visit_mark
+#print axioms Transitions.Mark.visit
+#print axioms Transitions.phase_table
+#print axioms Transitions.Mark.value
+#print axioms Transitions.Mark.range
+#print axioms Transitions.between_marks
+#print axioms Transitions.Hop.lower
+#print axioms Transitions.Hop.once
+#print axioms Transitions.Hop.short
+#print axioms Transitions.phase_bound
+#print axioms Transitions.tiny
+#print axioms Transitions.Hop.balance
+#print axioms Transitions.Hop.difference
+#print axioms Transitions.Hop.passage
+#print axioms Transitions.Hop.left
+#print axioms Transitions.Hop.right
+#print axioms Transitions.Hop.candidate
+#print axioms Transitions.graph_check
+#print axioms Transitions.extra_check
+#print axioms Transitions.Hop.graph
+#print axioms Transitions.Hop.cases
+#print axioms Transitions.deterministic
+#print axioms Transitions.lengths
+#print axioms Transitions.Hop.long
+#print axioms Transitions.first_charge
+#print axioms Transitions.start_near
+#print axioms Transitions.end_near
+#print axioms Transitions.band_index
+#print axioms Transitions.extra_bad
+#print axioms Transitions.lower_end
+#print axioms Transitions.end_comparison
+#print axioms Transitions.Hop.minimum
+#print axioms Transitions.possible_of_prefix
+#print axioms Transitions.reverse_check
+#print axioms Transitions.Back.check
+#print axioms Transitions.forward_check
+#print axioms Transitions.Forward.check
+#print axioms Transitions.Test.check
+#print axioms Transitions.scan_negative
+#print axioms Transitions.Hop.true_graph
+#print axioms Transitions.seed_check
+#print axioms Transitions.Fits.first
+#print axioms Transitions.cylinder_bounds
+#print axioms Transitions.Fits.last
+#print axioms Transitions.word_pos
+#print axioms Transitions.high_block
+#print axioms Transitions.Fits.positive
+#print axioms Transitions.Fits.forces
+#print axioms Transitions.Hop.jump
+#print axioms Transitions.miss_hop
+#print axioms Transitions.on_orbit
+#print axioms Transitions.choose_power
+#print axioms Transitions.from_power
+#print axioms Transitions.target_head
+#print axioms Transitions.Uses.listed
+#print axioms Transitions.Uses.jump
+#print axioms Transitions.Uses.values
+#print axioms Transitions.realize
+#print axioms Transitions.listed_iff
+#print axioms Transitions.Selects.pos
+#print axioms Transitions.unit_later
+#print axioms Transitions.selected_meeting
+#print axioms Transitions.selected_iff
+#print axioms Transitions.no_escape_iff
+#print axioms Transitions.selected_one
