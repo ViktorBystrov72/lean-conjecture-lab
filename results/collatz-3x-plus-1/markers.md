@@ -94,7 +94,7 @@ For the second, each odd step multiplies the state by $3/2$ with an extra factor
 
 For each odd $m$ in (3) choose $j$ true steps from $m$ to $y$, and $\ell$ deletions. Reconstruct $y=T^j m$, $x=\lfloor y/2^\ell\rfloor$, $k=p-\ell$. Check (1) and that the minimum occurs at $k-j$. Every return appears in this search. Only the minimum is subject to (3).
 
-The upper endpoint $M=\lfloor u2^p/(3g)\rfloor$ satisfies
+The upper bound $M=\lfloor u2^p/(3g)\rfloor$ satisfies
 
 $$
 M\le6p^{16}\quad\text{for all }p,\qquad
