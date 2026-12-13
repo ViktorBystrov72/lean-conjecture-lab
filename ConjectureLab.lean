@@ -2,7 +2,11 @@ module
 
 public import ConjectureLab.ShiftedArrays
 public import ConjectureLab.ShiftedArraysSeries
-public import ConjectureLab.ShiftedArraysTransfer
+public import ConjectureLab.ShiftedArraysRowSeries
+public import ConjectureLab.ShiftedArraysPartitions
+public import ConjectureLab.ShiftedArraysModular
+public import ConjectureLab.ShiftedArraysCoprime
+public import ConjectureLab.ShiftedArraysBinaryBound
 public import ConjectureLab.SquarePacking
 public import ConjectureLab.InsertionCover
 public import ConjectureLab.PackingEndpoint
