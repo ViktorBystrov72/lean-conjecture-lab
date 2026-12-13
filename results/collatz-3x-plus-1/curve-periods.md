@@ -33,7 +33,7 @@ lake build
 python3 results/collatz-3x-plus-1/check_curve_input.py /path/to/ApproximationAndSubspace.lean
 ~~~
 
-The script checks the source digest and extracts the two definitions and the type of the irrationality theorem. It checks in Lean that the field meets our single-integral condition and that the theorem type implies `Sharp`. It uses the result only as a hypothesis. The standard [audit](Audit.lean) separately checks the local declarations.
+The script checks the source digest and extracts the definitions and the types of two theorems. It checks in Lean that the field meets our single-integral condition and that the irrationality theorem implies `Sharp`. It separately checks that the integer subspace theorem implies the rational case used for [repeated parity words](sparse-blocks.md). Each comparison takes the corresponding external result as a hypothesis. The standard [audit](Audit.lean) separately checks the local declarations.
 
 ## Uniform approximation in the numerator
 
