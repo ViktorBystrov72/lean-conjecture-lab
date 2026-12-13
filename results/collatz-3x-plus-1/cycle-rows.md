@@ -16,7 +16,7 @@ $$
  \frac{3^d}{2^{C_d(y)}y}. \tag{1}
 $$
 
-Here $C_d(y)$ is the shortest time from any positive start to $y$ with exactly $d$ odd inputs, excluding the target. The limit of $B_d$ detects escape. An extra cycle would contribute zero in the limit, but (1) would still detect its presence at a particular finite scale. In particular the following bound would imply the full Collatz conjecture.
+Here $C_d(y)$ is the shortest time from any positive start to $y$ with exactly $d$ odd inputs, excluding the target. The limit of $B_d$ detects escape. An extra cycle would contribute zero in the limit. Its existence would force (1) at a particular finite scale. This necessary condition alone cannot certify a cycle. In particular the following bound would imply the full Collatz conjecture.
 
 $$
  \forall j\ge14,\qquad 2^{6468+15j}B_{2^j}^{16}<1. \tag{2}
@@ -78,7 +78,7 @@ $$
  1\le289(CB_d)^5d^3\quad\text{if }p<2^{2049}.
 $$
 
-Again the first estimate is unrestricted. Take $j=\lfloor\log_2D\rfloor$, so $d=2^j$ lies in the interval. Using $C=2^{404}$ yields the reverse weak inequality to (2) at this $j$.
+Again the first estimate is unrestricted. Take $j=\lfloor\log_2D\rfloor$, so $d=2^j$ lies in the interval. Using $C=2^{404}$ yields $2^{6468+15j}B_{2^j}^{16}\ge1$. This contradicts (2) only when $j\ge14$. The known cycle has $j=2$.
 
 [Integer powers](../../ConjectureLab/CollatzCycleRowCertificate.lean) · [Dyadic samples](../../ConjectureLab/CollatzCycleRowDyadic.lean)
 
