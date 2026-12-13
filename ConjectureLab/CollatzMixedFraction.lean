@@ -9,8 +9,8 @@ import Mathlib.Tactic.Positivity
 # Uniform decay of a mixed fractional moment
 
 A sum over the full Cartesian product of binary and ternary
-residues bounds the contribution of the chosen codes. The cost
-of the suffix is uniform in its depth.
+residues bounds the contribution of the chosen codes. The normalized
+sum of the suffix weights is bounded uniformly in the suffix depth.
 -/
 
 @[expose] public section
