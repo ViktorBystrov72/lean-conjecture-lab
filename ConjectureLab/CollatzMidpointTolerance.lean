@@ -9,7 +9,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # The least symmetric price tolerance
 
-Use index j for radius j+1, omitting the trivial displacement.
+Use index j for radius j+1, omitting all pairs of radius zero.
 The tolerance is the least number of initial halvings that allows
 some time spacing. The row depth is unrestricted.
 -/
