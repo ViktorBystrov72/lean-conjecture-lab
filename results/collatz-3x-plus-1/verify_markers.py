@@ -1,4 +1,4 @@
-"""Enumerate the returns from markers.md for 2 <= p <= --limit.
+"""Enumerate the record returns from markers.md for 2 <= p <= --limit.
 
 This is an independent finite computation with integer arithmetic.
 The closing divisions allow an odd deletion. A witness need not
