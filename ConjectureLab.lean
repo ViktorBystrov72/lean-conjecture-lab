@@ -38,6 +38,7 @@ public import ConjectureLab.CollatzCurveReturns
 public import ConjectureLab.CollatzRecordStepSearch
 public import ConjectureLab.CollatzSparseExamples
 public import ConjectureLab.CollatzABCGrowth
+public import ConjectureLab.CollatzMidpointTests
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
