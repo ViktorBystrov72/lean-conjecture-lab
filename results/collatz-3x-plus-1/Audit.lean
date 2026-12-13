@@ -1537,6 +1537,10 @@ example : ¬Progressions.Routes 7 2 1000000 := Progressions.seven _
 
 example : ∃ X, Cuts.Rim (Cuts.Live 47) X 27 ∧ Cuts.weight X 27 = 17 :=
   Cuts.plateau_exists (by decide) le_rfl
+example : orbit shortcut 8 9 = 10 ∧ oddSteps 8 9 = 5 ∧
+    (∀ i : Fin 9, 3 ≤ orbit shortcut i.val 9) ∧ ¬Cuts.Live 3 10 := by
+  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,
+    fun h => (by decide +kernel : 10 ∉ Cuts.keys) (h.small (by decide))⟩
 example : 377 ∈ Cuts.keys ∧ 46 ∉ Cuts.keys := by decide +kernel
 example (n : ℕ) (inj : InjectiveOrbit n) (B : ℕ) :
     ∃ X p, Cuts.Circuit X p ∧ (∀ i, B ≤ X i) ∧ B < p ∧
