@@ -78,16 +78,22 @@ theorem shift_exists (x : ℕ) (pp : 0 < p) (pl : p ≤ l) :
   rw [← Int.natAbs_mul,← eq,Int.natAbs_mul,Int.natAbs_natCast,Int.natAbs_natCast]
   exact Nat.mul_le_mul_left _ ((intercept_le _ _).trans (Nat.pow_le_pow_right (by decide) pl))
 
-theorem translate (c : ((3:ℤ)^oddSteps p x - 2^p)*a = scale l * intercept x p)
+theorem translate_at {A : ℕ} (c : ((3:ℤ)^oddSteps p x - 2^p)*a = A * intercept x p)
     (h : ∀ i < p, itinerary x i = itinerary y i) :
-    (2:ℤ)^p * (↑(scale l * orbit shortcut p y : ℕ)+a) =
-      3^oddSteps p x * (↑(scale l*y:ℕ)+a) := by
+    (2:ℤ)^p * (↑(A * orbit shortcut p y : ℕ)+a) =
+      3^oddSteps p x * (↑(A*y:ℕ)+a) := by
   obtain ⟨s,t⟩ := equal_coefficients h
   have e := evaluate y p
   rw [← s,← t] at e
   have f := (Int.ofNat_inj).mpr e
   push_cast at f ⊢
-  linear_combination (scale l:ℤ) * f - c
+  linear_combination (A:ℤ) * f - c
+
+theorem translate (c : ((3:ℤ)^oddSteps p x - 2^p)*a = scale l * intercept x p)
+    (h : ∀ i < p, itinerary x i = itinerary y i) :
+    (2:ℤ)^p * (↑(scale l * orbit shortcut p y : ℕ)+a) =
+      3^oddSteps p x * (↑(scale l*y:ℕ)+a) :=
+  translate_at c h
 
 end
 end Sparse
