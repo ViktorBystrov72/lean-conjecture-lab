@@ -36,6 +36,8 @@ import ConjectureLab.CollatzRecordStepSearch
 import ConjectureLab.CollatzSparseExamples
 import ConjectureLab.CollatzABCGrowth
 import ConjectureLab.CollatzMidpointTests
+import ConjectureLab.CollatzPeakExamples
+import ConjectureLab.CollatzPeakObstruction
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -3948,3 +3950,210 @@ example (n : ℕ) (p : 0 < n) :
 #print axioms Midpoints.repeat_image
 #print axioms Midpoints.repeat_row
 #print axioms Midpoints.fixed_depth_iff
+
+example : Peaks.root 4 = 3 ∧ Peaks.clock 4 = 3 :=
+  (Peaks.winner_iff (by decide)).mp Peaks.first_four
+
+example : Peaks.root 2 = 1 ∧ Peaks.clock 2 = 1 :=
+  (Peaks.winner_iff (by decide)).mp Peaks.first_two
+
+example : Peaks.Break Set.univ 4 ∧ Peaks.Common Set.univ 1 2 1 0 :=
+  ⟨Peaks.change_at_four,Peaks.common_one⟩
+
+example : Peaks.budget 10 = 26 := by decide +kernel
+
+-- The record following (27,17) occurs 19 steps later.
+example : RecordSteps.Neighbor 46 29 27 17 := by
+  refine ⟨⟨by decide +kernel,?_⟩,by decide,by decide,by decide,by decide⟩
+  intro q l v h
+  have b := Markers.binary_longer h
+  have test : ∀ i ∈ Finset.range 46, ∀ j ∈ Finset.range i,
+      3^j < 2^i → 2^46*3^j < 2^i*3^29 := by
+    set_option maxRecDepth 4096 in decide +kernel
+  exact test _ (Finset.mem_range.mpr l) _ (Finset.mem_range.mpr b) h
+
+example (n : ℕ) (c : Periods.Lap n 27) (h : oddSteps 27 n = 17)
+    (r : RecordSteps.Neighbor 46 29 27 17) :
+    ∃ z, ∃ t ≤ 19, Peaks.Common (Peaks.pool n 27 19) n 27 z t :=
+  Peaks.common_pool c (h.symm ▸ r) (by decide)
+
+example : NoEscape ↔ Filter.Tendsto Peaks.normalized Filter.atTop (nhds 0) :=
+  Peaks.decay_iff
+#print axioms Peaks.slope_pos
+#print axioms Peaks.slope_zero
+#print axioms Peaks.slope_add
+#print axioms Peaks.slope_bound
+#print axioms Peaks.source_pos
+#print axioms Peaks.small_source
+#print axioms Peaks.loop_lt
+#print axioms Peaks.later_lt
+#print axioms Peaks.first_max
+#print axioms Peaks.first_exists
+#print axioms Peaks.Peak.one
+#print axioms Peaks.Peak.first
+#print axioms Peaks.Peak.equal
+#print axioms Peaks.Peak.labels
+#print axioms Peaks.Winner.unique
+#print axioms Peaks.peak_exists
+#print axioms Peaks.winner_exists
+#print axioms Peaks.Peak.prefix
+#print axioms Peaks.Winner.prefix
+#print axioms Peaks.Winner.root
+#print axioms Peaks.Peak.extend
+#print axioms Peaks.Peak.extend_eq
+#print axioms Peaks.Winner.keep
+#print axioms Peaks.selected
+#print axioms Peaks.value_pos
+#print axioms Peaks.value_one
+#print axioms Peaks.value_bound
+#print axioms Peaks.value_le
+#print axioms Peaks.origin_le
+#print axioms Peaks.age_eq
+#print axioms Peaks.value_eq
+#print axioms Peaks.value_extend
+#print axioms Peaks.record_small
+#print axioms Peaks.order_odd
+#print axioms Peaks.record_unique
+#print axioms Peaks.next_record
+#print axioms Peaks.short_difference
+#print axioms Peaks.log_slope
+#print axioms Peaks.slack_eq
+#print axioms Peaks.slack_nonneg
+#print axioms Peaks.slack_zero
+#print axioms Peaks.slack_add
+#print axioms Peaks.slack_lap
+#print axioms Peaks.slack_labels
+#print axioms Peaks.break_iff
+#print axioms Peaks.cycle_loop
+#print axioms Peaks.cycle_arc
+#print axioms Peaks.cycle_slack
+#print axioms Peaks.break_start
+#print axioms Peaks.split_slack
+#print axioms Peaks.reverse_arc
+#print axioms Peaks.slack_time
+#print axioms Peaks.RecordLap.rise
+#print axioms Peaks.RecordLap.ages
+#print axioms Peaks.RecordLap.after_break
+#print axioms Peaks.final_break
+#print axioms Peaks.RecordLap.disjoint
+#print axioms Peaks.RecordLap.pairwise
+#print axioms Peaks.RecordLap.count
+#print axioms Peaks.RecordLap.span
+#print axioms Peaks.Entry.le
+#print axioms Peaks.Entry.unique
+#print axioms Peaks.Entry.at
+#print axioms Peaks.entry_exists
+#print axioms Peaks.from_cycle
+#print axioms Peaks.fresh_after
+#print axioms Peaks.first_bound
+#print axioms Peaks.break_end
+#print axioms Peaks.RecordLap.entry_gap
+#print axioms Peaks.entry_ages
+#print axioms Peaks.first_break
+#print axioms Peaks.RecordLap.single
+#print axioms Peaks.zero_before
+#print axioms Peaks.common_of_single
+#print axioms Peaks.RecordLap.common
+#print axioms Peaks.pool_contains
+#print axioms Peaks.pool_short
+#print axioms Peaks.common_pool
+#print axioms Peaks.Common.allowed
+#print axioms Peaks.Common.cover
+#print axioms Peaks.Common.before
+#print axioms Peaks.Common.lower
+#print axioms Peaks.Common.age
+#print axioms Peaks.Common.no_drop
+#print axioms Peaks.pool_finite
+#print axioms Peaks.record_half
+#print axioms Peaks.sharp_range
+#print axioms Peaks.common_sharp
+#print axioms Peaks.common_power
+#print axioms Peaks.common_exponent
+#print axioms Peaks.chosen
+#print axioms Peaks.read
+#print axioms Peaks.root_pos
+#print axioms Peaks.winner_iff
+#print axioms Peaks.segment
+#print axioms Peaks.normalized_pos
+#print axioms Peaks.normalized_bound
+#print axioms Peaks.normalized_one
+#print axioms Peaks.normalized_eq
+#print axioms Peaks.normalized_at
+#print axioms Peaks.prefix_ge
+#print axioms Peaks.chain_inj
+#print axioms Peaks.continues_of_le
+#print axioms Peaks.terminal_gap
+#print axioms Peaks.terminal_inj
+#print axioms Peaks.long_count
+#print axioms Peaks.slot_inj
+#print axioms Peaks.slot_map
+#print axioms Peaks.terminal_count
+#print axioms Peaks.reciprocal_sum
+#print axioms Peaks.terminal_sum
+#print axioms Peaks.enough_pos
+#print axioms Peaks.count_real
+#print axioms Peaks.high_root
+#print axioms Peaks.high_count
+#print axioms Peaks.low_sum
+#print axioms Peaks.window_sum
+#print axioms Peaks.budget_enough
+#print axioms Peaks.budget_bound
+#print axioms Peaks.budget_scale
+#print axioms Peaks.window_power
+#print axioms Peaks.linked_symm
+#print axioms Peaks.Ray.optimal
+#print axioms Peaks.Ray.escape
+#print axioms Peaks.Ray.least
+#print axioms Peaks.Ray.unique
+#print axioms Peaks.ray_of_least
+#print axioms Peaks.ray_exists
+#print axioms Peaks.escape_iff_ray
+#print axioms Peaks.Ray.chosen
+#print axioms Peaks.Ray.tail
+#print axioms Peaks.along_chain
+#print axioms Peaks.Ray.limit
+#print axioms Peaks.Ray.strict
+#print axioms Peaks.Ray.component_limit
+#print axioms Peaks.chain_ends
+#print axioms Peaks.fixed_root
+#print axioms Peaks.threshold_cut
+#print axioms Peaks.rays_finite
+#print axioms Peaks.traces_strict
+#print axioms Peaks.exact_levels
+#print axioms Peaks.traces_track
+#print axioms Peaks.tail_count
+#print axioms Peaks.cycle_decay
+#print axioms Peaks.decay_iff
+#print axioms Peaks.below_source
+#print axioms Peaks.first_two
+#print axioms Peaks.first_four
+#print axioms Peaks.change_at_four
+#print axioms Peaks.first_one
+#print axioms Peaks.common_one
+
+-- The comparison uses a different odd increment. It gives no cycle for T.
+example : Peaks.inc = 2^27 - 3^17 ∧ 46 - 27 + 1 = 20 := by decide +kernel
+
+example : orbit Peaks.modified 27 Peaks.base = Peaks.base ∧
+    Peaks.countOdd 27 Peaks.base = 17 :=
+  ⟨Peaks.modified_lap.1, Peaks.modified_lap.2.1⟩
+
+example : Peaks.InPool Peaks.side ∧ Peaks.BestFromPool Peaks.base Peaks.base ∧
+    ¬Peaks.BestFromPool Peaks.base (Peaks.modified Peaks.base) :=
+  ⟨Peaks.side_in, Peaks.base_best,fun b =>
+    Peaks.no_common_modified ⟨_,Peaks.base_in,Peaks.base_best,b⟩⟩
+#print axioms Peaks.modified_add
+#print axioms Peaks.count_add
+#print axioms Peaks.check_correct
+#print axioms Peaks.modified_lap
+#print axioms Peaks.modified_side
+#print axioms Peaks.modified_check
+#print axioms Peaks.InPool.repeat
+#print axioms Peaks.before_return
+#print axioms Peaks.all_returns
+#print axioms Peaks.base_in
+#print axioms Peaks.side_in
+#print axioms Peaks.base_best
+#print axioms Peaks.unique_base
+#print axioms Peaks.to_successor
+#print axioms Peaks.no_common_modified
