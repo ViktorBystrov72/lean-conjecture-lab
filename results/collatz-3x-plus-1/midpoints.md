@@ -37,7 +37,7 @@ Indeed a path to $y$ with labels $(i,d)$ satisfies $F^d(a)=2^i y$. Conversely fa
 
 ## Escape and the number of pairs
 
-Use the [balance weight](balance.md) $G$. For positive starts it is positive exactly on escaping orbits, and $G(x)\le1/(x+1)$. On a path with labels $(i,d)$ from $x$ to $y$ we have $G(x)=3^d 2^{-i}G(y)$. Thus the outer weights in (1) are
+Write $G$ for the [balance weight](balance.md) denoted by $g$ there. For positive starts it is positive exactly on escaping orbits, and $G(x)\le1/(x+1)$. On a path with labels $(i,d)$ from $x$ to $y$ we have $G(x)=3^d 2^{-i}G(y)$. Thus the outer weights in (1) are
 
 $$
  G(a)=\frac{2^t}{3^u}G(n),\qquad G(b)=\frac{3^u}{2^t}G(n).
@@ -77,7 +77,7 @@ The common row index can always be made large enough. Each section at fixed $u$ 
 * If $n$ has finite rank $r$, take $n\sim2^r z$ with $z$ primitive. Write $j$ for the rank of $F^u(n)$ and take a primitive $x$ with $F^u(x)\sim2^k z$ by the [backward construction](../../ConjectureLab/CollatzPrimitiveReverse.lean). The exact section is $k\le t+r$ and $t\le j$. For the lower endpoint, a smaller $t+r$ in (5) would make $x$ divisible by two in its class. Otherwise $b=2^{t+r-k}x$ works.
 * For a full class every pair works. The first condition follows by preservation of fullness. To get the second at $t=0$, first remove $W_u+2$ powers of two within the class, where $W_u$ is the worst inverse time. The two extra powers provide a representative prime to three, then the [inverse cover](frontier.md) provides $b$. Conversely the section $u=0$ already detects fullness.
 
-A lap translates the set exactly, so $(t+p,u+q)$ is allowed if and only if $(t,u)$ is. This follows by cancellation of $F^q$ and $2^p$ in the classes in (5). In finite rank the bounds $u\le t+r$ and $t\le r+W_u+2\le r+4u+2$ leave only finitely many initial pairs with $t<p$ or $u<q$. The set is therefore a finite union of parallel rays. Each initial pair satisfies $t<p+r+4q+2$ and $u<p+r+q$. Any pair whose every multiple is allowed satisfies $tq=up$.
+For any lap with labels $(p,q)$, the pair $(t+p,u+q)$ is allowed if and only if $(t,u)$ is. Subtraction of the lap requires $t\ge p$ and $u\ge q$. This follows by cancellation of $F^q$ and $2^p$ in the classes in (5). In finite rank the bounds $u\le t+r$ and $t\le r+W_u+2\le r+4u+2$ leave only finitely many initial pairs with $t<p$ or $u<q$. The set is therefore a finite union of parallel rays. Each initial pair satisfies $t<p+r+4q+2$ and $u<p+r+q$. In this finite-rank case, any pair whose every multiple is allowed satisfies $tq=up$.
 
 [Exact sections](../../ConjectureLab/CollatzMidpointSections.lean) · [Parallel rays](../../ConjectureLab/CollatzMidpointRays.lean)
 
