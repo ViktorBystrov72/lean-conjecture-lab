@@ -14,6 +14,7 @@ example (n : ℕ) :
 #print axioms inclusion_exclusion
 #print axioms count_eq_row
 #print axioms row_monic_degree
+#print axioms row_of_certificate
 #print axioms state_count
 #print axioms count_eq_transfer
 #print axioms recurrence_of_certificate
