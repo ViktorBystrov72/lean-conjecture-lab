@@ -91,6 +91,10 @@ A positive orbit escapes exactly when it has only finitely many [spacings of thr
 
 For the [maximum slope over all shortcut paths](results/collatz-3x-plus-1/peaks.md) to $y$, write $J(y)=\max 3^d/2^t$. On every interval of $D$ positive integers the sum of $J(y)/y$ is at most $17D^{19/20}$. Pointwise decay of $J(y)/y$ is equivalent to no escape and remains open. For a record cycle of period $p$ with next record at length $P$, one source maximizes the slopes to every cycle vertex among all starts entering within $P-p$ steps.
 
+The [sum of squared maximal balance weights](results/collatz-3x-plus-1/flux.md), one per escaping component, equals the infimum of a total deficit over finite supports. First exits give strictly decreasing upper bounds and an exact maximum over all paths ending above a height cutoff. Whether the sum vanishes remains open.
+
+For $a=\log_2 3$ and arbitrarily large $x=2^k-1$, [two odd runs](results/collatz-3x-plus-1/excursions.md) give a shortcut height above $(x+1)^a k^{a-1}/12$. Thus a uniform power bound on excursions would require an exponent strictly greater than $a$. These climbs do not imply escape.
+
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
 The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$. The bound does not require $p\le H$.
