@@ -142,19 +142,51 @@ def candidate(transfer):
     return [x if x <= prime // 2 else x - prime for x in q]
 
 
-def check_certificates(extended):
+def check_formulas():
+    """Prove the seven row and seven column formulas from the stored coefficients."""
     data = json.loads(Path(__file__).with_name("coefficients.json").read_text())
+    # row_of_certificate needs n+1 distinct widths in the polynomial range.
+    # Use the transfer directly, independently of both row algorithms.
+    values = {k: list(Transfer(k).terms(8)) for k in range(1, 13)}
+    for n in range(1, 8):
+        polynomial = data["rows"][str(n)]
+        check(len(polynomial) == n + 1 and polynomial[-1] == 1, f"row degree at n={n}")
+        first = max(1, n - 2)
+        for k in range(first, first + n + 1):
+            check(evaluate(polynomial, k) == values[k][n], f"row certificate n={n}, k={k}")
+    print("Certified seven row polynomials using 35 exact transfer entries.")
+
+    # recurrence_of_certificate uses the forward vector identity in certify().
+    for k in range(1, 8):
+        entry = data["columns"][str(k)]
+        q = entry["Q"]
+        p = certify(Transfer(k), q)
+        check(p == entry["P"], f"stored numerator at k={k}")
+        report_order(k, p, q)
+    print("Certified seven column recurrences. All 14 OEIS formulas passed.")
+    return data
+
+
+def report_order(k, p, q):
+    print(f"k={k:2d}  minimal order {len(q)-1:4d}  numerator degree {len(p)-1:4d}", flush=True)
+
+
+def check_certificates(extended):
+    data = check_formulas()
     for n in range(1, 8):
         check(list(row(n)) == data["rows"][str(n)], f"row polynomial n={n}")
     print("All seven OEIS row polynomials agree coefficient by coefficient.")
     for k in range(1, 13 if extended else 9):
         transfer = Transfer(k)
         q = candidate(transfer)
-        p = certify(transfer, q)
         if k <= 8:
-            entry = data["columns"][str(k)]
-            check(entry == {"P": p, "Q": q}, f"stored coefficients at k={k}")
-        print(f"k={k:2d}  minimal order {len(q)-1:4d}  numerator degree {len(p)-1:4d}", flush=True)
+            check(q == data["columns"][str(k)]["Q"], f"regenerated denominator at k={k}")
+        if k <= 7:  # Already certified directly from the stored denominator.
+            continue
+        p = certify(transfer, q)
+        if k == 8:
+            check(p == data["columns"]["8"]["P"], "stored numerator at k=8")
+        report_order(k, p, q)
 
 
 def read_table(folder, sequence, start, size):
@@ -208,15 +240,19 @@ def check_oeis(folder):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--oeis", type=Path, help="directory containing the OEIS b-files")
-    parser.add_argument("--extended", action="store_true", help="also certify k=9 through 12")
-    parser.add_argument("--column", type=int, choices=range(1, 13), help="emit certified P and Q")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--formulas", action="store_true", help="only certify the 14 OEIS formulas")
+    modes.add_argument("--extended", action="store_true", help="also certify k=9 through 12")
+    modes.add_argument("--column", type=int, choices=range(1, 13), help="emit certified P and Q")
     args = parser.parse_args()
-    if args.column and (args.oeis or args.extended):
-        parser.error("--column must be used alone")
+    if (args.column or args.formulas) and args.oeis:
+        parser.error("--oeis cannot be combined with --column or --formulas")
     if args.column:
         transfer = Transfer(args.column)
         q = candidate(transfer)
         print(json.dumps({"P": certify(transfer, q), "Q": q}))
+    elif args.formulas:
+        check_formulas()
     else:
         check_entries()
         check_row_series()
