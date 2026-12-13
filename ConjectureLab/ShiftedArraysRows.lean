@@ -110,10 +110,10 @@ theorem positions_nonempty (B : Block s) : (positions B).Nonempty :=
 def left (B : Block s) : Fin n := (positions B).min' (positions_nonempty B)
 def right (B : Block s) : Fin n := (positions B).max' (positions_nonempty B)
 
-private theorem extremes (B : Block s) : block s (left B) = B ∧ block s (right B) = B :=
+theorem extremes (B : Block s) : block s (left B) = B ∧ block s (right B) = B :=
   ⟨(mem_filter.mp (min'_mem (positions B) _)).2, (mem_filter.mp (max'_mem (positions B) _)).2⟩
 
-private theorem bounds (i : Fin n) :
+theorem bounds (i : Fin n) :
     (left (block s i)).val ≤ i.val ∧ i.val ≤ (right (block s i)).val := by
   have h : i ∈ positions (block s i) := mem_filter.mpr ⟨mem_univ _, rfl⟩
   exact ⟨min'_le _ i h, le_max' _ i h⟩
@@ -207,6 +207,60 @@ theorem inclusion_exclusion (n k : ℕ) :
   simp_rw [indicator]
   rw [sum_comm]
   exact sum_congr rfl fun s _ => marked_sum s k
+
+/-- Inclusion-exclusion with an extra condition, for example prescribed
+values of two entries. The condition is unchanged in each summand. -/
+theorem inclusion_exclusion_with (P : Word n k → Prop) :
+    (Fintype.card {w // valid w ∧ P w} : ℤ) =
+      ∑ s ∈ (univ : Finset (Triple n)).powerset,
+        (-1 : ℤ) ^ s.card * Fintype.card {w // forced s (entry w) ∧ P w} := by
+  have h (w : Word n k) : (if valid w ∧ P w then (1 : ℤ) else 0) =
+      ∑ s ∈ (univ : Finset (Triple n)).powerset,
+        if P w then ∏ t ∈ s, mark w t else 0 := by
+    by_cases hp : P w
+    · simpa [hp] using indicator w
+    · simp [hp]
+  rw [Fintype.card_subtype, ← sum_boole]
+  simp_rw [h]
+  rw [sum_comm]
+  refine sum_congr rfl fun s _ => ?_
+  rw [Fintype.card_subtype, ← sum_boole, mul_sum]
+  refine sum_congr rfl fun w _ => ?_
+  by_cases hp : P w
+  · rw [ite_eq_left hp]
+    unfold mark
+    rw [prod_ite_zero, prod_const]
+    simp [forced, hp]
+  · simp [hp]
+
+/-- Choices in a forced block with two specified entries. -/
+def pinChoice (s : Finset (Triple n)) (k : ℕ) (i j : Fin n) (u v : ℕ)
+    (B : Block s) (z : Fin (width k B)) : Prop :=
+  (B = block s i → (right B).val + z.val = u) ∧
+  (B = block s j → (right B).val + z.val = v)
+
+theorem count_forced_pinned (s : Finset (Triple n)) (k : ℕ) (i j : Fin n) (u v : ℕ) :
+    Fintype.card {w : Word n k // forced s (entry w) ∧ entry w i = u ∧ entry w j = v} =
+      ∏ B : Block s, Fintype.card {z // pinChoice s k i j u v B z} := by
+  rw [← Fintype.card_pi]
+  apply Fintype.card_congr
+  refine (Equiv.subtypeSubtypeEquivSubtypeInter (fun w : Word n k => forced s (entry w))
+    (fun w => entry w i = u ∧ entry w j = v)).symm.trans ?_
+  refine (Equiv.subtypeEquiv (choices s k) ?_).trans
+    (Equiv.subtypePiEquivPi (p := pinChoice s k i j u v))
+  intro w
+  have e (l : Fin n) :
+      (right (block s l)).val + ((choices s k w) (block s l)).val = entry w.val l :=
+    same w.property (extremes (block s l)).2
+  constructor
+  · rintro ⟨hi, hj⟩ B
+    constructor
+    · rintro rfl
+      exact (e i).trans hi
+    · rintro rfl
+      exact (e j).trans hj
+  · intro h
+    exact ⟨(e i).symm.trans ((h _).1 rfl), (e j).symm.trans ((h _).2 rfl)⟩
 
 def blockPoly (s : Finset (Triple n)) : ℤ[X] :=
   ∏ B : Block s, (X + C ((left B).val + 1 - ((right B).val : ℤ)))
