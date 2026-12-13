@@ -113,7 +113,7 @@ $$
  2^k X<y<2^k(X+1),\qquad F^d(y)=F^d(n).
 $$
 
-Use a common schedule $(j,s)$ from (2) with $j\le D(M)$, $s\le A(M)$. Take $2^b$ distinct unit predecessors of $F^{j+b}(z)$ at depth $b$ in time $k-s$ by the [inverse tree](partners.md). Join paths of time $s$ and depth $j$ from each desired class. The intermediate states distinguish the starts. Their high quotient is $X=\lfloor F^{j+b}(z)/3^{j+b}\rfloor$. A zero low block would give zero odd steps. The image equality persists to depth $d$.
+Use a common schedule $(j,s)$ from the existence statement preceding (2), with $j\le D(M)$, $s\le A(M)$. Take $2^b$ distinct unit predecessors of $F^{j+b}(z)$ at depth $b$ in time $k-s$ by the [inverse tree](partners.md). Join paths of time $s$ and depth $j$ from each desired class. The intermediate states distinguish the starts. Their high quotient is $X=\lfloor F^{j+b}(z)/3^{j+b}\rfloor$. A zero low block would give zero odd steps. The image equality persists to depth $d$.
 
 If $n$ reaches 1, the [saving bound](savings.md) supplies $A_n$ with a saving of $s+k$ at depth $420s$ whenever $A_n+210k\le210s$. Apply the interval construction to $2^k z$ from this saving. This gives $2^b$ simultaneous witnesses for (1) in each residue, in a common interval, provided $D(M)+b\le420s$ and $A(M)+6b\le k$.
 
@@ -143,7 +143,7 @@ At modulus $2^r m$ with $m$ odd and the same input and witness class $a$, strip 
 
 With two odd inputs, modulus 5 has least common time 16. At time 15 the residue 32 is missing modulo 45. At time 16 all 30 required residues occur. For a saving of one in class $3\bmod5$, the input 94528 fails and $94528+5\cdot2^{16}=422208$ passes with witness 206848. The least period in indices is 131072.
 
-At modulus 7 no common time exists at depth two. Since $2^6\equiv1\bmod63$, the sums $2^i(3+2^j)$ miss 23 modulo 63 even with unrestricted exponents. The interval of times in (2) requires the lower bound on depth.
+At modulus 7 no common time exists at depth two. Since $2^6\equiv1\bmod63$, the sums $2^i(3+2^j)$ miss 23 modulo 63 even with unrestricted exponents. The interval of times in (2) requires some lower bound on depth. This example does not establish optimality of $D(M)$.
 
 [Kernel-checked examples](../../ConjectureLab/CollatzProgressionExamples.lean)
 
