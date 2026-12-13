@@ -27,6 +27,7 @@ import ConjectureLab.CollatzWheelEscape
 import ConjectureLab.CollatzStripExample
 import ConjectureLab.CollatzLeftOrbits
 import ConjectureLab.CollatzInverseReject
+import ConjectureLab.CollatzSlopeCubic
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -2934,3 +2935,103 @@ example : 4 < InverseMass.total 1 := InverseMass.strict_one
 #print axioms InverseMass.skip_five
 #print axioms InverseMass.primitive_gap
 #print axioms InverseMass.strict_cycle
+
+/-- Each branch contributes to the overlap at the first positive
+depth and time three. -/
+example : 1 ∈ SlopeLaw.overlap 1 3 := by
+  classical
+  have a := Savings.cost_le (show Partners.Path 2 1 1 1 by
+    unfold Partners.Path; decide +kernel)
+  have b := Savings.cost_le (show Partners.Path 3 2 3 4 by
+    unfold Partners.Path; decide +kernel)
+  exact Finset.mem_filter.mpr ⟨by unfold SlopeLaw.units; decide +kernel,max_le (a.trans (by decide : 2 ≤ 3))
+    (show Savings.cost 2 4 ≤ 3 from b)⟩
+
+example : SlopeLaw.square 2 < 15/16 ∧ 7/8000 ≤ SlopeLaw.square 2 :=
+  ⟨(SlopeLaw.square_lt (by decide : 0 < 1)).trans_eq SlopeLaw.first_square,
+   SlopeLaw.square_ge (by decide)⟩
+#print axioms SlopeLaw.term_nonneg
+#print axioms SlopeLaw.pascal
+#print axioms SlopeLaw.next_normal
+#print axioms SlopeLaw.partial_bound
+#print axioms SlopeLaw.pascal_sum
+#print axioms SlopeLaw.starts_count
+#print axioms SlopeLaw.ends
+#print axioms SlopeLaw.hit_image
+#print axioms SlopeLaw.hits_le
+#print axioms SlopeLaw.error_nonneg
+#print axioms SlopeLaw.same_end
+#print axioms SlopeLaw.short_bound
+#print axioms SlopeLaw.geometric_tail
+#print axioms SlopeLaw.hit_sum
+#print axioms SlopeLaw.prices_le
+#print axioms SlopeLaw.square_eq
+#print axioms SlopeLaw.square_le
+#print axioms SlopeLaw.ticket_pos
+#print axioms SlopeLaw.tickets
+#print axioms SlopeLaw.hit_tickets
+#print axioms SlopeLaw.error_lift
+#print axioms SlopeLaw.error_even
+#print axioms SlopeLaw.error_odd
+#print axioms SlopeLaw.error_zero
+#print axioms SlopeLaw.charge_pos
+#print axioms SlopeLaw.charge_sq
+#print axioms SlopeLaw.root_step
+#print axioms SlopeLaw.roots_zero
+#print axioms SlopeLaw.roots_initial
+#print axioms SlopeLaw.roots_nonneg
+#print axioms SlopeLaw.roots_next
+#print axioms SlopeLaw.rate_pos
+#print axioms SlopeLaw.rate_lt
+#print axioms SlopeLaw.tilt_eq
+#print axioms SlopeLaw.tilt_le
+#print axioms SlopeLaw.budget_mono
+#print axioms SlopeLaw.budget_next
+#print axioms SlopeLaw.budget_bound
+#print axioms SlopeLaw.budget_le
+#print axioms SlopeLaw.large_offsets
+#print axioms SlopeLaw.distinct_bound
+#print axioms SlopeLaw.weighted_bound
+#print axioms SlopeLaw.square_ge
+#print axioms SlopeLaw.lift_parity
+#print axioms SlopeLaw.recover_lift
+#print axioms SlopeLaw.child_inj
+#print axioms SlopeLaw.child_mem
+#print axioms SlopeLaw.parent
+#print axioms SlopeLaw.hit_succ
+#print axioms SlopeLaw.fork_pair
+#print axioms SlopeLaw.fork_unit
+#print axioms SlopeLaw.child_on
+#print axioms SlopeLaw.overlaps
+#print axioms SlopeLaw.recurrence
+#print axioms SlopeLaw.penalty_pos
+#print axioms SlopeLaw.penalty_sum
+#print axioms SlopeLaw.shift_hits
+#print axioms SlopeLaw.price_rec
+#print axioms SlopeLaw.price_drop
+#print axioms SlopeLaw.square_diff
+#print axioms SlopeLaw.square_lt
+#print axioms SlopeLaw.decreasing
+#print axioms SlopeLaw.limit_ge
+#print axioms SlopeLaw.limit_pos
+#print axioms SlopeLaw.bounded
+#print axioms SlopeLaw.limit_lt
+#print axioms SlopeLaw.converges_square
+#print axioms SlopeLaw.first_cost
+#print axioms SlopeLaw.first_square
+#print axioms SlopeLaw.losses
+#print axioms SlopeLaw.avg_le
+#print axioms SlopeLaw.avg_add
+#print axioms SlopeLaw.avg_scale
+#print axioms SlopeLaw.avg_const
+#print axioms SlopeLaw.fraction_single
+#print axioms SlopeLaw.fraction_bound
+#print axioms SlopeLaw.mean_nonneg
+#print axioms SlopeLaw.split_mean
+#print axioms SlopeLaw.mean_bound
+#print axioms SlopeLaw.mean_summable
+#print axioms SlopeLaw.mean_zero
+#print axioms SlopeLaw.split_square
+#print axioms SlopeLaw.square_balance
+#print axioms SlopeLaw.cubic_bound
+#print axioms SlopeLaw.cubic_diverges
