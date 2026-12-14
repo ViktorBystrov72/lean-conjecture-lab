@@ -115,6 +115,7 @@ class ContactTests(unittest.TestCase):
         self.assertEqual(walk(2031, 10), (y, 7))
         self.assertLess(3**3 << 10, 3**7 << 4)
         self.assertIsNotNone(competitor(x, y, 4, 3, 4))
+        self.assertEqual((depth(x), depth(2031), depth(y)), (53, 63, 46))
 
     def test_rows(self):
         self.assertEqual(list(rows(8, 4)), [
