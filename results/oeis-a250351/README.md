@@ -6,7 +6,7 @@ Let $T(n,k)$ count arrays of length $n$ with $i\le x_i\le i+k$ and at most two c
 
 **Rows.** A monic polynomial $R_n(k)$ of degree $n$ gives the exact count once $k\ge n-2$. For $n\ge3$ it strictly overcounts at $k=n-3$. A [two-counter algorithm](#computing-a-row-polynomial) gives all coefficients using $O(n^3)$ arithmetic operations and $O(n^2)$ integer storage locations.
 
-**Columns.** For every $k\ge2$ there is an integer recurrence of order $d=3\cdot2^{k-2}$ valid from the first possible index. The denominator degree of the generating function exceeds the numerator degree by exactly $3(k-1)$. We prove minimality through width 23. Whether the order is minimal for every width remains open here.
+**Columns.** For every $k\ge2$ there is an integer recurrence of order $d=3\cdot2^{k-2}$ valid from the first possible index. The denominator degree of the generating function exceeds the numerator degree by exactly $3(k-1)$. We prove minimality through width 24. Whether the order is minimal for every width remains open here.
 
 ## The 14 OEIS formulas
 
@@ -146,6 +146,12 @@ With $v=rS^{-\ell}$, the rows $v,vS,\ldots,vS^{\ell-1}$ form a nilpotent chain f
 
 If $m>0$, this test uses the counts only through $T(2d-\ell-1,k)$. For instance, at $k=4$ the five coefficients $-42,-49,9,42,49$ give a matrix of size 3 in place of 12. Its determinant proves the full order 12. The same appendix specifies a single set of monomial coordinates for the orbit determinant and proves that the first $\ell$ orbit vectors extend to an integral basis of the stable image.
 
+### Weights for the allowed offsets
+
+Give the choice $x_i=i+j$ weight $w_j$ and multiply the weights over all positions. Appendix E of the [paper](A250351.pdf) proves that for every $k\ge2$ the weighted determinant denominator is irreducible of degree $d$ over the rational function field in the weights. The result holds over any field when the weights are independent, and even with one linear relation involving all of them.
+
+For instance, take $w_j=g(j)$ for a polynomial $g$ of degree at most $k-1$ with independent coefficients over $\mathbb Q$. This gives the full order $d$. Setting $g=1$ gives the original counting problem, where irreducibility does not follow from the weighted theorem. Specialization can lower the order even with positive symmetric weights. At $k=4$ the weights $(8,54,27,54,8)$ give order 11. The empty coordinate vanishes on an eigenvector for $-12$, so the factor $1+12z$ cancels. An order-11 Hankel determinant is nonzero modulo 5.
+
 ### Certified minimal orders
 
 The table uses the empty-array convention. Subtract one from the generating function to start at length one. At widths zero and one the counts are $1$ and $2^n$.
@@ -175,6 +181,7 @@ The table uses the empty-array convention. Subtract one from the generating func
 | 21 | 1572864 | 1572804 | [Convolution](#larger-widths) |
 | 22 | 3145728 | 3145665 | [Convolution](#larger-widths) |
 | 23 | 6291456 | 6291390 | [Convolution](#larger-widths) |
+| 24 | 12582912 | 12582843 | [Convolution](#larger-widths) |
 
 ## Verification
 
@@ -189,7 +196,7 @@ python3 results/oeis-a250351/verify.py --extended
 python3 results/oeis-a250351/verify.py --column 9
 ~~~
 
-The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check compares direct enumeration, the partition formula, the row algorithm and the transfer. It also checks both intermediate rows of coefficients by direct enumeration through length 7. At widths 2 through 6 it compares the three integral determinants from Section 8 and Appendix D, checks both signs and verifies the numerator via the traces of powers of $B$. It also verifies the binary identities in [binaryproof.py](binaryproof.py) and compares both expansions with the exact fractions at even widths. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
+The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check verifies the weighted eigenvector and the order-11 determinant in Appendix E. It compares direct enumeration, the partition formula, the row algorithm and the transfer. It also checks both intermediate rows of coefficients by direct enumeration through length 7. At widths 2 through 6 it compares the three integral determinants from Section 8 and Appendix D, checks both signs and verifies the numerator via the traces of powers of $B$. It also verifies the binary identities in [binaryproof.py](binaryproof.py) and compares both expansions with the exact fractions at even widths. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
 
 For a single entry, the calculator uses row polynomials at $k\ge n-3$, including the correction at $k=n-3$. Below that range it builds the $2^k$-state transfer. Memory grows exponentially with $k$ in this regime. Computing $V_n$ also requires the early entries.
 
@@ -236,10 +243,10 @@ For the single test $L=d$, it suffices that $m^2$ exceed the same bound, since $
 build=$(mktemp -d)
 c++ -std=c++17 -O3 results/oeis-a250351/orders.cpp -o "$build/orders"
 "$build/orders"
-"$build/orders" 13 23
+"$build/orders" 13 24
 ~~~
 
-The default range is 2 through 12. A single argument selects one width. The second run covers widths 13 through 23 and can take several hours. The program uses $p=65521$ through width 18 and $p=251$ at width 21. At widths 19, 20, 22 and 23 it uses the local transfer below and packs 64 binary coefficients per word. Section 9 gives the final nonzero residues.
+The default range is 2 through 12. A single argument selects one width. The second run covers widths 13 through 24 and can take several hours. The program uses $p=65521$ through width 18 and $p=251$ at width 21. At widths 19, 20, 22, 23 and 24 it uses the local transfer below and packs 64 binary coefficients per word. Section 9 gives the final nonzero residues. In the output, `order` is $d$ and `ell` is the witness index $\ell$.
 
 For a modulus $m\ge2$, store the first $l$ coefficients of $p\prod_i(1+t x_i)$ in the auxiliary variable $t$ at each subset, where $p$ is the current transfer vector. It suffices to take $l=m$ for odd $m$ or $l=2m$ for even $m$. Section 9 shows how to update both masks in each pair differing in the outgoing bit by using just their own coefficients. At a fixed modulus, a step takes $O(2^k)$ arithmetic operations.
 
@@ -260,7 +267,7 @@ The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays
 - **Smaller test.** [Reciprocal](../../ConjectureLab/ShiftedArraysReciprocal.lean) proves the determinant and rank formulas of Appendix D. The fixed orbit minor works at any starting index. The first $3(k-1)$ orbit vectors have an integral right inverse when written as rows. The proof uses a triangular change of basis from $1/F_k$, giving the rank identity over every field. [Compression](../../ConjectureLab/ShiftedArraysCompression.lean) constructs integral coordinates on the complement. It proves that the compressed transfer gives both the numerator and the coefficients of the reciprocal series.
 - **Odd widths.** [Binary](../../ConjectureLab/ShiftedArraysBinary.lean) proves one-step stabilization over $\mathbb F_2$. [BinaryPairs](../../ConjectureLab/ShiftedArraysBinaryPairs.lean) proves the identities for inserting and contracting pairs. [BinaryMoments](../../ConjectureLab/ShiftedArraysBinaryMoments.lean) finds the first nonzero term at infinity. [BinaryBound](../../ConjectureLab/ShiftedArraysBinaryBound.lean) proves the exact binary degree gap and $L_k\ge4k-2$ over the rationals for every odd $k\ge5$.
 
-Section 3 gives the arithmetic and storage bounds for the row algorithm. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge9k-O(1)$ also uses [spectrum.py](spectrum.py) and [backward.py](backward.py). The resource bounds, these additional column bounds and the individual minimality certificates beyond width 7 are outside Lean.
+Section 3 gives the arithmetic and storage bounds for the row algorithm. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge9k-O(1)$ also uses [spectrum.py](spectrum.py) and [backward.py](backward.py). The resource bounds, these additional column bounds, the weighted theorem in Appendix E and the individual minimality certificates beyond width 7 are outside Lean.
 
 ~~~sh
 lake exe cache get
