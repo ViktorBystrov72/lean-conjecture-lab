@@ -101,7 +101,7 @@ The [critical tail and the integer descent test](results/collatz-3x-plus-1/desce
 
 The [summable interval bound](results/collatz-3x-plus-1/occupancy.md) controls the number of different states of a shortcut orbit in any interval of length $D$. Uniformly over starts and interval locations this count is $o(D^h/(1+\lfloor\log_2 D\rfloor)^{1/4})$.
 
-A [forward scan](results/collatz-3x-plus-1/linear-scan.md) computes the largest terms of the harmonic sum. For $F(x)=3x+2^{\nu_2(x)}$ it would suffice to prove $1000\,3^d d\le1039 F^d(x)$ whenever $d=2^j$, $j\ge14$, $d/5<x<d/2$ and $x\equiv3\bmod4$. This inequality is open.
+For $k\le d$, a [forward scan](results/collatz-3x-plus-1/linear-scan.md) of starts below $2^k$ computes the part of the depth-$d$ harmonic sum contributed by terms above $2^{-k}$. For $F(x)=3x+2^{\nu_2(x)}$ it would suffice to prove $1000\,3^d d\le1039 F^d(x)$ whenever $d=2^j$, $j\ge14$, $d/5<x<d/2$ and $x\equiv3\bmod4$. This inequality is open.
 
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
