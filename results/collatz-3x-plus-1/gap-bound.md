@@ -73,7 +73,7 @@ An all-zero low residue can always be lifted to a positive input.
 
 The exact values in the second column come from a finite Python
 calculation. The tests compare all binary classes through $d=4$
-and check longest-path witnesses through $d=12$. For example
+and check the state counts and longest-path witnesses through $d=14$. For example
 $52898986706672549888$ and its successor yield $(380999,12)$ and
 $(380998,12)$ after 66 shortcuts. The bound $5d$ fails here.
 The [general lower bound](late-meetings.md) excludes every fixed
@@ -193,7 +193,8 @@ spends at least $A$ odd inputs in total. Otherwise divide its second
 half into $A$ consecutive pieces of length $2n$. One must contain
 only even inputs on both paths, contradicting the preceding result.
 
-If $t\ge b+1$, summing full blocks from $b+1$ gives
+If $t\ge b+1$, apply the block estimate with starting index $b+1$,
+where $G_{b+1}\le3^d$. Summing full blocks from that index gives
 
 $$
  A(t-b-1)<(2d+A)B\le24d^2.
