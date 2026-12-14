@@ -54,9 +54,10 @@ def clocks(a: int, b: int, odd: int) -> Clock:
     """Decode from products of sources and targets under the joint bound."""
     check(a, odd)
     check(b, odd)
-    t = ((a * 3**odd - 1) // b).bit_length()
+    scaled = a * 3**odd
+    t = ((scaled - 1) // b).bit_length()
     ordinary = ((a * 6**odd - 1) // b).bit_length()
-    if t + odd != ordinary:
+    if not scaled <= b << t < 2 * scaled or t + odd != ordinary:
         raise ValueError("the joint clock window is impossible")
     return Clock(t, odd)
 
