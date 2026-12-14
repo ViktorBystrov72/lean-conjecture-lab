@@ -1,4 +1,4 @@
-// Lower bounds for the recurrence orders of OEIS A250351, widths 2 through 23.
+// Lower bounds for the recurrence orders of OEIS A250351, widths 2 through 24.
 // Build with c++ -std=c++17 -O3 orders.cpp -o orders. No external libraries.
 #include <algorithm>
 #include <bitset>
@@ -14,7 +14,7 @@ using Word = std::uint64_t;
 using Coeff = std::uint32_t;
 using Vector = std::vector<Coeff>;
 constexpr Coeff prime = 65521;
-constexpr int max_width = 23;
+constexpr int max_width = 24;
 
 void require(bool ok, const char* message) {
     if (!ok) throw std::runtime_error(message);
@@ -398,7 +398,7 @@ void certify(int k) {
     }
     require(tail != 0, "zero last entry");
     std::cout << "k=" << k << " p=" << p << " order=" << d
-              << " L=" << q.size()-1 << " last=" << tail << std::endl;
+              << " ell=" << q.size()-1 << " last=" << tail << std::endl;
 }
 }  // namespace
 
@@ -407,7 +407,7 @@ int main(int argc, char** argv) {
         const int first = argc == 1 ? 2 : width(argv[1]);
         const int last = argc == 1 ? 12 : (argc == 2 ? first : width(argv[2]));
         require(argc <= 3 && 2 <= first && first <= last && last <= max_width,
-                "usage: orders [first [last]] with 2 <= first <= last <= 23");
+                "usage: orders [first [last]] with 2 <= first <= last <= 24");
         check_small_primes();
         for (int k = first; k <= last; ++k) certify(k);
         return 0;
