@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 from collections import defaultdict
 from functools import lru_cache
 from itertools import combinations
-from math import comb, factorial
+from math import comb
 
 
 def block_weights(n):
@@ -46,64 +46,63 @@ def partition_count(n, k):
     return result
 
 
-def _boundary(n):
-    """Return 4^(n-1) H_(n-1) at a=0. Keys are powers of a, z and v."""
-    # Terms of 4 f(a) f(z-a), given as (power of a, power of z, coefficient).
-    factors = (
-        (0, 0, 4), (0, 1, 4), (0, 2, 2), (1, 2, 2),
-        (2, 1, -2), (2, 2, 1), (3, 1, -2), (4, 0, 1),
-    )
-    h = {(0, 0, 1): 1}
-    for remaining in reversed(range(n - 1)):
-        result = defaultdict(int)
-        for (a, z, v), value in h.items():
-            if not value:
-                continue
-            for da, dz, coefficient in factors:
-                i, j = a + da, z + dz
-                # A final term must have a-degree zero and z-degree <= v-degree.
-                # Each step can lower (a-degree + z-degree - v-degree) by at most one.
-                if i + j > v + 1 + remaining:
-                    continue
-                weight = value * coefficient
-                if i <= remaining:
-                    result[i, j, v + 1] += weight
-                if 0 < i <= remaining + 1:
-                    result[i - 1, j, v] += i * weight
-        h = result
-    return h
+def boundary_counts(n):
+    """Number of partial arrays by the number of positions left for common labels."""
+    if n < 0:
+        raise ValueError("n must be nonnegative")
+    states = {(0, 0): 1}
+    for remaining in reversed(range(n)):
+        # Either leave this position open or take the first reserved value.
+        after = defaultdict(int)
+        for (a, b), weight in states.items():
+            if b <= remaining:
+                after[a + 1, b] += weight
+            if b:
+                after[a, b - 1] += weight
+        if not remaining:
+            states = after
+            break
+
+        # At the cut, fill p open positions with the prefix label and
+        # insert q copies of the suffix label into the ordered reservations.
+        states = defaultdict(int)
+        for (a, b), weight in after.items():
+            for p in range(min(2, a) + 1):
+                ways = weight * comb(a, p)
+                for q in range(min(2, remaining - b) + 1):
+                    states[a - p, b + q] += ways * comb(b + q, q)
+    return tuple(states.get((a, 0), 0) for a in range(n + 1))
+
+
+def falling_coefficients(n):
+    """Expand the row in falling factorials of t = k + 2 - n."""
+    weights = boundary_counts(n)
+    # blocks[a] counts partitions of a positions into i blocks of size 1 or 2.
+    # Choose a distinct common label for each block.
+    blocks = [1] + [0] * n
+    result = [weights[0]]
+    for i in range(1, n + 1):
+        # The first position stands alone or has one of a-1 partners.
+        previous = blocks
+        blocks = [0] * (n + 1)
+        for a in range(i, min(n, 2 * i) + 1):
+            blocks[a] = previous[a - 1]
+            if a > 1:
+                blocks[a] += (a - 1) * previous[a - 2]
+        result.append(sum(w * b for w, b in zip(weights, blocks)))
+    return tuple(result)
 
 
 @lru_cache(maxsize=32)
 def row(n):
-    """Compute the eventual polynomial in O(n^4) arithmetic operations, low power first."""
-    if n < 0:
-        raise ValueError("n must be nonnegative")
-    if n == 0:
-        return (1,)
-
-    # Expand f(z)^t in binomial coefficients, t = k + 2 - n.
-    scales = [factorial(i) for i in range(n + 1)]
-    binomial = [0] * (n + 1)
-    for (_, z, m), value in _boundary(n).items():
-        degree = m - z
-        for i in range((degree + 1) // 2, degree + 1):
-            pairs = degree - i
-            # 2*pairs <= m, so m! contains the entire power of 2.
-            ways = (scales[m] // (2 ** pairs)) * comb(i, pairs)
-            binomial[i] += value * ways
-
-    # Each coefficient counts assignments using i specified labels, in free
-    # orbits of size i!. Convert from falling factorials to powers of k.
-    coefficients = [0] * (n + 1)
-    falling = [1]
-    for i, value in enumerate(binomial):
-        weight, remainder = divmod(value, 4 ** (n - 1) * scales[i])
-        if remainder or weight < 0:
-            raise ArithmeticError(f"invalid binomial coefficient at n={n}, i={i}")
-        for j, c in enumerate(falling):
-            coefficients[j] += weight * c
-        falling = [a + (2 - n - i) * b for a, b in zip([0] + falling, falling + [0])]
+    """Eventual polynomial in O(n^3) arithmetic operations, low power first."""
+    falling = falling_coefficients(n)
+    # Horner's rule in the falling factorial basis.
+    coefficients = [falling[n]]
+    for i in reversed(range(n)):
+        shift = 2 - n - i
+        coefficients = [x + shift * y for x, y in zip([0] + coefficients, coefficients + [0])]
+        coefficients[0] += falling[i]
     return tuple(coefficients)
 
 
