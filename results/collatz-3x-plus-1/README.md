@@ -76,6 +76,10 @@ The [descent report](descent.md) gives exact convergence conditions for every re
 
 At $h=H_2(\log_3 2)$ the [tail of the sum of $x^{-h}$](descent-sieve.md) over starts with no drop by their binary block index has order $1/\sqrt{k+1}$ from $x=2^k$ onwards. A separate [integer test](verify_descent.py) has an optimal exponential threshold of $2^{h-2}$ for the cost of the untested blocks. The contribution from starts that never drop remains unknown.
 
+For width $2^k$, let $C_k$ be the maximum number of distinct pairs of endpoint and odd count over translated intervals and common shortcut times $H$ with $6H\ge k(k+3)$. The [interval series](occupancy.md) $\sum (k+1)^{1/4}C_k\,2^{-hk}$ converges. It also bounds a weighted sum over all positive periodic points.
+
+The [linear scan](linear-scan.md) computes exactly the terms of the harmonic sum above $2^{-k}$ at depth $d\ge k$ using only starts below $2^k$. With cutoff $2^k=2^r d$ and $d=2^j$, for fixed integer $r\ge0$, these sums tend to zero exactly when no orbit escapes. A separate sufficient test for the full conjecture uses starts $d/5<x<d/2$ with $x\equiv3\bmod4$ for every $j\ge14$. Its universal validity remains open.
+
 The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. The [updated estimates](windows.md) give at most $203H^{95/108}$ distinct least periods in **every** interval of $H$ consecutive integers, for both the ordinary and the shortcut map. For $H\le2^{4000}$ the bound improves to $203H^{19/39}$ by a [certificate for two logarithms](approximations.md). The smaller exponent also holds for all lengths from $\lceil Q/2\rceil$ to $(8Q)^{39/20}$ for arbitrarily large $Q$.
 
 The [odd frequency report](frequencies.md) bounds the number of realized fractions $u/p$ with reduced denominator at most $H\ge1$ by $188H^{19/39}$. In any interval of length $H$, choose one cycle for each distinct least shortcut period $p$. If there are more than $203H^{19/39}$ such periods, all but at most $171H^{19/39}$ of the chosen pairs $(p,u)$ lie on a single affine line.
