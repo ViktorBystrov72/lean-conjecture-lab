@@ -40,7 +40,8 @@ class JointTests(unittest.TestCase):
             for t in range(c.t + 1):
                 y, u = prefix(x, t)
                 self.assertEqual(clocks(x, y, u), Clock(t, u))
-        for a, b, d in ((0, 1, 0), (1, 0, 1), (1, 1, -1), (1, 6, 1)):
+        self.assertEqual(clocks(2, 3, 0), Clock(0, 0))
+        for a, b, d in ((0, 1, 0), (1, 0, 1), (1, 1, -1), (1, 6, 1), (1, 2, 0)):
             with self.assertRaises(ValueError):
                 clocks(a, b, d)
 
