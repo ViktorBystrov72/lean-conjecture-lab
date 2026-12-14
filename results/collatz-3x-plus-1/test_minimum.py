@@ -53,6 +53,13 @@ class MinimumTests(unittest.TestCase):
         self.assertEqual(direct_image(3542887, 213), 176 << 352)
         self.assertEqual(direct_image(3732423, 213), 173 << 352)
 
+    def test_global_reversal(self):
+        rows = minima(1 << 22, 213)
+        self.assertEqual(rows[212:], [Minimum(7 << 355, 3542887), Minimum(173 << 352, 3732423)])
+        changes = jumps(rows)
+        self.assertEqual(len(changes), 22)
+        self.assertEqual([d for d in changes if rows[d].target != 1], [212])
+
     def test_bounds(self):
         for args in ((0, 2), (-1, 1), (2, -1), (1, 0, 0), (1, 1, -1)):
             with self.assertRaises(ValueError):
