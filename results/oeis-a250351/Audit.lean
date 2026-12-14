@@ -3,6 +3,7 @@ import ConjectureLab.ShiftedArraysPartitions
 import ConjectureLab.ShiftedArraysModular
 import ConjectureLab.ShiftedArraysCoprime
 import ConjectureLab.ShiftedArraysReciprocal
+import ConjectureLab.ShiftedArraysSignature
 import ConjectureLab.ShiftedArraysIndex
 import ConjectureLab.ShiftedArraysBinaryBound
 import ConjectureLab.ShiftedArraysSeries
@@ -102,6 +103,15 @@ example (n : ℕ) :
 #print axioms order_iff_hankel_rank
 #print axioms order_iff_hankel
 #print axioms hankel_square
+#print axioms Hankel.block_one
+#print axioms Hankel.block_two
+#print axioms Hankel.pick_lift
+#print axioms Hankel.projection
+#print axioms Hankel.restricted_denominator
+#print axioms Hankel.block_congruence
+#print axioms Hankel.signed_square
+#print axioms Hankel.stable_signature
+#print axioms column_leading_sign
 #print axioms order_iff_cyclic
 #print axioms Hankel.shifted_square
 #print axioms Reciprocal.fixed_square
