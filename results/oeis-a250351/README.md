@@ -98,7 +98,7 @@ The coefficient $24/5$ is optimal on this range because $L_5=24$. The inequality
 
 Section 7 first proves $L_k\ge4k-2$ for odd $k\ge5$ and $L_k\ge4k-11$ for even widths. For the bound $5k-799$ we compare longer expansions at zero and infinity. Appendix A reduces both expansions to finitely many matrix identities over $\mathbb F_2$, checked by [binaryproof.py](binaryproof.py).
 
-Appendix B proves the asymptotic bound $L_k\ge 8k-O(1)$. Writing the positions in rows of length $k+1$ gives a second transfer along the columns. The [spectral calculation](spectrum.py) isolates a pole of degree 702 over $\mathbb F_2$. This gives eight independent blocks of shifts, each containing $k-O(1)$ terms.
+Appendix B proves the asymptotic bound $L_k\ge 9k-O(1)$. Writing the positions in rows of length $k+1$ gives a second transfer along the columns. The [spectral calculation](spectrum.py) isolates a pole of degree 702 over $\mathbb F_2$. The [inverse transfer](backward.py) supplies two more blocks of coefficients at infinity. A rank calculation at the pole gives nine independent blocks of shifts, each containing $k-O(1)$ terms.
 
 ### When is the order minimal?
 
@@ -194,10 +194,11 @@ For a single entry, the calculator uses row polynomials at $k\ge n-3$, including
 
 The extended check certifies widths 9 through 12 and verifies the lower bound $5L_k>24k$ for $6\le k\le3995$. It can take several minutes. Run `python3 -B results/oeis-a250351/binaryproof.py` to check the explicit binary bounds, including all 3,990 intermediate widths. The extended check runs the shorter spectral calculation through height 9, which gives $L_k\ge7k-O(1)$.
 
-To reproduce the stronger bound $L_k\ge8k-O(1)$, run the following command. It recomputes the characteristic polynomials through height 11 using only the Python standard library. Reflection splits the largest calculation into matrices on 729 and 88,209 coordinates. A full run took about 37 minutes with Python 3.13 on one CPU core.
+To reproduce $L_k\ge9k-O(1)$, run both commands below. The first verifies $L_k\ge8k-O(1)$ by recomputing the characteristic polynomials through height 11. Reflection splits the largest calculation into matrices on 729 and 88,209 coordinates. A full run took about 30 minutes with Python 3.9.6 on one CPU core. The second verifies the local inverse, compares the new coefficients with the fractions for widths 4 through 8 and checks the rank increments from 44 to 152 and from 44 to 46 in the field of degree 702. Both programs use only the standard library.
 
 ~~~sh
 python3 -B results/oeis-a250351/spectrum.py --eight
+python3 -B results/oeis-a250351/backward.py
 ~~~
 
 For the default and extended checks, the verifier proposes a denominator by a finite-field calculation and evaluates
@@ -253,7 +254,7 @@ The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays
 - **Smaller test.** [Reciprocal](../../ConjectureLab/ShiftedArraysReciprocal.lean) proves the determinant and rank formulas of Appendix D. The fixed orbit minor works at any starting index. The first $3(k-1)$ orbit vectors have an integral right inverse when written as rows. The proof uses a triangular change of basis from $1/F_k$, giving the rank identity over every field. [Compression](../../ConjectureLab/ShiftedArraysCompression.lean) constructs integral coordinates on the complement. It proves that the compressed transfer gives both the numerator and the coefficients of the reciprocal series.
 - **Odd widths.** [Binary](../../ConjectureLab/ShiftedArraysBinary.lean) proves one-step stabilization over $\mathbb F_2$. [BinaryPairs](../../ConjectureLab/ShiftedArraysBinaryPairs.lean) proves the identities for inserting and contracting pairs. [BinaryMoments](../../ConjectureLab/ShiftedArraysBinaryMoments.lean) finds the first nonzero term at infinity. [BinaryBound](../../ConjectureLab/ShiftedArraysBinaryBound.lean) proves the exact binary degree gap and $L_k\ge4k-2$ over the rationals for every odd $k\ge5$.
 
-Section 3 gives the arithmetic and storage bounds for the row algorithm. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge8k-O(1)$ also uses [spectrum.py](spectrum.py). The resource bounds, these additional column bounds and the individual minimality certificates beyond width 7 are outside Lean.
+Section 3 gives the arithmetic and storage bounds for the row algorithm. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge9k-O(1)$ also uses [spectrum.py](spectrum.py) and [backward.py](backward.py). The resource bounds, these additional column bounds and the individual minimality certificates beyond width 7 are outside Lean.
 
 ~~~sh
 lake exe cache get
