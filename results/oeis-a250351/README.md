@@ -6,7 +6,7 @@ Let $T(n,k)$ count arrays of length $n$ with $i\le x_i\le i+k$ and at most two c
 
 **Rows.** A monic polynomial $R_n(k)$ of degree $n$ gives the exact count once $k\ge n-2$. For $n\ge3$ it strictly overcounts at $k=n-3$. A [two-counter algorithm](#computing-a-row-polynomial) gives all coefficients using $O(n^3)$ arithmetic operations and $O(n^2)$ integer storage locations.
 
-**Columns.** For every $k\ge2$ there is an integer recurrence of order $d=3\cdot2^{k-2}$ valid from the first possible index. The denominator degree of the generating function exceeds the numerator degree by exactly $3(k-1)$. We prove minimality through width 22. Whether the order is minimal for every width remains open here.
+**Columns.** For every $k\ge2$ there is an integer recurrence of order $d=3\cdot2^{k-2}$ valid from the first possible index. The denominator degree of the generating function exceeds the numerator degree by exactly $3(k-1)$. We prove minimality through width 23. Whether the order is minimal for every width remains open here.
 
 ## The 14 OEIS formulas
 
@@ -174,6 +174,7 @@ The table uses the empty-array convention. Subtract one from the generating func
 | 20 | 786432 | 786375 | [Convolution](#larger-widths) |
 | 21 | 1572864 | 1572804 | [Convolution](#larger-widths) |
 | 22 | 3145728 | 3145665 | [Convolution](#larger-widths) |
+| 23 | 6291456 | 6291390 | [Convolution](#larger-widths) |
 
 ## Verification
 
@@ -235,10 +236,14 @@ For the single test $L=d$, it suffices that $m^2$ exceed the same bound, since $
 build=$(mktemp -d)
 c++ -std=c++17 -O3 results/oeis-a250351/orders.cpp -o "$build/orders"
 "$build/orders"
-"$build/orders" 13 22
+"$build/orders" 13 23
 ~~~
 
-The default range is 2 through 12. A single argument selects one width. The second run covers widths 13 through 22 and can take several hours. The program uses $p=65521$ through width 18 and $p=251$ at width 21. At widths 19, 20 and 22 it packs 64 coefficients per word over $\mathbb F_2$. Section 9 of the paper gives the final nonzero residues.
+The default range is 2 through 12. A single argument selects one width. The second run covers widths 13 through 23 and can take several hours. The program uses $p=65521$ through width 18 and $p=251$ at width 21. At widths 19, 20, 22 and 23 it uses the local transfer below and packs 64 binary coefficients per word. Section 9 gives the final nonzero residues.
+
+For a modulus $m\ge2$, store the first $l$ coefficients of $p\prod_i(1+t x_i)$ in the auxiliary variable $t$ at each subset, where $p$ is the current transfer vector. It suffices to take $l=m$ for odd $m$ or $l=2m$ for even $m$. Section 9 shows how to update both masks in each pair differing in the outgoing bit by using just their own coefficients. At a fixed modulus, a step takes $O(2^k)$ arithmetic operations.
+
+In particular, four coefficients suffice modulo two. With $u=M_k^r e$ and $J$ the reflected complement, the counts at lengths $2r-k$ and $2r+1-k$ are the sums of $u_I$ over $I=JI$ and over allowed transitions $I\to JI$, respectively, whenever the lengths are nonnegative. These equalities hold modulo two because the off-diagonal terms of both symmetric forms cancel in pairs.
 
 ### Lean
 
@@ -247,6 +252,7 @@ The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays
 - **Counting and rows.** [Rows](../../ConjectureLab/ShiftedArraysRows.lean) proves inclusion–exclusion on forbidden triples, the polynomial theorem and agreement with the earlier width-three count. [Partitions](../../ConjectureLab/ShiftedArraysPartitions.lean) proves the weighted sum for all $n,k$ by recursively choosing the block of the least position. [Cutoff](../../ConjectureLab/ShiftedArraysCutoff.lean) proves the exact boundary identity and strict overcount. [RowSeries](../../ConjectureLab/ShiftedArraysRowSeries.lean) proves the reduced generating function, the start of the finite-difference recurrence and both of Barker’s generating functions.
 - **Row algorithm.** [Ramps](../../ConjectureLab/ShiftedArraysRamps.lean) proves the position and cut recurrences by working backwards from terminal weights. [RowAlgorithm](../../ConjectureLab/ShiftedArraysRowAlgorithm.lean) proves the falling factorial expansion, conversion to ordinary powers by Horner’s rule and the bound on forward differences.
 - **Transfer and rank.** [Transfer](../../ConjectureLab/ShiftedArraysTransfer.lean) proves the matrix formula at exponent $n+k$. Lean records pending positions and indexes rows by input states, so it complements the subsets and transposes the matrix. [Rank](../../ConjectureLab/ShiftedArraysRank.lean) proves the stable rank over every field. [Recurrence](../../ConjectureLab/ShiftedArraysRecurrence.lean) derives the order-$d$ integer recurrence from the first possible index and proves the lower-bound test used above.
+- **Local transfer.** [Channels](../../ConjectureLab/ShiftedArraysChannels.lean) proves the integer update, the truncation rule modulo any integer, the four binary channels and both reflected sums used by the C++ verifier. The packed machine arithmetic is outside Lean.
 - **Column series.** [Orbit](../../ConjectureLab/ShiftedArraysOrbit.lean) constructs the pairing and backward steps. [Moments](../../ConjectureLab/ShiftedArraysMoments.lean) identifies the first nonzero term at infinity. [ColumnSeries](../../ConjectureLab/ShiftedArraysColumnSeries.lean) proves $Q_k=\det(I-zM_k)$, the generating function with both degrees and the bound $L_k\ge3(k-1)$.
 - **First stable power.** [Weight](../../ConjectureLab/ShiftedArraysWeight.lean) proves nonvanishing of a coefficient on the lowest possible layer of a kernel vector. [Common](../../ConjectureLab/ShiftedArraysCommon.lean) changes the number of positions common to all steps in odd characteristic. [Index](../../ConjectureLab/ShiftedArraysIndex.lean) proves the exact time in characteristic zero (`stable_rank_iff`), the best bound uniform in the width (`uniform_exponent_iff`) and sharpness at every sufficiently large width (`uniform_stable_rank_iff`).
 - **Minimality.** [Coprime](../../ConjectureLab/ShiftedArraysCoprime.lean) proves the exact order formula, the coprimality criterion and the finite test for a candidate fraction. [Hankel](../../ConjectureLab/ShiftedArraysHankel.lean) proves the rank formula at every starting index, the cyclicity criterion and the square identity up to sign. [Modular](../../ConjectureLab/ShiftedArraysModular.lean) proves the exceptional-prime criterion, both bounds on the product of primes and completeness of the witnesses. [Formulas](../../ConjectureLab/ShiftedArraysFormulas.lean) proves the seven rows, the seven recurrences and their minimal orders. It evaluates the finite certificates using `decide +kernel`.
@@ -262,13 +268,13 @@ lake build
 lake env lean results/oeis-a250351/Audit.lean
 for part in Rows Partitions Transfer Rank Recurrence Formulas Cutoff RowSeries Orbit Moments \
     ColumnSeries Hankel Modular Coprime Reciprocal Binary BinaryPairs BinaryMoments BinaryBound \
-    Weight Common Index Blocks Signs Signature Compression Ramps RowAlgorithm
+    Weight Common Index Blocks Signs Signature Compression Ramps RowAlgorithm Channels
 do
   lake env leanchecker "ConjectureLab.ShiftedArrays$part"
 done
 ~~~
 
-[Audit.lean](Audit.lean) checks the specialization to the order-six recurrence and lists the axioms used by 136 theorems. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+[Audit.lean](Audit.lean) checks the specialization to the order-six recurrence and lists the axioms used by 145 theorems. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Rebuilding the paper
 
