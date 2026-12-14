@@ -89,6 +89,9 @@ class ResidueTests(unittest.TestCase):
 
     def test_budget(self):
         self.assertEqual(solve(1, 0), Clock(0, 0))
+        self.assertEqual(slot(1, 3), 5)
+        self.assertEqual(prefix(1, slot(1, 3)), (2, 3))
+        self.assertEqual(list(queries(1, 5)), [Query(0, 0, 0, 1)])
         self.assertEqual(solve(2**200, 199), Pending(0, 200))
         self.assertEqual(solve(2**200, 200), Clock(200, 0))
         self.assertEqual(solve(27, 69), Pending(41, 70))
