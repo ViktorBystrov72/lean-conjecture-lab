@@ -1,9 +1,11 @@
 """Binary strip spectra for the asymptotic order bound in OEIS A250351.
 
 Run with Python 3.9 or later. All matrices and polynomials use bit i
-for coordinate i. The largest matrix acts on 3**9 coordinates.
+for coordinate i. The default checks seven blocks (heights through 9).
+Pass --eight for all eight blocks (heights through 11).
 """
 
+from argparse import ArgumentParser
 from functools import lru_cache
 from itertools import permutations, product
 from math import lcm
@@ -21,6 +23,8 @@ DEGREES = {
     7: (6, 9, 33, 52, 59, 60, 214),
     8: (1, 3, 4, 22, 35, 182, 344, 990, 1617),
     9: (2, 53, 409, 1573, 2102),
+    10: (2, 7, 19, 23, 39, 46, 79, 242, 2865, 2930, 22412),
+    11: (1, 2, 3, 4, 5, 52, 298, 314, 694, 2080, 10174, 24827),
 }
 # Bits 0, 1 are the two generators of a slot, bits 2, 3 the next slot.
 GAMMA = (0, 6, 7, 9, 10, 13, 15)
@@ -90,34 +94,103 @@ def transfer(h, x):
     return x >> (3**(h-1))  # Differentiate the last slot.
 
 
-def characteristic(h):
-    """Build cyclic invariant subquotients by binary elimination."""
-    basis = {}
+def reverse(h, i):
+    """Reflect a string of h ternary digits."""
+    j = 0
+    for _ in range(h):
+        i, digit = divmod(i, 3)
+        j = 3*j + digit
+    return j
+
+
+def projection(indices):
+    """Select the given coordinates in increasing order, closing all gaps."""
+    mask = sum(1 << i for i in indices)
+    # Bit i moves to i - gap, processing the low bits of the gap first.
+    # After each step positions stay strictly increasing.
+    moves = []
+    shift = 1
+    while shift <= indices[-1] - len(indices) + 1:
+        selected = sum(1 << i for j, i in enumerate(indices) if (i-j) & shift)
+        moves.append((selected, shift))
+        indices = [i - ((i-j) & shift) for j, i in enumerate(indices)]
+        shift *= 2
+
+    def pack(x):
+        x &= mask
+        for selected, shift in moves:
+            part = x & selected
+            x = (x ^ part) | (part >> shift)
+        return x
+
+    return pack
+
+
+def cyclic(size, initial, advance, pack):
+    """Multiply characteristic polynomials of successive cyclic quotients."""
+    basis = [0] * size
     result = 1
-    for start in range(3**h):
-        if start in basis:
+    for j in range(size):
+        if basis[j]:
             continue
-        x = 1 << start
+        x = initial(j)
         pivots = []
         while True:
-            row, relation = x, 1 << len(pivots)
-            while row and degree(row) in basis:
-                u, v = basis[degree(row)]
-                row ^= u
-                relation ^= v
+            row, relation = pack(x), 1 << len(pivots)
+            while row:
+                i = row.bit_length()-1
+                pair = basis[i]
+                if not pair:
+                    break
+                row ^= pair[0]
+                relation ^= pair[1]
             if not row:
                 result = times(relation, result)
-                # The old subspace is zero in the next quotient.
+                # The old subspace becomes zero in the next quotient.
                 for i in pivots:
                     basis[i] = basis[i][0], 0
                 break
-            i = degree(row)
-            check(i < 3**h, "coordinate outside the ternary space")
             pivots.append(i)
             basis[i] = row, relation
-            x = transfer(h, x)
-    check(degree(result) == len(basis) == 3**h, "incomplete cyclic decomposition")
+            x = advance(x)
+    check(all(basis), "incomplete cyclic decomposition")
+    check(degree(result) == size, "wrong characteristic degree")
     return result
+
+
+def characteristic(h):
+    """Use the image and kernel of 1 + reflection in characteristic two."""
+    pairs, fixed = [], []
+    for i in range(3**h):
+        j = reverse(h, i)
+        if i > j:
+            pairs.append((i, j))
+        elif i == j:
+            fixed.append(i)
+    check(2*len(pairs)+len(fixed) == 3**h, "reflection orbits")
+
+    # The quotient ker(1 + R)/im(1 + R) has a basis of palindromes.
+    pack = projection(fixed)
+    columns = [pack(transfer(h, 1 << j)) for j in fixed]
+
+    def advance(x):
+        y = 0
+        while x:
+            bit = x & -x
+            y ^= columns[degree(bit)]
+            x ^= bit
+        return y
+
+    middle = cyclic(len(fixed), lambda j: 1 << j, advance, lambda x: x)
+
+    # A pair sum is determined by its coefficient at the larger index.
+    def initial(j):
+        a, b = pairs[j]
+        return (1 << a) | (1 << b)
+
+    outer = cyclic(len(pairs), initial, lambda x: transfer(h, x),
+                   projection([i for i, _ in pairs]))
+    return times(middle, times(outer, outer))
 
 
 def divide(a, b):
@@ -146,12 +219,44 @@ def prime_factors(n):
             break
 
 
-def roots(f, d):
-    """gcd(f, x^(2^d) + x), with repeated squaring modulo f."""
-    x = 2
-    for _ in range(d):
-        x = divide(times(x, x), f)[1]
-    return gcd(f, x ^ 2)
+def frobenius(f, exponents):
+    """Compute x^(2^i) mod f at the requested indices by binary squaring."""
+    n = degree(f)
+    # Bits below half never need reduction. Spread them to even positions.
+    half = (n + 1) // 2
+    low = (1 << half) - 1
+    spread = []
+    width = 1 << (half - 1).bit_length()
+    ones = (1 << (2*width)) - 1
+    while width > 1:
+        width //= 2
+        spread.append((width, ones // ((1 << width) + 1)))
+
+    # For the remaining bits tabulate x^(2*i) mod f in groups of four.
+    power = divide(1 << (2*half), f)[1]
+
+    def table():
+        nonlocal power
+        values = [0]
+        for _ in range(4):
+            values += [p ^ power for p in values]
+            power = divide(power << 2, f)[1]
+        return values
+
+    upper = [(table(), table()) for _ in range((n - half + 7) // 8)]
+    x = divide(2, f)[1]
+    result = {}
+    for i in range(1, max(exponents)+1):
+        a = x & low
+        for shift, mask in spread:
+            a = (a | (a << shift)) & mask
+        for u, (b, c) in zip((x >> half).to_bytes(len(upper), "little"), upper):
+            a ^= b[u & 15]
+            a ^= c[u >> 4]
+        x = a
+        if i in exponents:
+            result[i] = x
+    return result
 
 
 def factors(f, degrees):
@@ -163,12 +268,16 @@ def factors(f, degrees):
         if times(root, root) != f:
             break
         f = root
+    tests = set(degrees)
+    for d in degrees:
+        tests.update(d // p for p in prime_factors(d))
+    powers = frobenius(f, tests)
     result = {}
     for d in degrees:
-        g = roots(f, d)
+        g = gcd(f, powers[d] ^ 2)
         check(degree(g) == d, f"missing factor of degree {d}")
         for p in prime_factors(d):
-            check(roots(g, d // p) == 1, f"reducible factor of degree {d}")
+            check(gcd(g, powers[d // p] ^ 2) == 1, f"reducible factor of degree {d}")
         result[d] = g
         while True:
             q, r = divide(f, g)
@@ -179,8 +288,9 @@ def factors(f, degrees):
     return result
 
 
-def check_spectra():
-    for h, degrees in DEGREES.items():
+def check_spectra(height):
+    for h in range(2, height+1):
+        degrees = DEGREES[h]
         actual = factors(characteristic(h), degrees)
         if h <= 5:
             check(actual == factors(REL[h], degrees), f"orbit spectrum at height {h}")
@@ -189,7 +299,7 @@ def check_spectra():
     # If a quotient has degree c, each of a, b, c divides the lcm of the other two.
     possible = []
     c = 26*27
-    for h in range(3, 10):
+    for h in range(3, height+1):
         for a, b in product(DEGREES[h], DEGREES[h-1]):
             if lcm(a, b) == lcm(a, c) == lcm(b, c):
                 possible.append((h, a, b))
@@ -215,6 +325,7 @@ def check_pole():
 
 
 def check_determinants():
+    # Seven blocks only require spectra up to height 9.
     for odd in (False, True):
         terms = set()
         zeros = {-2, -1, 1}
@@ -227,14 +338,25 @@ def check_determinants():
         leading = (-4, 0, 0, 4, 4, 5, 5) if odd else (-3, -3, 4, 4, 4, 4, 4)
         check(terms == {leading}, "leading term of the strip determinant")
 
+    # With eight blocks the term with seven marked factors is unique.
+    terms = []
+    for sigma in permutations(range(8)):
+        term = tuple(sorted(3+i-sigma[i] for i in range(8)))
+        if term.count(4) + term.count(5) >= 7:
+            terms.append(term)
+    check(terms == [(-4,) + (4,)*7], "leading term for eight blocks")
 
-def check_seven():
+
+def check_strips(eight=False):
     check_multiplier()
-    check_spectra()
     check_pole()
     check_determinants()
-    print("All identities for the asymptotic lower bound passed.")
+    check_spectra(11 if eight else 9)
+    print(f"Verified the lower bound with {8 if eight else 7} blocks.")
 
 
 if __name__ == "__main__":
-    check_seven()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--eight", action="store_true",
+                        help="check the full bound, including heights 10 and 11")
+    check_strips(parser.parse_args().eight)
