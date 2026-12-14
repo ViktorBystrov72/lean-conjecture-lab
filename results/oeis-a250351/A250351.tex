@@ -34,7 +34,7 @@ has degree exactly $3(k-1)$ more than its numerator. We prove all
 fourteen empirical formulas in R.~H.~Hardin's table. The minimal
 order is at least $5k-799$. For every $k\ge5$ it is at least
 $24k/5$, with equality precisely at $k=5$. Asymptotically the
-order is at least $7k-O(1)$.
+order is at least $8k-O(1)$.
 We certify the exact orders for $1\le k\le22$ and reduce the general
 minimality question to nonvanishing of an integer determinant. The main theorem and the
 fourteen formulas have formal proofs in Lean.
@@ -412,52 +412,6 @@ $\pm1$. By \eqref{eq:T} we have
 The adjugate formula gives a numerator of degree less than $d_k$.
 Its coefficients are integers since they are coefficients of $Q_kF_k$.
 This also proves \eqref{eq:rec}.
-\end{proof}
-
-\begin{corollary}\label{cor:sign}
-The leading coefficient of $Q_k$ is $-1$ for $k=3,4$ and $1$ for all
-other $k\ge2$.
-\end{corollary}
-\begin{proof}
-The case $k=2$ follows from $Q_2=1-3z+z^3$.
-For $k=n+2\ge3$, use the notation of the rank proof. Order the
-monomials lexicographically by their membership bits, absent first.
-Use input coordinates
-\[
- (a,w,b)\longmapsto a+x_1 b+E(w),\qquad a,w\in V,\quad b\in R.
-\]
-This change has determinant $1$ by \eqref{eq:graph}.
-Replace the action on $\im E$ by the identity, keeping $M$ on the
-chosen complement $a+x_1 b$. The resulting operator has determinant
-$\det S$ since it induces the original map on the quotient by $\im E$.
-
-Group outputs $q+yr$ by the last bit. This permutation has positive sign
-since swapping two bit positions exchanges $2^{k-2}$ pairs of monomials.
-In the first block subtract $(1+s+e_2)(1+s)^{-1}r$ from $q$.
-The $b$ columns now vanish in the first block and have determinant $1$
-in the second, by \eqref{eq:two}. In the first block the $a$ columns
-give $(s+e_2)(1+s)^{-1}a$. For $w$ homogeneous of degree $j$, the
-$w$ columns start in degree $j$ with $-(r_w)_j$, independent of $x_2$.
-
-Exchange the $a,w$ column blocks, both of even size. In the rows use
-the two coefficients of $1,x_2$ in that order. Group rows and columns
-by degree in $W$, with the same permutation on both sides. The matrix
-is block lower triangular. At degree $j$ its diagonal block is
-\[
- \begin{pmatrix}A_j&0\\ *&I\end{pmatrix},
- \qquad A_j w=-(r_w)_j .
-\]
-Indeed the linear part of $(s+e_2)/(1+s)$ is $s$.
-The map formed by the $A_j$ takes $w=w_0+yw_1$ in shifted variables to
-\[
- w_0-(x_3-s(x_4,\ldots,x_k))w_1 .
-\]
-Moving the final bit of $w$ to the front contributes sign $-1$ only
-when $n=2$. For $n=1$ the permutation is trivial and for $n\ge3$
-each bit swap is even. The remaining triangular map has diagonal
-blocks $I,-I$ of size $2^{n-1}$, hence contributes sign $-1$ only
-when $n=1$. Thus $\det S$ is negative precisely at $n=1,2$ in this
-range. As $d_k$ is even for $k\ge3$, this gives the stated coefficient.
 \end{proof}
 
 \section{The degree of the numerator}\label{sec:gap}
@@ -858,20 +812,20 @@ at least $r-1$ zeros. A recurrence of order less than $r$ would force
 that one to be zero by running it backwards. Thus $L_k\ge r$.
 \end{proof}
 
-\subsection*{An asymptotic lower bound of slope seven}
+\subsection*{An asymptotic lower bound of slope eight}
 
 The preceding bounds give explicit estimates even at small widths.
 A different argument extracts a stronger asymptotic result from
 the same binary transfer.
 
-\begin{theorem}\label{thm:seven}
-There is an absolute constant $C$ such that $L_k\ge 7k-C$ for all $k\ge2$.
-In particular $\liminf_{k\to\infty} L_k/k\ge7$.
+\begin{theorem}\label{thm:eight}
+There is an absolute constant $C$ such that $L_k\ge 8k-C$ for all $k\ge2$.
+In particular $\liminf_{k\to\infty} L_k/k\ge8$.
 \end{theorem}
 
-Appendix~\ref{app:seven} gives the proof. Its key step is to isolate
+Appendix~\ref{app:eight} gives the proof. Its key step is to isolate
 a pole of degree $702$ over $\mathbb F_2$ in one strip. It forces a
-certain $7$ by $7$ matrix of rational functions to be nonsingular.
+certain $8$ by $8$ matrix of rational functions to be nonsingular.
 
 \section{A criterion for minimality}\label{sec:hankel}
 
@@ -928,66 +882,78 @@ $S^i e$ for $0\le i<d$. Lemma~\ref{lem:stable} and \eqref{eq:T} give
 This proves the last equivalence and the square formula with
 $a_k=\det K$ once we know the signature of $G$.
 
-Use real scalars and take signature to mean the number of positive
-squares minus the number of negative squares. The original pairing
-on $r$ variables has signature $s_r=2^{r/2}$ if $r$ is even and
-$s_r=0$ otherwise. Indeed its matrix is the permutation taking
-a subset to its reflected complement. Only fixed points contribute.
+Let $\mathcal D_k$ consist of all monomials except those divisible
+by $x_2$ and not by $x_1$. By \eqref{eq:graph} they give a basis
+modulo $N$, over the integers as well. Define the symmetric matrix
+\[
+ G_{k,r}=\big(\langle M^r u,v\rangle\big)_{u,v\in\mathcal D_k}.
+\]
+For $r\ge h$ both arguments may be projected onto $U$. In the
+projected basis write $T$ for the matrix of $S$. Then
+\[
+ G_{k,r+1}=T^\top G_{k,r}=G_{k,r}T,\qquad
+ G_{k,r+2}=T^\top G_{k,r}T.
+\]
+In particular $G_{k,k}$ represents the form of $G$, and adding two
+to a stable exponent preserves its determinant and real signature.
+Here signature means the number of positive squares minus the number
+of negative squares.
 
-For even $k$, moving half the powers of $S$ to each argument gives
-the original pairing on $U$ up to congruence. We claim that the
-pairing on $N$ has signature $s_{k-2}$. Write $n=k-2$ and use
-the parametrization $E(w)$ in \eqref{eq:graph}. For homogeneous
-$w$ of degree $j$ the part of lowest degree is
-\[
- L(w)=(x_2-s(W))w,\qquad \deg L(w)=j+1.
-\]
-In the pairing of two such lowest parts, $x_k$ must come from the
-first argument and $x_1$ from the reversed second argument.
-For $k>2$ the map $w=w_0+x_k w_1\mapsto [x_k]L(w)$ is
-\[
- w\longmapsto -w_0+(x_2-s(x_3,\ldots,x_{k-1}))w_1.
-\]
-It is invertible by reading the $x_2$ coefficient first. For $k=2$
-it is the identity. The pairing of lowest parts is therefore congruent
-to the original pairing on the middle $n$ slots. Replacing $L$ by
-$L+t(E-L)$ for $0\le t\le1$ does not change the signature. Indeed,
-blocks between degrees $i,j$ are zero when $i+j>n$, and those with
-$i+j=n$ are unchanged. The block antidiagonal is invertible throughout.
-Thus the required signature is $s_k-s_{k-2}=\sigma_k$.
+Take $k=r+m$ with $r\ge2$ and $m=1,2$. Group $\mathcal D_k$ by the
+last $m$ bits, writing $0$ for filled and $1$ for vacant. The first
+$r$ bits range over $\mathcal D_r$. The last $m$ positions survive all
+$r$ steps. In the pairing, their final bits must be the reversed
+complement of the suffix of the second argument. A filled position
+cannot become vacant. If all these bits must remain unchanged, their
+positions can be deleted throughout the path, since no step uses them.
+Thus with $E=G_{r,r}$ the two matrices, in suffix orders $0,1$ and
+$00,10,01,11$, respectively, are
+\begin{equation}\label{eq:suffix}
+ G_{r+1,r}=\begin{pmatrix}0&E\\ E&*\end{pmatrix},
+ \qquad G_{r+2,r}=\begin{pmatrix}
+ 0&0&0&E\\ 0&E&0&*\\ 0&0&E&*\\ E&*&*&*
+ \end{pmatrix}.
+\end{equation}
+Both determinants are $(-1)^{d_r}$ since $\det E=\pm1$.
+In the second matrix, completing the square in the two middle
+blocks leaves the two outer blocks in the form
+$\left(\begin{smallmatrix}0&E\\ E&X\end{smallmatrix}\right)$.
+Its signature is zero since the first $d_r$ coordinates form a
+totally isotropic subspace of half the dimension.
 
-For odd $k=2m+1$ we similarly reduce to the form
-$B_1(p,q)=\langle p,Mq\rangle$ on $U$. On the full space, writing
-$p=a+x_1 b$ and using the pairing on the $2m$ remaining variables,
-$B_1$ has block matrix
+For the initial widths, use the order $1,x_1,x_1x_2$ at width two,
+followed at width three by the same list multiplied by $x_3$. We have
 \[
- \begin{pmatrix}1&1+s\\1+s&1+s+b(Z)\end{pmatrix},
- \qquad Z=(x_2,\ldots,x_k),\quad s=s(Z).
+ G_{2,1}=\begin{pmatrix}0&1&1\\1&1&1\\1&1&0\end{pmatrix},\qquad
+ G_{2,2}=\begin{pmatrix}2&3&2\\3&4&2\\2&2&1\end{pmatrix}.
 \]
-Here the entries denote multiplication operators. Completing the square
-leaves blocks $1$ and $-s-b(Z)=-s(1+s/2)$. The second form is congruent
-to multiplication by $-s$, since $1+s/2$ has a symmetric square root
-by the finite binomial expansion. This last form pairs only degrees
-adding to $2m-1$, so it has signature zero.
+Their determinants are $1,-1$. In $G_{3,1}$ the first block and its
+Schur complement, each of size three, are respectively
+\[
+ \begin{pmatrix}0&0&1\\0&1&1\\1&1&1\end{pmatrix},\qquad
+ \begin{pmatrix}0&1&0\\1&2&1\\0&1&1\end{pmatrix}.
+\]
+These two matrices and $G_{2,2}$ each have determinant $-1$ and a
+positive last diagonal entry, so each has signature one.
 
-The signature of $B_1$ on $N$ is also zero. To see this, the nullity
-of multiplication by $s$ on $2m$ variables is $\binom{2m}{m}$.
-With square-free monomials orthonormal, the adjoint $D$ of multiplication
-by $s$ deletes one variable at a time. On degree $j$ one has
-$Ds-sD=(2m-2j)I$ by cancellation of the off-diagonal terms.
-Taking inner products proves injectivity of multiplication by $s$
-for $j<m$, and complementation gives surjectivity for $j\ge m$.
-Summing the nullities gives the stated value.
-Since $B_1$ is nonsingular on $U$, its rank on $N$ is
+Thus the signature of $G_{k,k}$ starts with $1,2$. For $k\ge4$,
+$k-2\ge h$ and \eqref{eq:suffix} doubles the signature at width $k-2$.
+This gives $\sigma_k$ as stated. The number of negative squares
+is $(d-\sigma_k)/2$, proving the sign formula.
+\end{proof}
+
+\begin{corollary}\label{cor:sign}
+The leading coefficient of $Q_k$ is $-1$ for $k=3,4$ and $1$ for all
+other $k\ge2$.
+\end{corollary}
+\begin{proof}
+The coefficient is $(-1)^{d_k}\det S$. For $k\ge4$, by \eqref{eq:suffix},
 \[
- 2^{2m-1}-\binom{2m}{m}
- =2\sum_{j=0}^{m-2}\binom{2m-1}{j}.
+ \det S=\frac{\det G_{k,k-1}}{\det G_{k,k-2}}
+       =(-1)^{d_{k-1}+d_{k-2}}.
 \]
-The subspace $E(V_{\ge m-1})$ is totally isotropic for $B_1$ by
-\eqref{eq:graph} and \eqref{eq:raise}. Its codimension in $N$ is
-half this rank. The positive and negative indices are each at most
-that codimension, so they are equal. This leaves signature
-$s_{2m}=\sigma_k$ on $U$, as required.
+Only $d_2$ is odd. For $k=2,3$ the ratio
+$\det G_{k,2}/\det G_{k,1}$ is $-1$ in both cases, giving the result.
 \end{proof}
 
 \section{Individual recurrences and row formulas}\label{sec:checks}
@@ -1216,8 +1182,9 @@ Lean proves Theorem~\ref{thm:lower}, including the exact binary degree
 difference. For the improved lower bound it uses periodicity on the
 finite stable image. The backward moments recur arbitrarily far out
 in the column, yielding triangular minors with odd determinant.
-Lean also proves \eqref{eq:finite-rank}, the four equivalent criteria, the square
-identity up to sign, the exact order formula \eqref{eq:order} and the
+Lean also proves \eqref{eq:finite-rank}, the four equivalent criteria,
+the signed square identity, the real signature, Corollary~\ref{cor:sign},
+the exact order formula \eqref{eq:order} and the
 finite test \eqref{eq:prefix}. It proves Theorem~\ref{thm:complete},
 including the prime bounds and existence of finite certificates.
 
@@ -1229,12 +1196,11 @@ Appendix~\ref{app:pivots} and an integral right inverse for the
 first $3(k-1)$ orbit vectors written as rows. The formal proof uses
 a triangular change of basis with the coefficients of $1/F_k$.
 
-The fast row algorithm, Corollary~\ref{cor:sign}, the signature
-calculation and the identification of the numerator with a compressed
-determinant in Appendix~\ref{app:pivots} have written proofs here.
+The fast row algorithm and the identification of the numerator with a
+compressed determinant in Appendix~\ref{app:pivots} have written proofs here.
 Theorems~\ref{thm:even} and~\ref{thm:five} and Corollary~\ref{cor:proportion}
 use the finite binary identities in Appendix~\ref{app:even}.
-Theorem~\ref{thm:seven} uses a spectral calculation in Appendix~\ref{app:seven}.
+Theorem~\ref{thm:eight} uses a spectral calculation in Appendix~\ref{app:eight}.
 These additional arguments and the verification of specific minimal orders
 beyond width seven are outside Lean.
 
@@ -1497,9 +1463,14 @@ This follows by adding exponents. Off-diagonal terms cancel in both
 forms. The first form sums coefficients with complementary reflected
 bits. In the second form the first bit is free, and among the remaining
 bits the middle bit is zero and reflected pairs are complementary.
-Indeed for the original operator the diagonal terms come from the
-lower right entry $1+e_1+e_2$ of the block form in
-Section~\ref{sec:hankel}. The odd number of remaining slots forces
+Indeed for the original operator, writing $p=a_0+x_1 b$, the form
+$\langle p,Mp\rangle$ has block matrix
+\begin{equation}\label{eq:pair-block}
+ \begin{pmatrix}1&1+e_1\\1+e_1&1+e_1+e_2\end{pmatrix}
+\end{equation}
+by \eqref{eq:two}. The entries multiply in the pairing on the
+remaining slots. Only the lower right entry can contribute on the
+diagonal, since the odd number of remaining slots forces
 $e_1$ to supply the central slot. Conjugation replaces the first-slot
 coefficient $b$ by $a_0+Hb$ on an input $a_0+x_1b$.
 The $e_1b$ part cancels in the sum since either member of a missing
@@ -1564,7 +1535,7 @@ On the last $k-1$ slots let $\lambda_0$ sum coefficients with all
 reflected pairs complementary, and let $\lambda_1$ allow exactly one
 pair $00$ with all others complementary. Each functional vanishes
 on a multiple of $e_1$, since completing a missing pair allows
-either of its two slots. The block form of Section~\ref{sec:hankel}
+either of its two slots. The block form \eqref{eq:pair-block}
 on input $a+x_1 b$ gives, after conjugation,
 \[
  \lambda_0(Ha)+(\lambda_0+\lambda_1)(a+Hb)
@@ -1594,16 +1565,15 @@ increasing $m$. The periodic part in $r$ on the $P$ side has $i-j\ge10$.
 Thus the only nonzero indices through $5k-5$ are $4k-2$ and $4k$,
 as claimed.
 
-\section{A pole of degree 702 and the proof of Theorem~\ref{thm:seven}}\label{app:seven}
+\section{A pole of degree 702 and the proof of Theorem~\ref{thm:eight}}\label{app:eight}
 
 Use the binary matrices and the polynomials $G_h$ of Appendix~\ref{app:bands}.
-All heights in this proof are at most nine. Constants may depend on
-these nine fixed matrices. We will only need sufficiently large $w=k+1$.
-The finite calculations below are implemented in \texttt{spectrum.py}.
+We use only heights at most eleven and sufficiently large $w=k+1$.
+Run \texttt{spectrum.py -{}-eight} to reproduce all the finite calculations.
 
 \subsection{Separating the ends of each strip}
 
-For $3\le h\le9$, we claim that
+For $3\le h\le11$, we claim that
 \[
  G_h=L_h^*+z^w R_h^*
 \]
@@ -1675,6 +1645,21 @@ Thus we can multiply by each $\Gamma$ in turn from the left and
 immediately differentiate its left slot, finishing with the last
 derivative. This is the operator on $3^h$ coordinates used in the code.
 
+The reduced operator commutes with reversal $R$ of the $h$ slots.
+Indeed the multiplier is symmetric under reversal and the derivatives
+commute. Over $\mathbb F_2$, $N=I+R$ satisfies $N^2=0$, giving the
+invariant filtration
+\[
+ 0\subseteq\im N\subseteq\ker N\subseteq V,\qquad \dim V=3^h .
+\]
+The pair sums for the two-element orbits form a basis of $\im N$.
+Palindromes represent a basis of $\ker N/\im N$. Finally $N$ identifies
+$V/\ker N$ with $\im N$, compatibly with the operator. Thus the
+characteristic polynomial is the product for the palindromes times
+the square of the product for the pairs. At $h=11$ this replaces
+$177147$ coordinates by two calculations on $729$ and $88209$
+coordinates.
+
 Here are the sets of degrees over $\mathbb F_2$ of the nonzero
 eigenvalues of the full column.
 \[
@@ -1683,16 +1668,19 @@ eigenvalues of the full column.
  2&1,2,3&6&1,4,7,13,60,106,162\\
  3&2&7&6,9,33,52,59,60,214\\
  4&3,10,26&8&1,3,4,22,35,182,344,990,1617\\
- 5&1,5,27&9&2,53,409,1573,2102
+ 5&1,5,27&9&2,53,409,1573,2102\\
+ 10&\multicolumn{3}{l}{2,7,19,23,39,46,79,242,2865,2930,22412}\\
+ 11&\multicolumn{3}{l}{1,2,3,4,5,52,298,314,694,2080,10174,24827}
 \end{array}
 \]
-The function \texttt{characteristic} builds an invariant subspace
+The function \texttt{cyclic} builds an invariant subspace
 one cyclic quotient at a time. In the quotient by the preceding
 subspace it takes an unused coordinate vector and its iterates up to
 the first dependence. This relation gives the characteristic polynomial
 of the new cyclic quotient. Multiplying all the relations gives the
-full polynomial. After discarding powers of $x$, \texttt{factors}
-checks each irreducible factor $g$ of degree $d$ by divisibility into
+polynomial on that part of the filtration. After discarding powers of
+$x$ from the combined polynomial, \texttt{factors} checks each
+irreducible factor $g$ of degree $d$ by divisibility into
 $x^{2^d}+x$ and coprimality with $x^{2^{d/p}}+x$ for every prime $p\mid d$.
 It checks that removing the factors with all multiplicities leaves $1$.
 
@@ -1754,58 +1742,69 @@ preserves its degree. The bounded corrections leave this pole unchanged.
 As $G_5=L_5^*+z^wR_5^*$ is a polynomial, $R_5^*$ has a pole of exactly
 the same order at the same point.
 
-\subsection{Seven independent blocks of shifts}
+\subsection{Eight independent blocks of shifts}
 
 Use the two-sided sequence $a_n$ of Corollary~\ref{cor:proportion}
-and set $t=z^w$. Define rational functions $W_j$ for $-4\le j\le8$ by
+and set $t=z^w$. Define rational functions $W_j$ for $-4\le j\le10$ by
 \[
  W_{-4}=K,\quad W_{-3}=J,\quad W_{-2}=W_{-1}=W_1=0,\quad W_0=A,
- \quad W_j=R_j^*+L_{j+1}^*\quad(2\le j\le8),
+ \quad W_j=R_j^*+L_{j+1}^*\quad(2\le j\le10),
 \]
 where $R_2^*=G_2/t$ has bounded support. By the preceding calculation
 $W_4,W_5$ have a common pole of the same positive order at a point
 of degree $702$, and every other $W_j$ is regular there.
 
-Consider the matrix $D=(W_{2+i-j})_{0\le i,j<7}$.
-In its determinant mark factors $W_4,W_5$. For even $k$ there is
-exactly one nonvanishing permutation term with at least five marks,
-$J^2W_4^5$. For odd $k$, where $J=0$, the terms with four or more
-marks sum to $KA^2W_4^2W_5^2$. This enumeration of the $7!$ permutations
-is checked in \texttt{check\_determinants}. In each case the unmarked
-factors of the displayed term are nonzero polynomials of degree less
-than $702$, so they do not vanish at the pole. All remaining terms
-have strictly smaller pole order. Thus $D$ is nonsingular over
-$\mathbb F_2(z)$.
+Consider $D=(W_{3+i-j})_{0\le i,j<8}$. In a permutation term of
+its determinant mark each factor $W_4$ or $W_5$. The eight indices
+sum to $24$, and each is at least $-4$. Seven marks require equality
+in $24\ge 7\cdot4-4$, so the term must be $KW_4^7$.
+There is exactly one such permutation, taking row zero to column
+seven and row $i>0$ to column $i-1$. The polynomial $K$ in
+\eqref{eq:strip-high} is nonzero of degree at most eight for both
+parities, by \eqref{eq:bits}. It cannot vanish at this pole. All other
+terms have strictly smaller pole order. Hence $D$ is nonsingular
+over $\mathbb F_2(z)$.
 
 Choose a fixed nonzero polynomial $D_0$ clearing all denominators of
-the finitely many possible $W_j$ and $R_9^*$, including negative
-powers of $z$.
-There exists a fixed $c$ greater than every degree of $D_0 W_j$ and
-greater than $10+\deg D_0$. In the two-sided coefficient sequence
+the finitely many possible $W_j$ and $R_{11}^*$, including negative
+powers of $z$. Take a fixed $c$ greater than every degree of $D_0 W_j$
+and greater than $10+\deg D_0$. In the two-sided coefficient sequence
 $D_0\sum_{n\in\mathbb Z}a_nz^n$, the part from degree $-5w+c$
-through $9w-1$ is given by
+through $11w-1$ is given by
 \[
- \sum_{j=-4}^{8}t^j D_0 W_j.
+ \sum_{j=-4}^{10}t^j D_0 W_j.
 \]
 Indeed the negative end follows from \eqref{eq:strip-high}. For the
-positive end, expand the first nine strips. The
-unused term $t^9 D_0 R_9^*$ starts at degree at least $9w$.
+positive end expand the first eleven strips. The unused term
+$t^{11}D_0 R_{11}^*$ starts at degree at least $11w$.
 
-Take shifts in seven separate intervals. Suppose
+Suppose that
 \[
- \left(\sum_{j=0}^{6}t^j q_j(z)\right)
+ \left(\sum_{j=0}^{7}t^j q_j(z)\right)
  \left(\sum_{n\in\mathbb Z}a_n z^n\right)=0,
- \quad q_j\in\mathbb F_2[z],\quad \deg q_j<w-c.
+ \qquad q_j\in\mathbb F_2[z],\qquad \deg q_j<w-c.
 \]
-Multiply by $D_0$ and read the blocks starting at $(2+i)w$ of
-length $w$, $0\le i<7$. The lowest input index used is at least
-$-5w+c$ and the highest at most $9w-1$. Since $\deg(D_0 W_j q_\ell)<w$,
-there is no overlap between blocks. Hence $D_0D(q_0,\ldots,q_6)^\top=0$
-and every $q_j$ is zero. These $7(w-c)$ translates are independent.
+Multiply by $D_0$ and read the blocks starting at $(3+i)w$ of
+length $w$, $0\le i<8$. The lowest input index used is at least
+$-5w+c$ and the highest at most $11w-1$. Since $\deg(D_0W_jq_\ell)<w$,
+there is no overlap between blocks. Hence $D_0 D(q_0,\ldots,q_7)^\top=0$
+and every $q_j$ is zero. These $8(w-c)$ translates are independent.
 All translates lie in a space of dimension at most $L_k$ by the
-two-sided recurrence. This proves $L_k\ge7w-7c$ for all sufficiently
+two-sided recurrence. This proves $L_k\ge8w-8c$ for all sufficiently
 large $w$, and enlarging the constant covers the remaining widths.
 \hfill\qedsymbol
+
+\subsection*{A shorter verification for seven blocks}
+
+Stopping at height nine gives $L_k\ge7k-O(1)$ by the same argument
+with $D=(W_{2+i-j})_{0\le i,j<7}$. For even $k$ there is exactly one
+nonvanishing permutation term with at least five marks, $J^2W_4^5$.
+For odd $k$ we have $J=0$ and the terms with four or more marks sum
+to $KA^2W_4^2W_5^2$. The function \texttt{check\_determinants} checks
+these assertions by enumerating the $7!$ permutations. In each case
+the displayed term has strictly higher pole order than the remainder.
+Use the first nine strips and read the seven blocks starting at
+$(2+i)w$, $0\le i<7$.
 
 \section{When does the rank first stabilize?}\label{app:index}
 
