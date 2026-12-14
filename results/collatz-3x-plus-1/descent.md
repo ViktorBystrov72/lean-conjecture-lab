@@ -45,7 +45,7 @@ $$
  T^i(x)=w_i\left(x+\sum_{0\le j<i,\ T^j(x)\ \mathrm{odd}}\frac{1}{3w_j}\right).
 $$
 
-If $i$ is the first index with $w_i<1$ but $T^i(x)\ge x$, the sum is at most $d_i/3$. In particular
+Take the first index $i$ with $w_i<1$, if it exists. All earlier slopes are at least one, so the sum is at most $d_i/3$. If $T^i(x)\ge x$ at this index, then
 
 $$
  x\le \left\lfloor\frac{d_i2^i}{3(2^i-3^{d_i})}\right\rfloor.
