@@ -163,6 +163,39 @@ def determinant(a):
     return sign * b[-1][-1]
 
 
+def check_weighted():
+    """The positive symmetric specialization in Appendix E has order 11."""
+    k = 4
+    weights = (8, 54, 27, 54, 8)
+    targets = Transfer(k).targets
+
+    def advance(v):
+        out = [0] * len(v)
+        for mask, row in enumerate(targets):
+            for dest in row:
+                # Restore the departing bit, then remove positions filled earlier.
+                added = ((dest << 1) | 1) ^ mask
+                term = v[mask]
+                for bit in range(k + 1):
+                    if added & (1 << bit):
+                        term *= weights[k - bit]
+                out[dest] += term
+        return out
+
+    hidden = [0, 0, -1, 8, 0, 12, -38, -440, 0, 0, -8, -80, 0, -192, -304, 15488]
+    check(hidden[0] == 0 and any(hidden) and advance(hidden) == [-12*x for x in hidden],
+          "weighted eigenvector")
+    u = [0] * 15 + [1]
+    for _ in range(k):
+        u = advance(u)
+    terms = []
+    for _ in range(21):
+        terms.append(u[0] % 5)
+        u = advance(u)
+    check(determinant([terms[i:i+11] for i in range(11)]) % 5 == 3,
+          "weighted Hankel determinant")
+
+
 def check_update(transfer, p, inverse):
     """Check the rank-one determinant and all available reciprocal coefficients."""
     # On the full space, r is the empty row of M^(k+1). The extra nilpotent
@@ -515,6 +548,7 @@ def main():
     else:
         check_recovery()
         check_minors()
+        check_weighted()
         check_binary(args.extended)
         if args.extended:
             check_strips()
