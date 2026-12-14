@@ -1,4 +1,4 @@
-// Lower bounds for the recurrence orders of OEIS A250351, widths 2 through 22.
+// Lower bounds for the recurrence orders of OEIS A250351, widths 2 through 23.
 // Build with c++ -std=c++17 -O3 orders.cpp -o orders. No external libraries.
 #include <algorithm>
 #include <bitset>
@@ -14,7 +14,7 @@ using Word = std::uint64_t;
 using Coeff = std::uint32_t;
 using Vector = std::vector<Coeff>;
 constexpr Coeff prime = 65521;
-constexpr int max_width = 22;
+constexpr int max_width = 23;
 
 void require(bool ok, const char* message) {
     if (!ok) throw std::runtime_error(message);
@@ -80,50 +80,101 @@ Vector terms(int k, int length) {
     return a;
 }
 
-// The same transfer over F_2. A word stores 64 consecutive subset masks.
-// Gather the even bits, or gather the odd bits after a one-bit shift.
-Word even_bits(Word x) {
-    x &= 0x5555555555555555ULL;
-    x = (x | (x >> 1)) & 0x3333333333333333ULL;
-    x = (x | (x >> 2)) & 0x0f0f0f0f0f0f0f0fULL;
-    x = (x | (x >> 4)) & 0x00ff00ff00ff00ffULL;
-    x = (x | (x >> 8)) & 0x0000ffff0000ffffULL;
-    return (x | (x >> 16)) & 0xffffffffULL;
+// Reflection gives T(2r-k) = <u,u>, T(2r+1-k) = <u,M u> for u=M^r e.
+// Both forms are symmetric. Only the diagonals contribute modulo two.
+// Record the masks A with A = J A or with a legal transition A -> J A.
+struct Middle {
+    std::vector<int> fixed, edge;
+    explicit Middle(int k) {
+        for (int a = 0; a < (1 << k); ++a) {
+            int b = 0;
+            for (int i = 0; i < k; ++i) b = (b << 1) | (1-((a >> i) & 1));
+            if (a == b) fixed.push_back(a);
+            if ((a >> 1) & ~b) continue;
+            int added = (a & 1) ? 0 : 1;
+            for (int j = b ^ (a >> 1); j && added <= 2; j &= j-1) ++added;
+            if (added <= 2) edge.push_back(a);
+        }
+    }
+};
+
+// Channel j stores the coefficient of e_j p at each mask. In the
+// binary field only j = 0,1,2,3 are needed. Each word works on 64 masks
+// at once. See the local rule in Section 9 and ShiftedArraysChannels.lean.
+struct Channel {
+    Word p, s, t, u;
+};
+
+inline void local(Channel& low, Channel& high) {
+    const Word a = low.p, b = high.p, c = low.s, d = high.s;
+    const Word f = low.t, g = high.t, r = low.u, v = high.u;
+    const Word m = b ^ d, n = c ^ g, l = f ^ v;
+    low = {m ^ g, a ^ c ^ d ^ l, n ^ r ^ v, l ^ r};
+    high = {m, a ^ b ^ n, a ^ d ^ f ^ g, f ^ n};
 }
 
+// For the first six bit positions each pair is inside one word.
+template<int index>
+void within_word(std::vector<Channel>& state) {
+    constexpr int bit = 1 << index;
+    constexpr Word mask = ~Word(0) / ((Word(1) << bit) + 1);
+    for (auto& x : state) {
+        Channel low{x.p & mask, x.s & mask, x.t & mask, x.u & mask};
+        Channel high{(x.p >> bit) & mask, (x.s >> bit) & mask,
+                     (x.t >> bit) & mask, (x.u >> bit) & mask};
+        local(low, high);
+        x = {low.p | (high.p << bit), low.s | (high.s << bit),
+             low.t | (high.t << bit), low.u | (high.u << bit)};
+    }
+}
+
+void binary_step(std::vector<Channel>& state, int i) {
+    switch (i) {
+    case 0: return within_word<0>(state);
+    case 1: return within_word<1>(state);
+    case 2: return within_word<2>(state);
+    case 3: return within_word<3>(state);
+    case 4: return within_word<4>(state);
+    case 5: return within_word<5>(state);
+    }
+    const int bit = 1 << (i-6);
+    for (int j = 0; j < int(state.size()); j += 2*bit)
+        for (int t = j; t < j+bit; ++t) local(state[t], state[t+bit]);
+}
+
+// The new slot replaces the outgoing one in place. After i steps the
+// logical low bit is at physical position i modulo k.
+struct Readout {
+    std::vector<int> fixed, edge;
+
+    Readout(const Middle& middle, int k, int i) {
+        auto rotate = [k, i](unsigned a) {
+            return int(((a << i) | (a >> (k-i))) & ((1u << k)-1));
+        };
+        for (int a : middle.fixed) fixed.push_back(rotate(a));
+        for (int a : middle.edge) edge.push_back(rotate(a));
+    }
+
+    static Coeff parity(const std::vector<Channel>& state, const std::vector<int>& masks) {
+        Word x = 0;
+        for (int a : masks) x ^= state[a/64].p >> (a%64);
+        return x & 1;
+    }
+};
+
 Vector binary_terms(int k, int length) {
-    require(k >= 7, "binary transfer requires at least 64 masks per half");
-    const int size = 1 << (k - 7);
-    std::vector<Word> state(2 * size), next(2 * size), b(size);
+    require(k >= 6, "binary transfer requires at least 64 masks");
+    const Middle middle(k);
+    std::vector<Readout> readout;
+    for (int i = 0; i < k; ++i) readout.emplace_back(middle, k, i);
+
     Vector a(length);
-    state.back() = Word(1) << 63;
-    constexpr Word clear[] = {
-        0x5555555555555555ULL, 0x3333333333333333ULL, 0x0f0f0f0f0f0f0f0fULL,
-        0x00ff00ff00ff00ffULL, 0x0000ffff0000ffffULL, 0x00000000ffffffffULL
-    };
-    for (int n = -k; n < length; ++n) {
-        if (n >= 0) a[n] = state[0] & 1;
-        for (int i = 0; i < size; ++i) {
-            const Word x = state[2*i], y = state[2*i+1];
-            b[i] = even_bits(x >> 1) | (even_bits(y >> 1) << 32);
-            Word low = (even_bits(x) | (even_bits(y) << 32)) ^ b[i];
-            Word high = low;
-            for (int j = 0; j < 6; ++j) {
-                low ^= (high & clear[j]) << (1 << j);
-                high ^= (b[i] & clear[j]) << (1 << j);
-            }
-            next[i] = low;
-            next[size+i] = high;
-        }
-        for (int bit = 1; bit < size; bit *= 2) {
-            for (int j = bit; j < size; j += 2*bit) {
-                for (int i = j; i < j+bit; ++i) {
-                    next[i] ^= next[size+i-bit];
-                    next[size+i] ^= b[i-bit];
-                }
-            }
-        }
-        state.swap(next);
+    std::vector<Channel> state(1 << (k-6));
+    state.back().p = Word(1) << 63;
+    for (int j = -k, i = 0; j < length; j += 2, i = (i+1)%k) {
+        if (j >= 0) a[j] = Readout::parity(state, readout[i].fixed);
+        if (j+1 >= 0 && j+1 < length) a[j+1] = Readout::parity(state, readout[i].edge);
+        binary_step(state, i);
     }
     return a;
 }
@@ -190,24 +241,63 @@ Vector witness(const Vector& input, int d) {
     throw std::runtime_error("no witness at this prime");
 }
 
-template<int D>
-Vector binary_witness(const Vector& a) {
-    std::bitset<D> q(1), old(1), history;
-    int length = 0, last = -1;
-    for (int i = 0; i < int(a.size()); ++i) {
-        history <<= 1;
-        history[0] = a[i];
-        if (!((history & q).count() & 1)) continue;
-        require(i + 1 - length <= D, "binary candidate too long");
-        if (i + 1 - length == D) {
+// Pack the history in reverse order. For discrepancy i the block of
+// bits starting at n-1-i holds a[i], a[i-1], ... . The final zero
+// word lets us read a block across the last word boundary.
+using Bits = std::vector<Word>;
+
+Bits pack(const Vector& a, bool reverse) {
+    Bits result((a.size()+63)/64 + 1);
+    for (int i = 0, n = int(a.size()); i < n; ++i) {
+        const int j = reverse ? n-1-i : i;
+        result[j/64] |= Word(a[i]) << (j%64);
+    }
+    return result;
+}
+
+Vector binary_witness(const Vector& a, int d) {
+    const int n = int(a.size());
+    const Bits history = pack(a, true);
+    Bits q((d+63)/64 + 1), old(q.size()), temp(q.size());
+    q[0] = old[0] = 1;
+    int length = 0, previous = 0, last = -1;
+    for (int i = 0; i < n; ++i) {
+        const int offset = n-1-i, right = offset%64, top = length/64;
+        const Word* row = history.data() + offset/64;
+        Word dot = 0;
+        if (right == 0) {
+            for (int j = 0; j <= top; ++j) dot ^= q[j] & row[j];
+        } else {
+            for (int j = 0; j <= top; ++j)
+                dot ^= q[j] & ((row[j] >> right) | (row[j+1] << (64-right)));
+        }
+        if (!(std::bitset<64>(dot).count() & 1)) continue;
+        require(i + 1 - length <= d, "binary candidate too long");
+        if (i + 1 - length == d) {
             Vector result(length + 1);
-            for (int j = 0; j <= length; ++j) result[j] = q[j];
+            for (int j = 0; j <= length; ++j) result[j] = (q[j/64] >> (j%64)) & 1;
             return result;
         }
-        auto temp = q;
-        q ^= old << (i - last);
+
+        // q ^= old << (i-last). Neither a shift by 64 nor an unaligned
+        // load is needed. The reserved word receives any final carry.
+        const int shift = i-last, left = shift%64;
+        require(previous + shift < d, "binary update too long");
+        if (2*length <= i) std::copy_n(q.begin(), top + 1, temp.begin());
+        Word* at = q.data() + shift/64;
+        if (left == 0) {
+            for (int j = 0; j <= previous/64; ++j) at[j] ^= old[j];
+        } else {
+            Word carry = 0;
+            for (int j = 0; j <= previous/64; ++j) {
+                at[j] ^= (old[j] << left) | carry;
+                carry = old[j] >> (64-left);
+            }
+            at[previous/64+1] ^= carry;
+        }
         if (2*length <= i) {
-            old = temp;
+            previous = length;
+            old.swap(temp);
             length = i + 1 - length;
             last = i;
         }
@@ -240,28 +330,39 @@ Coeff verify(const Vector& a, const Vector& q, int d, Coeff modulus) {
     return tail;
 }
 
-template<int D>
-Coeff binary_verify(const Vector& a, const Vector& q) {
-    int L = int(q.size()) - 1;
-    require(0 <= L && L < D && int(a.size()) >= L + D && int(a.size()) <= 2*D,
-            "bad binary witness length");
-    std::bitset<2*D> series, product;
-    for (int i = 0; i < int(a.size()); ++i) series[i] = a[i];
-    for (int j = 0; j <= L; ++j) if (q[j]) product ^= series << j;
-    for (int i = 0; i < D-1; ++i) require(!product[L+i], "nonzero early binary entry");
-    return product[L+D-1];
+Coeff binary_verify(const Vector& a, const Vector& q, int d) {
+    const int L = int(q.size()) - 1;
+    require(0 <= L && L < d && int(a.size()) >= L + d, "bad binary witness length");
+    const Bits series = pack(a, false);
+    Bits product((d+63)/64);
+    // A set bit of q at j contributes the d bits starting at a[L-j].
+    for (int j = 0; j <= L; ++j) if (q[j]) {
+        const int start = L-j, r = start%64;
+        const Word* input = series.data() + start/64;
+        if (r == 0) {
+            for (std::size_t t = 0; t < product.size(); ++t) product[t] ^= input[t];
+        } else {
+            for (std::size_t t = 0; t < product.size(); ++t)
+                product[t] ^= (input[t] >> r) | (input[t+1] << (64-r));
+        }
+    }
+    for (int i = 0; i < d-1; ++i)
+        require(((product[i/64] >> (i%64)) & 1) == 0, "nonzero early binary entry");
+    return (product.back() >> ((d-1)%64)) & 1;
 }
 
-// Both implementations must reproduce the same bits on smaller windows.
+// Compare the local and ordinary transfers on smaller windows.
 // Width 10 has full order at both small primes.
 void check_small_primes() {
     constexpr int D = 3 << 8;
-    for (int k = 7; k <= 10; ++k) {
+    for (int k = 6; k <= 10; ++k) {
         auto a = binary_terms(k, 2*D - 1);
         require(a == terms<2>(k, 2*D - 1), "binary transfer mismatch");
         if (k == 10) {
-            auto q = binary_witness<D>(a);
-            require(binary_verify<D>(a, q) == 1, "binary verification failed");
+            auto q = binary_witness(a, D);
+            require(q == witness<2>(a, D), "binary search mismatch");
+            require(binary_verify(a, q, D) == 1 && verify(a, q, D, 2) == 1,
+                    "binary verification failed");
             auto b = terms<251, std::uint16_t>(k, 2*D - 1);
             require(b == terms<251>(k, 2*D - 1), "small-prime transfer mismatch");
             require(verify(b, witness<251>(b, D), D, 251) != 0,
@@ -288,18 +389,9 @@ void certify(int k) {
             a[3] == (w*w*w - (k-1)) % p, "wrong initial terms");
     Vector q;
     Coeff tail;
-    if (k == 19) {
-        constexpr int D = 3 << 17;
-        q = binary_witness<D>(a);
-        tail = binary_verify<D>(a, q);
-    } else if (k == 20) {
-        constexpr int D = 3 << 18;
-        q = binary_witness<D>(a);
-        tail = binary_verify<D>(a, q);
-    } else if (k == 22) {
-        constexpr int D = 3 << 20;
-        q = binary_witness<D>(a);
-        tail = binary_verify<D>(a, q);
+    if (p == 2) {
+        q = binary_witness(a, d);
+        tail = binary_verify(a, q, d);
     } else {
         q = p == 251 ? witness<251>(a, d) : witness<prime>(a, d);
         tail = verify(a, q, d, p);
@@ -315,7 +407,7 @@ int main(int argc, char** argv) {
         const int first = argc == 1 ? 2 : width(argv[1]);
         const int last = argc == 1 ? 12 : (argc == 2 ? first : width(argv[2]));
         require(argc <= 3 && 2 <= first && first <= last && last <= max_width,
-                "usage: orders [first [last]] with 2 <= first <= last <= 22");
+                "usage: orders [first [last]] with 2 <= first <= last <= 23");
         check_small_primes();
         for (int k = first; k <= last; ++k) certify(k);
         return 0;
