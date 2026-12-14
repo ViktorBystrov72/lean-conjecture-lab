@@ -45,7 +45,9 @@ For $n\ge3$, the generating function over positive widths is $V_n(y)/(1-y)^{n+1}
 
 The matrix $M_k$ acts on subsets of $k$ positions. At value $j$, add position $j$ to the window, fill at most two vacant positions, require position $j-k$ to be filled, and discard it. A subset records filled positions. Starting with the full subset $e$ accounts for positions before the array. At the end, requiring the empty subset keeps the extra $k$ positions unused. Thus $T(n,k)$ is the empty coordinate of $M_k^{n+k}e$.
 
-For $k\ge2$ the rank of $M_k^r$ is $d=3\cdot2^{k-2}$ for every $r\ge\lfloor k/2\rfloor$ over every field. With $Q_k(z)=\det(I-zM_k)=1+\sum_{j=1}^d q_jz^j$, Sections 4 through 6 prove
+For $k\ge2$ the rank of $M_k^r$ is $d=3\cdot2^{k-2}$ for every $r\ge\lfloor k/2\rfloor$ over every field. Appendix C proves that over $\mathbb Q$ this is the first step of stability. In characteristic $p$ the sharp uniform bound on the number of steps is 1 for $p=2$, 2 for $p=3$ and $p-2$ for $p\ge5$.
+
+With $Q_k(z)=\det(I-zM_k)=1+\sum_{j=1}^d q_jz^j$, Sections 4 through 6 prove
 
 $$
 T(n+d,k)=-\sum_{j=1}^d q_jT(n+d-j,k)\quad(n\ge0),\qquad
@@ -95,6 +97,14 @@ $$
 
 The sign factor is negative exactly at widths 2 and 4. For example, $\det H_4=-99856=-316^2$. Proving $a_k\ne0$ for every width would settle the remaining question.
 
+Appendix D gives a smaller test. Write $\ell=3(k-1)$, $m=d-\ell$ and $b_j=-[z^{\ell+1+j}]\,F_k(z)^{-1}$. Then
+
+$$
+L_k=\ell+\operatorname{rank}_{\mathbb Q}(b_{i+j})_{0\le i,j<m}.
+$$
+
+The smaller determinant still has absolute value $a_k^2$. For instance, at $k=4$ the five coefficients $-42,-49,9,42,49$ give a matrix of size 3 in place of 12. Its determinant proves the full order 12. The same appendix specifies a single set of monomial coordinates for the orbit determinant and proves that the first $\ell$ orbit vectors extend to an integral basis of the stable image.
+
 ### Certified minimal orders
 
 The table uses the empty-array convention. Subtract one from the generating function to start at length one. At widths zero and one the counts are $1$ and $2^n$.
@@ -137,7 +147,7 @@ python3 results/oeis-a250351/verify.py --extended
 python3 results/oeis-a250351/verify.py --column 9
 ~~~
 
-The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check compares direct enumeration, the partition formula, the row algorithm and the transfer. It also verifies the binary identities in [binaryproof.py](binaryproof.py) and compares both expansions with the exact fractions at even widths. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
+The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check compares direct enumeration, the partition formula, the row algorithm and the transfer. It compares the three exact determinants from Section 8 and Appendix D at widths 2 through 6. It also verifies the binary identities in [binaryproof.py](binaryproof.py) and compares both expansions with the exact fractions at even widths. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
 
 For a single entry, the calculator uses row polynomials at $k\ge n-3$, including the correction at $k=n-3$. Below that range it builds the $2^k$-state transfer. Memory grows exponentially with $k$ in this regime. Computing $V_n$ also requires the early entries.
 
@@ -190,7 +200,7 @@ The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays
 - **Minimality.** [Coprime](../../ConjectureLab/ShiftedArraysCoprime.lean) proves the exact order formula, the coprimality criterion and the finite test for a candidate fraction. [Hankel](../../ConjectureLab/ShiftedArraysHankel.lean) proves the rank formula at every starting index, the cyclicity criterion and the square identity up to sign. [Modular](../../ConjectureLab/ShiftedArraysModular.lean) proves the exceptional-prime criterion, both bounds on the product of primes and completeness of the witnesses. [Formulas](../../ConjectureLab/ShiftedArraysFormulas.lean) proves the seven rows, the seven recurrences and their minimal orders. It evaluates the finite certificates using `decide +kernel`.
 - **Odd widths.** [Binary](../../ConjectureLab/ShiftedArraysBinary.lean) proves one-step stabilization over $\mathbb F_2$. [BinaryPairs](../../ConjectureLab/ShiftedArraysBinaryPairs.lean) proves the identities for inserting and contracting pairs. [BinaryMoments](../../ConjectureLab/ShiftedArraysBinaryMoments.lean) finds the first nonzero term at infinity. [BinaryBound](../../ConjectureLab/ShiftedArraysBinaryBound.lean) proves the exact binary degree gap and $L_k\ge4k-2$ over the rationals for every odd $k\ge5$.
 
-The paper gives separate proofs for the fast row algorithm and the exact signs of the leading denominator coefficient and the Hankel square. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge7k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
+The paper gives separate proofs for the fast row algorithm, the exact signs of the leading denominator coefficient and the Hankel square, the sharp stabilization bounds in Appendix C and the smaller determinant in Appendix D. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge7k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
 
 ~~~sh
 lake exe cache get
