@@ -114,7 +114,7 @@ $$
 
 A positive start $x\ge8192$ that never drops below itself has $Q_D\le xe^{D/(3x)}$ by the [image bound](linear-scan.md#a-single-start-with-no-descent). Hence (5) requires $D/250000\le\log2+53\log x$. Success at arbitrarily large depths rules out such a start. Strong induction using the [smaller starts](tally.md) then gives the full conjecture.
 
-A finite version of (5) also gives a deadline. If $10^7(k+1)\le D$, every positive $x<2^k$ enters $[1,8192)$ in fewer than $2D+k$ shortcuts. Indeed, since $F^d(x)\le4^d x$, the odd endpoint after $d\le D$ odd inputs occurs before that deadline. If no state is below $L>0$ by then, the factor $1+1/(3u)$ at each odd input $u$ gives
+A finite version of (5) also gives a deadline. If $10^7(k+1)\le D$ and some $y$ satisfies $D\le163c_y(0,D)$ at that same depth, every positive $x<2^k$ enters $[1,8192)$ in fewer than $2D+k$ shortcuts. Indeed, since $F^d(x)\le4^d x$, the odd endpoint after $d\le D$ odd inputs occurs before that deadline. If no state is below $L>0$ by then, the factor $1+1/(3u)$ at each odd input $u$ gives
 $$
  \log Q_D\le\log(F^D(x)/3^D)\le\log x+D/(3L)< k\log2+D/(3L). \tag{6}
 $$
