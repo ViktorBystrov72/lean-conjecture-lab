@@ -156,7 +156,7 @@ theorem view_surj (k : ℕ) : Function.Surjective (view k) := by
 
 theorem view_tick (hk : 0 < k) (p : A) :
     view k (tick p) = view k p ᵥ* transferOver F k := by
-  have h (q : Orbit.V) : view k (red q) = fun s => (Orbit.vec k q s : F) := rfl
+  have h (q : Orbit.V) : view k (red q) = fun s => ((Orbit.vec k q s : ℤ) : F) := rfl
   rw [tick, h, Orbit.vec_step _ hk]
   conv_rhs => rw [← red_lift p, h]
   funext t
