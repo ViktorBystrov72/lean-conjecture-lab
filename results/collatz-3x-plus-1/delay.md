@@ -114,7 +114,7 @@ $$
  \end{aligned}
 $$
 
-These follow by retaining $\log R$ in the two identities before rounding. The first rule needs $d$ and the second needs $\Delta$. Neither quantity is assumed known from the starting size. For related residue estimates and the prior clock formulas see [Sharp residue extrema for simple signed Collatz segments](https://rstation.ai/problems/collatz/papers/196). This development uses no result from that manuscript.
+These follow by retaining $\log R$ in the two identities before rounding. The [backward offset proof](residue.md) establishes $R<2$ for every first visit. The first rule needs $d$ and the second needs $\Delta$. Neither quantity is assumed known from the starting size. For related residue estimates and the prior clock formulas see [Sharp residue extrema for simple signed Collatz segments](https://rstation.ai/problems/collatz/papers/196). This development uses no result from that manuscript.
 
 Lean files · [Forecast](../../ConjectureLab/CollatzDelayForecast.lean) · [Correction](../../ConjectureLab/CollatzDelayCorrection.lean) · [Rounding](../../ConjectureLab/CollatzDelayRounding.lean)
 
