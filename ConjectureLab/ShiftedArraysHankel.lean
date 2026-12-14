@@ -139,7 +139,7 @@ theorem order_iff_hankel (hk : 2 ≤ k) :
 
 namespace Hankel
 
-private theorem power_mirror (r : ℕ) (s t : State k) :
+theorem power_mirror (r : ℕ) (s t : State k) :
     (transfer k ^ r) (mirror t) (mirror s) = (transfer k ^ r) s t := by
   induction r generalizing s t with
   | zero =>
@@ -197,9 +197,9 @@ def coordinates (n : ℕ) : Fin (d (n+2)) ≃ {s : State (n+2) // ¬excluded n s
     Nat.add_sub_cancel, Nat.add_sub_cancel_left]
   simp [d]
 
-private def index (n : ℕ) (i : Fin (d (n+2))) : State (n+2) := (coordinates n i).val
+def index (n : ℕ) (i : Fin (d (n+2))) : State (n+2) := (coordinates n i).val
 
-private theorem restricted_sum {F : Type*} [Field F] {n : ℕ} (u : State (n+2) → F)
+theorem restricted_sum {F : Type*} [Field F] {n : ℕ} (u : State (n+2) → F)
     (hu : ∀ w : State n, u (prepend true (prepend false w)) = 0) (v : State (n+2) → F) :
     ∑ i, u (index n i) * v (index n i) = ∑ s, u s * v s := by
   rw [← Fintype.sum_subtype_add_sum_subtype (excluded n) (fun s => u s * v s)]
@@ -210,7 +210,7 @@ private theorem restricted_sum {F : Type*} [Field F] {n : ℕ} (u : State (n+2) 
   rw [hz, zero_add]
   exact Equiv.sum_comp (coordinates n) (fun s => u s.val * v s.val)
 
-private def minor (n : ℕ) := (form (n+2)).submatrix (index n) (index n)
+def minor (n : ℕ) := (form (n+2)).submatrix (index n) (index n)
 
 private theorem mapped_form (F : Type*) [Field F] (k : ℕ) :
     (form k).map (Int.castRingHom F) =
@@ -250,7 +250,7 @@ private theorem through_minor (F : Type*) [Field F] (n : ℕ) :
   rw [hs _ s, mul_comm]
   rfl
 
-private theorem minor_unit (n : ℕ) :
+theorem minor_unit (n : ℕ) :
     IsUnit (minor n).det := by
   have full (F : Type) [Field F] : ((Int.castRingHom F).mapMatrix (minor n)).det ≠ 0 := by
     have h := stable_rank F (show 2 ≤ n+2 by omega) (r := n+2) (by omega)
@@ -273,7 +273,7 @@ private theorem minor_unit (n : ℕ) :
   rw [← RingHom.map_det, Int.coe_castRingHom, ZMod.intCast_zmod_eq_zero_iff_dvd]
   exact Int.natAbs_dvd_natAbs.mp (by simpa using hd)
 
-private theorem det_product (n : ℕ) :
+theorem det_product (n : ℕ) :
     (hankel (n+2)).det * (minor n).det =
       (Krylov (n+2) * (form (n+2)).submatrix id (index n)).det ^ 2 := by
   let f := Int.castRingHom ℚ
