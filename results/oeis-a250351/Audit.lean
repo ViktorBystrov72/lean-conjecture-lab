@@ -8,6 +8,7 @@ import ConjectureLab.ShiftedArraysSignature
 import ConjectureLab.ShiftedArraysCompression
 import ConjectureLab.ShiftedArraysIndex
 import ConjectureLab.ShiftedArraysBinaryBound
+import ConjectureLab.ShiftedArraysChannels
 import ConjectureLab.ShiftedArraysSeries
 
 open ConjectureLab.ShiftedArraysTable
@@ -41,6 +42,15 @@ example (n : ℕ) :
 #print axioms Ramps.forward_lower
 #print axioms state_count
 #print axioms count_eq_transfer
+#print axioms Channels.channel_zero
+#print axioms Channels.transition
+#print axioms Channels.truncation
+#print axioms Channels.binary_gate
+#print axioms Channels.binary_step
+#print axioms Channels.orbit
+#print axioms Channels.coeff_eq
+#print axioms Channels.fixed
+#print axioms Channels.edge
 #print axioms recurrence_of_certificate
 #print axioms characteristic_recurrence
 #print axioms stable_rank
