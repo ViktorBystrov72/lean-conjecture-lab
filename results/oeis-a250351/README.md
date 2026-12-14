@@ -103,7 +103,22 @@ $$
 L_k=\ell+\operatorname{rank}_{\mathbb Q}(b_{i+j})_{0\le i,j<m}.
 $$
 
-The smaller determinant still has absolute value $a_k^2$. If $m>0$, this test uses the counts only through $T(2d-\ell-1,k)$. For instance, at $k=4$ the five coefficients $-42,-49,9,42,49$ give a matrix of size 3 in place of 12. Its determinant proves the full order 12. The same appendix specifies a single set of monomial coordinates for the orbit determinant and proves that the first $\ell$ orbit vectors extend to an integral basis of the stable image.
+The [exact sign](../../ConjectureLab/ShiftedArraysSigns.lean) of the smaller determinant is given by
+
+$$
+\det(b_{i+j})_{0\le i,j<m}=\epsilon_k(-1)^{\lfloor\ell/2\rfloor}a_k^2,
+\qquad \epsilon_k=\begin{cases}-1&2\le k\le4,\\1&k\ge5.\end{cases}
+$$
+
+The same $m$-dimensional space also gives the numerator before cancellation. On the stable image, let $S$ denote the transfer, $e$ the full state and $r$ the row that reads the empty coordinate after $k+1$ steps. Subtracting $er$ from $S$ gives a matrix $B$ with
+
+$$
+\det(I-zB)=Q_k(z)\big(1+zr(I-zS)^{-1}e\big)=P_k(z).
+$$
+
+With $v=rS^{-\ell}$, the rows $v,vS,\ldots,vS^{\ell-1}$ form a nilpotent chain for $B$. On their common kernel, $B$ acts by a matrix $D$ of size $m$. Then $\det(I-zD)=P_k(z)$ and $b_j=rB^{\ell+j}e$. This [construction in Lean](../../ConjectureLab/ShiftedArraysCompression.lean) also covers the empty matrix when $k=2,3$.
+
+If $m>0$, this test uses the counts only through $T(2d-\ell-1,k)$. For instance, at $k=4$ the five coefficients $-42,-49,9,42,49$ give a matrix of size 3 in place of 12. Its determinant proves the full order 12. The same appendix specifies a single set of monomial coordinates for the orbit determinant and proves that the first $\ell$ orbit vectors extend to an integral basis of the stable image.
 
 ### Certified minimal orders
 
@@ -147,7 +162,7 @@ python3 results/oeis-a250351/verify.py --extended
 python3 results/oeis-a250351/verify.py --column 9
 ~~~
 
-The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check compares direct enumeration, the partition formula, the row algorithm and the transfer. It compares the three exact determinants from Section 8 and Appendix D at widths 2 through 6. It also verifies the binary identities in [binaryproof.py](binaryproof.py) and compares both expansions with the exact fractions at even widths. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
+The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check compares direct enumeration, the partition formula, the row algorithm and the transfer. At widths 2 through 6 it compares the three integral determinants from Section 8 and Appendix D, checks both signs and verifies the numerator via the traces of powers of $B$. It also verifies the binary identities in [binaryproof.py](binaryproof.py) and compares both expansions with the exact fractions at even widths. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
 
 For a single entry, the calculator uses row polynomials at $k\ge n-3$, including the correction at $k=n-3$. Below that range it builds the $2^k$-state transfer. Memory grows exponentially with $k$ in this regime. Computing $V_n$ also requires the early entries.
 
@@ -208,10 +223,10 @@ The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays
 - **First stable power.** [Weight](../../ConjectureLab/ShiftedArraysWeight.lean) proves nonvanishing of a coefficient on the lowest possible layer of a kernel vector. [Common](../../ConjectureLab/ShiftedArraysCommon.lean) changes the number of positions common to all steps in odd characteristic. [Index](../../ConjectureLab/ShiftedArraysIndex.lean) proves the exact time in characteristic zero (`stable_rank_iff`), the best bound uniform in the width (`uniform_exponent_iff`) and sharpness at every sufficiently large width (`uniform_stable_rank_iff`).
 - **Minimality.** [Coprime](../../ConjectureLab/ShiftedArraysCoprime.lean) proves the exact order formula, the coprimality criterion and the finite test for a candidate fraction. [Hankel](../../ConjectureLab/ShiftedArraysHankel.lean) proves the rank formula at every starting index, the cyclicity criterion and the square identity up to sign. [Modular](../../ConjectureLab/ShiftedArraysModular.lean) proves the exceptional-prime criterion, both bounds on the product of primes and completeness of the witnesses. [Formulas](../../ConjectureLab/ShiftedArraysFormulas.lean) proves the seven rows, the seven recurrences and their minimal orders. It evaluates the finite certificates using `decide +kernel`.
 - **Determinant signs.** [Blocks](../../ConjectureLab/ShiftedArraysBlocks.lean) splits the matrices by the last one or two positions. [Signs](../../ConjectureLab/ShiftedArraysSigns.lean) proves the leading coefficient of $Q_k$ and the signed square identity at every shift of the orbit minor. [Signature](../../ConjectureLab/ShiftedArraysSignature.lean) computes the real signature on the stable image using the positive and negative indices of a quadratic form.
-- **Smaller test.** [Reciprocal](../../ConjectureLab/ShiftedArraysReciprocal.lean) proves the determinant and rank formulas of Appendix D. The fixed orbit minor works at any starting index. The first $3(k-1)$ orbit vectors have an integral right inverse when written as rows. The proof uses a triangular change of basis from $1/F_k$, giving the rank identity over every field.
+- **Smaller test.** [Reciprocal](../../ConjectureLab/ShiftedArraysReciprocal.lean) proves the determinant and rank formulas of Appendix D. The fixed orbit minor works at any starting index. The first $3(k-1)$ orbit vectors have an integral right inverse when written as rows. The proof uses a triangular change of basis from $1/F_k$, giving the rank identity over every field. [Compression](../../ConjectureLab/ShiftedArraysCompression.lean) constructs integral coordinates on the complement. It proves that the compressed transfer gives both the numerator and the coefficients of the reciprocal series.
 - **Odd widths.** [Binary](../../ConjectureLab/ShiftedArraysBinary.lean) proves one-step stabilization over $\mathbb F_2$. [BinaryPairs](../../ConjectureLab/ShiftedArraysBinaryPairs.lean) proves the identities for inserting and contracting pairs. [BinaryMoments](../../ConjectureLab/ShiftedArraysBinaryMoments.lean) finds the first nonzero term at infinity. [BinaryBound](../../ConjectureLab/ShiftedArraysBinaryBound.lean) proves the exact binary degree gap and $L_k\ge4k-2$ over the rationals for every odd $k\ge5$.
 
-The paper proves the fast row algorithm and identifies the numerator as the determinant of a compressed operator in Appendix D. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge8k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
+Section 3 of the paper proves the fast row algorithm. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge8k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
 
 ~~~sh
 lake exe cache get
@@ -219,7 +234,7 @@ lake build
 lake env lean results/oeis-a250351/Audit.lean
 for part in Rows Partitions Transfer Rank Recurrence Formulas Cutoff RowSeries Orbit Moments \
     ColumnSeries Hankel Modular Coprime Reciprocal Binary BinaryPairs BinaryMoments BinaryBound \
-    Weight Common Index Blocks Signs Signature
+    Weight Common Index Blocks Signs Signature Compression
 do
   lake env leanchecker "ConjectureLab.ShiftedArrays$part"
 done
