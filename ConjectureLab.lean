@@ -6,6 +6,7 @@ public import ConjectureLab.ShiftedArraysRowSeries
 public import ConjectureLab.ShiftedArraysPartitions
 public import ConjectureLab.ShiftedArraysModular
 public import ConjectureLab.ShiftedArraysCoprime
+public import ConjectureLab.ShiftedArraysReciprocal
 public import ConjectureLab.ShiftedArraysBinaryBound
 public import ConjectureLab.SquarePacking
 public import ConjectureLab.InsertionCover
