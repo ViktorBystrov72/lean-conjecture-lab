@@ -1225,6 +1225,8 @@ The fast row algorithm, Corollary~\ref{cor:sign} and the signature
 calculation have written proofs here. Theorems~\ref{thm:even} and~\ref{thm:five} and
 Corollary~\ref{cor:proportion} use the finite binary identities in Appendix~\ref{app:even}.
 Theorem~\ref{thm:seven} uses a spectral calculation in Appendix~\ref{app:seven}.
+Appendix~\ref{app:index} sharpens the time to stabilization and
+Appendix~\ref{app:pivots} reduces the size of the determinant for minimality.
 These additional arguments and the verification of specific minimal orders beyond width
 seven are outside Lean.
 
@@ -1796,6 +1798,216 @@ All translates lie in a space of dimension at most $L_k$ by the
 two-sided recurrence. This proves $L_k\ge7w-7c$ for all sufficiently
 large $w$, and enlarging the constant covers the remaining widths.
 \hfill\qedsymbol
+
+\section{When does the rank first stabilize?}\label{app:index}
+
+The exponent in Theorem~\ref{thm:rank} is sharp in characteristic zero.
+Over a field of fixed positive characteristic the time to stabilization
+has a sharp upper bound independent of width. This concerns the powers
+of the transfer. The least order of the scalar column is a separate
+question, governed by Theorem~\ref{thm:hankel}.
+
+\begin{theorem}\label{thm:index}
+Let $\nu_k(K)$ be the least $r\ge0$ with $\rank_K M_k^r=d_k$, for $k\ge2$.
+In characteristic zero, $\nu_k(K)=\lfloor k/2\rfloor$.
+In characteristic $p$,
+\[
+ \sup_{k\ge2}\nu_k(K)=
+ \begin{cases}1&p=2,\\ 2&p=3,\\ p-2&p\ge5.\end{cases}
+\]
+For $p=3$ the bound is attained for every $k\ge4$, and for $p\ge5$
+it is attained for every $k\ge 2p-4$.
+\end{theorem}
+
+\begin{proof}
+First consider $r\ge2$ consecutive steps. For $k\ge r$ there are
+$k-r$ old variables common to all these steps. In characteristic
+different from two let $z$ be their sum and $g(t)=1+t+t^2/2$.
+Over the square-zero algebra of the common variables, the matrix of
+$M_k^r$ after relabelling the output has size $2^r$. Write it as $B_r(z)$.
+It multiplies by
+\[
+ \prod_{i=1}^r g(z+x_i+\cdots+x_r+y_1+\cdots+y_i)
+\]
+and extracts $x_1\cdots x_r$, leaving the new variables $y_1,\ldots,y_r$.
+The same formula defines $B_r$ over $\mathbb Z[1/2][z]$.
+
+At $z=0$ the matrix is $M_r^r$, so it has rank $d_r$ over every field of odd
+characteristic and over $\mathbb Q$, by Theorem~\ref{thm:rank} at width $r$.
+All minors of size $d_r+1$ are divisible by $z^{r+2}$ in
+$\mathbb Z[1/2][z]$. Indeed take
+$k=2r+1$ over $\mathbb Q$. A $d_r\times d_r$ block invertible at zero stays invertible
+in the common algebra because $z$ is nilpotent. After clearing its rows and columns the remaining
+block must vanish, because the invertible block already contributes
+$d_r 2^{r+1}=d_k$ to the rank. These row and column operations are invertible over the algebra.
+Thus all the stated minors vanish upon substituting
+the sum of $r+1$ square-zero variables. Its powers through $r+1$ are
+linearly independent over $\mathbb Q$, proving the divisibility
+in $\mathbb Q[z]$ and hence in $\mathbb Z[1/2][z]$.
+
+Now take odd characteristic $p$ with $p\le r+2$. We have $z^p=0$, so the same
+minors vanish at every width $k\ge r$. Pivoting on a block invertible
+at zero again gives a zero remaining block. Each entry of the latter
+is a bordered minor divided, up to sign, by the unit pivot determinant.
+The resulting rank is $d_r 2^{k-r}=d_k$.
+This proves $\nu_k(K)\le\max(2,p-2)$, using Theorem~\ref{thm:rank}
+also for smaller widths. In characteristic two, \eqref{eq:two} has
+one invertible pivot over $R$ and remaining entry $s+e_2$ up to a unit.
+This element squares to zero. Replacing $x_2$ by $s+e_2$ is an
+automorphism since its coefficient of $x_2$ is a unit and its constant
+part in the other variables has square zero. Thus multiplication by
+$s+e_2$ has half rank, proving $\nu_k(K)=1$.
+
+For the lower bounds take $k\ge4$, set $n=k-2$ and use the map $E$ in the rank proof.
+On the parameters of $E$, the part of $M$ raising degree by exactly two
+is an operator $N$ on $n$ variables. More precisely, if
+$ME(w)=E(v)$ for $w$ homogeneous of degree $m$, let $Nw=v_{m+2}$. Write these variables as $(x,Z)$
+and the new ones as $(Z,y)$, and put $t=s(Z)$. Then
+\[
+ Nw=[x]\big(-(x+t)^3+y(x+t)^2\big)w .
+\]
+Indeed for $w$ homogeneous of degree $m$, the degree $m+2$ part of
+$q_v-r_v$ is $-(x+t)^2 w$ by \eqref{eq:graph} and \eqref{eq:two}.
+Writing $Nw=v_0+yv_1$, the rank proof therefore gives
+$-v_0+(x-t)v_1=(x+t)^2w$. Solving for $v_0,v_1$ gives the formula.
+
+By \eqref{eq:raise}, $N^r1$ is the degree $2r$ part of the unique
+parameter $w_r$ with $M^rE(1)=E(w_r)$. If this part is nonzero,
+$\ker M^r$ is strictly smaller than $\im E$ and $\nu_k(K)>r$.
+
+Suppose $1\le r\le n/2$. In $N^r1$ select the monomial containing
+all $r$ new variables and any $r$ of the $n-r$ surviving old ones.
+Its coefficient is $(-1)^r (D^r1)(0)$, where
+\[
+ (DP)(m)=(m+1)(m+2)\big((m+3)P(m+2)-(m+4)P(m+1)\big).
+\]
+To see this, remove the sign at each step and let $u$ denote the sum
+of the current variables. Starting with $1$, keep a polynomial in $u$
+and the new variables already introduced. None of these new variables
+leaves the window during the $r$ steps. Extraction of the departing
+variable differentiates in $u$ and the new sum includes $y$, so the
+operation on $u^m$ is
+\[
+ \left.\frac{d}{du}\big((u^3-yu^2)u^m\big)\right|_{u\mapsto u-y}
+ =(m+3)u^{m+2}-y(m+2)(m+4)u^{m+1}.
+\]
+At the end a term $y_I u^m$ contributes $m!$ to the selected coefficient
+since $m+|I|=2r$. Weighting the two transitions by the ratios
+$(m+2)!/m!$ and $(m+1)!/m!$ gives exactly $D$. This calculation
+is integral before reduction to any prime field.
+
+Now $D1=-(m+1)(m+2)$, and $D$ sends $(m+1)(m+2)P(m)$ to
+\[
+ (m+1)(m+2)(m+3)(m+4)
+ \big(P(m+2)+(m+2)(P(m+2)-P(m+1))\big).
+\]
+For nonzero $P$ with nonnegative coefficients the expression in parentheses
+has nonnegative coefficients and positive constant term. Thus $(D^r1)(0)<0$ for every $r\ge1$. In characteristic
+zero, $M^rE(1)$ is therefore nonzero for $r=\lfloor k/2\rfloor-1$
+when $k\ge4$. The cases $k=2,3$ are immediate.
+
+At $p=3$ take $r=1$, giving the nonzero coefficient $2$ at every $k\ge4$.
+At $p\ge5$ take $r=p-3$. Expand $D^{p-5}(D^2 1)(0)$ using
+$D^2 1=-(m+1)(m+2)(m+3)(m+4)$. Only the path taking increments
+of one can contribute. Any other path either ends between $p-4$
+and $p-1$, or passes from below $p$ to at least $p$, picking up
+a factor $p$ in either case. Indeed a crossing step starts at $p-2$ or
+$p-1$ and has a factor $(m+1)(m+2)$. The all-one path has weight prime to $p$
+and ends at $p-5$, where $D^2 1$ is nonzero modulo $p$.
+This proves sharpness for $k\ge2p-4$.
+\end{proof}
+
+\section{A fixed minor and a smaller determinant for minimality}\label{app:pivots}
+
+Theorem~\ref{thm:hankel} asks whether a family of orbit vectors is
+independent. One can fix the monomial coordinates in advance and
+remove an initial block of the calculation over the integers.
+
+\begin{theorem}\label{thm:tail}
+Let $k\ge2$, $d=d_k$, $\ell=3(k-1)$ and $m=d-\ell$. Write
+\[
+ b_j=-[z^{\ell+1+j}]\,\frac{1}{F_k(z)}\qquad(j\ge0).
+\]
+Here $a_k$ is the integer in Theorem~\ref{thm:hankel}.
+For $X$ take the matrix of $e,Me,\ldots,M^{d-1}e$ in monomial
+coordinates, retaining the rows for subsets $I$ with
+$k\notin I$ or $k-1\in I$. Then $X$ is square and
+\[
+ |\det X|=|a_k|,\qquad
+ \left|\det(b_{i+j})_{0\le i,j<m}\right|=a_k^2,\qquad
+ \rank_{\mathbb Q}(b_{i+j})_{0\le i,j<m}=L_k-\ell .
+\]
+The empty matrix has rank zero and determinant one. The first $\ell$
+orbit vectors extend to a basis of the integral stable image.
+\end{theorem}
+
+\begin{proof}
+Use the integral lattice in $U$ from Section~\ref{sec:hankel}.
+By \eqref{eq:graph} the coefficients of $E(w)$ on the monomials
+containing $x_2$ but missing $x_1$ give exactly $w$. This map is
+integral by the triangular construction. Thus orthogonality to $\im E$
+solves for the coordinates of a vector in $U$ on the reflected
+complements of these monomials, using only integer coefficients.
+They are precisely the omitted rows. The retained coordinates identify the
+integral lattice with $\mathbb Z^d$, proving the claim for $X$. In
+particular the first $k+1$ columns have a triangular minor with unit
+diagonal on the rows $[k],[k-1],\ldots,[0]$, where $[0]=\varnothing$.
+At step $j\le k$ all window slots in $[k-j]$ are still filled and
+choosing no new positions at every step gives this exact state once.
+
+Write $c_i=S^i e$ and introduce the integral unimodular pairing
+\[
+ (u,v)=\langle u,S^{k+1-\ell}v\rangle
+\]
+on $U$. The negative powers are integral since $\det S=\pm1$.
+By Section~\ref{sec:gap}, $(c_i,c_j)=\tau_{i+j+1-\ell}$ is zero
+if $i+j<\ell-1$ and one if $i+j=\ell-1$. Here $\tau_n$ denotes the
+two-sided count from that section. Thus the lattice $C$ spanned by
+$c_0,\ldots,c_{\ell-1}$ has a unimodular Gram matrix. The full
+lattice splits as $C\oplus V$ with $V=C^\perp$ because orthogonal
+projection uses the integral inverse Gram matrix.
+
+Let $\pi$ denote projection onto $V$, $D=\pi S|_V$ and $w=\pi c_\ell$.
+For $v\in V$ we have
+\[
+ Sv=(v,w)c_0+Dv,\qquad
+ Sc_{\ell-1}=\sum_{i=0}^{\ell-1}u_i c_i+w .
+\]
+Indeed pair $Sv$ with the basis of $C$ and use self-adjointness.
+The $V$ components of $c_\ell,\ldots,c_{d-1}$ are obtained from
+$w,Dw,\ldots,D^{m-1}w$ by a unit triangular change of columns.
+Consequently the absolute determinant of this latter list in any
+integral basis of $V$ is $|a_k|$.
+
+Put $x=(I-zS)^{-1}c_0$. Its $c_{\ell-1}$ coordinate is
+$(c_0,x)=z^{\ell-1}F_k(z)$. Cramer's rule gives the same coordinate as
+$z^{\ell-1}\det(I-zD)/Q_k(z)$. In the numerator replace column
+$c_{\ell-1}$ of $I-zS$ by $c_0$. Expansion along that column leaves
+a triangular block with diagonal $-z$ and the block $I-zD$.
+Thus $\det(I-zD)=P_k(z)$ even before any cancellation.
+The $V$ component of $x$ is
+$z^\ell F_k(z)(I-zD)^{-1}w$. Substituting into the $C$ coordinates
+of $x=c_0+zSx$ gives
+\[
+ \frac{1}{F_k(z)}
+ =1-\sum_{i=0}^{\ell-1} u_i z^{\ell-i}
+       -z^{\ell+1}(w,(I-zD)^{-1}w).
+\]
+Thus $b_j=(w,D^j w)$. Since $D$ is self-adjoint on the unimodular
+lattice $V$, the asserted determinant follows by taking the Gram
+matrix. Finally the displayed series for the $b_j$ is proper with
+reduced denominator of degree $L_k-\ell$. Indeed subtract the Taylor polynomial through degree $\ell$
+from $1/F_k$ and divide by $-z^{\ell+1}$. This operation
+preserves coprimality and gives a numerator of smaller degree than
+the denominator (the zero series has denominator one). The same independence argument as in
+\eqref{eq:finite-rank} gives the rank formula.
+\end{proof}
+
+For instance, at $k=4$ we have $\ell=9$ and $m=3$.
+The first five $b_j$ are $-42,-49,9,42,49$. Their $3\times3$
+Hankel determinant has absolute value $99856=316^2$, certifying
+the full order $12$. In general the smaller test needs counts only
+through index $2d-\ell-1$ when $m>0$.
 
 \paragraph{Acknowledgments.}
 R.~H.~Hardin posed the question and provided the recurrence data.
