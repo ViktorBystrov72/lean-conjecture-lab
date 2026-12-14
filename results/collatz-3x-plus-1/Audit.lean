@@ -41,6 +41,7 @@ import ConjectureLab.CollatzPeakObstruction
 import ConjectureLab.CollatzFluxExamples
 import ConjectureLab.CollatzDescentCutoffTest
 import ConjectureLab.CollatzLinearScanDiagonal
+import ConjectureLab.CollatzMinimumExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -5246,3 +5247,165 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms LinearScan.empty_strip
 #print axioms LinearScan.empty_sufficient
 #print axioms LinearScan.peak_sufficient
+
+-- Least restored images, their odd parts and first-entry times.
+
+#print axioms Minima.bottom_le
+#print axioms Minima.attained
+#print axioms Minima.bottom_pos
+#print axioms Minima.bottom_zero
+#print axioms Minima.bottom_check
+#print axioms Minima.bottom_next
+#print axioms Minima.bottom_grow
+#print axioms Minima.decompose
+#print axioms Minima.target_odd
+#print axioms Minima.bottom_eq
+#print axioms Minima.target_pos
+#print axioms Minima.target_read
+#print axioms Minima.target_zero
+#print axioms Minima.target_unit
+#print axioms Minima.target_path
+#print axioms Minima.time_ge
+
+#print axioms Minima.normalized_pos
+#print axioms Minima.normalized_zero
+#print axioms Minima.normalized_strict
+#print axioms Minima.source_bound
+#print axioms Minima.normalized_ge
+#print axioms Minima.normalized_le
+#print axioms Minima.weight_attained
+#print axioms Minima.peak_normalized
+#print axioms Minima.upper_factor
+#print axioms Minima.log_increment
+#print axioms Minima.log_budget
+
+#print axioms Minima.peak_positive
+#print axioms Minima.peak_strict
+#print axioms Minima.top_sources
+#print axioms Minima.targets_separate
+#print axioms Minima.unbounded
+
+#print axioms Minima.Leg.ordered
+#print axioms Minima.Leg.unique
+#print axioms Minima.leg_exists
+#print axioms Minima.leg_count
+#print axioms Minima.late_visits
+
+#print axioms Minima.thin
+#print axioms Minima.image_bound
+#print axioms Minima.mem_seen
+#print axioms Minima.reachable
+#print axioms Minima.seen_count
+
+#print axioms Minima.bill_nonneg
+#print axioms Minima.bill_sum
+#print axioms Minima.block_bill
+#print axioms Minima.tail_finite
+#print axioms Minima.tail
+
+#print axioms Minima.residue_sum
+#print axioms Minima.unit_sum
+#print axioms Minima.distinct_cost
+
+#print axioms Minima.visits_mem
+#print axioms Minima.extra_pos
+#print axioms Minima.split_target
+#print axioms Minima.charge_limit
+#print axioms Minima.prefix_charge
+#print axioms Minima.excess_bound
+
+#print axioms Minima.overflow_limit
+#print axioms Minima.ten
+#print axioms Minima.Recurrent.weaken
+#print axioms Minima.visits_single
+#print axioms Minima.pair_excludes_escape
+#print axioms Minima.recurrence_iff
+#print axioms Minima.separate_iff
+
+#print axioms Minima.next_image
+#print axioms Minima.between
+#print axioms Minima.follows
+#print axioms Minima.continues_iff
+#print axioms Minima.jumped
+#print axioms Minima.jump_size
+#print axioms Minima.normal_path
+
+#print axioms Minima.drift_zero
+#print axioms Minima.drift_strict
+#print axioms Minima.drift_read
+#print axioms Minima.drift_sep
+#print axioms Minima.visit_bound
+
+#print axioms Minima.log_limit_of_stays
+#print axioms Minima.visits_of_stays
+#print axioms Minima.frequency_gain
+#print axioms Minima.sparse_of_stays
+#print axioms Minima.frequency_drop
+#print axioms Minima.frequency_sufficient
+
+#print axioms Minima.lower_power
+#print axioms Minima.lower_drift
+
+#print axioms Minima.gain_nonneg
+#print axioms Minima.gain_upper
+#print axioms Minima.window_bound
+#print axioms Minima.frequent_gain
+#print axioms Minima.frequent_prefix
+
+#print axioms Minima.low_count
+#print axioms Minima.low_charge
+#print axioms Minima.gain_many
+#print axioms Minima.cutoff
+
+#print axioms Minima.Fixed.frequent
+#print axioms Minima.fix_bounded
+#print axioms Minima.Bursts.fixed
+#print axioms Minima.frequent_iff
+#print axioms Minima.fixed_iff
+#print axioms Minima.exponential_iff
+
+#print axioms Minima.read_step
+#print axioms Minima.four_bound
+#print axioms Minima.read_time
+#print axioms Minima.level_positive
+#print axioms Minima.factor_gt
+#print axioms Minima.factor_le
+#print axioms Minima.level_step
+#print axioms Minima.log_step
+#print axioms Minima.log_initial
+
+#print axioms Minima.Hit.weaken
+#print axioms Minima.before_entry
+#print axioms Minima.hit_of_minimum
+#print axioms Minima.hit_of_frequency
+
+#print axioms Minima.Basin.repeats
+#print axioms Minima.Basin.uniform
+#print axioms Minima.after_entry
+#print axioms Minima.accumulated
+#print axioms Minima.Hit.growth
+
+#print axioms Minima.width_bound
+#print axioms Minima.entry_scale
+#print axioms Minima.growth_scale
+
+#print axioms Minima.Ultimately.sometimes
+#print axioms Minima.Sometimes.basin
+#print axioms Minima.bursts_iff
+#print axioms Minima.logarithmic_iff
+#print axioms Minima.fixed_deadline
+#print axioms Minima.uniform_deadline
+#print axioms Minima.frequency_basin
+
+#print axioms Minima.trial_le
+#print axioms Minima.checked
+#print axioms Minima.image_at
+#print axioms Minima.before_switch
+#print axioms Minima.after_switch
+
+#print axioms Minima.first_images
+#print axioms Minima.first_change
+#print axioms Minima.earlier_source
+#print axioms Minima.later_source
+#print axioms Minima.later_previous
+#print axioms Minima.reversal
