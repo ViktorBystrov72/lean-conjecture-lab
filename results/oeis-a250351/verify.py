@@ -10,7 +10,7 @@ import sys
 
 from arrays import Transfer, count, evaluate, partition_count, row, row_numerator
 from binaryproof import COEFFICIENTS, check_binary
-from spectrum import check_seven
+from spectrum import check_strips
 
 
 def check(condition, message):
@@ -430,7 +430,7 @@ def main():
     parser.add_argument("--oeis", type=Path, help="directory containing the OEIS b-files")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--formulas", action="store_true", help="only certify the 14 OEIS formulas")
-    modes.add_argument("--extended", action="store_true", help="also certify k=9..12 and both stronger lower bounds")
+    modes.add_argument("--extended", action="store_true", help="also certify k=9..12, the proportional bound and seven blocks")
     modes.add_argument("--column", type=int, help="emit reduced P and Q for one width")
     args = parser.parse_args()
     if (args.column is not None or args.formulas) and args.oeis:
@@ -450,7 +450,7 @@ def main():
         check_minors()
         check_binary(args.extended)
         if args.extended:
-            check_seven()
+            check_strips()
         check_entries()
         check_row_series()
         check_certificates(args.extended)
