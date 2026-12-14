@@ -45,6 +45,7 @@ import ConjectureLab.CollatzMinimumExamples
 import ConjectureLab.CollatzContactTie
 import ConjectureLab.CollatzResidueOutcome
 import ConjectureLab.CollatzJointProduct
+import ConjectureLab.CollatzQueryTest
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -5982,3 +5983,462 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Joint.combined_log
 #print axioms Joint.all_clocks
 #print axioms Joint.first_and_cycles
+
+#print axioms Query.advance_le
+#print axioms Query.advance_lt
+#print axioms Query.advance_upper
+#print axioms Query.advance_lower
+#print axioms Query.advance_zero
+#print axioms Query.advance_strict
+#print axioms Query.advance_high
+#print axioms Query.advance_mono
+#print axioms Query.jump_self
+#print axioms Query.jump_step
+
+#print axioms Query.update_le
+#print axioms Query.factor_two
+#print axioms Query.jump_le
+#print axioms Query.jump_before
+#print axioms Query.jump_escape
+
+#print axioms Query.recurrence
+#print axioms Query.estimate_mono
+#print axioms Query.value_pos
+#print axioms Query.stable_iff
+#print axioms Query.estimate_le
+#print axioms Query.time_le
+#print axioms Query.estimate_hit
+#print axioms Query.before_estimate
+#print axioms Query.lower
+#print axioms Query.recovered
+#print axioms Query.recovered_clock
+#print axioms Query.depth
+#print axioms Query.miss_step
+#print axioms Query.miss_lower
+#print axioms Query.reaches_iff
+#print axioms Query.collatz_iff
+
+#print axioms Query.shift_start
+#print axioms Query.shift_two
+#print axioms Query.shift_above
+#print axioms Query.shift_four
+#print axioms Query.passed_time
+#print axioms Query.at_time
+#print axioms Query.passed_clock
+#print axioms Query.exact_clock
+#print axioms Query.miss_marker
+#print axioms Query.exact_iff
+#print axioms Query.passed_iff
+#print axioms Query.before_iff
+#print axioms Query.marker_iff
+#print axioms Query.test_three
+
+#print axioms Blocks.width_slot
+#print axioms Blocks.width_eq
+#print axioms Blocks.width_bounds
+#print axioms Blocks.width_pos
+#print axioms Blocks.next_pos
+#print axioms Blocks.next_power
+#print axioms Blocks.next_double
+#print axioms Blocks.band
+#print axioms Blocks.Band.read
+#print axioms Blocks.read
+#print axioms Blocks.path
+#print axioms Blocks.upper_half
+#print axioms Blocks.width_of_path
+
+#print axioms Blocks.admitted
+#print axioms Blocks.Band.positive
+#print axioms Blocks.Band.source
+#print axioms Blocks.normalize
+#print axioms Blocks.next_scale
+#print axioms Blocks.preimages
+#print axioms Blocks.iterate_pos
+#print axioms Blocks.many_preimages
+#print axioms Blocks.range_iff
+
+#print axioms Blocks.sample_succ
+#print axioms Blocks.sample_pos
+#print axioms Blocks.elapsed_succ
+#print axioms Blocks.elapsed_mono
+#print axioms Blocks.follow
+#print axioms Blocks.no_overshoot
+#print axioms Blocks.hit
+#print axioms Blocks.reaches
+#print axioms Blocks.at_one
+#print axioms Blocks.depth
+#print axioms Blocks.reaches_iff
+#print axioms Blocks.miss_large
+#print axioms Blocks.strict
+#print axioms Blocks.escape_iff
+#print axioms Blocks.repeated_sample
+
+#print axioms Census.mem
+#print axioms Census.zero_odd
+#print axioms Census.zero_time
+#print axioms Census.unit_of_mem
+#print axioms Census.multiple
+#print axioms Census.last_step
+#print axioms Census.expand
+#print axioms Census.first_visit
+#print axioms Census.blocks
+#print axioms Census.boundary
+
+#print axioms Census.one
+#print axioms Census.phase_le
+#print axioms Census.phase_rule
+#print axioms Census.branches
+#print axioms Census.pascal_upper
+#print axioms Census.peel
+#print axioms Census.pascal_lower
+
+#print axioms Census.base
+#print axioms Census.shifted
+#print axioms Census.all_bounds
+#print axioms Census.binomial
+#print axioms Census.to_four
+
+#print axioms Census.base_row
+#print axioms Census.Row.lift
+#print axioms Census.Row.odd
+#print axioms Census.Row.error
+#print axioms Census.Row.triple
+#print axioms Census.odd_sum
+#print axioms Census.Row.permute
+#print axioms Census.Row.balanced
+
+#print axioms Census.Row.doubling_sum
+#print axioms Census.Row.primitive
+#print axioms Census.partial_shift
+#print axioms Census.primitive_diff
+#print axioms Census.primitive_bound
+
+#print axioms Census.budget_pos
+#print axioms Census.coeff_row
+#print axioms Census.defect_le
+#print axioms Census.coeff_le
+#print axioms Census.coeff_diff
+#print axioms Census.coeff_step
+#print axioms Census.base_double
+
+#print axioms Census.transfer_add
+#print axioms Census.pascal_add
+#print axioms Census.commute
+#print axioms Census.run_first
+#print axioms Census.run_next
+#print axioms Census.run_transfer
+#print axioms Census.run_pascal
+#print axioms Census.run_add
+#print axioms Census.run_sub
+#print axioms Census.Dominates.transfer_step
+#print axioms Census.Dominates.pascal_step
+#print axioms Census.Dominates.run_le
+
+#print axioms Census.transfer_shift
+#print axioms Census.pascal_shift
+#print axioms Census.run_atom_succ
+#print axioms Census.run_atom_lt
+#print axioms Census.run_atom_add
+#print axioms Census.run_atom_le
+#print axioms Census.mixed_pascal
+#print axioms Census.mixed_unit
+#print axioms Census.mixed_null
+#print axioms Census.mixed_base
+
+#print axioms Census.series_zero
+#print axioms Census.series_succ
+#print axioms Census.correction_residual
+#print axioms Census.corrected_zero
+#print axioms Census.corrected_succ
+#print axioms Census.replacement
+#print axioms Census.term_estimate
+#print axioms Census.residual_estimate
+
+#print axioms Census.Ratio.lower
+#print axioms Census.Ratio.prev
+#print axioms Census.Ratio.shift
+#print axioms Census.mass_zero
+#print axioms Census.mass_next
+#print axioms Census.mass_nonneg
+#print axioms Census.error_nonneg
+
+#print axioms Census.Lower.charge
+#print axioms Census.Lower.ends
+#print axioms Census.Lower.interior
+#print axioms Census.Lower.approx
+
+#print axioms Census.mixed_le
+#print axioms Census.mixed_error
+#print axioms Census.raw_zero
+#print axioms Census.raw_next
+#print axioms Census.mixed_next
+#print axioms Census.edge_range
+#print axioms Census.edge_diff
+#print axioms Census.edge_identity
+
+#print axioms Census.last_parent
+#print axioms Census.count_error
+
+#print axioms Census.triangular
+#print axioms Census.mass_bound_aux
+#print axioms Census.mass_bound
+#print axioms Census.budget_bound
+#print axioms Census.envelope
+#print axioms Census.uniform
+
+#print axioms Census.sparse
+#print axioms Census.order_exists
+#print axioms Census.order_large
+#print axioms Census.scale_le
+#print axioms Census.power_error
+
+#print axioms Census.uniform_limit
+#print axioms Census.relative_limit
+#print axioms Census.clock_limit
+
+#print axioms Census.short_source
+#print axioms Census.source_set
+#print axioms Census.reduced
+#print axioms Census.size_mod
+#print axioms Census.full_sum
+#print axioms Census.unit_card
+
+#print axioms Blocks.odd_source
+#print axioms Blocks.small_source
+#print axioms Blocks.label_band
+#print axioms Blocks.one_stays
+#print axioms Blocks.label_pos
+#print axioms Blocks.small_labels
+
+#print axioms Blocks.layer
+#print axioms Blocks.capped_lower
+#print axioms Blocks.cost
+#print axioms Blocks.before_separate
+#print axioms Blocks.odds_le
+#print axioms Blocks.deadline
+
+#print axioms Blocks.checks_bound
+#print axioms Blocks.checks_fit
+#print axioms Blocks.bounded_odds
+#print axioms Blocks.clock_budget
+#print axioms Blocks.by_time
+#print axioms Blocks.next_width
+#print axioms Blocks.work
+#print axioms Blocks.work_limit
+
+#print axioms Blocks.nine_blocks
+#print axioms Blocks.twenty_blocks
+#print axioms Blocks.arrival_example
+
+#print axioms Census.wave_congr
+#print axioms Census.indicator_next
+#print axioms Census.digits_three
+#print axioms Census.wave_zero
+
+#print axioms Census.tally_step
+#print axioms Census.tally_no_odds
+#print axioms Census.tally_empty
+#print axioms Census.translate
+#print axioms Census.tally_shift
+#print axioms Census.tally_three
+
+#print axioms Census.triple_period
+#print axioms Census.turn_quotient
+#print axioms Census.three_turns
+
+#print axioms Census.Repeats.advance
+#print axioms Census.wave_period
+
+#print axioms Census.tally_indicator
+#print axioms Census.discrepancy_zero
+#print axioms Census.discrepancy_succ
+#print axioms Census.discrepancy_period
+#print axioms Census.discrepancy_add
+#print axioms Census.discrepancy_mod
+#print axioms Census.cell_empty
+#print axioms Census.equal_cells
+#print axioms Census.clock_cells
+
+#print axioms Census.all_targets
+#print axioms Census.split_at
+#print axioms Census.convolution
+#print axioms Census.via_cells
+#print axioms Census.via_binomial
+
+#print axioms Census.via_last
+#print axioms Census.stride
+#print axioms Census.progression
+#print axioms Census.one_period
+#print axioms Census.full_period_counts
+
+#print axioms Census.table_vanish
+#print axioms Census.choose_more
+#print axioms Census.choose_rows
+#print axioms Census.choose_table
+#print axioms Census.staircase
+#print axioms Census.row_sum
+
+#print axioms Census.evaluate
+#print axioms Census.formula
+#print axioms Census.clock_formula
+#print axioms Census.not_enough_time
+#print axioms Census.uniform_window
+#print axioms Census.cell_formula
+
+#print axioms Census.residue_split
+#print axioms Census.cylinder_mem
+#print axioms Census.cylinder_card
+
+#print axioms Census.cell_pad
+#print axioms Census.one_even
+#print axioms Census.one_period_cell
+#print axioms Census.one_cell_le
+#print axioms Census.one_cell_step
+#print axioms Census.one_cell
+#print axioms Census.one_cell_bounds
+
+#print axioms Census.cylinder_uniform
+#print axioms Census.cylinder_clock
+#print axioms Census.one_cylinder
+#print axioms Census.unique_at_period
+#print axioms Census.all_times
+#print axioms Census.all_classes
+#print axioms Census.same_fate
+#print axioms Census.miss_class
+
+#print axioms Census.cylinder_run
+#print axioms Census.lift_targets
+#print axioms Census.interval_paths
+#print axioms Census.interval_clocks
+
+#print axioms Census.mem_layer
+#print axioms Census.mem_prime
+#print axioms Census.layer_zero
+#print axioms Census.layer_next
+#print axioms Census.double_prime
+#print axioms Census.prime_mono
+#print axioms Census.prime_pos
+#print axioms Census.layer_increment
+#print axioms Census.layer_gap
+
+#print axioms Census.layer_four
+#print axioms Census.layer_prepend
+#print axioms Census.three_sources
+#print axioms Census.tripling
+
+#print axioms Census.liftCore_inj
+#print axioms Census.liftCore_mem
+#print axioms Census.unit_le
+#print axioms Census.layer_split
+#print axioms Census.unit_cover
+#print axioms Census.layer_upper
+
+#print axioms Census.common_clocks
+#print axioms Census.many_clocks
+#print axioms Census.lift_layer
+#print axioms Census.layer_intervals
+#print axioms Census.interval_fraction
+
+#print axioms Census.offset_spec
+#print axioms Census.align
+#print axioms Census.class_fraction
+#print axioms Census.class_count
+#print axioms Census.layer_packing
+#print axioms Census.layer_growth
+
+#print axioms Census.Translation.trans
+#print axioms Census.Translation.clocks
+#print axioms Census.Translation.arrivals
+#print axioms Census.path_translation
+#print axioms Census.power_translation
+#print axioms Census.odd_translation
+#print axioms Census.Translation.double
+
+#print axioms Census.liftCore_zero
+#print axioms Census.liftCore_stable
+#print axioms Census.liftCore_spec
+#print axioms Census.code_lt
+#print axioms Census.target_spec
+#print axioms Census.decode
+
+#print axioms Census.anchor_exists
+#print axioms Census.anchor_code
+#print axioms Census.anchor_apart
+#print axioms Census.anchor_lower
+#print axioms Census.anchor_copy
+#print axioms Census.anchor_room
+
+#print axioms Census.copy_prefix
+#print axioms Census.copies
+#print axioms Census.Copies.arrivals
+#print axioms Census.Copies.inj
+#print axioms Census.Copies.miss
+#print axioms Census.pair_copies
+
+#print axioms Census.cell_step
+#print axioms Census.cell_no_odds
+#print axioms Census.cell_mod
+#print axioms Census.countCell_eq
+
+#print axioms Census.pair_seed
+#print axioms Census.pair_stride
+#print axioms Census.pair_odd
+#print axioms Census.pair_capacity
+#print axioms Census.cell_capacity
+
+#print axioms Census.pair_run
+#print axioms Census.pair_card
+#print axioms Census.pair_member
+#print axioms Census.match_finite
+#print axioms Census.match_pairs
+#print axioms Census.match_power
+#print axioms Census.paired_translation
+
+#print axioms Census.end_unique_le
+#print axioms Census.end_unique
+#print axioms Census.canonical
+#print axioms Census.pure_clock
+#print axioms Census.pure_translation
+#print axioms Census.pair_bounds
+#print axioms Census.pair_image
+#print axioms Census.pure_image
+
+#print axioms Census.matching_exists
+#print axioms Census.assigned_exists
+#print axioms Census.separate_power
+#print axioms Census.assigned_inj
+#print axioms Census.assigned_spec
+#print axioms Census.assigned_image
+#print axioms Census.thirteen
+
+#print axioms Census.row_mem
+#print axioms Census.twelve
+#print axioms Census.no_pair_twelve
+#print axioms Census.pair_shift_least
+#print axioms Census.pair_shift
+#print axioms Census.pair_shift_iff
+#print axioms Census.pair_layer
+
+#print axioms Census.miss_growth
+#print axioms Census.miss_local
+#print axioms Census.miss_intervals
+#print axioms Census.gaps_iff
+#print axioms Census.mem_misses
+#print axioms Census.twins_lower
+
+#print axioms Census.misses_le
+#print axioms Census.faster
+#print axioms Census.crowding
+#print axioms Census.twins_iff
+
+#print axioms Census.late_iff
+#print axioms Census.mem_pending
+#print axioms Census.pending_le
+#print axioms Census.late_lower
+#print axioms Census.pending_empty
+#print axioms Census.common_deadline
+
+#print axioms Census.ratio_spec
+#print axioms Census.ratio_step
+#print axioms Census.ratio_sound
+#print axioms Census.ratio_iff
