@@ -4,7 +4,7 @@ Viktor Bystrov · [Paper (PDF)](A250351.pdf) · [LaTeX source](A250351.tex) · [
 
 Let $T(n,k)$ count arrays of length $n$ with $i\le x_i\le i+k$ and at most two copies of each integer. Include the empty array, so $T(0,k)=1$. For example, $T(3,4)=5^3-3=122$ because the only forbidden arrays are constant with value 3, 4 or 5. [A250346](../oeis-a250346/) is the column $k=3$.
 
-**Rows.** A monic polynomial $R_n(k)$ of degree $n$ gives the exact count once $k\ge n-2$. For $n\ge3$ it strictly overcounts at $k=n-3$. The paper gives an algorithm for all coefficients using $O(n^4)$ arithmetic operations.
+**Rows.** A monic polynomial $R_n(k)$ of degree $n$ gives the exact count once $k\ge n-2$. For $n\ge3$ it strictly overcounts at $k=n-3$. A [two-counter algorithm](#computing-a-row-polynomial) gives all coefficients using $O(n^3)$ arithmetic operations and $O(n^2)$ integer storage locations.
 
 **Columns.** For every $k\ge2$ there is an integer recurrence of order $d=3\cdot2^{k-2}$ valid from the first possible index. The denominator degree of the generating function exceeds the numerator degree by exactly $3(k-1)$. We prove minimality through width 22. Whether the order is minimal for every width remains open here.
 
@@ -40,6 +40,32 @@ $$
 For example, $R_4(k)=k^4+4k^3+2k^2+9k+1$ gives $R_4(1)=17$ while $T(4,1)=16$. Sections 2 and 3 of the paper prove the formula, the exact cutoff and the faster polynomial algorithm.
 
 For $n\ge3$, the generating function over positive widths is $V_n(y)/(1-y)^{n+1}$ in lowest terms, with $\deg V_n=2n-2$ and $V_n(1)=n!$. This gives the generating functions and recurrences conjectured by Colin Barker in [A250354](https://oeis.org/A250354) and [A250355](https://oeis.org/A250355). R. J. Mathar gave direct arguments for rows 3 and 4 in [A250352](https://oeis.org/A250352) and [A250353](https://oeis.org/A250353).
+
+## Computing a row polynomial
+
+There are $t=k+2-n$ values available at every position when $n\ge1$ and $k\ge n-2$. All other values are available on prefixes or suffixes. The [algorithm](arrays.py) scans the positions from left to right. At each cut it counts open positions on the left and reservations for suffix values on the right. The final weight $A_{n,a}$ counts partial arrays with $a$ holes and no reservations.
+
+Let $U_i(a)$ count partitions of the holes into $i$ blocks of size one or two. Assign distinct common values to these blocks. With $(t)_{\underline i}=t(t-1)\cdots(t-i+1)$ this gives
+
+$$
+R_n(k)=\sum_{i=0}^n C_{n,i}(t)_{\underline i},\qquad C_{n,i}=\sum_{a=0}^n A_{n,a}U_i(a).
+$$
+
+For example, the following calls in this directory give three descriptions of row 4.
+
+~~~python
+from arrays import boundary_counts, falling_coefficients, row
+
+assert boundary_counts(4) == (75, 106, 54, 12, 1)
+assert falling_coefficients(4) == (75, 160, 93, 18, 1)
+assert row(4) == (1, 9, 2, 4, 1)
+~~~
+
+For $n\ge2$ one can leave any $i$ positions open at $k=n-2$ by setting $x_j=j$ elsewhere. Thus $C_{n,i}\ge\binom ni$. All forward differences through order $n$ are strictly positive in the polynomial range. In fact, for $0\le r\le n$ and $k\ge n-2$,
+
+$$
+\Delta^r T(n,n-2)=r!\,C_{n,r},\qquad \Delta^r T(n,k)\ge (n)_{\underline r}.
+$$
 
 ## A recurrence for every column
 
@@ -162,7 +188,7 @@ python3 results/oeis-a250351/verify.py --extended
 python3 results/oeis-a250351/verify.py --column 9
 ~~~
 
-The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check compares direct enumeration, the partition formula, the row algorithm and the transfer. At widths 2 through 6 it compares the three integral determinants from Section 8 and Appendix D, checks both signs and verifies the numerator via the traces of powers of $B$. It also verifies the binary identities in [binaryproof.py](binaryproof.py) and compares both expansions with the exact fractions at even widths. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
+The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $V_6$. All lists start at degree zero. The default check compares direct enumeration, the partition formula, the row algorithm and the transfer. It also checks both intermediate rows of coefficients by direct enumeration through length 7. At widths 2 through 6 it compares the three integral determinants from Section 8 and Appendix D, checks both signs and verifies the numerator via the traces of powers of $B$. It also verifies the binary identities in [binaryproof.py](binaryproof.py) and compares both expansions with the exact fractions at even widths. It checks the seven row polynomials and the first eight column certificates in [coefficients.json](coefficients.json). For an OEIS recurrence, negate the entries of $Q$ following its constant term to read the coefficients in lag order.
 
 For a single entry, the calculator uses row polynomials at $k\ge n-3$, including the correction at $k=n-3$. Below that range it builds the $2^k$-state transfer. Memory grows exponentially with $k$ in this regime. Computing $V_n$ also requires the early entries.
 
@@ -218,6 +244,7 @@ The default range is 2 through 12. A single argument selects one width. The seco
 The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays in the OEIS definition. They require no generated files from Python or C++.
 
 - **Counting and rows.** [Rows](../../ConjectureLab/ShiftedArraysRows.lean) proves inclusion–exclusion on forbidden triples, the polynomial theorem and agreement with the earlier width-three count. [Partitions](../../ConjectureLab/ShiftedArraysPartitions.lean) proves the weighted sum for all $n,k$ by recursively choosing the block of the least position. [Cutoff](../../ConjectureLab/ShiftedArraysCutoff.lean) proves the exact boundary identity and strict overcount. [RowSeries](../../ConjectureLab/ShiftedArraysRowSeries.lean) proves the reduced generating function, the start of the finite-difference recurrence and both of Barker’s generating functions.
+- **Row algorithm.** [Ramps](../../ConjectureLab/ShiftedArraysRamps.lean) proves the position and cut recurrences by working backwards from terminal weights. [RowAlgorithm](../../ConjectureLab/ShiftedArraysRowAlgorithm.lean) proves the falling factorial expansion, conversion to ordinary powers by Horner’s rule and the bound on forward differences.
 - **Transfer and rank.** [Transfer](../../ConjectureLab/ShiftedArraysTransfer.lean) proves the matrix formula at exponent $n+k$. Lean records pending positions and indexes rows by input states, so it complements the subsets and transposes the matrix. [Rank](../../ConjectureLab/ShiftedArraysRank.lean) proves the stable rank over every field. [Recurrence](../../ConjectureLab/ShiftedArraysRecurrence.lean) derives the order-$d$ integer recurrence from the first possible index and proves the lower-bound test used above.
 - **Column series.** [Orbit](../../ConjectureLab/ShiftedArraysOrbit.lean) constructs the pairing and backward steps. [Moments](../../ConjectureLab/ShiftedArraysMoments.lean) identifies the first nonzero term at infinity. [ColumnSeries](../../ConjectureLab/ShiftedArraysColumnSeries.lean) proves $Q_k=\det(I-zM_k)$, the generating function with both degrees and the bound $L_k\ge3(k-1)$.
 - **First stable power.** [Weight](../../ConjectureLab/ShiftedArraysWeight.lean) proves nonvanishing of a coefficient on the lowest possible layer of a kernel vector. [Common](../../ConjectureLab/ShiftedArraysCommon.lean) changes the number of positions common to all steps in odd characteristic. [Index](../../ConjectureLab/ShiftedArraysIndex.lean) proves the exact time in characteristic zero (`stable_rank_iff`), the best bound uniform in the width (`uniform_exponent_iff`) and sharpness at every sufficiently large width (`uniform_stable_rank_iff`).
@@ -226,7 +253,7 @@ The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays
 - **Smaller test.** [Reciprocal](../../ConjectureLab/ShiftedArraysReciprocal.lean) proves the determinant and rank formulas of Appendix D. The fixed orbit minor works at any starting index. The first $3(k-1)$ orbit vectors have an integral right inverse when written as rows. The proof uses a triangular change of basis from $1/F_k$, giving the rank identity over every field. [Compression](../../ConjectureLab/ShiftedArraysCompression.lean) constructs integral coordinates on the complement. It proves that the compressed transfer gives both the numerator and the coefficients of the reciprocal series.
 - **Odd widths.** [Binary](../../ConjectureLab/ShiftedArraysBinary.lean) proves one-step stabilization over $\mathbb F_2$. [BinaryPairs](../../ConjectureLab/ShiftedArraysBinaryPairs.lean) proves the identities for inserting and contracting pairs. [BinaryMoments](../../ConjectureLab/ShiftedArraysBinaryMoments.lean) finds the first nonzero term at infinity. [BinaryBound](../../ConjectureLab/ShiftedArraysBinaryBound.lean) proves the exact binary degree gap and $L_k\ge4k-2$ over the rationals for every odd $k\ge5$.
 
-Section 3 of the paper proves the fast row algorithm. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge8k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
+Section 3 gives the arithmetic and storage bounds for the row algorithm. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge8k-O(1)$ also uses [spectrum.py](spectrum.py). The resource bounds, these additional column bounds and the individual minimality certificates beyond width 7 are outside Lean.
 
 ~~~sh
 lake exe cache get
@@ -234,13 +261,13 @@ lake build
 lake env lean results/oeis-a250351/Audit.lean
 for part in Rows Partitions Transfer Rank Recurrence Formulas Cutoff RowSeries Orbit Moments \
     ColumnSeries Hankel Modular Coprime Reciprocal Binary BinaryPairs BinaryMoments BinaryBound \
-    Weight Common Index Blocks Signs Signature Compression
+    Weight Common Index Blocks Signs Signature Compression Ramps RowAlgorithm
 do
   lake env leanchecker "ConjectureLab.ShiftedArrays$part"
 done
 ~~~
 
-[Audit.lean](Audit.lean) checks the specialization to the order-six recurrence and lists the axioms used by the theorems. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+[Audit.lean](Audit.lean) checks the specialization to the order-six recurrence and lists the axioms used by 136 theorems. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Rebuilding the paper
 
