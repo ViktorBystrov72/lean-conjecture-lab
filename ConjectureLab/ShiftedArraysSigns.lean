@@ -23,7 +23,7 @@ namespace Hankel
 variable {n r : ℕ}
 
 /-- A factorization of the transfer up to a nilpotent summand. -/
-private theorem drop_nil {ι κ : Type} [Fintype ι] [Fintype κ]
+theorem drop_nil {ι κ : Type} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] (M : Matrix ι ι ℤ) (A : Matrix ι κ ℤ)
     (B : Matrix κ ι ℤ) (h : (M-A*B)*A = 0) (hz : (M-A*B)*M^r = 0) :
     M.charpolyRev = (B*A).charpolyRev := by
@@ -223,5 +223,31 @@ theorem column_leading_sign {k : ℕ} (hk : 2 ≤ k) :
   rw [leadingCoeff, (column_denominator hk).1, denominator_coeff, ite_eq_left le_rfl,
     Nat.sub_self, Hankel.constant_sign]
   split_ifs <;> omega
+
+/-- The smaller Hankel determinant has a sign of its own, including
+the empty cases k = 2, 3. -/
+theorem Reciprocal.signed_square (n s : ℕ) :
+    (Reciprocal.tail (n+2)).det =
+      (if n+2 ≤ 4 then -1 else 1) * (-1)^(gap (n+2)/2) * (Hankel.fixedOrbit n s).det ^ 2 := by
+  have h := Reciprocal.signed_det (k := n+2) (by omega)
+  have e : ((-1 : ℤ)^d (n+2) * (columnDenominator (n+2)).leadingCoeff)^(gap (n+2)-1) =
+      if n = 1 then -1 else 1 := by
+    rw [Hankel.parity, column_leading_sign (by omega)]
+    match n with
+    | 0 | 1 | 2 => norm_num [gap]
+    | n+3 => simp
+  rw [e, Hankel.signed_square n s] at h
+  let a : ℤ := (-1)^(gap (n+2)/2)
+  have ha : a * a = 1 := by
+    unfold a
+    rw [← sq, pow_right_comm]
+    norm_num
+  have h' := congrArg (a * ·) h
+  change a * _ = a * ((if n = 1 then -1 else 1) * (a * _)) at h'
+  change _ = _ * a * _
+  split_ifs at h' ⊢ <;> try omega
+  all_goals
+    simp only [one_mul, mul_neg, ← mul_assoc, ha, neg_mul] at h' ⊢
+    omega
 
 end ConjectureLab.ShiftedArraysTable
