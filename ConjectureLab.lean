@@ -47,6 +47,7 @@ public import ConjectureLab.CollatzLinearScanDiagonal
 public import ConjectureLab.CollatzMinimumExamples
 public import ConjectureLab.CollatzContactTie
 public import ConjectureLab.CollatzResidueOutcome
+public import ConjectureLab.CollatzJointProduct
 public import ConjectureLab.CollatzDelayExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
