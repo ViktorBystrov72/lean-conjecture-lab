@@ -2,6 +2,17 @@ module
 
 public import ConjectureLab.ShiftedArrays
 public import ConjectureLab.ShiftedArraysSeries
+public import ConjectureLab.ShiftedArraysRowSeries
+public import ConjectureLab.ShiftedArraysRowAlgorithm
+public import ConjectureLab.ShiftedArraysPartitions
+public import ConjectureLab.ShiftedArraysModular
+public import ConjectureLab.ShiftedArraysCoprime
+public import ConjectureLab.ShiftedArraysReciprocal
+public import ConjectureLab.ShiftedArraysSignature
+public import ConjectureLab.ShiftedArraysCompression
+public import ConjectureLab.ShiftedArraysIndex
+public import ConjectureLab.ShiftedArraysBinaryBound
+public import ConjectureLab.ShiftedArraysChannels
 public import ConjectureLab.SquarePacking
 public import ConjectureLab.InsertionCover
 public import ConjectureLab.PackingEndpoint
