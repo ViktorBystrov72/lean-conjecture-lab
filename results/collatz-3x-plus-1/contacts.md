@@ -2,7 +2,7 @@
 
 14 December 2026 · [First visits](delay.md) · [Largest slopes](peaks.md) · [Normalized minima](minimum-returns.md) · [Lean audit](Audit.lean)
 
-**Partial results.** We give an exact rule for reducing the first-visit time on certain arithmetic progressions. A possible least counterexample must pass a finite comparison even for prefixes much longer than its binary expansion. We do not know whether every positive start above 1 admits a reduction.
+**Partial results.** On certain arithmetic progressions we relate the first-visit time to that of a smaller start. Either time can be larger. A possible least counterexample must pass a finite comparison even for prefixes much longer than its binary expansion. Whether these comparisons suffice to exclude every possible least counterexample remains open.
 
 Let $T(2n)=n$ and $T(2n+1)=3n+2$. A path $(x,t,j)$ to $y$ has $T^t x=y$ and $j=u_t(x)$ odd inputs among the first $t$ steps. Its slope is $w=3^j/2^t$. In ordinary Collatz time the path takes $t+j$ steps. Write $D(x)$ for the first ordinary time at 1 when it exists.
 
@@ -141,7 +141,7 @@ The following finite counts use [verify_contacts.py](verify_contacts.py). Each r
 | 16 | 2114 | 1363 | 2726 | 6815 | 20445 | 58609 |
 | 20 | 27328 | 15870 | 31740 | 79350 | 238050 | 682366 |
 
-No row had a rejection due solely to the tie rule. These are computations, with no general assertion about ties. The counts at $h=4$ already show interaction between the two parts of the test. For example, $2571$ passes $(t,h)=(4,0)$ and $(0,4)$ separately. At $(4,4)$ it reaches 4340 with $(t,j)=(4,3)$ while 2031 reaches the same target with $(s,i)=(10,7)$ and a larger slope.
+No row had a rejection due solely to the tie rule. These are computations, with no general assertion about ties. The counts at $h=4$ already show interaction between the two parts of the test. For example, $2571$ passes $(t,h)=(4,0)$ and $(0,4)$ separately. At $(4,4)$ it reaches 4340 with $(t,j)=(4,3)$ while 2031 reaches the same target with $(s,i)=(10,7)$ and a larger slope. The time from 4340 to 1 is 46 ordinary steps. Thus $D(2571)=53$ and $D(2031)=63$, an example where reducing the source increases the first-visit time.
 
 The code lifts actual endpoint parities. At time $k$, adding $2^k$ to the source adds $3^{u_k}$ to the endpoint, so the two lifts have opposite next parities. The parity is not in general the corresponding bit of the source. Reverse search groups each odd input with its following halvings. An initial halving in a competing path can be dropped to increase its slope. At a reverse node with time $s$ and count $i$ the largest slope still possible is $3^I/2^{s+I-i}$. Strict improvements persist under lifts, so only classes without a strict improvement need to branch again.
 
@@ -178,7 +178,7 @@ $$
 (x-(j-i))w'<xw.
 $$
 
-For $w'\le w$ this last inequality follows directly. In particular, for $j\le x+64$, the path from $x$ wins against **every** odd count whenever
+For $i<j$ and $w'\le w$ this last inequality follows directly. In particular, for $j\le x+64$, the path from $x$ wins against **every** odd count whenever
 
 $$
 k2^b\le x(2^b-3^k)
