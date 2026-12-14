@@ -50,6 +50,7 @@ public import ConjectureLab.CollatzResidueOutcome
 public import ConjectureLab.CollatzJointProduct
 public import ConjectureLab.CollatzQueryTest
 public import ConjectureLab.CollatzCoalescenceOrdinary
+public import ConjectureLab.CollatzGapFixed
 public import ConjectureLab.CollatzDelayExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
