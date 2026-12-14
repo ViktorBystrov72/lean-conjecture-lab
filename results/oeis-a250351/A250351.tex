@@ -35,9 +35,12 @@ fourteen empirical formulas in R.~H.~Hardin's table. The minimal
 order is at least $5k-799$. For every $k\ge5$ it is at least
 $24k/5$, with equality precisely at $k=5$. Asymptotically the
 order is at least $9k-O(1)$.
-We certify the exact orders for $1\le k\le23$ and reduce the general
-minimality question to nonvanishing of an integer determinant. The main theorem and the
-fourteen formulas have formal proofs in Lean.
+We certify the exact orders for $1\le k\le24$ and reduce the general
+minimality question to nonvanishing of an integer determinant.
+With independent weights on the allowed offsets we prove minimality
+at every width by proving the determinant denominator irreducible.
+The main unweighted theorem and the fourteen formulas have formal
+proofs in Lean.
 \end{abstract}
 
 \section{The counting problem}
@@ -1206,9 +1209,9 @@ Indeed the forms $\langle u,u\rangle$ and $\langle u,Mu\rangle$
 have symmetric matrices. Off-diagonal terms cancel in pairs and
 $u_I^2=u_I$ over $\mathbb F_2$.
 
-\subsection*{Minimal orders through width 23}
+\subsection*{Minimal orders through width 24}
 
-The C++ verifier \cite{code} applies this test at $2\le k\le23$.
+The C++ verifier \cite{code} applies this test at $2\le k\le24$.
 It computes $T(0,k),\ldots,T(2d-2,k)$ directly by \eqref{eq:two}.
 Berlekamp--Massey suggests the coefficients just before its first
 increase to order $d$. A separate convolution checks \eqref{eq:witness}.
@@ -1232,6 +1235,7 @@ $k$ & $d=L_k$ & $p$ & $\ell$ & $b_{d-1}\bmod p$ \\
 21 & 1572864 & 251 & 1572863 & 140\\
 22 & 3145728 & 2 & 3145727 & 1\\
 23 & 6291456 & 2 & 6291451 & 1\\
+24 & 12582912 & 2 & 12582910 & 1\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1307,13 +1311,16 @@ mask and both formulas for reading counts by reflection.
 Theorems~\ref{thm:even} and~\ref{thm:five} and Corollary~\ref{cor:proportion}
 use the finite binary identities in Appendix~\ref{app:even}.
 Theorem~\ref{thm:nine} uses the spectral and rank calculations in Appendix~\ref{app:nine}.
-These additional arguments and the verification of specific minimal orders
-beyond width seven are outside Lean.
+These additional arguments, the individual certificates beyond width
+seven and the weighted theorem in Appendix~\ref{app:weighted} are
+outside Lean.
 
 The remaining question is whether $L_k=d_k$ for every $k\ge2$.
 By Theorem~\ref{thm:hankel} this is precisely the assertion that
-$a_k$ never vanishes. Neither the stable rank nor a finite list of
-certificates proves this assertion.
+$a_k$ never vanishes. Appendix~\ref{app:weighted} proves minimality
+for a family containing the original problem and exhibits a positive
+specialization where the order drops. The case of all weights equal
+to one still requires a separate argument.
 
 \appendix
 \section{Binary expansions for the lower bounds}\label{app:even}
@@ -2379,6 +2386,222 @@ Hankel determinant is $-99856=-316^2$, certifying
 the full order $12$. In general the smaller test needs counts only
 through index $2d-\ell-1$ when $m>0$.
 
+\section{Weights for the allowed offsets}\label{app:weighted}
+
+Write $w=(w_0,\ldots,w_k)$. Give an array weight $\prod_{i=1}^n w_{x_i-i}$ and use $F_k(z;w)$
+for the series of the resulting weighted counts. Independent diagonal
+weights also occur in irreducibility questions for transfers of banded
+matrices, for instance in \cite[Theorems 25 and 26]{kamenetsky}.
+Here each value can be used at most twice. The transfer in
+\eqref{eq:operator} becomes
+\[
+ (M_k(w)p)(x_2,\ldots,x_k,y)
+ =[x_1]\,p(x_1,\ldots,x_k) f(w_kx_1,w_{k-1}x_2,\ldots,w_1x_k,w_0y).
+\]
+Write $Q_k(z;w)=\det(I-z M_k(w))$.
+
+\begin{theorem}\label{thm:weighted}
+Let $k\ge2$ and let $K$ be any field. Take $w_0,\ldots,w_k$ either
+as independent indeterminates or subject to just one linear relation
+\[
+ h_0w_0+\cdots+h_kw_k=0,\qquad h_0,\ldots,h_k\in K^\times.
+\]
+In the latter case eliminate one weight using the relation and take
+the others as independent indeterminates.
+Then $Q_k(z;w)$ is irreducible in $K(w)[z]$,
+has degree $d_k=3\cdot 2^{k-2}$ and is the reduced denominator of
+$F_k(z;w)$. Thus the minimal order is $d_k$ at every width
+in this family. For $k\ge3$ the leading coefficient is
+\[
+ [z^{d_k}]Q_k(z;w)
+ =\epsilon_k(w_0 w_k)^{2^{k-2}}(w_1w_{k-1})^{2^{k-3}},
+ \qquad \epsilon_3=\epsilon_4=-1,\quad \epsilon_k=1\quad(k\ge5).
+\]
+At $k=2$ the leading coefficient is $w_0w_1w_2$.
+\end{theorem}
+
+\begin{proof}
+We start with independent weights and use two properties of $Q_k$. First, $[z^i]Q_k$ is homogeneous of
+degree $i$ in the weights. An entry from $I$ to $J$ uses
+$1+|J|-|I|$ weights and the differences sum to zero in each term
+of a principal minor. Second, reversing the list of weights preserves
+$Q_k$. The pairing in Section~\ref{sec:gap} makes the transfers for
+the two lists adjoint by reversal of all $k+1$ variables.
+
+\paragraph{Scaling the transfer.}
+At width $m\ge2$ put $T=M_m(w)$, $N=2^m$ and
+$L=w_m$, $R=w_0$, $\beta=w_{m-1}$. Let $S,E$ denote the single and
+pair sums on $(\beta x_2,\ldots,w_1 x_m)$. For a new variable $s$,
+let $D_s$ multiply homogeneous degree $j$ by $s^j$.
+We show that
+\begin{equation}\label{eq:scale}
+ A=s^2I-D_sTD_s^{-1}
+ \quad\text{satisfies}\quad
+ \operatorname{ord}_s\det A=N/2,\qquad A^{-1}=O(s^{-2}).
+\end{equation}
+Here $O(s^h)$ means that every entry has Laurent series of order at
+least $h$ at zero. Express the same vector $p$ in the input and output
+variables as $a+x_1 b$ and $c+yd$, respectively. The two components of
+$Ap$ are
+\begin{align*}
+ A_0&=s^2 c-L(1+sS)a-s^{-1}(1+sS+s^2E)b,\\
+ A_1&=s^2 d-sLRa-R(1+sS)b .
+\end{align*}
+Keep $A_1$ and replace $A_0$ by
+\[
+ s^{-1}\big(A_0-(sR)^{-1}A_1\big)
+   =s c-R^{-1}d-LSa-Eb.
+\]
+This multiplies the determinant by $s^{-N/2}$. The new matrix is
+regular at zero and its kernel there satisfies
+\[
+ b=0,\qquad R^{-1}\delta a+LSa=0,\qquad
+ \delta a=[y]a(x_3,\ldots,x_m,y).
+\]
+Write $S=\beta x_2+S_W$ and $a=u+x_2v$ on $W=(x_3,\ldots,x_m)$.
+Since $\delta a$ is independent of $x_2$, the coefficient of $x_2$
+gives $\beta u+S_Wv=0$. Thus $a=(x_2-\beta^{-1}S_W)v$.
+
+The resulting map $v\mapsto\delta a$ preserves degree and is invertible.
+For $m=2$ it is the identity. Otherwise write
+$v(x_4,\ldots,x_m,y)=v_0+yv_1$ and
+$S_W(x_4,\ldots,x_m,y)=S'_W+w_1y$. Then
+\[
+ \delta a=-(w_1/\beta)v_0+(x_3-\beta^{-1}S'_W)v_1.
+\]
+The coefficient of $x_3$ recovers $v_1$, then the constant part in
+$x_3$ recovers $v_0$. Since $Sa$ raises the degree of $v$ by two,
+comparison in the least nonzero degree forces $v=0$.
+This proves invertibility at zero. The row operation has a pole of
+order at most two, giving the inverse estimate in \eqref{eq:scale}.
+
+As $\det A=s^{2N}Q_m(s^{-2};w)$, the degree is $3N/4$.
+Up to sign the determinant at zero after the row operation has factors
+$R^{N/2}$ from $b$, $(L\beta)^{N/4}$ from $u$, and $R^{-N/4}$
+times the determinant of $v\mapsto\delta a$. The last map contributes
+$(w_1/\beta)^{N/8}$ up to sign for $m\ge3$ and $1$ for $m=2$.
+This gives the claimed monomial. Setting all weights to one fixes
+the sign by Corollary~\ref{cor:sign}.
+
+\paragraph{Removing an endpoint.}
+Take $k=m+1$ and put $t=w_k$. Order the input and output subsets by
+their first bit, present before absent. The transfer has the block form
+\[
+ M_k(w)=
+ \begin{pmatrix} T&t C\\ B&t H\end{pmatrix},
+\]
+where $T$ uses $w_0,\ldots,w_m$ and $C$ uses the same weights with
+$f$ replaced by the constant and single terms only. Indeed, when
+$x_1$ is absent it must be supplied at cost $t$, leaving capacity one.
+For the top row we extract $x_2$, exactly the deadline at width $m$.
+For the bottom row we set $x_2=0$. Hence $B,H$ never decrease
+degree, and $T-C$ raises degree by one. In particular
+\[
+ Q_k|_{w_k=0}=Q_{k-1}(z;w_0,\ldots,w_{k-1}).
+\]
+
+Conjugate all four blocks by $D_s$ and suppress the conjugation
+in the notation. Put $\lambda=s^2$. Now $B,H=O(1)$ and $T-C=O(s)$,
+so \eqref{eq:scale} gives
+\[
+ (\lambda I-T)^{-1}C
+ =\lambda(\lambda I-T)^{-1}-I-(\lambda I-T)^{-1}(T-C)=O(s^{-1}).
+\]
+With $t=\eta s^3$ for a fresh indeterminate $\eta$, the Schur complement
+therefore gives
+\[
+ Q_k(s^{-2};w)=Q_m(s^{-2};w_0,\ldots,w_m)
+ \det\big(I-\eta s\big(H+B(\lambda I-T)^{-1}C\big)\big).
+\]
+The second determinant is regular at zero with constant coefficient
+in $\eta$ equal to one. Thus
+\begin{equation}\label{eq:edge-order}
+ \operatorname{ord}_s Q_k(s^{-2};w_0,\ldots,w_{k-1},\eta s^3)=-2d_{k-1}.
+\end{equation}
+The same holds at the other endpoint by reversal. In particular
+$[z^i]Q_k$ is divisible by $w_k^{\lceil 2(i-d_{k-1})/3\rceil}$
+for $i>d_{k-1}$. Indeed distinct pairs $(i,j)$ give distinct monomials
+$s^{3j-2i}\eta^j$ from $z^iw_k^j$.
+
+\paragraph{Induction on the width.}
+Now allow the stated linear relation too. Any two weights are
+independent linear forms. The leading monomial remains nonzero,
+and \eqref{eq:edge-order} still holds in coordinates including both
+endpoints. The divisibility just proved survives substitution of
+linear forms for the other weights, and the coefficient at $\eta=0$
+comes from the width $k-1$ determinant, still of degree $d_{k-1}$.
+When an endpoint is zero the remaining weights satisfy the same
+hypotheses at width $k-1$.
+
+By Gauss's lemma we may factor in the polynomial ring in $z$ and the
+independent parameters, with each factor equal to one at $z=0$.
+Every factor inherits homogeneity of its $z^i$ coefficient of
+degree $i$. Indeed the largest and smallest degrees for the grading
+$\deg w_j=1$, $\deg z=-1$ are additive under multiplication.
+The base case is
+\[
+ Q_2=1-z(w_0+w_1+w_2)+z^3w_0w_1w_2 .
+\]
+A factorization would give a linear factor $1-\alpha z$, with
+$\alpha$ proportional to one of the three weights by the cubic
+coefficient. But
+$\alpha^2(w_0+w_1+w_2-\alpha)=w_0w_1w_2$
+is impossible since that weight occurs only once on the right.
+
+Suppose $k\ge3$ and that irreducibility holds at width $k-1$.
+At $w_k=0$ exactly one irreducible factor specializes to $Q_{k-1}$
+and all others specialize to one. Write $Q_k=GJ$ with $G$ this
+distinguished factor. In \eqref{eq:edge-order} the coefficient of
+$\eta^0$ in $G$ has order $-2d_{k-1}$, so $G$ has order at most this
+and $J$ has order at least zero. Reading off the powers of $\eta$ gives
+\[
+ w_k^{\lceil 2i/3\rceil}\mid [z^i]J .
+\]
+The same argument applies at $w_0=0$. The distinguished factor there
+must be $G$ as well. Otherwise $J$ would specialize there to
+$Q_{k-1}(z;w_1,\ldots,w_k)$, whose top coefficient would have to
+be divisible by $w_k^{2d_{k-1}/3}$. The leading monomial instead
+contains $w_k$ to the power $d_{k-1}/3$, with no other weight
+proportional to it. Thus $[z^i]J$ is divisible by both
+$w_0^{\lceil 2i/3\rceil}$ and $w_k^{\lceil 2i/3\rceil}$.
+For $i>0$ the combined degree exceeds $i$, forcing $J=1$.
+
+Finally $z^k F_k(z;w)=\ct(I-zM_k(w))^{-1}e$
+by the path interpretation, so the denominator divides $Q_k$.
+At $z=s^{-2}$ the conjugated resolvent $s^2 A^{-1}$ is regular
+by \eqref{eq:scale}, which uses only that the four boundary weights
+are nonzero. The entry from the full to the empty subset in the
+original resolvent is therefore $O(s^k)$. Thus $F_k$ is strictly
+proper. Its constant term is one, so irreducibility gives the claimed
+denominator and minimal order.
+\end{proof}
+
+Over $\mathbb Q$ one example is $w_i=g(i)$ with $g$ a polynomial of
+degree at most $k-1$ with independent coefficients. Interpolation
+leaves just the vanishing $k$th difference
+$\sum_{i=0}^k(-1)^i\binom ki w_i=0$.
+The theorem does not imply minimality after setting $g=1$.
+
+\paragraph{A specialization that loses one order.}
+Even positive integral weights symmetric under reversal can lose
+a factor. Take $k=4$ and $(w_0,\ldots,w_4)=(8,54,27,54,8)$.
+Number the masks from $0$ to $15$ with $x_1$ the low bit.
+The column
+\[
+ v=(0,0,-1,8,0,12,-38,-440,0,0,-8,-80,0,-192,-304,15488)^\top
+\]
+satisfies $M_4(w)v=-12v$ and $\ct v=0$ by direct substitution.
+The readout therefore factors through the quotient by $K v$
+over $K=\mathbb Q$, removing $1+12z$ from the determinant denominator.
+The degree drops from $12$ to at most $11$. To see equality, start
+with $u_0=e$, put $u_{j+1}=M_4(w)u_j$ and compute
+\[
+ \det(\ct u_{4+i+j})_{0\le i,j<11}\equiv 3\pmod 5 .
+\]
+This calculation is included in \texttt{verify.py}. The series remains
+strictly proper by \eqref{eq:scale}, so a smaller denominator would
+make the determinant zero.
+
 \paragraph{Acknowledgments.}
 R.~H.~Hardin posed the question and provided the recurrence data.
 The author used AI assistance to develop and check the proofs and computations.
@@ -2393,6 +2616,11 @@ See also the \href{https://oeis.org/A250350/a250350.txt}{order-96 recurrence}.
 \bibitem{bystrov}
 V.~Bystrov, \emph{A Proof of the Recurrence for OEIS A250346},
 \href{https://aixiv.online/abs/2612.04087}{aiXiv:2612.04087} (2026).
+\bibitem{kamenetsky}
+A.~M.~Kamenetsky, \emph{Rationality of generating functions of rook
+polynomials and permanents of Kronecker products of Toeplitz matrices
+and circulants with the matrix $J_k$ and their evaluation. I},
+\href{https://arxiv.org/abs/0907.2865}{arXiv:0907.2865} (2009).
 \bibitem{code}
 V.~Bystrov, \emph{OEIS A250351, proofs and verification files},
 \href{https://github.com/ViktorBystrov72/math/tree/main/results/oeis-a250351}
