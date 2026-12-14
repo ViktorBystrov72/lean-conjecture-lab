@@ -46,6 +46,7 @@ import ConjectureLab.CollatzContactTie
 import ConjectureLab.CollatzResidueOutcome
 import ConjectureLab.CollatzJointProduct
 import ConjectureLab.CollatzQueryTest
+import ConjectureLab.CollatzCoalescenceOrdinary
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -6442,3 +6443,253 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Census.ratio_step
 #print axioms Census.ratio_sound
 #print axioms Census.ratio_iff
+
+#print axioms Coalescence.gap_comm
+#print axioms Coalescence.gap_of_le
+#print axioms Coalescence.gap_self
+#print axioms Coalescence.gap_zero_le
+#print axioms Coalescence.gap_zero
+#print axioms Coalescence.zero_iff
+#print axioms Coalescence.separated
+#print axioms Coalescence.double_distance
+#print axioms Coalescence.leading
+#print axioms Coalescence.trailing
+
+#print axioms Coalescence.product_pos
+#print axioms Coalescence.budget_comm
+#print axioms Coalescence.budget_pos
+#print axioms Coalescence.budget_up
+#print axioms Coalescence.budget_down
+#print axioms Coalescence.cost_comm
+#print axioms Coalescence.least
+#print axioms Coalescence.double_cost
+#print axioms Coalescence.right_cost
+#print axioms Coalescence.left_cost
+#print axioms Coalescence.both_cost_of_le
+#print axioms Coalescence.both_cost
+
+#print axioms Coalescence.spend
+#print axioms Coalescence.state_step
+#print axioms Coalescence.earlier
+#print axioms Coalescence.state_bound
+#print axioms Coalescence.apart_bound
+#print axioms Coalescence.deadline
+#print axioms Coalescence.adjacent
+#print axioms Coalescence.interval
+
+#print axioms Coalescence.product_mono
+#print axioms Coalescence.product_upper
+#print axioms Coalescence.horizon_bound
+#print axioms Coalescence.product_part
+#print axioms Coalescence.spend_both
+#print axioms Coalescence.imbalance
+#print axioms Coalescence.width_bound
+
+#print axioms Coalescence.same_if_meet
+#print axioms Coalescence.before_count
+#print axioms Coalescence.ordinary_window
+#print axioms Coalescence.time_order
+#print axioms Coalescence.time_equal
+#print axioms Coalescence.adjacent_clock
+#print axioms Coalescence.dissimilar
+#print axioms Coalescence.adjacent_bound
+#print axioms Coalescence.height_bound
+
+#print axioms Coalescence.cell_one
+#print axioms Coalescence.cell_error
+
+#print axioms Coalescence.size_mono
+#print axioms Coalescence.high_mem
+#print axioms Coalescence.high_step
+#print axioms Coalescence.high_bound
+
+#print axioms Coalescence.size_split
+#print axioms Coalescence.size_shift
+#print axioms Coalescence.windows_mem
+#print axioms Coalescence.windows_path
+#print axioms Coalescence.windows_clock
+
+#print axioms Coalescence.seeds_mem
+#print axioms Coalescence.seed_count
+#print axioms Coalescence.prefix_count
+#print axioms Coalescence.seed_iff
+#print axioms Coalescence.settled
+#print axioms Coalescence.cover_full
+#print axioms Coalescence.cover_class
+
+#print axioms Coalescence.cover_sum
+#print axioms Coalescence.count
+#print axioms Coalescence.horizon_count
+#print axioms Coalescence.common_span
+#print axioms Coalescence.count_step
+
+#print axioms Coalescence.partition
+#print axioms Coalescence.missed_high
+#print axioms Coalescence.missed_bound
+
+#print axioms Coalescence.dist_sum
+#print axioms Coalescence.single_error
+#print axioms Coalescence.Cut.main
+#print axioms Coalescence.estimate_add
+#print axioms Coalescence.estimate
+
+#print axioms Coalescence.even_extension
+#print axioms Coalescence.lift
+#print axioms Coalescence.seed_of_run
+#print axioms Coalescence.Cut.le
+#print axioms Coalescence.Cut.empty
+
+#print axioms Coalescence.feasible
+#print axioms Coalescence.possible
+#print axioms Coalescence.minimum_nonempty
+#print axioms Coalescence.minimum_le
+#print axioms Coalescence.minimum_cut
+#print axioms Coalescence.Cut.minimum_eq
+#print axioms Coalescence.Cut.later
+#print axioms Coalescence.minimum_mono
+
+#print axioms Coalescence.Range.small
+#print axioms Coalescence.Range.time_pos
+#print axioms Coalescence.Range.choose_pos
+#print axioms Coalescence.Range.ratio
+#print axioms Coalescence.Range.upper
+#print axioms Coalescence.Range.prev_upper
+
+#print axioms Coalescence.cast_error
+#print axioms Coalescence.diff
+#print axioms Coalescence.sparse_windows
+
+#print axioms Coalescence.uniform_windows
+#print axioms Coalescence.window_limit
+#print axioms Coalescence.one_limit
+#print axioms Coalescence.same_number
+#print axioms Coalescence.multiplicity_pos
+#print axioms Coalescence.intrinsic
+
+#print axioms Coalescence.seed_parent
+#print axioms Coalescence.seedList_mem
+#print axioms Coalescence.seedList_eq
+#print axioms Coalescence.cut_of_list
+
+#print axioms Coalescence.label_step
+#print axioms Coalescence.allowed_node
+#print axioms Coalescence.child_node
+#print axioms Coalescence.scan_eq
+#print axioms Coalescence.leaves_eq
+
+#print axioms Coalescence.table2
+#print axioms Coalescence.cut2
+#print axioms Coalescence.seeds2
+#print axioms Coalescence.table3
+#print axioms Coalescence.cut3
+#print axioms Coalescence.seeds3
+#print axioms Coalescence.table4
+#print axioms Coalescence.cut4
+#print axioms Coalescence.seeds4
+#print axioms Coalescence.table5
+#print axioms Coalescence.cut5
+#print axioms Coalescence.seeds5
+#print axioms Coalescence.table6
+#print axioms Coalescence.cut6
+#print axioms Coalescence.seeds6
+#print axioms Coalescence.table7
+#print axioms Coalescence.cut7
+#print axioms Coalescence.seeds7
+
+#print axioms Coalescence.table8
+#print axioms Coalescence.cut8
+#print axioms Coalescence.seeds8
+#print axioms Coalescence.table9
+#print axioms Coalescence.cut9
+#print axioms Coalescence.seeds9
+#print axioms Coalescence.table10
+#print axioms Coalescence.cut10
+#print axioms Coalescence.seeds10
+#print axioms Coalescence.table11
+#print axioms Coalescence.cut11
+#print axioms Coalescence.seeds11
+#print axioms Coalescence.table12
+#print axioms Coalescence.cut12
+#print axioms Coalescence.seeds12
+
+#print axioms Coalescence.fraction_eq
+#print axioms Coalescence.fraction_limit
+#print axioms Coalescence.fraction_pair
+
+#print axioms Coalescence.coefficients
+#print axioms Coalescence.row2
+#print axioms Coalescence.row3
+#print axioms Coalescence.row4
+#print axioms Coalescence.row5
+#print axioms Coalescence.row6
+#print axioms Coalescence.row7
+#print axioms Coalescence.row8
+#print axioms Coalescence.row9
+#print axioms Coalescence.row10
+#print axioms Coalescence.row11
+#print axioms Coalescence.row12
+#print axioms Coalescence.pair_limit
+
+#print axioms Coalescence.period_dvd
+#print axioms Coalescence.cell_stride
+#print axioms Coalescence.cell_top
+
+#print axioms Coalescence.cell_change
+#print axioms Coalescence.window_stride
+#print axioms Coalescence.top_term
+#print axioms Coalescence.seeds_filter
+#print axioms Coalescence.coeff_top
+
+#print axioms Coalescence.progress
+#print axioms Coalescence.extrapolation
+#print axioms Coalescence.formula
+#print axioms Coalescence.diagonal
+#print axioms Coalescence.leading_newton
+#print axioms Coalescence.affine_step
+#print axioms Coalescence.at_minimum
+
+#print axioms Coalescence.Cut.decode
+#print axioms Coalescence.Cut.decode_iff
+#print axioms Coalescence.Cut.arrivals
+#print axioms Coalescence.Cut.source
+
+#print axioms Coalescence.phase_le
+#print axioms Coalescence.phase_eq
+#print axioms Coalescence.phase_iff
+#print axioms Coalescence.schedule
+
+#print axioms Coalescence.offset_eq
+#print axioms Coalescence.count_eq
+#print axioms Coalescence.strip
+#print axioms Coalescence.small_congr
+#print axioms Coalescence.from_equation
+
+#print axioms Coalescence.Cut.all_times
+#print axioms Coalescence.ready_iff
+#print axioms Coalescence.singleton
+
+#print axioms Coalescence.Valid.run
+#print axioms Coalescence.source2
+#print axioms Coalescence.source3
+#print axioms Coalescence.source5
+#print axioms Coalescence.source6
+#print axioms Coalescence.source7
+#print axioms Coalescence.source11
+
+#print axioms Coalescence.every_turn
+#print axioms Coalescence.schedule2
+#print axioms Coalescence.schedule3
+#print axioms Coalescence.schedule5
+#print axioms Coalescence.schedule6
+#print axioms Coalescence.schedule7
+#print axioms Coalescence.schedule11
+
+#print axioms Coalescence.togetherAt_iff
+#print axioms Coalescence.ordinary
+#print axioms Coalescence.ordinary2
+#print axioms Coalescence.ordinary3
+#print axioms Coalescence.ordinary5
+#print axioms Coalescence.ordinary6
+#print axioms Coalescence.ordinary7
+#print axioms Coalescence.ordinary11
+#print axioms Coalescence.first_five
