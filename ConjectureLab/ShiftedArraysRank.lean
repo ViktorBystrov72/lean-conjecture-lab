@@ -506,10 +506,11 @@ theorem remove_pattern (F : Type*) [Field F] (hr : (k+2)/2 ≤ r)
   refine ⟨v-p.val, fun w => sub_eq_zero.mpr (congrFun hp w).symm, ?_⟩
   rw [sub_vecMul, he, sub_zero]
 
-theorem finrank_range (F : Type*) [Field F] (hr : (k+2)/2 ≤ r) :
+private theorem finrank_of_bijective (F : Type*) [Field F]
+    (bij : Function.Bijective (projection F k r)) :
     finrank F (LinearMap.range (transferOver F (k+2) ^ r).vecMulLinear) = 3 * 2^k := by
   rw [← op_pow]
-  have hker := (LinearEquiv.ofBijective _ (projection_bijective F hr)).finrank_eq
+  have hker := (LinearEquiv.ofBijective _ bij).finrank_eq
   rw [Module.finrank_pi, state_count] at hker
   have h := LinearMap.finrank_range_add_finrank_ker (op F (k+1) ^ r)
   rw [hker] at h
@@ -518,6 +519,132 @@ theorem finrank_range (F : Type*) [Field F] (hr : (k+2)/2 ≤ r) :
     rw [Module.finrank_pi, state_count, pow_succ, pow_succ, Nat.mul_assoc]
   rw [hs] at h
   exact Nat.add_right_cancel (h.trans (show 2^k * 4 = 3 * 2^k + 2^k by omega))
+
+theorem finrank_range (F : Type*) [Field F] (hr : (k+2)/2 ≤ r) :
+    finrank F (LinearMap.range (transferOver F (k+2) ^ r).vecMulLinear) = 3 * 2^k :=
+  finrank_of_bijective F (projection_bijective F hr)
+
+/-- At a stable power the kernel realizes any assignment on the distinguished
+coordinates. In particular it contains a lift of each coordinate vector. -/
+theorem kernel_basis (F : Type*) [Field F] (hr : (k+2)/2 ≤ r) (w : State k) :
+    ∃ p : State (k+2) → F, p ᵥ* transferOver F (k+2) ^ r = 0 ∧
+      ∀ v, p (prepend true (prepend false v)) = if v = w then 1 else 0 := by
+  obtain ⟨p, hp⟩ := (projection_bijective F hr).surjective (fun v => if v = w then 1 else 0)
+  exact ⟨p.val, (congrArg (fun f : Module.End F (V F (k+1)) => f p.val)
+    (op_pow F (k+1) r).symm).trans (LinearMap.mem_ker.mp p.property), congrFun hp⟩
+
+/-- A family of kernel vectors realizing all the coordinate vectors
+certifies stabilization, including at earlier powers in positive characteristic. -/
+theorem rank_of_basis (F : Type*) [Field F]
+    (hb : ∀ w : State k, ∃ p : State (k+2) → F, p ᵥ* transferOver F (k+2) ^ r = 0 ∧
+      ∀ v, p (prepend true (prepend false v)) = if v = w then 1 else 0) :
+    (transferOver F (k+2) ^ r).rank = 3 * 2^k := by
+  have bij : Function.Bijective (projection F k r) := by
+    constructor
+    · apply (injective_iff_map_eq_zero _).mpr
+      intro p hp
+      apply Subtype.ext
+      exact zero_of_pattern (LinearMap.mem_ker.mp p.property) (congrFun hp)
+    · choose p hp he using hb
+      have h (w) : p w ∈ LinearMap.ker (op F (k+1) ^ r) := by
+        rw [LinearMap.mem_ker, op_pow]
+        exact hp w
+      intro z
+      refine ⟨∑ w, z w • (⟨p w, h w⟩ : LinearMap.ker (op F (k+1) ^ r)), ?_⟩
+      funext v
+      simp only [map_sum, map_smul, projection, LinearMap.coe_mk,
+        AddHom.coe_mk, pattern, he]
+      simp
+  rw [Matrix.rank_eq_finrank_span_row, ← range_vecMulLinear]
+  exact finrank_of_bijective F bij
+
+/-! ## The first possible nonzero layer of a kernel vector -/
+
+/-- The state with the first position pending and precisely `s` filled in the tail. -/
+def pendingHead (s : Finset (Fin l)) : State (l+1) :=
+  prepend true (fun i => decide (i ∉ s))
+
+private theorem rotated (s : Slot k) :
+    back (s.map (Fin.succEmb k)) false =
+      pendingHead (insert (Fin.last k) (s.map Fin.castSuccEmb)) := by
+  change back _ false = front true (insert (Fin.last k) (s.map Fin.castSuccEmb))
+  funext i
+  cases i using Fin.cases with
+  | zero =>
+    rw [back_first]
+    simp [front, prepend, Fin.succEmb]
+  | succ i =>
+    cases i using Fin.lastCases with
+    | last =>
+      change back _ _ (Fin.last (k+1)) = _
+      rw [back, Fin.snoc_last]
+      simp [front, prepend]
+    | cast i =>
+      rw [Fin.succ_castSucc, back, Fin.snoc_castSucc]
+      rw [← Fin.succ_castSucc]
+      simp [front, prepend, Fin.succEmb, Fin.castSucc_ne_last]
+
+theorem kernel_unit (F : Type*) [Field F] (hr : (k+2)/2 ≤ r) :
+    ∃ p : State (k+2) → F, p ᵥ* transferOver F (k+2) ^ r = 0 ∧
+      p (pendingHead {0}) = 1 := by
+  obtain ⟨p, hp⟩ := (projection_bijective F hr).surjective (fun _ => 1)
+  refine ⟨p.val, ?_, ?_⟩
+  · exact (congrArg (fun f : Module.End F (V F (k+1)) => f p.val)
+      (op_pow F (k+1) r).symm).trans (LinearMap.mem_ker.mp p.property)
+  · change p.val (front true {0}) = 1
+    rw [front_pattern _ (mem_singleton_self _)]
+    exact congrFun hp _
+
+/-- On a path to zero, the first possible degree at time `i` is `2*i+1`.
+Summing the coefficients one layer below `t` yields zero when the first
+slot of `t` is filled, and the negative of the next coefficient otherwise. -/
+theorem kernel_layers {p : State (k+2) → F}
+    (hp : p ᵥ* transferOver F (k+2) ^ r = 0) (i : ℕ) :
+    let c := fun j s => (p ᵥ* transferOver F (k+2) ^ (j : ℕ)) (pendingHead s)
+    (∀ t : Finset (Fin (k+1)), t.card = 2*i+2 → 0 ∈ t →
+      (∑ s, if s ⊆ t ∧ s.card = 2*i+1 then c i s else 0) = 0) ∧
+    (∀ t : Finset (Fin k), t.card = 2*i+2 →
+      (∑ s, if s ⊆ t.map (Fin.succEmb k) ∧ s.card = 2*i+1 then c i s else 0) =
+        -c (i+1) (insert (Fin.last k) (t.map Fin.castSuccEmb))) := by
+  have hk : (op F _ ^ r) p = 0 := by rw [op_pow]; exact hp
+  have det (j : ℕ) : Detect ((op F _ ^ j) p) := by
+    apply detect_of_zero r
+    rw [← mul_apply_eq_comp, ← pow_add, Nat.add_comm r j, pow_add, mul_apply_eq_comp,
+      hk, map_zero]
+  have hi (j : ℕ) : High (2*j+1) ((op F _ ^ j) p) := by
+    induction j with
+    | zero =>
+      apply det 0 0 (fun _ h => by omega)
+      left
+      intro s hs h
+      have := card_pos.mpr (show s.Nonempty from ⟨0, h⟩)
+      omega
+    | succ j ih =>
+      have hd := det (j+1)
+      rw [pow_succ', mul_apply_eq_comp] at hd
+      rw [pow_succ', mul_apply_eq_comp, show 2*(j+1)+1 = 2*j+1+2 by omega]
+      exact jump hd ih
+  have next := hi (i+1)
+  have eq (t : Slot (k+1)) (ht : t.card = 2*i+2) :
+      (∑ s, if s ⊆ t ∧ s.card = 2*i+1 then
+        (p ᵥ* transferOver F (k+2) ^ i) (pendingHead s) else 0) =
+          -((op F _ ^ (i+1)) p) (back t false) := by
+    have h := (hi i).diff t ht
+    rw [← mul_apply_eq_comp, ← pow_succ'] at h
+    have hz : ((op F _ ^ (i+1)) p) (back t true) = 0 := by
+      apply next.vanish
+      rw [mass_back, show cost true = 0 from rfl]
+      omega
+    rw [hz, zero_sub, op_pow F _ i] at h
+    exact h.symm
+  constructor
+  · intro t ht h₀
+    rw [eq t ht, next.vanish, neg_zero]
+    rw [mass_back, back_first, decide_eq_false (not_not.mpr h₀)]
+    omega
+  · intro t ht
+    rw [eq _ (by simpa using ht), rotated, op_pow]
+    rfl
 
 end Stable
 
