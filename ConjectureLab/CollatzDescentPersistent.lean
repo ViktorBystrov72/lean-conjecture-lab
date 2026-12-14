@@ -10,9 +10,9 @@ import Mathlib.Tactic.Positivity
 /-!
 # What remains after all stages of the sieve
 
-The critical series dominates every finite stage. For each
-fixed start the summand stabilizes, including at a cycle
-minimum. This identifies the limit of the sieve exactly.
+The critical series dominates the sum over current starts.
+Each summand stabilizes, including at a cycle minimum.
+The separate allowance tends to zero.
 -/
 
 @[expose] public section
