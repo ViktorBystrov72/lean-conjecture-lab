@@ -43,6 +43,7 @@ import ConjectureLab.CollatzDescentCutoffTest
 import ConjectureLab.CollatzLinearScanDiagonal
 import ConjectureLab.CollatzMinimumExamples
 import ConjectureLab.CollatzContactTie
+import ConjectureLab.CollatzResidueOutcome
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -5704,3 +5705,166 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Contacts.tied_maximum
 #print axioms Contacts.tie_choice
 #print axioms Contacts.tie_dates
+
+#print axioms ResidueBounds.charge_nonneg
+#print axioms ResidueBounds.charge_le
+#print axioms ResidueBounds.charge_anti
+#print axioms ResidueBounds.back_mono
+#print axioms ResidueBounds.back_floor
+#print axioms ResidueBounds.balance
+#print axioms ResidueBounds.polynomial
+#print axioms ResidueBounds.two_branch
+
+#print axioms ResidueBounds.offset_floor
+#print axioms ResidueBounds.offset_mono
+#print axioms ResidueBounds.fee_nonneg
+#print axioms ResidueBounds.fee_le
+#print axioms ResidueBounds.fee_anti
+#print axioms ResidueBounds.lift_step
+#print axioms ResidueBounds.offset_lift
+#print axioms ResidueBounds.fee_lift
+#print axioms ResidueBounds.offset_mod
+#print axioms ResidueBounds.fee_mod
+#print axioms ResidueBounds.even_offset
+#print axioms ResidueBounds.odd_offset
+#print axioms ResidueBounds.even_fee
+#print axioms ResidueBounds.odd_fee
+
+#print axioms ResidueBounds.pair_sum
+#print axioms ResidueBounds.permute_odd
+#print axioms ResidueBounds.mean_step
+#print axioms ResidueBounds.amount_eq
+#print axioms ResidueBounds.amount_nonneg
+#print axioms ResidueBounds.mean_nonneg
+#print axioms ResidueBounds.mean_pays
+#print axioms ResidueBounds.amount_tail
+
+#print axioms ResidueBounds.tree_step
+#print axioms ResidueBounds.mean_tree
+#print axioms ResidueBounds.back_frac
+#print axioms ResidueBounds.upper_base
+#print axioms ResidueBounds.upper_spec
+#print axioms ResidueBounds.mean_upper
+
+#print axioms ResidueBounds.upper_table
+#print axioms ResidueBounds.mean_bound
+
+#print axioms ResidueBounds.weight_le
+#print axioms ResidueBounds.three_weights
+#print axioms ResidueBounds.six_weights
+
+#print axioms ResidueBounds.edge_mono
+#print axioms ResidueBounds.edge_succ
+#print axioms ResidueBounds.grade_bound
+#print axioms ResidueBounds.grade_eq
+#print axioms ResidueBounds.levy_nonneg
+#print axioms ResidueBounds.levy_eq
+#print axioms ResidueBounds.six_levies
+
+#print axioms ResidueBounds.chunk
+#print axioms ResidueBounds.six_chunks
+#print axioms ResidueBounds.sum_shell
+#print axioms ResidueBounds.sum_shells
+#print axioms ResidueBounds.levy_sum
+
+#print axioms ResidueBounds.shadow_step
+#print axioms ResidueBounds.shadow_floor
+#print axioms ResidueBounds.chase_sound
+#print axioms ResidueBounds.inspect_step
+#print axioms ResidueBounds.inspect_sound
+#print axioms ResidueBounds.no_fee
+
+#print axioms ResidueBounds.inspect_done
+#print axioms ResidueBounds.inspect_join
+#print axioms ResidueBounds.shadow_table
+#print axioms ResidueBounds.fee_vanish
+
+#print axioms ResidueBounds.shifted_step
+#print axioms ResidueBounds.positive_charge
+#print axioms ResidueBounds.shifted_pos
+#print axioms ResidueBounds.charge_ratio
+#print axioms ResidueBounds.bill_step
+#print axioms ResidueBounds.transport
+
+#print axioms ResidueBounds.test_bound
+#print axioms ResidueBounds.test_hits
+#print axioms ResidueBounds.block_bound
+#print axioms ResidueBounds.test_join
+
+#print axioms ResidueBounds.small_table
+#print axioms ResidueBounds.small_checked
+#print axioms ResidueBounds.small_hits
+#print axioms ResidueBounds.small_bound
+
+#print axioms ResidueBounds.late_nonneg
+#print axioms ResidueBounds.exception_nonneg
+#print axioms ResidueBounds.late_total
+#print axioms ResidueBounds.exception_total
+#print axioms ResidueBounds.debit_le
+#print axioms ResidueBounds.debit_unit
+#print axioms ResidueBounds.far_late
+#print axioms ResidueBounds.debit_estimate
+
+#print axioms ResidueBounds.bill_bound
+#print axioms ResidueBounds.terminal
+#print axioms ResidueBounds.error_step
+#print axioms ResidueBounds.high_bound
+#print axioms ResidueBounds.error_eq
+
+#print axioms ResidueBounds.small_error
+#print axioms ResidueBounds.log_gap
+#print axioms ResidueBounds.first_error
+#print axioms ResidueBounds.residue_lt_two
+#print axioms ResidueBounds.exact_time
+#print axioms ResidueBounds.integer_window
+
+#print axioms ResidueBounds.slot_le
+#print axioms ResidueBounds.slot_lower
+#print axioms ResidueBounds.slot_unique
+#print axioms ResidueBounds.slot_upper
+#print axioms ResidueBounds.slot_strict
+#print axioms ResidueBounds.slot_shift
+#print axioms ResidueBounds.update_mono
+#print axioms ResidueBounds.guesses_mono
+#print axioms ResidueBounds.guesses_le
+#print axioms ResidueBounds.fixed_after
+#print axioms ResidueBounds.guesses_stable
+#print axioms ResidueBounds.guesses_grow
+
+#print axioms ResidueBounds.cross_iff_slope
+#print axioms ResidueBounds.slot_cross
+#print axioms ResidueBounds.update_at_cross
+#print axioms ResidueBounds.crosses_iff_fixed
+#print axioms ResidueBounds.per_lap
+#print axioms ResidueBounds.repeated_crosses
+
+#print axioms ResidueBounds.error_nonneg
+#print axioms ResidueBounds.error_mono
+#print axioms ResidueBounds.cross_floor
+#print axioms ResidueBounds.first_cross
+#print axioms ResidueBounds.miss_large
+#print axioms ResidueBounds.crossing_simple
+#print axioms ResidueBounds.first_cross_simple
+
+#print axioms ResidueBounds.slot_time
+#print axioms ResidueBounds.clock_fixed
+#print axioms ResidueBounds.compare_count
+#print axioms ResidueBounds.recover_count
+#print axioms ResidueBounds.escaped_iff
+#print axioms ResidueBounds.no_escape_counts
+#print axioms ResidueBounds.guesses_escape
+#print axioms ResidueBounds.stop_hit
+#print axioms ResidueBounds.stop_cycle
+
+#print axioms ResidueBounds.three_advantage
+#print axioms ResidueBounds.later_band
+#print axioms ResidueBounds.recover_later
+#print axioms ResidueBounds.recover_visit
+
+#print axioms ResidueBounds.initial_bounds
+#print axioms ResidueBounds.stop_time
+#print axioms ResidueBounds.by_counts
+#print axioms ResidueBounds.counterexample_iff
+#print axioms ResidueBounds.integer_time
+#print axioms ResidueBounds.sample_steps
+#print axioms ResidueBounds.sample_total
