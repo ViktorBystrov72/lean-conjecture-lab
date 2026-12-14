@@ -47,6 +47,7 @@ import ConjectureLab.CollatzResidueOutcome
 import ConjectureLab.CollatzJointProduct
 import ConjectureLab.CollatzQueryTest
 import ConjectureLab.CollatzCoalescenceOrdinary
+import ConjectureLab.CollatzGapFixed
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -6693,3 +6694,166 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Coalescence.ordinary7
 #print axioms Coalescence.ordinary11
 #print axioms Coalescence.first_five
+
+#print axioms SparseGap.Small.pos
+#print axioms SparseGap.Box.erase
+#print axioms SparseGap.Small.single
+
+#print axioms SparseGap.height
+#print axioms SparseGap.nonzero
+#print axioms SparseGap.inv_height
+
+#print axioms SparseGap.tail_eq
+#print axioms SparseGap.price_bound
+#print axioms SparseGap.padic_bound
+#print axioms SparseGap.product_small
+
+#print axioms SparseGap.integer_eq
+#print axioms SparseGap.planes
+#print axioms SparseGap.drop_zero
+
+#print axioms SparseGap.remove
+#print axioms SparseGap.vanish
+#print axioms SparseGap.vanish_all
+
+#print axioms SparseGap.Term.smooth
+#print axioms SparseGap.expansion
+#print axioms SparseGap.three_bound
+#print axioms SparseGap.size_bound
+#print axioms SparseGap.Term.small
+#print axioms SparseGap.first_small
+
+#print axioms SparseGap.signed_sum
+#print axioms SparseGap.appended
+#print axioms SparseGap.box_point
+#print axioms SparseGap.no_gap
+
+#print axioms SparseGap.scale_gap
+#print axioms SparseGap.level_iff
+#print axioms SparseGap.tick
+#print axioms SparseGap.step_bound
+#print axioms SparseGap.contract
+#print axioms SparseGap.initial
+
+#print axioms SparseGap.scaled
+#print axioms SparseGap.short
+#print axioms SparseGap.stays_short
+#print axioms SparseGap.near
+
+#print axioms SparseGap.even_tail
+#print axioms SparseGap.segment
+#print axioms SparseGap.sub_identity
+#print axioms SparseGap.multiple
+#print axioms SparseGap.equal_end
+
+#print axioms SparseGap.ordered_end
+#print axioms SparseGap.mono
+#print axioms SparseGap.spend_one
+
+#print axioms SparseGap.cut_mono
+#print axioms SparseGap.cut_top
+#print axioms SparseGap.cut_succ
+#print axioms SparseGap.spend_block
+#print axioms SparseGap.many_blocks
+
+#print axioms SparseGap.estimate
+#print axioms SparseGap.round_up
+#print axioms SparseGap.coefficient
+#print axioms SparseGap.ready
+
+#print axioms SparseGap.fast_of_gap
+#print axioms SparseGap.fast
+#print axioms SparseGap.Fast.meet
+#print axioms SparseGap.Fast.adjacent
+#print axioms SparseGap.Fast.interval
+
+#print axioms SparseGap.clock_length
+#print axioms SparseGap.clock_meeting
+#print axioms SparseGap.Fast.predict
+#print axioms SparseGap.Fast.predict_next
+#print axioms SparseGap.Fast.distinct
+#print axioms SparseGap.Fast.height
+
+#print axioms LongGap.start
+#print axioms LongGap.shift
+#print axioms LongGap.align
+#print axioms LongGap.Pair.choose
+
+#print axioms LongGap.Move.apply
+#print axioms LongGap.Move.extend
+#print axioms LongGap.progression
+
+#print axioms LongGap.sound
+
+#print axioms LongGap.certificate_ok
+#print axioms LongGap.reduces
+
+#print axioms LongGap.reduce_power
+#print axioms LongGap.realize
+#print axioms LongGap.every_distance
+
+#print axioms LongGap.parity
+#print axioms LongGap.step_even
+#print axioms LongGap.step_odd
+#print axioms LongGap.even_scale
+#print axioms LongGap.odd_scale
+#print axioms LongGap.Pair.halve
+#print axioms LongGap.Pair.lead
+#print axioms LongGap.Pair.both
+#print axioms LongGap.Pair.halves
+
+#print axioms LongGap.predecessor
+#print axioms LongGap.Pair.raise
+#print axioms LongGap.imbalance
+
+#print axioms LongGap.exists_gap
+#print axioms LongGap.RepeatGap.unit
+#print axioms LongGap.RepeatGap.seed
+#print axioms LongGap.RepeatGap.turn
+#print axioms LongGap.RepeatGap.iterate
+
+#print axioms LongGap.Pair.apart
+#print axioms LongGap.RepeatGap.long
+#print axioms LongGap.lower
+#print axioms LongGap.superlinear
+
+#print axioms LongGap.Apart.down
+#print axioms LongGap.losses
+#print axioms LongGap.parameters
+#print axioms LongGap.logarithmic
+
+#print axioms LongGap.finite
+#print axioms LongGap.apart_iff
+#print axioms LongGap.threshold_pos
+#print axioms LongGap.at_threshold
+#print axioms LongGap.unconditional_upper
+#print axioms LongGap.threshold_lower
+#print axioms LongGap.conditional_upper
+
+#print axioms LongGap.same_count
+#print axioms LongGap.separated_congr
+#print axioms LongGap.run_one
+#print axioms LongGap.fuse_pair
+#print axioms LongGap.complete
+
+#print axioms LongGap.index_le
+#print axioms LongGap.equal_counts
+#print axioms LongGap.disjoint
+#print axioms LongGap.Late.down
+#print axioms LongGap.Late.apart
+
+#print axioms LongGap.prescribe
+#print axioms LongGap.RepeatGap.arrivals
+#print axioms LongGap.late
+#print axioms LongGap.late_log
+
+#print axioms LongGap.next_step
+#print axioms LongGap.last_step
+#print axioms LongGap.bridge
+#print axioms LongGap.Late.ordinary
+
+#print axioms LongGap.Blocks.residue
+#print axioms LongGap.Blocks.height
+#print axioms LongGap.no_infinite_blocks
+#print axioms LongGap.predict
+#print axioms LongGap.predict_horizon
