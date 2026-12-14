@@ -134,8 +134,44 @@ def determinant(a):
     return sign * b[-1][-1]
 
 
+def check_update(transfer, p, inverse):
+    """Check the rank-one determinant and all available reciprocal coefficients."""
+    # On the full space, r is the empty row of M^(k+1). The extra nilpotent
+    # part contributes a factor of one to the characteristic determinant.
+    size = len(transfer.targets)
+    r = [1] + [0] * (size - 1)
+    for _ in range(transfer.k + 1):
+        r = [sum(r[t] for t in targets) for targets in transfer.targets]
+
+    def modified(x):
+        y = transfer.advance(x)
+        y[-1] -= sum(a * b for a, b in zip(r, x))
+        return y
+
+    x = [0] * (size - 1) + [1]
+    for j, coefficient in enumerate(inverse[1:], 1):
+        check(sum(a * b for a, b in zip(r, x)) == -coefficient,
+              f"reciprocal coefficient {j} at k={transfer.k}")
+        x = modified(x)
+
+    # Newton identities determine det(I-zB) through its maximum possible degree.
+    trace = [0] * (size + 1)
+    for i in range(size):
+        x = [0] * size
+        x[i] = 1
+        for j in range(1, size + 1):
+            x = modified(x)
+            trace[j] += x[i]
+    check(p[0] == 1 and len(p) <= size + 1, "invalid numerator")
+    for j in range(1, size + 1):
+        expected = -j * p[j] if j < len(p) else 0
+        actual = sum(p[t] * trace[j-t] for t in range(min(j, len(p))))
+        check(expected == actual, f"numerator coefficient {j} at k={transfer.k}")
+
+
 def check_minors():
     """Compare the three integral determinants in Section 8 and Appendix D."""
+    columns = json.loads(Path(__file__).with_name("coefficients.json").read_text())["columns"]
     for k in range(2, 7):
         d = bound(k)
         gap = 3 * (k - 1)
@@ -160,10 +196,12 @@ def check_minors():
             inv.append(-sum(a[i] * inv[n-i] for i in range(1, n+1)))
         b = [-x for x in inv[gap+1:]]
         tail = determinant([b[j:j+m] for j in range(m)])
-        check(abs(tail) == square, f"smaller determinant at k={k}")
+        sign = (-1 if k <= 4 else 1) * (-1) ** (gap // 2)
+        check(tail == sign * square, f"smaller determinant at k={k}")
+        check_update(transfer, columns[str(k)]["P"], inv)
         if k == 4:
             check(b == [-42, -49, 9, 42, 49] and square == 316**2, "width 4 example")
-    print("Exact orbit, Hankel and reciprocal determinants agree for 2 <= k <= 6.")
+    print("Checked both signs, the orbit determinant and the rank-one update for 2 <= k <= 6.")
 
 
 def check_expansions(transfer, p, q):
