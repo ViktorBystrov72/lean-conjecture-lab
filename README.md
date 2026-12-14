@@ -95,6 +95,24 @@ The [sum of squared maximal balance weights](results/collatz-3x-plus-1/flux.md),
 
 For $a=\log_2 3$ and arbitrarily large $x=2^k-1$, [two odd runs](results/collatz-3x-plus-1/excursions.md) give a shortcut height above $(x+1)^a k^{a-1}/12$. Thus a uniform power bound on excursions would require an exponent strictly greater than $a$. These climbs do not imply escape.
 
+For the [smallest relative value in the first $\lfloor\log_2 x\rfloor$ shortcut steps](results/collatz-3x-plus-1/descent.md), the weighted moment series has an exact convergence region. The critical exponent for starts with no strict drop is $h=H_2(\log_3 2)<19/20$, including convergence at $h$.
+
+The [critical tail and the integer descent test](results/collatz-3x-plus-1/descent-sieve.md) have different rates. At the critical exponent the tail from $2^k$ has order $1/\sqrt{k+1}$. A rational test gives a geometric bound for untested blocks. Collatz holds exactly when for arbitrarily large integers $b$ some test certifies all positive starts below $2^{b+1}$.
+
+The [summable interval bound](results/collatz-3x-plus-1/occupancy.md) controls the number of different states of a shortcut orbit in any interval of length $D$. Uniformly over starts and interval locations this count is $o(D^h/(1+\lfloor\log_2 D\rfloor)^{1/4})$.
+
+For $k\le d$, a [forward scan](results/collatz-3x-plus-1/linear-scan.md) of starts below $2^k$ computes the part of the depth-$d$ harmonic sum contributed by terms above $2^{-k}$. For $F(x)=3x+2^{\nu_2(x)}$ it would suffice to prove $1000\,3^d d\le1039 F^d(x)$ whenever $d=2^j$, $j\ge14$, $d/5<x<d/2$ and $x\equiv3\bmod4$. This inequality is open.
+
+Let $y_d$ be the odd part of the minimum of $F^d(x)$ over positive starts. The [minimum return criterion](results/collatz-3x-plus-1/minimum-returns.md) says every positive orbit repeats exactly when every tail of $(y_d)$ contains ten occurrences of one value. For the full conjecture it would suffice to find one value occurring at least $D/163$ times in the first $D$ terms for arbitrarily large $D$. The value may depend on $D$. This frequency remains open.
+
+The [first-visit equation](results/collatz-3x-plus-1/delay.md) gives the ordinary time from the positions of the odd shortcut inputs. A separate threshold using their count through time $s$ gives a certified interval when it is first crossed. Whether every start crosses remains open. Even among starts of the same binary length with identical low bits, the differences between finite first-visit times can grow linearly in the number of free bits.
+
+The [comparison of paths to a common target](results/collatz-3x-plus-1/contacts.md) gives exact recurrences for first visits on arithmetic progressions. For every $n\ge0$, $64n+15$ reaches 1 if and only if $54n+13$ does. When they reach 1, the first start takes eight more ordinary steps. We also give a necessary slope test for the least possible counterexample. Every fixed test leaves some residue classes.
+
+For a positive start $x$ that first reaches 1 after $d$ odd inputs, the [exact ordinary time](results/collatz-3x-plus-1/residue.md) is $\lceil\log_2(x6^d)\rceil$. The proof bounds the terminal residue strictly below 2 in Lean. With $u_s$ the odd count in $s$ shortcuts, the update $j\mapsto u_{\lceil\log_2(x3^j)\rceil}$ is nondecreasing. Iteration from zero stabilizes exactly on repeating orbits. A stable value predicts the first visit to 1 or certifies a nontrivial cycle if that visit fails. Whether every positive start stabilizes at a visit to 1 remains open.
+
+For any finite family of disjoint positive cycles with $U$ odd inputs in total, the [sum of the ordinary periods](results/collatz-3x-plus-1/joint.md) is $\lceil\log_2 6^U\rceil$. The family may include the cycle of 1. On a simple prefix with inputs at least 16384, at time $s=\lceil\log_2(x3^j)\rceil$ the odd count is exactly $j+\lfloor\log_3(2T^s x)\rfloor$. For a given positive start this identity holds for every $j\ge0$ exactly when the orbit escapes. The universal question remains open.
+
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
 The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$. The bound does not require $p\le H$.

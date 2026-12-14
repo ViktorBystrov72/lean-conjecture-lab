@@ -42,6 +42,13 @@ public import ConjectureLab.CollatzMidpointTests
 public import ConjectureLab.CollatzPeakExamples
 public import ConjectureLab.CollatzPeakObstruction
 public import ConjectureLab.CollatzFluxExamples
+public import ConjectureLab.CollatzDescentCutoffTest
+public import ConjectureLab.CollatzLinearScanDiagonal
+public import ConjectureLab.CollatzMinimumExamples
+public import ConjectureLab.CollatzContactTie
+public import ConjectureLab.CollatzResidueOutcome
+public import ConjectureLab.CollatzJointProduct
+public import ConjectureLab.CollatzDelayExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
