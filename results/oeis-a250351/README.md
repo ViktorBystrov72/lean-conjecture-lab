@@ -72,7 +72,7 @@ The coefficient $24/5$ is optimal on this range because $L_5=24$. The inequality
 
 Section 7 first proves $L_k\ge4k-2$ for odd $k\ge5$ and $L_k\ge4k-11$ for even widths. For the bound $5k-799$ we compare longer expansions at zero and infinity. Appendix A reduces both expansions to finitely many matrix identities over $\mathbb F_2$, checked by [binaryproof.py](binaryproof.py).
 
-Appendix B proves the asymptotic bound $L_k\ge 7k-O(1)$. Writing the positions in rows of length $k+1$ gives a second transfer along the columns. The [spectral calculation](spectrum.py) isolates a pole of degree 702 over $\mathbb F_2$. This gives seven independent blocks of shifts, each containing $k-O(1)$ terms.
+Appendix B proves the asymptotic bound $L_k\ge 8k-O(1)$. Writing the positions in rows of length $k+1$ gives a second transfer along the columns. The [spectral calculation](spectrum.py) isolates a pole of degree 702 over $\mathbb F_2$. This gives eight independent blocks of shifts, each containing $k-O(1)$ terms.
 
 ### When is the order minimal?
 
@@ -95,7 +95,7 @@ $$
 \det H_k=(-1)^{(d-\sigma_k)/2}a_k^2,\qquad \sigma_k=2^{\lfloor(k-1)/2\rfloor}.
 $$
 
-The sign factor is negative exactly at widths 2 and 4. For example, $\det H_4=-99856=-316^2$. Proving $a_k\ne0$ for every width would settle the remaining question.
+Here $\sigma_k$ is the real signature of the form on the stable image. Leaving two positions common to both ends of a transfer path gives $\sigma_k=2\sigma_{k-2}$ for $k\ge4$, starting from $\sigma_2=1$ and $\sigma_3=2$. The sign factor is negative exactly at widths 2 and 4. For example, $\det H_4=-99856=-316^2$. Proving $a_k\ne0$ for every width would settle the remaining question.
 
 Appendix D gives a smaller test. Write $\ell=3(k-1)$, $m=d-\ell$ and $b_j=-[z^{\ell+1+j}]\,F_k(z)^{-1}$. Then
 
@@ -151,7 +151,15 @@ The first three commands give $T(6,4)=12734$ and the coefficients of $R_7$ and $
 
 For a single entry, the calculator uses row polynomials at $k\ge n-3$, including the correction at $k=n-3$. Below that range it builds the $2^k$-state transfer. Memory grows exponentially with $k$ in this regime. Computing $V_n$ also requires the early entries.
 
-The extended check certifies widths 9 through 12 and verifies the lower bound $5L_k>24k$ for $6\le k\le3995$. It can take several minutes. Run `python3 -B results/oeis-a250351/binaryproof.py` to check the explicit binary bounds, including all 3,990 intermediate widths. The extended check also runs `python3 -B results/oeis-a250351/spectrum.py` for the asymptotic bound. For the default and extended checks, the verifier proposes a denominator by a finite-field calculation and evaluates
+The extended check certifies widths 9 through 12 and verifies the lower bound $5L_k>24k$ for $6\le k\le3995$. It can take several minutes. Run `python3 -B results/oeis-a250351/binaryproof.py` to check the explicit binary bounds, including all 3,990 intermediate widths. The extended check runs the shorter spectral calculation through height 9, which gives $L_k\ge7k-O(1)$.
+
+To reproduce the stronger bound $L_k\ge8k-O(1)$, run the following command. It recomputes the characteristic polynomials through height 11 using only the Python standard library. Reflection splits the largest calculation into matrices on 729 and 88,209 coordinates. A full run took about 37 minutes with Python 3.13 on one CPU core.
+
+~~~sh
+python3 -B results/oeis-a250351/spectrum.py --eight
+~~~
+
+For the default and extended checks, the verifier proposes a denominator by a finite-field calculation and evaluates
 
 $$
 (M_k^d+q_1M_k^{d-1}+\cdots+q_d I) M_k^k e=0
@@ -199,10 +207,11 @@ The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays
 - **Column series.** [Orbit](../../ConjectureLab/ShiftedArraysOrbit.lean) constructs the pairing and backward steps. [Moments](../../ConjectureLab/ShiftedArraysMoments.lean) identifies the first nonzero term at infinity. [ColumnSeries](../../ConjectureLab/ShiftedArraysColumnSeries.lean) proves $Q_k=\det(I-zM_k)$, the generating function with both degrees and the bound $L_k\ge3(k-1)$.
 - **First stable power.** [Weight](../../ConjectureLab/ShiftedArraysWeight.lean) proves nonvanishing of a coefficient on the lowest possible layer of a kernel vector. [Common](../../ConjectureLab/ShiftedArraysCommon.lean) changes the number of positions common to all steps in odd characteristic. [Index](../../ConjectureLab/ShiftedArraysIndex.lean) proves the exact time in characteristic zero (`stable_rank_iff`), the best bound uniform in the width (`uniform_exponent_iff`) and sharpness at every sufficiently large width (`uniform_stable_rank_iff`).
 - **Minimality.** [Coprime](../../ConjectureLab/ShiftedArraysCoprime.lean) proves the exact order formula, the coprimality criterion and the finite test for a candidate fraction. [Hankel](../../ConjectureLab/ShiftedArraysHankel.lean) proves the rank formula at every starting index, the cyclicity criterion and the square identity up to sign. [Modular](../../ConjectureLab/ShiftedArraysModular.lean) proves the exceptional-prime criterion, both bounds on the product of primes and completeness of the witnesses. [Formulas](../../ConjectureLab/ShiftedArraysFormulas.lean) proves the seven rows, the seven recurrences and their minimal orders. It evaluates the finite certificates using `decide +kernel`.
+- **Determinant signs.** [Blocks](../../ConjectureLab/ShiftedArraysBlocks.lean) splits the matrices by the last one or two positions. [Signs](../../ConjectureLab/ShiftedArraysSigns.lean) proves the leading coefficient of $Q_k$ and the signed square identity at every shift of the orbit minor. [Signature](../../ConjectureLab/ShiftedArraysSignature.lean) computes the real signature on the stable image using the positive and negative indices of a quadratic form.
 - **Smaller test.** [Reciprocal](../../ConjectureLab/ShiftedArraysReciprocal.lean) proves the determinant and rank formulas of Appendix D. The fixed orbit minor works at any starting index. The first $3(k-1)$ orbit vectors have an integral right inverse when written as rows. The proof uses a triangular change of basis from $1/F_k$, giving the rank identity over every field.
 - **Odd widths.** [Binary](../../ConjectureLab/ShiftedArraysBinary.lean) proves one-step stabilization over $\mathbb F_2$. [BinaryPairs](../../ConjectureLab/ShiftedArraysBinaryPairs.lean) proves the identities for inserting and contracting pairs. [BinaryMoments](../../ConjectureLab/ShiftedArraysBinaryMoments.lean) finds the first nonzero term at infinity. [BinaryBound](../../ConjectureLab/ShiftedArraysBinaryBound.lean) proves the exact binary degree gap and $L_k\ge4k-2$ over the rationals for every odd $k\ge5$.
 
-The paper gives separate proofs for the fast row algorithm and the exact signs of the leading denominator coefficient and the Hankel square. Appendix D also identifies the numerator as the determinant of a compressed operator. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge7k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
+The paper proves the fast row algorithm and identifies the numerator as the determinant of a compressed operator in Appendix D. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge8k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
 
 ~~~sh
 lake exe cache get
@@ -210,7 +219,7 @@ lake build
 lake env lean results/oeis-a250351/Audit.lean
 for part in Rows Partitions Transfer Rank Recurrence Formulas Cutoff RowSeries Orbit Moments \
     ColumnSeries Hankel Modular Coprime Reciprocal Binary BinaryPairs BinaryMoments BinaryBound \
-    Weight Common Index
+    Weight Common Index Blocks Signs Signature
 do
   lake env leanchecker "ConjectureLab.ShiftedArrays$part"
 done
