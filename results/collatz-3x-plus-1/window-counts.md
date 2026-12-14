@@ -46,18 +46,17 @@ time at which an arbitrary start will visit 1.
 
 Choose $h$ so that every prefix in $S=S(L,h,d)$ has already met.
 The [deadline](coalescence.md#a-deadline-for-meeting) $H_d$ always
-works. For $a\in S$ put $s_a=u_h(a)$ and $z_a=T^h a$. In this report
-$s_a$ denotes a count, while the meeting times in the other report
-are lengths. Write $C_n(z;k,r,y)$ for the number of members of the
+works. For $a\in S$ put $p_a=u_h(a)$ and $z_a=T^h a$. Here $p_a$
+counts odd inputs. Write $C_n(z;k,r,y)$ for the number of members of the
 [ordinary fibre](census.md) $(k,r,y)$ congruent to $z\bmod3^n$.
 Then
 
 $$
- P_L(h+k,d,y)=\sum_{a\in S} C_{s_a}(z_a;k,d-s_a,y).                 \tag{1}
+ P_L(h+k,d,y)=\sum_{a\in S} C_{p_a}(z_a;k,d-p_a,y).                 \tag{1}
 $$
 
-Indeed, $x=2^h b+a$ maps to $3^{s_a}b+z_a$ in $h$ steps.
-Since $0\le z_a<3^{s_a}$, every eligible intermediate value gives
+Indeed, $x=2^h b+a$ maps to $3^{p_a}b+z_a$ in $h$ steps.
+Since $0\le z_a<3^{p_a}$, every eligible intermediate value gives
 exactly one such $b$. Meeting guarantees the same remaining path
 for all neighbours. Conversely no member of the window can have
 exceeded its total odd count at time $h$.
@@ -65,12 +64,13 @@ exceeded its total odd count at time $h$.
 [Lean formula](../../ConjectureLab/CollatzCoalescenceCount.lean) ·
 [Affine classes](../../ConjectureLab/CollatzQueryPrefix.lean)
 
-For $d\ge p$ set $J=2\cdot3^{\max(0,d-1)}$. For each $0\le b<d-p$
+For $d\ge p$ use the same $J=2\cdot3^{d-1}$ when $d>0$ and set $J=2$
+when $d=0$. For each $0\le b<d-p$
 form the nonnegative integer
 
 $$
- B_b=\sum_{\substack{a\in S\\ s_a+b<d}}
-    C_{s_a+b}(0;J,d-s_a-b,y).
+ B_b=\sum_{\substack{a\in S\\ p_a+b<d}}
+    C_{p_a+b}(0;J,d-p_a-b,y).
 $$
 
 The exact increment at every $k\ge0$ is
@@ -81,9 +81,9 @@ $$
 $$
 
 To see this, in each summand of (1) the difference
-$3^{s_a}C_{s_a}-A$ is periodic with period $J$. Apply the
+$3^{p_a}C_{p_a}-A$ is periodic with period $J$. Apply the
 [full-period formula](census.md) for $A$. In the coefficient of
-$\binom{k}{b}$ all $3^{s_a+b}$ source classes over the period
+$\binom{k}{b}$ all $3^{p_a+b}$ source classes over the period
 have equal counts, giving exactly the displayed cell.
 For $r=d-p>0$ the index $b=r-1$ selects only the seeds of weight $p$.
 These are precisely $S(L,h,p)$, because $S(L,h,d)$ is settled.
