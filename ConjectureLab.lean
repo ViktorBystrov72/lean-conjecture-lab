@@ -3,6 +3,7 @@ module
 public import ConjectureLab.ShiftedArrays
 public import ConjectureLab.ShiftedArraysSeries
 public import ConjectureLab.ShiftedArraysRowSeries
+public import ConjectureLab.ShiftedArraysRowAlgorithm
 public import ConjectureLab.ShiftedArraysPartitions
 public import ConjectureLab.ShiftedArraysModular
 public import ConjectureLab.ShiftedArraysCoprime
