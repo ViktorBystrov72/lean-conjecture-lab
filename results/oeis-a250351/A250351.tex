@@ -35,7 +35,7 @@ fourteen empirical formulas in R.~H.~Hardin's table. The minimal
 order is at least $5k-799$. For every $k\ge5$ it is at least
 $24k/5$, with equality precisely at $k=5$. Asymptotically the
 order is at least $9k-O(1)$.
-We certify the exact orders for $1\le k\le22$ and reduce the general
+We certify the exact orders for $1\le k\le23$ and reduce the general
 minimality question to nonvanishing of an integer determinant. The main theorem and the
 fourteen formulas have formal proofs in Lean.
 \end{abstract}
@@ -1147,9 +1147,68 @@ in place of $d$ proves $L_k\ge r$. Thus the bounded search also
 certifies every smaller lower bound when $m>H(d)$.
 \end{proof}
 
-\subsection*{Minimal orders through width 22}
+\subsection*{A local transfer modulo any integer}
 
-The C++ verifier \cite{code} applies this test at $2\le k\le22$.
+For larger widths we can update each pair of masks independently.
+Let $E_Z(t)=\prod_{x\in Z}(1+tx)$ and, for a coefficient sequence
+$u=(u_j)_{j\ge0}$, put
+\[
+ (\mathcal P_1 u)_j=u_j+(j+1)u_{j+1},\qquad
+ (\mathcal P_2 u)_j=(\mathcal P_1 u)_j+\binom{j+2}{2}u_{j+2}.
+\]
+Multiplication by $t$ shifts the sequence up by one with zero at the
+start. The identities
+\[
+ \mathcal P_1(tu)=t\mathcal P_1u+u,\qquad
+ \mathcal P_2(tu)=t\mathcal P_2u+\mathcal P_1u
+\]
+follow by comparing coefficients.
+
+\begin{lemma}\label{lem:channels}
+Store the coefficients of $E_{x,Z}(t)p$ at the current masks.
+Fix the bits in $Z$ and call the two stored sequences $A,B$ for
+the outgoing slot $x$ absent and present, respectively.
+Then the corresponding two sequences for $E_{Z,y}(t)Mp$ are
+\begin{equation}\label{eq:channels}
+ C=\mathcal P_2 B-t\mathcal P_2 A,\qquad
+ D=\mathcal P_1 B-t\mathcal P_1 A+tC .
+\end{equation}
+Modulo $m\ge2$, the first $l$ entries of each sequence suffice
+if $m$ divides both $l$ and $\binom l2$.
+\end{lemma}
+\begin{proof}
+Write $p=a+xb$. Before reading the bits in $Z$ we have
+$A=E_Za$, $B=E_Zb+tE_Za$.
+For $i=1,2$ the operator $\mathcal P_i$ on $E_Zv$ multiplies it by
+$\sum_{j=0}^i e_j(Z)$, since
+$e_j e_r=\binom{j+r}{j}e_{j+r}$. Applying the shift identities
+above gives $C=E_Z((1+e_1+e_2)b+(1+e_1)a)$ and
+$D=E_Z((1+e_1)b+a)+tC$, as required by \eqref{eq:two}.
+The only coefficients of discarded entries in the first $l$ outputs
+of $\mathcal P_1,\mathcal P_2$ are $l,\binom l2,\binom{l+1}2$.
+They vanish under the divisibility assumptions.
+\end{proof}
+
+Take $l=m$ for odd $m$ and $l=2m$ for even $m$. At fixed modulus
+this takes $O(2^k)$ operations per step. For $m=2$ there are just
+four entries per mask, with only the constant entry at the full
+mask initially one. The C++ program packs 64 masks per word per
+entry and overwrites the outgoing slot, rotating the logical origin.
+
+Reflection halves the number of binary steps. With $u=M^r e$ and
+$J$ the reflected complement, symmetry and \eqref{eq:T} give, for
+nonnegative length indices,
+\[
+ T(2r-k,k)\equiv \sum_{I=JI}u_I,\qquad
+ T(2r+1-k,k)\equiv \sum_{I:\ M_{JI,I}=1}u_I\pmod2.
+\]
+Indeed the forms $\langle u,u\rangle$ and $\langle u,Mu\rangle$
+have symmetric matrices. Off-diagonal terms cancel in pairs and
+$u_I^2=u_I$ over $\mathbb F_2$.
+
+\subsection*{Minimal orders through width 23}
+
+The C++ verifier \cite{code} applies this test at $2\le k\le23$.
 It computes $T(0,k),\ldots,T(2d-2,k)$ directly by \eqref{eq:two}.
 Berlekamp--Massey suggests the coefficients just before its first
 increase to order $d$. A separate convolution checks \eqref{eq:witness}.
@@ -1172,6 +1231,7 @@ $k$ & $d=L_k$ & $p$ & $\ell$ & $b_{d-1}\bmod p$ \\
 20 & 786432 & 2 & 786426 & 1\\
 21 & 1572864 & 251 & 1572863 & 140\\
 22 & 3145728 & 2 & 3145727 & 1\\
+23 & 6291456 & 2 & 6291451 & 1\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1241,7 +1301,9 @@ Lean verifies the row algorithm in \eqref{eq:algorithm} by evaluating
 the two transitions backwards on terminal weights. It proves the
 identity of integer polynomials, the nested conversion to ordinary
 powers and \eqref{eq:positive}. The operation count is given in
-Section~\ref{sec:cutoff}.
+Section~\ref{sec:cutoff}. Lean also proves Lemma~\ref{lem:channels},
+its four-channel binary specialization, the orbit starting at the full
+mask and both formulas for reading counts by reflection.
 Theorems~\ref{thm:even} and~\ref{thm:five} and Corollary~\ref{cor:proportion}
 use the finite binary identities in Appendix~\ref{app:even}.
 Theorem~\ref{thm:nine} uses the spectral and rank calculations in Appendix~\ref{app:nine}.
