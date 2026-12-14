@@ -1221,14 +1221,22 @@ identity up to sign, the exact order formula \eqref{eq:order} and the
 finite test \eqref{eq:prefix}. It proves Theorem~\ref{thm:complete},
 including the prime bounds and existence of finite certificates.
 
-The fast row algorithm, Corollary~\ref{cor:sign} and the signature
-calculation have written proofs here. Theorems~\ref{thm:even} and~\ref{thm:five} and
-Corollary~\ref{cor:proportion} use the finite binary identities in Appendix~\ref{app:even}.
+Lean proves the sharp stabilization times of Theorem~\ref{thm:index}
+in every characteristic. For the sign of $h_r(2)$ it checks
+nonnegative forward differences in place of polynomial coefficients.
+It also proves the fixed minor, determinant and rank tests of
+Appendix~\ref{app:pivots} and an integral right inverse for the
+first $3(k-1)$ orbit vectors written as rows. The formal proof uses
+a triangular change of basis with the coefficients of $1/F_k$.
+
+The fast row algorithm, Corollary~\ref{cor:sign}, the signature
+calculation and the identification of the numerator with a compressed
+determinant in Appendix~\ref{app:pivots} have written proofs here.
+Theorems~\ref{thm:even} and~\ref{thm:five} and Corollary~\ref{cor:proportion}
+use the finite binary identities in Appendix~\ref{app:even}.
 Theorem~\ref{thm:seven} uses a spectral calculation in Appendix~\ref{app:seven}.
-Appendix~\ref{app:index} sharpens the time to stabilization and
-Appendix~\ref{app:pivots} reduces the size of the determinant for minimality.
-These additional arguments and the verification of specific minimal orders beyond width
-seven are outside Lean.
+These additional arguments and the verification of specific minimal orders
+beyond width seven are outside Lean.
 
 The remaining question is whether $L_k=d_k$ for every $k\ge2$.
 By Theorem~\ref{thm:hankel} this is precisely the assertion that
@@ -1820,38 +1828,45 @@ it is attained for every $k\ge 2p-4$.
 \end{theorem}
 
 \begin{proof}
-First consider $r\ge2$ consecutive steps. For $k\ge r$ there are
-$k-r$ old variables common to all these steps. In characteristic
-different from two let $z$ be their sum and $g(t)=1+t+t^2/2$.
-Over the square-zero algebra of the common variables, the matrix of
-$M_k^r$ after relabelling the output has size $2^r$. Write it as $B_r(z)$.
-It multiplies by
+The stable kernel is the space $\im E$ from Section~\ref{sec:rank}.
+Its coordinates on monomials containing $x_2$ but missing $x_1$ are
+arbitrary and determine the vector uniquely. Thus it suffices for
+stabilization at time $r$ to realize each coordinate vector on these
+monomials by a member of $\ker M_k^r$.
+
+Suppose first that $p$ is odd. Set $r=\max(2,p-2)$ and $q=p-1$.
+At width $r+q$ the kernel is stable by Theorem~\ref{thm:rank},
+since $q\le r+1$. We transfer its coordinate vectors to width $k=r+m$
+for any $m\ge0$. Smaller widths already satisfy the bound.
+
+In $r$ successive steps, the last $q$ initial variables $X$ at the
+source width and the last $m$ initial variables $Y$ at the target
+width stay in every window. For any subset $B$ of $Y$, define a
+linear map on the common variables, acting as the identity on all others,
 \[
- \prod_{i=1}^r g(z+x_i+\cdots+x_r+y_1+\cdots+y_i)
+ J_B(x_A)=(-1)^a y_B\,e_a(Y\setminus B),\qquad A\subseteq X,\quad a=|A|.
 \]
-and extracts $x_1\cdots x_r$, leaving the new variables $y_1,\ldots,y_r$.
-The same formula defines $B_r$ over $\mathbb Z[1/2][z]$.
+Here $x_A,y_B$ are products and $e_a$ is the elementary symmetric
+polynomial, zero when $a$ exceeds the number of variables. Then
+\[
+ J_B(s(X)x_A)=(-1)^{a+1}(q-a)y_B e_{a+1}(Y\setminus B)
+              =s(Y)J_B(x_A),
+\]
+because $q=-1$ in the field. The step multiplier in~\eqref{eq:operator}
+is $1+u+u^2/2$, where $u$ sums the window variables and the new one.
+Thus $J_B$ commutes with multiplication in each step, in the sense
+of intertwining the two widths. It also commutes with extraction
+of the expiring variable. Consequently it takes $\ker M_{r+q}^r$
+into $\ker M_{r+m}^r$.
 
-At $z=0$ the matrix is $M_r^r$, so it has rank $d_r$ over every field of odd
-characteristic and over $\mathbb Q$, by Theorem~\ref{thm:rank} at width $r$.
-All minors of size $d_r+1$ are divisible by $z^{r+2}$ in
-$\mathbb Z[1/2][z]$. Indeed take
-$k=2r+1$ over $\mathbb Q$. A $d_r\times d_r$ block invertible at zero stays invertible
-in the common algebra because $z$ is nilpotent. After clearing its rows and columns the remaining
-block must vanish, because the invertible block already contributes
-$d_r 2^{r+1}=d_k$ to the rank. These row and column operations are invertible over the algebra.
-Thus all the stated minors vanish upon substituting
-the sum of $r+1$ square-zero variables. Its powers through $r+1$ are
-linearly independent over $\mathbb Q$, proving the divisibility
-in $\mathbb Q[z]$ and hence in $\mathbb Z[1/2][z]$.
+Since $r\ge2$, the two distinguished positions lie outside $X,Y$.
+Use a source kernel vector whose distinguished coordinates consist
+of a single monomial with no variable from $X$. Its image has just
+the corresponding monomial times $y_B$ on the target coordinates.
+Varying the source monomial and $B$ gives every required coordinate
+vector. This proves the uniform upper bound in odd characteristic.
 
-Now take odd characteristic $p$ with $p\le r+2$. We have $z^p=0$, so the same
-minors vanish at every width $k\ge r$. Pivoting on a block invertible
-at zero again gives a zero remaining block. Each entry of the latter
-is a bordered minor divided, up to sign, by the unit pivot determinant.
-The resulting rank is $d_r 2^{k-r}=d_k$.
-This proves $\nu_k(K)\le\max(2,p-2)$, using Theorem~\ref{thm:rank}
-also for smaller widths. In characteristic two, \eqref{eq:two} has
+In characteristic two, \eqref{eq:two} has
 one invertible pivot over $R$ and remaining entry $s+e_2$ up to a unit.
 This element squares to zero. Replacing $x_2$ by $s+e_2$ is an
 automorphism since its coefficient of $x_2$ is a unit and its constant
@@ -1875,46 +1890,54 @@ By \eqref{eq:raise}, $N^r1$ is the degree $2r$ part of the unique
 parameter $w_r$ with $M^rE(1)=E(w_r)$. If this part is nonzero,
 $\ker M^r$ is strictly smaller than $\im E$ and $\nu_k(K)>r$.
 
-Suppose $1\le r\le n/2$. In $N^r1$ select the monomial containing
-all $r$ new variables and any $r$ of the $n-r$ surviving old ones.
-Its coefficient is $(-1)^r (D^r1)(0)$, where
+Write $z_r=N^r1$, so $z_r$ is homogeneous of degree $2r$.
+For $2r+m\le n$ take the coefficient of any monomial of degree
+$2r+m$ containing the last $r$ variables in $s^m z_r$, where
+$s$ is the sum of the $n$ variables. Call it $h_r(m)$.
+It is independent of the other positions chosen and satisfies
+\begin{align*}
+ h_0(m)&=m!,\\
+ h_{r+1}(m)&=(1-m)h_r(m+2)+m(m-2)h_r(m+1).
+\end{align*}
+Indeed the initial value follows from the square relations. For
+the induction put $u=x+t$. The chosen monomial at step $r+1$ contains
+$y$. By the formula for $N$, extracting this $y$ gives
 \[
- (DP)(m)=(m+1)(m+2)\big((m+3)P(m+2)-(m+4)P(m+1)\big).
+ [y](t+y)^m z_{r+1}
+   =[x]\big(t^m u^2-m t^{m-1}u^3\big) z_r
+   =(1-m)[x]u^{m+2}z_r
+     +m(m-2)[x^0]u^{m+1}z_r.
 \]
-To see this, remove the sign at each step and let $u$ denote the sum
-of the current variables. Starting with $1$, keep a polynomial in $u$
-and the new variables already introduced. None of these new variables
-leaves the window during the $r$ steps. Extraction of the departing
-variable differentiates in $u$ and the new sum includes $y$, so the
-operation on $u^m$ is
-\[
- \left.\frac{d}{du}\big((u^3-yu^2)u^m\big)\right|_{u\mapsto u-y}
- =(m+3)u^{m+2}-y(m+2)(m+4)u^{m+1}.
-\]
-At the end a term $y_I u^m$ contributes $m!$ to the selected coefficient
-since $m+|I|=2r$. Weighting the two transitions by the ratios
-$(m+2)!/m!$ and $(m+1)!/m!$ gives exactly $D$. This calculation
-is integral before reduction to any prime field.
+The term with $t^{m-1}$ is omitted for $m=0$. The second equality
+uses $t=u-x$ and $x^2=0$. Both coefficients involve the last $r$
+old variables, proving the claim.
 
-Now $D1=-(m+1)(m+2)$, and $D$ sends $(m+1)(m+2)P(m)$ to
+To see nonvanishing in characteristic zero, work over the integers.
+For $a\ge0$ write
 \[
- (m+1)(m+2)(m+3)(m+4)
- \big(P(m+2)+(m+2)(P(m+2)-P(m+1))\big).
+ h_r(a+2)=(-1)^r(a+2+r)!\,P_r(a).
 \]
-For nonzero $P$ with nonnegative coefficients the expression in parentheses
-has nonnegative coefficients and positive constant term. Thus $(D^r1)(0)<0$ for every $r\ge1$. In characteristic
-zero, $M^rE(1)$ is therefore nonzero for $r=\lfloor k/2\rfloor-1$
-when $k\ge4$. The cases $k=2,3$ are immediate.
+Substitution gives $P_0=1$ and
+\[
+ P_{r+1}(a)=\big(r+4+(r+3)a\big)P_r(a+2)
+             +a(a+2)\big(P_r(a+2)-P_r(a+1)\big).
+\]
+These polynomials have nonnegative coefficients and positive constant
+term by induction. Hence $h_{r+1}(0)=h_r(2)\ne0$. Taking
+$r=\lfloor k/2\rfloor-1$ in $z_r$ proves the required lower bound
+for $k\ge4$. At widths $2,3$ it follows from the rank of the identity.
 
-At $p=3$ take $r=1$, giving the nonzero coefficient $2$ at every $k\ge4$.
-At $p\ge5$ take $r=p-3$. Expand $D^{p-5}(D^2 1)(0)$ using
-$D^2 1=-(m+1)(m+2)(m+3)(m+4)$. Only the path taking increments
-of one can contribute. Any other path either ends between $p-4$
-and $p-1$, or passes from below $p$ to at least $p$, picking up
-a factor $p$ in either case. Indeed a crossing step starts at $p-2$ or
-$p-1$ and has a factor $(m+1)(m+2)$. The all-one path has weight prime to $p$
-and ends at $p-5$, where $D^2 1$ is nonzero modulo $p$.
-This proves sharpness for $k\ge2p-4$.
+In characteristic three, $h_1(0)=2$ suffices when $k\ge4$.
+In characteristic $p\ge5$ take $k\ge 2p-4$. Then
+$h_{p-3}(0)=-h_{p-5}(4)$. In the latter expression each of the
+$p-5$ uses of the recurrence increases the argument by one or two.
+Any increment of two gives a final factorial divisible by $p$.
+The sole remaining path contributes
+\[
+ (p-1)!\prod_{m=4}^{p-2}m(m-2)\ne0
+\]
+in the field, including the empty product for $p=5$.
+This completes the proof of sharpness.
 \end{proof}
 
 \section{A fixed minor and a smaller determinant for minimality}\label{app:pivots}
