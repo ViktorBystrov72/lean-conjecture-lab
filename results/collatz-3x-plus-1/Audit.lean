@@ -42,6 +42,7 @@ import ConjectureLab.CollatzFluxExamples
 import ConjectureLab.CollatzDescentCutoffTest
 import ConjectureLab.CollatzLinearScanDiagonal
 import ConjectureLab.CollatzMinimumExamples
+import ConjectureLab.CollatzContactCensus
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -5535,3 +5536,163 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Delays.early_counts
 #print axioms Delays.first_alarm
 #print axioms Delays.interval_example
+
+#print axioms Contacts.source_exists
+#print axioms Contacts.Source.bound
+#print axioms Contacts.after_path
+#print axioms Contacts.Source.suffix
+#print axioms Contacts.Source.floor
+#print axioms Contacts.Source.interior
+#print axioms Contacts.Source.compare
+#print axioms Contacts.Source.shorter
+#print axioms Contacts.Source.tie
+
+#print axioms Contacts.breach_exists
+#print axioms Contacts.line_sufficient
+#print axioms Contacts.Breach.long
+#print axioms Contacts.Breach.room
+#print axioms Contacts.Breach.backward
+#print axioms Contacts.Breach.comparison
+#print axioms Contacts.Breach.loss
+
+#print axioms Contacts.initial_floor
+#print axioms Contacts.small_counts
+#print axioms Contacts.at_start
+#print axioms Contacts.Breach.large
+#print axioms Contacts.Breach.restricted
+#print axioms Contacts.failure_witness
+
+#print axioms Contacts.Restricted.odd
+#print axioms Contacts.Restricted.envelope
+#print axioms Contacts.Restricted.integer
+#print axioms Contacts.Restricted.height
+#print axioms Contacts.Restricted.all_times
+#print axioms Contacts.Restricted.delay
+#print axioms Contacts.Restricted.ordinary
+#print axioms Contacts.Restricted.residue
+
+#print axioms Contacts.saving_time
+#print axioms Contacts.ratio
+#print axioms Contacts.Restricted.cost
+#print axioms Contacts.Restricted.winner
+
+#print axioms Contacts.cheaper
+#print axioms Contacts.twice
+#print axioms Contacts.separated_iff
+#print axioms Contacts.separated_of_cap
+#print axioms Contacts.polynomial
+#print axioms Contacts.finite
+
+#print axioms Contacts.Breach.size
+#print axioms Contacts.Breach.penultimate
+#print axioms Contacts.Breach.unfinished
+#print axioms Contacts.Breach.required
+#print axioms Contacts.Breach.cutoff
+
+#print axioms Contacts.Breach.gain_floor
+#print axioms Contacts.increment
+#print axioms Contacts.Breach.price
+#print axioms Contacts.log_cut
+#print axioms Contacts.Breach.harvest
+
+#print axioms Contacts.Breach.cost_to
+#print axioms Contacts.Breach.location
+#print axioms Contacts.Breach.quarter
+#print axioms Contacts.Breach.floor
+#print axioms Contacts.Breach.prefix
+
+#print axioms Contacts.alternative
+#print axioms Contacts.Breach.simple
+#print axioms Contacts.log_lower
+#print axioms Contacts.correction
+#print axioms Contacts.Breach.adjust
+#print axioms Contacts.Breach.strip
+
+#print axioms Contacts.twenty
+#print axioms Contacts.Breach.window
+#print axioms Contacts.small_envelope
+#print axioms Contacts.power_window
+#print axioms Contacts.choose_scale
+#print axioms Contacts.Breach.proximity
+
+#print axioms Contacts.squeeze
+#print axioms Contacts.control_at
+#print axioms Contacts.common_bound
+#print axioms Contacts.Control.integral
+
+#print axioms Contacts.index_eq
+#print axioms Contacts.index_pos
+#print axioms Contacts.gap_small
+#print axioms Contacts.gap_scaled
+#print axioms Contacts.gap_extend
+#print axioms Contacts.index_gap
+#print axioms Contacts.index_mul
+#print axioms Contacts.gain_iff
+
+#print axioms Contacts.cheapest_exists
+#print axioms Contacts.Cheapest.stays
+#print axioms Contacts.corrected
+#print axioms Contacts.high_input
+#print axioms Contacts.Cheapest.charge
+
+#print axioms Contacts.lower_index
+#print axioms Contacts.improve
+#print axioms Contacts.Cheapest.best
+#print axioms Contacts.Best.cheapest
+#print axioms Contacts.order_iff
+
+#print axioms Contacts.high_target
+#print axioms Contacts.pass_iff
+#print axioms Contacts.time_bound
+#print axioms Contacts.pass_finite
+#print axioms Contacts.Pass.smaller
+#print axioms Contacts.Pass.prefix
+
+#print axioms Contacts.Best.move
+#print axioms Contacts.Best.move_iff
+#print axioms Contacts.shift_path
+#print axioms Contacts.pass_shift
+#print axioms Contacts.pass_mod
+#print axioms Contacts.pass_congr
+#print axioms Contacts.pass_large
+
+#print axioms Contacts.above
+#print axioms Contacts.arrival_iff
+#print axioms Contacts.transfer
+
+#print axioms Contacts.reduce_at
+#print axioms Contacts.reduce_class
+
+#print axioms Contacts.Restricted.pass
+#print axioms Contacts.least_miss
+#print axioms Contacts.LeastMiss.large
+#print axioms Contacts.LeastMiss.cheapest
+#print axioms Contacts.LeastMiss.pass
+#print axioms Contacts.LeastMiss.high
+#print axioms Contacts.Pass.nonfall
+#print axioms Contacts.odd_class
+#print axioms Contacts.surviving_class
+#print axioms Contacts.recurrence_example
+
+#print axioms Contacts.LeastMiss.stays
+#print axioms Contacts.LeastMiss.closeness
+#print axioms Contacts.log_gain
+#print axioms Contacts.small_log
+#print axioms Contacts.close_pair
+
+#print axioms Contacts.LeastMiss.guard
+#print axioms Contacts.clear_uniform
+#print axioms Contacts.clear_finite
+#print axioms Contacts.LeastMiss.uniform
+#print axioms Contacts.LeastMiss.finite
+
+#print axioms Contacts.best_exists
+#print axioms Contacts.best_unique
+#print axioms Contacts.Best.short
+#print axioms Contacts.tile_range
+#print axioms Contacts.tile_iff
+
+#print axioms Contacts.mem_classes
+#print axioms Contacts.classify
+#print axioms Contacts.class_count
+#print axioms Contacts.conservation
