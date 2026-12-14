@@ -12,6 +12,7 @@ public import ConjectureLab.ShiftedArraysSignature
 public import ConjectureLab.ShiftedArraysCompression
 public import ConjectureLab.ShiftedArraysIndex
 public import ConjectureLab.ShiftedArraysBinaryBound
+public import ConjectureLab.ShiftedArraysChannels
 public import ConjectureLab.SquarePacking
 public import ConjectureLab.InsertionCover
 public import ConjectureLab.PackingEndpoint
