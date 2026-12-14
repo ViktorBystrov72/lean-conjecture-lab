@@ -42,6 +42,7 @@ import ConjectureLab.CollatzFluxExamples
 import ConjectureLab.CollatzDescentCutoffTest
 import ConjectureLab.CollatzLinearScanDiagonal
 import ConjectureLab.CollatzMinimumExamples
+import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -5409,3 +5410,128 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Minima.later_source
 #print axioms Minima.later_previous
 #print axioms Minima.reversal
+
+#print axioms Delays.Clock.path
+#print axioms Delays.Clock.first
+#print axioms Delays.Clock.unique
+#print axioms Delays.exists_clock
+#print axioms Delays.first_iff
+#print axioms Delays.Clock.later
+#print axioms Delays.Clock.member
+
+#print axioms Delays.cancel_power
+#print axioms Delays.bare
+#print axioms Delays.Clock.prepend
+#print axioms Delays.Clock.raise
+#print axioms Delays.five
+
+#print axioms Delays.band_exists
+#print axioms Delays.Band.raise
+#print axioms Delays.Band.change
+#print axioms Delays.predecessor
+
+#print axioms Delays.initial
+#print axioms Delays.Seed.extend
+#print axioms Delays.offset_seed
+#print axioms Delays.offset_zero
+#print axioms Delays.offset_step
+#print axioms Delays.offset_bounds
+
+#print axioms Delays.options
+#print axioms Delays.fit_band
+#print axioms Delays.fit
+#print axioms Delays.Fits.place
+
+#print axioms Delays.date_zero
+#print axioms Delays.date_step
+#print axioms Delays.date_bounds
+#print axioms Delays.date_strict
+#print axioms Delays.realize
+#print axioms Delays.Cell.same
+#print axioms Delays.Cell.count
+#print axioms Delays.cell_chain
+
+#print axioms Delays.detour
+#print axioms Delays.Series.more
+#print axioms Delays.start
+
+#print axioms Delays.Route.edge
+#print axioms Delays.Route.word
+#print axioms Delays.Route.width
+#print axioms Delays.blocks
+#print axioms Delays.Series.trim
+#print axioms Delays.long_series
+
+#print axioms Delays.Series.dates
+#print axioms Delays.spread
+#print axioms Delays.error_pair
+#print axioms Delays.prediction_limit
+
+#print axioms Delays.base_pos
+#print axioms Delays.base_log
+#print axioms Delays.six_log
+#print axioms Delays.residue_log
+#print axioms Delays.Clock.lower
+#print axioms Delays.forecast_mul
+#print axioms Delays.Clock.error
+#print axioms Delays.Clock.skew_time
+#print axioms Delays.Clock.odd_time
+
+#print axioms Delays.Clock.ceil_iff
+#print axioms Delays.Clock.depth_iff
+#print axioms Delays.Cell.drift
+#print axioms Delays.forecast_limit
+
+#print axioms Delays.Clock.before
+#print axioms Delays.Clock.distinct
+#print axioms Delays.Clock.simple
+#print axioms Delays.Clock.control
+#print axioms Delays.Clock.bracket
+#print axioms Delays.Clock.predict_depth
+
+#print axioms Delays.hits_spec
+#print axioms Delays.block_spec
+#print axioms Delays.block_join
+#print axioms Delays.low_table
+#print axioms Delays.low_clock
+
+#print axioms Delays.high_step
+#print axioms Delays.high_path
+#print axioms Delays.Cross.low
+
+#print axioms Delays.Clock.laps
+#print axioms Delays.Clock.skew_late
+#print axioms Delays.Clock.binary
+#print axioms Delays.Clock.cross
+#print axioms Delays.Clock.necessary
+
+#print axioms Delays.cross_iff
+#print axioms Delays.miss_counts
+#print axioms Delays.miss_skew
+#print axioms Delays.miss_limit
+#print axioms Delays.limit_iff
+
+#print axioms Delays.alarm_iff
+#print axioms Delays.Cross.deadline
+#print axioms Delays.Alarm.by_time
+#print axioms Delays.Alarm.short
+#print axioms Delays.Alarm.bounds
+#print axioms Delays.Alarm.interval
+
+#print axioms Delays.path_exact
+#print axioms Delays.ends_even
+#print axioms Delays.ends_four
+#print axioms Delays.Clock.last_even
+#print axioms Delays.earlier_impossible
+#print axioms Delays.clock_iff_sum
+#print axioms Delays.sum_formula
+#print axioms Delays.Clock.late
+#print axioms Delays.cycle_test
+
+#print axioms Delays.from_four
+#print axioms Delays.twenty_seven
+#print axioms Delays.cutoff_sharp
+#print axioms Delays.long_example
+#print axioms Delays.early_counts
+#print axioms Delays.first_alarm
+#print axioms Delays.interval_example
