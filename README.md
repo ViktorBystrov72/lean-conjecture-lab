@@ -103,6 +103,8 @@ The [summable interval bound](results/collatz-3x-plus-1/occupancy.md) controls t
 
 For $k\le d$, a [forward scan](results/collatz-3x-plus-1/linear-scan.md) of starts below $2^k$ computes the part of the depth-$d$ harmonic sum contributed by terms above $2^{-k}$. For $F(x)=3x+2^{\nu_2(x)}$ it would suffice to prove $1000\,3^d d\le1039 F^d(x)$ whenever $d=2^j$, $j\ge14$, $d/5<x<d/2$ and $x\equiv3\bmod4$. This inequality is open.
 
+Let $y_d$ be the odd part of the minimum of $F^d(x)$ over positive starts. The [minimum return criterion](results/collatz-3x-plus-1/minimum-returns.md) says every positive orbit repeats exactly when every tail of $(y_d)$ contains ten occurrences of one value. For the full conjecture it would suffice to find one value occurring at least $D/163$ times in the first $D$ terms for arbitrarily large $D$. The value may depend on $D$. This frequency remains open.
+
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
 The [odd frequency bound](results/collatz-3x-plus-1/frequencies.md) limits the number of distinct fractions $u/p$ on positive cycles to $188H^{19/39}$ when their reduced denominators are at most $H\ge1$. Here $u$ counts odd inputs over the least shortcut period $p$. The bound does not require $p\le H$.
