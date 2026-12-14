@@ -48,6 +48,7 @@ import ConjectureLab.CollatzJointProduct
 import ConjectureLab.CollatzQueryTest
 import ConjectureLab.CollatzCoalescenceOrdinary
 import ConjectureLab.CollatzGapFixed
+import ConjectureLab.CollatzRoundDecoder
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -6857,3 +6858,103 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms LongGap.no_infinite_blocks
 #print axioms LongGap.predict
 #print axioms LongGap.predict_horizon
+
+#print axioms Rounding.budget_zero
+#print axioms Rounding.budget_succ
+#print axioms Rounding.budget_cap
+#print axioms Rounding.budget_eq
+#print axioms Rounding.remainder
+
+#print axioms Rounding.checked
+#print axioms Rounding.child_bound
+#print axioms Rounding.charge_bound
+#print axioms Rounding.top_bound
+
+#print axioms Rounding.grid_bound
+#print axioms Rounding.initial_bound
+
+#print axioms Rounding.verified
+#print axioms Rounding.total_budget
+
+#print axioms Rounding.paid_charge
+#print axioms Rounding.paid_spec
+#print axioms Rounding.budget_lower
+
+#print axioms Rounding.floor_check
+#print axioms Rounding.prefix_bounds
+
+#print axioms Rounding.available
+#print axioms Rounding.aggregate
+#print axioms Rounding.total
+#print axioms Rounding.costAt_nonneg
+#print axioms Rounding.costAt_sum
+
+#print axioms Rounding.extra_interval
+#print axioms Rounding.vanishing
+
+#print axioms Rounding.offset_drop
+#print axioms Rounding.forced_drop
+#print axioms Rounding.finite_drop
+
+#print axioms Rounding.deadline
+#print axioms Rounding.range_hit
+#print axioms Rounding.misses
+
+#print axioms Rounding.relative_nonneg
+#print axioms Rounding.scaled_debit
+#print axioms Rounding.relative_step
+#print axioms Rounding.bill_cap
+
+#print axioms Rounding.long_input
+#print axioms Rounding.half
+#print axioms Rounding.all_inputs
+#print axioms Rounding.bill_total
+
+#print axioms Rounding.high
+#print axioms Rounding.first
+#print axioms Rounding.log_room
+#print axioms Rounding.first_bound
+#print axioms Rounding.simple_bound
+
+#print axioms Rounding.square_interval
+#print axioms Rounding.read_index
+#print axioms Rounding.prefix_index
+#print axioms Rounding.clock_square
+#print axioms Rounding.clock_index
+
+#print axioms Rounding.outside
+#print axioms Rounding.disjoint_bound
+#print axioms Rounding.extended_bound
+#print axioms Rounding.joint_index
+
+#print axioms Rounding.first_ratio
+#print axioms Rounding.advantage
+#print axioms Rounding.two_choices
+#print axioms Rounding.two_later
+#print axioms Rounding.two_visit
+
+#print axioms Rounding.position
+#print axioms Rounding.phase
+#print axioms Rounding.below
+#print axioms Rounding.quiet
+#print axioms Rounding.active
+#print axioms Rounding.silent
+
+#print axioms Rounding.Onset.unique
+#print axioms Rounding.increment
+#print axioms Rounding.slow
+#print axioms Rounding.inevitable
+#print axioms Rounding.long_run
+
+#print axioms Rounding.through_one
+#print axioms Rounding.size_of_lap
+#print axioms Rounding.short_run
+#print axioms Rounding.four_later
+
+#print axioms Rounding.on_escape
+#print axioms Rounding.escape_iff
+#print axioms Rounding.visit_iff
+#print axioms Rounding.cycle_iff
+#print axioms Rounding.last_reading
+#print axioms Rounding.decode
+#print axioms Rounding.by_readings
