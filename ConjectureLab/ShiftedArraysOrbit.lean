@@ -18,10 +18,10 @@ open scoped Classical
 
 abbrev V := List Bool → ℤ
 
-def branch (p : V) (b : Bool) : V := fun s => p (b :: s)
+def branch {R : Type*} (p : List Bool → R) (b : Bool) : List Bool → R := fun s => p (b :: s)
 
 /-- Fill up to c vacant places after appending one new vacant place. -/
-def fill (c : ℕ) (p : V) : V
+def fill {R : Type*} [AddCommMonoid R] (c : ℕ) (p : List Bool → R) : List Bool → R
   | [] => 0
   | [b] => if b = true ∨ 0 < c then p [] else 0
   | b :: d :: s =>
@@ -31,7 +31,7 @@ def fill (c : ℕ) (p : V) : V
 /-- A vacant first position uses up one unit of capacity. -/
 def step (p : V) : V := fill 2 (branch p false) + fill 1 (branch p true)
 
-def vec (k : ℕ) (p : V) : State k → ℤ := fun s => p (List.ofFn s)
+def vec {R : Type*} (k : ℕ) (p : List Bool → R) : State k → R := fun s => p (List.ofFn s)
 
 variable {k : ℕ}
 
@@ -40,12 +40,12 @@ variable {k : ℕ}
   rw [List.ofFn_succ]
   simp [prepend]
 
-theorem vec_surjective (k : ℕ) : Function.Surjective (vec k) := by
+theorem vec_surjective {R : Type*} [Zero R] (k : ℕ) : Function.Surjective (vec (R := R) k) := by
   intro v
   have hi : Function.Injective (List.ofFn (α := Bool) (n := k)) := List.ofFn_injective
   exact ⟨Function.extend List.ofFn v (fun _ => 0), funext (fun s => hi.extend_apply _ _ s)⟩
 
-private theorem fill_eq (p : V) (c : ℕ) (t : State (k+1)) :
+theorem fill_eq {R : Type*} [AddCommMonoid R] (p : List Bool → R) (c : ℕ) (t : State (k+1)) :
     vec (k+1) (fill c p) t = ∑ s : State k, if fits c s t then vec k p s else 0 := by
   induction k generalizing p c with
   | zero =>
@@ -192,21 +192,23 @@ def insertPair : ℕ → V → V
 @[simp] theorem branch_insert (p : V) (b : Bool) (i : ℕ) :
     branch (insertPair (i+1) p) b = insertPair i (branch p b) := rfl
 
-@[simp] theorem fill_nil (p : V) (c : ℕ) : fill c p [] = 0 := rfl
+@[simp] theorem fill_nil {R : Type*} [AddCommMonoid R] (p : List Bool → R) (c : ℕ) : fill c p [] = 0 := rfl
 
-theorem fill_cons (p : V) (c : ℕ) (b : Bool) (s : List Bool) (hs : s ≠ []) :
+theorem fill_cons {R : Type*} [AddCommMonoid R] (p : List Bool → R) (c : ℕ) (b : Bool)
+    (s : List Bool) (hs : s ≠ []) :
     fill c p (b :: s) = fill c (branch p b) s +
       if b = false ∧ 0 < c then fill (c-1) (branch p true) s else 0 := by
   cases s with
   | nil => contradiction
   | cons d s => rfl
 
-@[simp] theorem fill_zero (c : ℕ) : fill c 0 = 0 := by
+@[simp] theorem fill_zero {R : Type*} [AddCommMonoid R] (c : ℕ) :
+    fill c (0 : List Bool → R) = 0 := by
   funext s
   induction s generalizing c with
   | nil => rfl
   | cons b s ih =>
-    have h (d : Bool) : branch 0 d = 0 := rfl
+    have h (d : Bool) : branch (0 : List Bool → R) d = 0 := rfl
     by_cases hs : s = []
     · simp [hs, fill]
     · simp [fill_cons _ _ _ _ hs, h, ih]
@@ -285,7 +287,7 @@ theorem step_insert (xs ys : List Bool) (a b : Bool) (p : V) (hy : ys ≠ []) :
       weight a b * step p (xs ++ ys) := by
   simp only [step, Pi.add_apply, branch_insert, fill_insert _ _ _ _ _ _ hy, mul_add]
 
-theorem vec_congr (p q : V) : vec k p = vec k q ↔ ∀ s, s.length = k → p s = q s := by
+theorem vec_congr {R : Type*} (p q : List Bool → R) : vec k p = vec k q ↔ ∀ s, s.length = k → p s = q s := by
   constructor
   · intro h s hs
     subst k
