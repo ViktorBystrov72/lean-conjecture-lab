@@ -2,6 +2,7 @@ import ConjectureLab.ShiftedArraysRowSeries
 import ConjectureLab.ShiftedArraysPartitions
 import ConjectureLab.ShiftedArraysModular
 import ConjectureLab.ShiftedArraysCoprime
+import ConjectureLab.ShiftedArraysReciprocal
 import ConjectureLab.ShiftedArraysBinaryBound
 import ConjectureLab.ShiftedArraysSeries
 
@@ -39,6 +40,7 @@ example (n : ℕ) :
 #print axioms RowSeries.a250355
 #print axioms Orbit.adjoint
 #print axioms Orbit.stable_back
+#print axioms Orbit.start_preimage
 #print axioms Orbit.moment_zero
 #print axioms Orbit.moment_vanish
 #print axioms Orbit.moment_count
@@ -87,6 +89,13 @@ example (n : ℕ) :
 #print axioms order_iff_hankel
 #print axioms hankel_square
 #print axioms order_iff_cyclic
+#print axioms Hankel.shifted_square
+#print axioms Reciprocal.fixed_square
+#print axioms Reciprocal.prefix_splits
+#print axioms Reciprocal.abs_det
+#print axioms Reciprocal.rank
+#print axioms Reciprocal.order_iff_rank
+#print axioms Reciprocal.minimal_iff
 #print axioms Modular.det_bound
 #print axioms Modular.independent_iff
 #print axioms Modular.lift_order
