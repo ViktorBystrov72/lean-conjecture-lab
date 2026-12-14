@@ -254,6 +254,17 @@ private theorem vec_back_zero (k : ℕ) :
   rw [back, ite_eq_left (by decide), even, Nat.sub_zero, show 0/2 = 0 by decide,
     Function.iterate_zero_apply, e, Pi.single_apply]
 
+/-- Even before the first step, the full state vector belongs to the integral
+image at the stabilization index. -/
+theorem start_preimage (hk : 2 ≤ k) :
+    ∃ q : State k → ℤ, Pi.single (start k) 1 = q ᵥ* transfer k ^ (k/2) := by
+  obtain ⟨u, hu⟩ := stable_back hk
+  have h : 0 < k := by omega
+  refine ⟨vec k u ᵥ* transfer k ^ (k-2), ?_⟩
+  rw [vecMul_vecMul, ← pow_add, Nat.add_comm, pow_add, ← vecMul_vecMul,
+    ← vec_steps _ h, ← hu, ← vec_steps _ h, steps_back (by omega) le_rfl,
+    Nat.sub_self, vec_back_zero]
+
 private theorem start_bracket (p : V) : bracket k (back k 0) p = vec k p (finish k) := by
   rw [bracket, vec_back_zero]
   simp [Pi.single_apply, show mirror (start k) = finish k by rfl]
