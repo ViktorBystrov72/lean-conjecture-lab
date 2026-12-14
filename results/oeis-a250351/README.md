@@ -103,7 +103,7 @@ $$
 L_k=\ell+\operatorname{rank}_{\mathbb Q}(b_{i+j})_{0\le i,j<m}.
 $$
 
-The smaller determinant still has absolute value $a_k^2$. For instance, at $k=4$ the five coefficients $-42,-49,9,42,49$ give a matrix of size 3 in place of 12. Its determinant proves the full order 12. The same appendix specifies a single set of monomial coordinates for the orbit determinant and proves that the first $\ell$ orbit vectors extend to an integral basis of the stable image.
+The smaller determinant still has absolute value $a_k^2$. If $m>0$, this test uses the counts only through $T(2d-\ell-1,k)$. For instance, at $k=4$ the five coefficients $-42,-49,9,42,49$ give a matrix of size 3 in place of 12. Its determinant proves the full order 12. The same appendix specifies a single set of monomial coordinates for the orbit determinant and proves that the first $\ell$ orbit vectors extend to an integral basis of the stable image.
 
 ### Certified minimal orders
 
@@ -198,16 +198,17 @@ The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays
 - **Transfer and rank.** [Transfer](../../ConjectureLab/ShiftedArraysTransfer.lean) proves the matrix formula at exponent $n+k$. Lean records pending positions and indexes rows by input states, so it complements the subsets and transposes the matrix. [Rank](../../ConjectureLab/ShiftedArraysRank.lean) proves the stable rank over every field. [Recurrence](../../ConjectureLab/ShiftedArraysRecurrence.lean) derives the order-$d$ integer recurrence from the first possible index and proves the lower-bound test used above.
 - **Column series.** [Orbit](../../ConjectureLab/ShiftedArraysOrbit.lean) constructs the pairing and backward steps. [Moments](../../ConjectureLab/ShiftedArraysMoments.lean) identifies the first nonzero term at infinity. [ColumnSeries](../../ConjectureLab/ShiftedArraysColumnSeries.lean) proves $Q_k=\det(I-zM_k)$, the generating function with both degrees and the bound $L_k\ge3(k-1)$.
 - **Minimality.** [Coprime](../../ConjectureLab/ShiftedArraysCoprime.lean) proves the exact order formula, the coprimality criterion and the finite test for a candidate fraction. [Hankel](../../ConjectureLab/ShiftedArraysHankel.lean) proves the rank formula at every starting index, the cyclicity criterion and the square identity up to sign. [Modular](../../ConjectureLab/ShiftedArraysModular.lean) proves the exceptional-prime criterion, both bounds on the product of primes and completeness of the witnesses. [Formulas](../../ConjectureLab/ShiftedArraysFormulas.lean) proves the seven rows, the seven recurrences and their minimal orders. It evaluates the finite certificates using `decide +kernel`.
+- **Smaller test.** [Reciprocal](../../ConjectureLab/ShiftedArraysReciprocal.lean) proves the determinant and rank formulas of Appendix D. The fixed orbit minor works at any starting index. The first $3(k-1)$ orbit vectors have an integral right inverse when written as rows. The proof uses a triangular change of basis from $1/F_k$, giving the rank identity over every field.
 - **Odd widths.** [Binary](../../ConjectureLab/ShiftedArraysBinary.lean) proves one-step stabilization over $\mathbb F_2$. [BinaryPairs](../../ConjectureLab/ShiftedArraysBinaryPairs.lean) proves the identities for inserting and contracting pairs. [BinaryMoments](../../ConjectureLab/ShiftedArraysBinaryMoments.lean) finds the first nonzero term at infinity. [BinaryBound](../../ConjectureLab/ShiftedArraysBinaryBound.lean) proves the exact binary degree gap and $L_k\ge4k-2$ over the rationals for every odd $k\ge5$.
 
-The paper gives separate proofs for the fast row algorithm, the exact signs of the leading denominator coefficient and the Hankel square, the sharp stabilization bounds in Appendix C and the smaller determinant in Appendix D. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge7k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
+The paper gives separate proofs for the fast row algorithm, the exact signs of the leading denominator coefficient and the Hankel square, and the sharp stabilization bounds in Appendix C. Appendix D also identifies the numerator as the determinant of a compressed operator. The even-width bound $L_k\ge4k-11$, the bound $5k-799$ and the sharp proportional bound for $k\ge5$ use [finite matrix calculations](binaryproof.py). The bound $L_k\ge7k-O(1)$ also uses [spectrum.py](spectrum.py). These additional results and the individual minimality certificates beyond width 7 are outside Lean.
 
 ~~~sh
 lake exe cache get
 lake build
 lake env lean results/oeis-a250351/Audit.lean
 for part in Rows Partitions Transfer Rank Recurrence Formulas Cutoff RowSeries Orbit Moments \
-    ColumnSeries Hankel Modular Coprime Binary BinaryPairs BinaryMoments BinaryBound
+    ColumnSeries Hankel Modular Coprime Reciprocal Binary BinaryPairs BinaryMoments BinaryBound
 do
   lake env leanchecker "ConjectureLab.ShiftedArrays$part"
 done
