@@ -45,6 +45,7 @@ public import ConjectureLab.CollatzFluxExamples
 public import ConjectureLab.CollatzDescentCutoffTest
 public import ConjectureLab.CollatzLinearScanDiagonal
 public import ConjectureLab.CollatzMinimumExamples
+public import ConjectureLab.CollatzContactCensus
 public import ConjectureLab.CollatzDelayExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
