@@ -110,9 +110,9 @@ At fixed $i,j$ there is just one possible value of $d_i$, since the band has rat
 $$
  3^{d_i}(2^{k-i}+1)\le2^{k-j}.
 $$
-They are distinct and still have distinct labels at remaining time $H-i$. Indeed they all used the same odd count in reaching this interval. Since $j\ge3$ and $i\le k$, we have $6(H-i)\ge(k-j)(k-j+3)$. Thus their number is at most $C_{k-j}$.
+They are distinct and still have distinct labels at remaining time $H-i$. Indeed they all used the same odd count in reaching this interval. Since $2^{-i}\le w_i<2^{-j-1}$, we have $j+1<i\le k$. For $j\ge3$ this gives $6(H-i)\ge k(k-3)\ge(k-j)(k-j+3)$. Thus their number is at most $C_{k-j}$.
 
-With $L_k=a_k C_k$ we conclude
+Set $L_k=a_k C_k$. Since $(k+1)/(k-j+1)\le j+1$, the ratio $a_k/a_{k-j}$ is at most $(j+1)\rho^{-j}$. Summing over the possible bands and times gives
 $$
  L_k\le c^{-q}(k+1)^\beta J_k(q,s)
  +\sum_{j=n}^k 3(j+1)\left(\frac{3}{2\rho}\right)^j L_{k-j}.
