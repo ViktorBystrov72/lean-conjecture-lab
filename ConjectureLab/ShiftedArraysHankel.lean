@@ -159,10 +159,11 @@ theorem form_symmetric (k : ℕ) : (form k)ᵀ = form k := by
   ext s t
   simpa [form, dual] using power_mirror k s (mirror t)
 
-private def Krylov (k : ℕ) : Matrix (Fin (d k)) (State k) ℤ :=
+/-- The first d powers of the transfer applied to the initial state. -/
+def Krylov (k : ℕ) : Matrix (Fin (d k)) (State k) ℤ :=
   Matrix.of fun i => (transfer k ^ i.val) (start k)
 
-private theorem gram (k : ℕ) :
+theorem gram (k : ℕ) :
     hankel k = Krylov k * form k * (Krylov k)ᵀ := by
   ext i j
   change (count (i.val+j.val) k : ℤ) = _
@@ -178,9 +179,11 @@ private theorem gram (k : ℕ) :
 
 /-- The three allowed prefixes give coordinates on the quotient by the
 generalized kernel. -/
-private def excluded (n : ℕ) (s : State (n+2)) := ∃ w : State n, prepend true (prepend false w) = s
+def excluded (n : ℕ) (s : State (n+2)) := ∃ w : State n, prepend true (prepend false w) = s
 
-private def basis (n : ℕ) : Fin (d (n+2)) ≃ {s : State (n+2) // ¬excluded n s} := by
+/-- Choose all states except those beginning with a pending position followed
+by a filled one. The dual operation reverses and complements these bits. -/
+def coordinates (n : ℕ) : Fin (d (n+2)) ≃ {s : State (n+2) // ¬excluded n s} := by
   let f := fun w : State n => prepend true (prepend false w)
   have hi : Function.Injective f := by
     intro w v e
@@ -194,7 +197,7 @@ private def basis (n : ℕ) : Fin (d (n+2)) ≃ {s : State (n+2) // ¬excluded n
     Nat.add_sub_cancel, Nat.add_sub_cancel_left]
   simp [d]
 
-private def index (n : ℕ) (i : Fin (d (n+2))) : State (n+2) := (basis n i).val
+private def index (n : ℕ) (i : Fin (d (n+2))) : State (n+2) := (coordinates n i).val
 
 private theorem restricted_sum {F : Type*} [Field F] {n : ℕ} (u : State (n+2) → F)
     (hu : ∀ w : State n, u (prepend true (prepend false w)) = 0) (v : State (n+2) → F) :
@@ -205,7 +208,7 @@ private theorem restricted_sum {F : Type*} [Field F] {n : ℕ} (u : State (n+2) 
     obtain ⟨w, he⟩ := s.property
     rw [← he, hu, zero_mul]
   rw [hz, zero_add]
-  exact Equiv.sum_comp (basis n) (fun s => u s.val * v s.val)
+  exact Equiv.sum_comp (coordinates n) (fun s => u s.val * v s.val)
 
 private def minor (n : ℕ) := (form (n+2)).submatrix (index n) (index n)
 
@@ -295,6 +298,24 @@ private theorem det_product (n : ℕ) :
   change ((X * Y) * G * (X * Y)ᵀ).det * G.det = _
   rw [det_mul, det_mul, det_transpose]
   ring
+
+/-- A square orbit matrix at width n+2, beginning after s steps. Its columns
+are exactly the coordinates specified in Appendix D, in an arbitrary fixed order. -/
+def fixedOrbit (n s : ℕ) : Matrix (Fin (d (n+2))) (Fin (d (n+2))) ℤ :=
+  Matrix.of fun i j =>
+    (transfer (n+2) ^ (s+i.val)) (start (n+2)) (dual _ (coordinates n j).val)
+
+/-- At the initial shift used by the counting formula, this precise minor
+gives the square root of the absolute Hankel determinant. -/
+theorem shifted_square (n : ℕ) :
+    |(hankel (n+2)).det| = (fixedOrbit n (n+2)).det ^ 2 := by
+  have h : fixedOrbit n (n+2) = Krylov (n+2) * (form (n+2)).submatrix id (index n) := by
+    ext i j
+    rw [fixedOrbit, Matrix.of_apply, Nat.add_comm (n+2) i.val, pow_add]
+    rfl
+  have e := congrArg abs (det_product n)
+  rw [abs_mul, Int.isUnit_iff_abs_eq.mp (minor_unit n), mul_one, ← h] at e
+  exact e.trans (abs_of_nonneg (sq_nonneg _))
 
 end Hankel
 
