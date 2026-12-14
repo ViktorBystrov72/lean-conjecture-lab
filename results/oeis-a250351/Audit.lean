@@ -1,4 +1,5 @@
 import ConjectureLab.ShiftedArraysRowSeries
+import ConjectureLab.ShiftedArraysRowAlgorithm
 import ConjectureLab.ShiftedArraysPartitions
 import ConjectureLab.ShiftedArraysModular
 import ConjectureLab.ShiftedArraysCoprime
@@ -25,6 +26,19 @@ example (n : ℕ) :
 #print axioms count_eq_row
 #print axioms row_monic_degree
 #print axioms row_of_certificate
+#print axioms Ramps.count_run
+#print axioms Ramps.count_boundary
+#print axioms Ramps.no_room
+#print axioms Ramps.marked
+#print axioms Ramps.common_falling
+#print axioms Ramps.count_falling
+#print axioms Ramps.row_eq
+#print axioms Ramps.row_horner
+#print axioms Ramps.support
+#print axioms Ramps.boundary_lower
+#print axioms Ramps.coefficient_lower
+#print axioms Ramps.forward_at
+#print axioms Ramps.forward_lower
 #print axioms state_count
 #print axioms count_eq_transfer
 #print axioms recurrence_of_certificate
