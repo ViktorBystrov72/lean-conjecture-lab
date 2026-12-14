@@ -42,6 +42,7 @@ public import ConjectureLab.CollatzMidpointTests
 public import ConjectureLab.CollatzPeakExamples
 public import ConjectureLab.CollatzPeakObstruction
 public import ConjectureLab.CollatzFluxExamples
+public import ConjectureLab.CollatzDescentCutoffTest
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
 public import ConjectureLab.CollatzDyadic
