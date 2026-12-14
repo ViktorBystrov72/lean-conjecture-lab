@@ -2,6 +2,7 @@ module
 
 public import ConjectureLab.ShiftedArraysHankel
 public import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Tactic.Ring
 
 /-! # A smaller Hankel test for the columns of A250351
@@ -40,23 +41,35 @@ private def replaceFirst (k : ℕ) : Matrix (Fin (d k)) (Fin (d k)) ℤ :=
 private def companion (k : ℕ) : Matrix (Fin (d k)) (Fin (d k)) ℤ :=
   (replaceFirst k).submatrix (finRotate (d k)) (Equiv.refl _)
 
-private theorem companion_unit (hk : 2 ≤ k) : IsUnit (companion k).det := by
+private theorem companion_det (hk : 2 ≤ k) :
+    (companion k).det = (-1)^d k * (columnDenominator k).leadingCoeff := by
   have h : (replaceFirst k).IsUpperTriangular := by
     intro i j h
     have hij : j.val < i.val := h
     rw [replaceFirst, of_apply, ite_eq_right (show i.val ≠ 0 by omega),
       ite_eq_right (show i ≠ j by omega)]
-  have hu : IsUnit (replaceFirst k).det := by
+  have hu : (replaceFirst k).det = -recurrenceCoeff k 0 := by
     rw [Matrix.det_of_isUpperTriangular h]
     let z : Fin (d k) := ⟨0, by unfold d; positivity⟩
     rw [prod_eq_single_of_mem z (mem_univ z)]
     · rw [replaceFirst, of_apply, show z.val = 0 from rfl, ite_eq_left rfl]
-      exact (stable_recurrence hk).2.1.neg
     · intro i _ hi
       rw [replaceFirst, of_apply, ite_eq_right (show i.val ≠ 0 from fun e => hi (Fin.ext e)),
         ite_eq_left rfl]
-  rw [Int.isUnit_iff_abs_eq, companion, Matrix.abs_det_submatrix_equiv_equiv]
-  exact Int.isUnit_iff_abs_eq.mp hu
+  have hd : 1 ≤ d k := by unfold d; exact Nat.one_le_iff_ne_zero.mpr (by positivity)
+  have he : (columnDenominator k).leadingCoeff = recurrenceCoeff k 0 := by
+    rw [Polynomial.leadingCoeff, (column_denominator hk).1, denominator_coeff, ite_eq_left le_rfl,
+      Nat.sub_self]
+  change ((replaceFirst k).submatrix (finRotate (d k)) id).det = _
+  rw [det_permute, sign_finRotate, hu, he]
+  have hp : (-1 : ℤ)^d k = (-1)^(d k-1) * -1 := by
+    rw [← pow_succ, Nat.sub_add_cancel hd]
+  rw [hp]
+  simp
+
+private theorem companion_unit (hk : 2 ≤ k) : IsUnit (companion k).det := by
+  rw [companion_det hk]
+  exact (isUnit_one.neg.pow _).mul (column_denominator hk).2.2
 
 private theorem rotate {n : ℕ} (i : Fin n) :
     (finRotate n i).val = if i.val + 1 = n then 0 else i.val + 1 := by
@@ -253,20 +266,34 @@ private theorem entries (hk : 2 ≤ k) (i j : Fin (d k)) :
 private def head (k : ℕ) : Matrix (Fin (gap k)) (Fin (gap k)) ℤ :=
   Matrix.of fun i j => if gap k ≤ i.val+j.val+1 then coeff k (i.val+j.val+1-gap k) else 0
 
+private theorem anti_det {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
+    (hz : ∀ i j : Fin n, i.val+j.val+1 < n → A i j = 0)
+    (ho : ∀ i j : Fin n, i.val+j.val+1 = n → A i j = 1) : A.det = (-1)^(n/2) := by
+  induction n with
+  | zero => rw [det_isEmpty]; rfl
+  | succ n ih =>
+    rw [det_succ_row_zero, sum_eq_single_of_mem (Fin.last n) (mem_univ _)]
+    · rw [Fin.val_last, ho _ _ (by simp), mul_one, Fin.succAbove_last,
+        ih (A.submatrix Fin.succ Fin.castSucc) (fun i j hij => hz i.succ j.castSucc (by simp; omega))
+          (fun i j hij => ho i.succ j.castSucc (by simp; omega))]
+      rw [← pow_add]
+      have he : n + n/2 = 2*(n/2)+(n+1)/2 := by omega
+      rw [he, pow_add, pow_mul]
+      norm_num
+    · intro j _ hj
+      have : j.val ≠ n := fun e => hj (Fin.ext e)
+      rw [hz _ _ (by simp; omega), mul_zero, zero_mul]
+
+private theorem head_sign (k : ℕ) : (head k).det = (-1)^(gap k/2) := by
+  apply anti_det
+  · intro i j hij
+    rw [head, of_apply, ite_eq_right (by omega)]
+  · intro i j hij
+    rw [head, of_apply, hij, ite_eq_left le_rfl, Nat.sub_self, coeff_zero]
+
 private theorem head_det (k : ℕ) : |(head k).det| = 1 := by
-  let B := (head k).submatrix (Equiv.refl _) Fin.revPerm
-  have h (i j : Fin (gap k)) : B i j = if j.val ≤ i.val then coeff k (i.val-j.val) else 0 := by
-    change (if gap k ≤ i.val+j.rev.val+1 then coeff k (i.val+j.rev.val+1-gap k) else 0) = _
-    rw [Fin.val_rev]
-    split_ifs <;> first | rfl | omega | congr 1; omega
-  have ht : B.IsLowerTriangular := by
-    intro i j hij
-    have : i.val < j.val := hij
-    rw [h, ite_eq_right (by omega)]
-  rw [← Matrix.abs_det_submatrix_equiv_equiv (Equiv.refl _) Fin.revPerm]
-  change |B.det| = _
-  rw [det_of_isLowerTriangular B ht]
-  simp [h]
+  rw [head_sign]
+  simp
 
 /-- Size of the residual test. It is zero at widths two and three. -/
 abbrev size (k : ℕ) := d k - gap k
@@ -347,16 +374,19 @@ private theorem split_matrix (hk : 2 ≤ k) :
     congr 2
     omega
 
+/-- Retain the sign of each of the two unimodular changes. -/
+theorem signed_det (hk : 2 ≤ k) : (hankel k).det =
+    ((-1)^d k * (columnDenominator k).leadingCoeff)^(gap k-1) *
+      ((-1)^(gap k/2) * (tail k).det) := by
+  have e := congrArg Matrix.det (split_matrix hk)
+  simp only [det_submatrix_equiv_self, det_mul, det_transpose, lower_det, one_mul, mul_one,
+    det_fromBlocks_zero₂₁, head_sign] at e
+  rw [← to_hankel hk, det_mul, det_pow, companion_det hk, e]
+
 /-- The two integral determinants agree up to sign, including when both vanish. -/
 theorem abs_det (hk : 2 ≤ k) : |(hankel k).det| = |(tail k).det| := by
-  have e := congrArg (fun M => |M.det|) (split_matrix hk)
-  simp only [det_submatrix_equiv_self, det_mul, det_transpose, lower_det, one_mul, mul_one,
-    det_fromBlocks_zero₂₁, abs_mul, head_det] at e
-  rw [← to_hankel hk, det_mul, abs_mul,
-    Int.isUnit_iff_abs_eq.mp (show IsUnit (companion k ^ (gap k - 1)).det by
-      rw [det_pow]
-      exact (companion_unit hk).pow _), one_mul]
-  simpa only [abs_mul] using e
+  rw [signed_det hk]
+  simp [abs_mul, Int.isUnit_iff_abs_eq.mp (column_denominator hk).2.2]
 
 section
 variable {F : Type*} [Field F]
