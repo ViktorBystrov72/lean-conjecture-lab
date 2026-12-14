@@ -3,6 +3,7 @@ import ConjectureLab.ShiftedArraysPartitions
 import ConjectureLab.ShiftedArraysModular
 import ConjectureLab.ShiftedArraysCoprime
 import ConjectureLab.ShiftedArraysReciprocal
+import ConjectureLab.ShiftedArraysIndex
 import ConjectureLab.ShiftedArraysBinaryBound
 import ConjectureLab.ShiftedArraysSeries
 
@@ -27,6 +28,19 @@ example (n : ℕ) :
 #print axioms recurrence_of_certificate
 #print axioms characteristic_recurrence
 #print axioms stable_rank
+#print axioms Stable.kernel_layers
+#print axioms RankIndex.weight_ne_zero
+#print axioms RankIndex.weight_prime
+#print axioms RankIndex.rank_gt
+#print axioms stable_rank_iff
+#print axioms rank_before_three
+#print axioms rank_before_prime
+#print axioms Common.rank
+#print axioms rank_char_two
+#print axioms rank_char_odd
+#print axioms uniform_stable_rank
+#print axioms uniform_stable_rank_iff
+#print axioms uniform_exponent_iff
 #print axioms charpoly_trailing
 #print axioms stable_matrix
 #print axioms stable_certificate
