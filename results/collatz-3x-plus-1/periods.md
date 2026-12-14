@@ -2,6 +2,8 @@
 
 12 December 2026 · [Lean examples and axiom audit](Audit.lean)
 
+The [stronger estimates](windows.md) give $203H^{95/108}$ for all lengths and $203H^{19/39}$ for $H\le2^{4000}$ and on arbitrarily long finite intervals of lengths. This page gives the original bounds and the rotation argument used in both versions.
+
 **The least periods of positive Collatz cycles have zero upper Banach density.** This holds for the ordinary map and for the shortcut. We prove an effective bound of $6265H^{73/75}$ distinct least periods in every interval of $H$ consecutive integers. There are also arbitrarily large integers $Q$ such that **every** interval of $Q$ consecutive integers contains at most
 
 $$
@@ -9,6 +11,8 @@ $$
 $$
 
 distinct least periods. The exponent is strictly below $1/2$. We do not prove this power bound at every length $Q$.
+
+A [separate bound on odd frequencies](frequencies.md) holds for every cutoff $H\ge1$. At most $188H^{19/39}$ different fractions $u/p$ have reduced denominator at most $H$. Many periods could in principle give a single frequency.
 
 The statements allow other cycles and say nothing about an orbit that never repeats. No numerical verification of an initial range of starting values is assumed.
 
@@ -20,7 +24,7 @@ $$
 L_{a,b}=\{a p + b u \mid (p,u)\text{ occurs on a lap}\}.
 $$
 
-All these bounds hold for $L_{a,b}$. In particular they hold for $p$, $u$ and $p+u$. The ordinary period is exactly $p+u$. To see minimality, rotate a lap to an odd start. The intermediate value omitted by a shortcut is even, so every return to the odd start occurs at the end of a shortcut step. Expanding a strictly shorter shortcut prefix takes strictly fewer ordinary steps. Every positive cycle admits an odd start, since a run of even steps strictly decreases the current value.
+Both period-count bounds above hold for $L_{a,b}$. In particular they hold for $p$, $u$ and $p+u$. The ordinary period is exactly $p+u$. To see minimality, rotate a lap to an odd start. The intermediate value omitted by a shortcut is even, so every return to the odd start occurs at the end of a shortcut step. Expanding a strictly shorter shortcut prefix takes strictly fewer ordinary steps. Every positive cycle admits an odd start, since a run of even steps strictly decreases the current value.
 
 Zero upper Banach density here means that for each integer $d>0$, all sufficiently long intervals $[A,A+N)$ contain at most $N/d$ elements of $L_{a,b}$, uniformly for $A\ge0$. This counts distinct readings. The large-gap bound below counts distinct cycles even when their readings agree.
 

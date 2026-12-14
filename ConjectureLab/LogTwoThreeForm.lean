@@ -131,10 +131,10 @@ structure Form (n p u D : ℕ) (A K : ℝ) : Prop where
   bound : |K| * 1500^(2*n) ≤ 12 * p
   cleared : ∃ z : ℤ, z ≠ 0 ∧ (D:ℝ) * (K - A * diff p u) = z
 
-theorem form (n p u : ℕ) (lo : p < 2*u) (hi : 3*u ≤ 2*p) :
-    ∃ D A K, Form n p u D A K := by
+theorem form_of_clears (n p u : ℕ) (lo : p < 2*u) (hi : 3*u ≤ 2*p)
+    {D : ℕ} (dp : 0 < D) (db : D ≤ 4^(10*n+2)) (clr : Clears D (10*n+2)) :
+    ∃ A K, Form n p u D A K := by
   obtain ⟨f, hf⟩ := signed n (diff p u)
-  obtain ⟨D, dp, db, clr⟩ := denominator (10*n+2)
   obtain ⟨F, A, h⟩ := hf.series.primitive clr
   obtain ⟨x, xl, xr, hx⟩ := slopes h (by norm_num : (0:ℝ) < 8) (by norm_num : (8:ℝ) < 9)
   obtain ⟨y, yl, yr, hy⟩ := slopes h (by norm_num : (0:ℝ) < 9) (by norm_num : (9:ℝ) < 12)
@@ -147,7 +147,7 @@ theorem form (n p u : ℕ) (lo : p < 2*u) (hi : 3*u ≤ 2*p) :
   have cp : c < 0 := sub_neg.mpr l
   have dp' : 0 ≤ d := sub_nonneg.mpr r
   let K := c*(F 9 - F 8) + d*(F 12 - F 9)
-  refine ⟨D, A, K, dp, db, h.lower, h.upper.trans hf.height, ?_, ?_⟩
+  refine ⟨A, K, dp, db, h.lower, h.upper.trans hf.height, ?_, ?_⟩
   · have cl : |c| ≤ (p:ℝ) := by rw [abs_of_neg cp]; unfold c; linarith
     have dl : |d| ≤ (p:ℝ) := by rw [abs_of_nonneg dp']; unfold d; linarith
     have sx := hf.small x xl.le (by linarith)
@@ -177,6 +177,11 @@ theorem form (n p u : ℕ) (lo : p < 2*u) (hi : 3*u ≤ 2*p) :
     have gt := add_pos_of_pos_of_nonneg (mul_pos_of_neg_of_neg cp (sign.2 sg))
       (mul_nonneg dp' (mul_nonneg (sign'.2 sg) (by norm_num : (0:ℝ) ≤ 3)))
     exact (ne_of_gt ((mul_nonpos_of_nonneg_of_nonpos h.lower sg.le).trans_lt gt)) eq
+
+theorem form (n p u : ℕ) (lo : p < 2*u) (hi : 3*u ≤ 2*p) :
+    ∃ D A K, Form n p u D A K := by
+  obtain ⟨D, dp, db, clr⟩ := denominator (10*n+2)
+  exact ⟨D,form_of_clears n p u lo hi dp db clr⟩
 
 end LogTwoThree
 end ConjectureLab
