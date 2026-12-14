@@ -11,7 +11,7 @@ $$
 \tag{1}
 $$
 
-The last expression gives the sum of the ordinary periods. The cycle through 1 has $P=2$ and $U=1$. Each shortcut from an odd input inserts one intermediate even vertex in ordinary time. If that intermediate vertex already occurred among the shortcut vertices, its predecessor and the odd input would give two different predecessors of its half on the same shortcut cycle. Thus expansion preserves least periods.
+The last expression gives the sum of the ordinary periods. The cycle through 1 has $P=2$ and $U=1$. Each shortcut from an odd input inserts one intermediate even vertex in ordinary time. If the inserted vertex $w=3v+1$ already occurred on the shortcut cycle, then $v$ and $w$ would be distinct predecessors of $w/2$ there, since $T(v)=T(w)=w/2$. Thus expansion preserves least periods.
 
 If the family omits 1, we have the stronger $2^{P+1}<3^{U+1}$. The bound applies to the entire family at once. For example the numerical pairs $(P,U)=(10,6)$ and $(13,8)$ each satisfy this last test, but their sum fails. These are examples of the arithmetic filter only. **The existence of a positive cycle other than the one through 1, or of a positive escaping orbit, remains open.**
 
