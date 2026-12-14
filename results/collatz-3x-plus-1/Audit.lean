@@ -42,7 +42,7 @@ import ConjectureLab.CollatzFluxExamples
 import ConjectureLab.CollatzDescentCutoffTest
 import ConjectureLab.CollatzLinearScanDiagonal
 import ConjectureLab.CollatzMinimumExamples
-import ConjectureLab.CollatzContactCensus
+import ConjectureLab.CollatzContactTie
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -5696,3 +5696,11 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Contacts.classify
 #print axioms Contacts.class_count
 #print axioms Contacts.conservation
+
+#print axioms Contacts.inspect_spec
+#print axioms Contacts.inspect_max
+#print axioms Contacts.tie_check
+#print axioms Contacts.tie_paths
+#print axioms Contacts.tied_maximum
+#print axioms Contacts.tie_choice
+#print axioms Contacts.tie_dates
