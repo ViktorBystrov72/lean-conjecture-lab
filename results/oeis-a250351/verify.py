@@ -111,6 +111,61 @@ def horner(transfer, q):
     return trim(p), vector
 
 
+def determinant(a):
+    """Bareiss elimination with row exchanges. The empty determinant is one."""
+    if not a:
+        return 1
+    b = [list(row) for row in a]
+    size = len(b)
+    prev, sign = 1, 1
+    for j in range(size - 1):
+        i = next((i for i in range(j, size) if b[i][j]), None)
+        if i is None:
+            return 0
+        if i != j:
+            b[i], b[j] = b[j], b[i]
+            sign = -sign
+        pivot = b[j][j]
+        for row in b[j + 1:]:
+            for col in range(j + 1, size):
+                row[col], rem = divmod(pivot * row[col] - row[j] * b[j][col], prev)
+                check(rem == 0, "inexact division in determinant")
+        prev = pivot
+    return sign * b[-1][-1]
+
+
+def check_minors():
+    """Compare the three integral determinants in Section 8 and Appendix D."""
+    for k in range(2, 7):
+        d = bound(k)
+        gap = 3 * (k - 1)
+        m = d - gap
+        transfer = Transfer(k)
+        keep = [i for i in range(1 << k) if i >> (k - 2) != 2]
+        check(len(keep) == d, f"coordinate count at k={k}")
+        state = [0] * ((1 << k) - 1) + [1]
+        orbit = []
+        for _ in range(d):
+            orbit.append([state[i] for i in keep])
+            state = transfer.advance(state)
+        square = determinant(orbit) ** 2
+
+        a = list(transfer.terms(2 * d - 1))
+        h = determinant([a[j:j+d] for j in range(d)])
+        check(h == (-square if k in (2, 4) else square) and h, f"Hankel sign at k={k}")
+
+        # Compute 1/F only through degree 2*d-gap-1.
+        inv = [1]
+        for n in range(1, 2 * d - gap):
+            inv.append(-sum(a[i] * inv[n-i] for i in range(1, n+1)))
+        b = [-x for x in inv[gap+1:]]
+        tail = determinant([b[j:j+m] for j in range(m)])
+        check(abs(tail) == square, f"smaller determinant at k={k}")
+        if k == 4:
+            check(b == [-42, -49, 9, 42, 49] and square == 316**2, "width 4 example")
+    print("Exact orbit, Hankel and reciprocal determinants agree for 2 <= k <= 6.")
+
+
 def check_expansions(transfer, p, q):
     """Compare both binary expansions with an exact column certificate."""
     k = transfer.k
@@ -392,6 +447,7 @@ def main():
         check_formulas()
     else:
         check_recovery()
+        check_minors()
         check_binary(args.extended)
         if args.extended:
             check_seven()
