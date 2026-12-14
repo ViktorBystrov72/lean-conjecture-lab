@@ -72,6 +72,10 @@ The [mass surviving first exits](flux.md) is the sum of squared maximal balance 
 
 The [excursion report](excursions.md) transfers power bounds with the same asymptotic coefficient to finite maxima. After the initial run and three halvings from $2^{2i}-1$, the states on every block of $2^m$ successive indices $i$ permute the residues modulo $2^m$. This rules out a uniform excursion bound with exponent $\log_2 3$.
 
+The [descent report](descent.md) gives exact convergence conditions for every real moment of the minimum of $T^i(x)/x$ over $0\le i\le\lfloor\log_2 x\rfloor$. Every interval of $2^k$ successive integers starting at or above $2^k$ contains exactly $H_k$ starts with no strict drop through step $k$, where $H_k$ counts parity words whose prefix slopes never fall below one.
+
+At $h=H_2(\log_3 2)$ the [tail of the sum of $x^{-h}$](descent-sieve.md) over starts with no drop by their binary block index has order $1/\sqrt{k+1}$ from $x=2^k$ onwards. A separate [integer test](verify_descent.py) has an optimal exponential threshold of $2^{h-2}$ for the cost of the untested blocks. The contribution from starts that never drop remains unknown.
+
 The [cycle lengths report](periods.md) proves that the least periods of positive cycles have zero upper Banach density. The [updated estimates](windows.md) give at most $203H^{95/108}$ distinct least periods in **every** interval of $H$ consecutive integers, for both the ordinary and the shortcut map. For $H\le2^{4000}$ the bound improves to $203H^{19/39}$ by a [certificate for two logarithms](approximations.md). The smaller exponent also holds for all lengths from $\lceil Q/2\rceil$ to $(8Q)^{39/20}$ for arbitrarily large $Q$.
 
 The [odd frequency report](frequencies.md) bounds the number of realized fractions $u/p$ with reduced denominator at most $H\ge1$ by $188H^{19/39}$. In any interval of length $H$, choose one cycle for each distinct least shortcut period $p$. If there are more than $203H^{19/39}$ such periods, all but at most $171H^{19/39}$ of the chosen pairs $(p,u)$ lie on a single affine line.
