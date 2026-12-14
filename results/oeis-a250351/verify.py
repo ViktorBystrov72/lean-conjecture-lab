@@ -3,12 +3,13 @@
 from argparse import ArgumentParser
 from collections import Counter
 from itertools import product
-from math import factorial, isqrt
+from math import comb, factorial, isqrt
 from pathlib import Path
 import json
 import sys
 
-from arrays import Transfer, count, evaluate, partition_count, row, row_numerator
+from arrays import (Transfer, boundary_counts, count, evaluate, falling_coefficients,
+                    partition_count, row, row_numerator)
 from binaryproof import COEFFICIENTS, check_binary
 from spectrum import check_strips
 
@@ -21,6 +22,34 @@ def check(condition, message):
 def direct(n, k):
     choices = (range(i, i + k + 1) for i in range(n))
     return sum(max(Counter(w).values(), default=0) <= 2 for w in product(*choices))
+
+
+def check_ramps():
+    # Use each legal boundary label or leave a hole. At width n-2 there
+    # are no common labels, and the two ramps have disjoint label sets.
+    for n in range(8):
+        choices = [(*range(i, i + n - 1), None) for i in range(n)]
+        counts = [0] * (n + 1)
+        for word in product(*choices):
+            used = Counter(word)
+            holes = used.pop(None, 0)
+            if max(used.values(), default=0) <= 2:
+                counts[holes] += 1
+        check(tuple(counts) == boundary_counts(n), f"boundary counts at n={n}")
+
+        # Count j disjoint pairs by ordering their 2j positions, forgetting
+        # the orientation of each pair and the order of the pairs.
+        falling = [0] * (n + 1)
+        for a, weight in enumerate(counts):
+            for j in range(a // 2 + 1):
+                pairs = factorial(a) // (factorial(a - 2*j) * 2**j * factorial(j))
+                falling[a - j] += weight * pairs
+        check(tuple(falling) == falling_coefficients(n), f"falling coefficients at n={n}")
+
+    # Only one triple at a time can contribute in degree n-2.
+    n = 80
+    check(row(n)[-3:] == (comb(n, 2) - comb(n, 3), n, 1), "leading terms at n=80")
+    print("Both boundary counts and falling coefficients agree with direct enumeration.")
 
 
 def check_entries():
@@ -489,6 +518,7 @@ def main():
         check_binary(args.extended)
         if args.extended:
             check_strips()
+        check_ramps()
         check_entries()
         check_row_series()
         check_certificates(args.extended)
