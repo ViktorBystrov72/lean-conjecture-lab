@@ -38,6 +38,14 @@ import ConjectureLab.CollatzABCGrowth
 import ConjectureLab.CollatzMidpointTests
 import ConjectureLab.CollatzPeakExamples
 import ConjectureLab.CollatzPeakObstruction
+import ConjectureLab.CollatzFluxExamples
+import ConjectureLab.CollatzDescentCutoffTest
+import ConjectureLab.CollatzLinearScanDiagonal
+import ConjectureLab.CollatzMinimumExamples
+import ConjectureLab.CollatzContactTie
+import ConjectureLab.CollatzResidueOutcome
+import ConjectureLab.CollatzJointProduct
+import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -4157,3 +4165,1820 @@ example : Peaks.InPool Peaks.side ∧ Peaks.BestFromPool Peaks.base Peaks.base �
 #print axioms Peaks.unique_base
 #print axioms Peaks.to_successor
 #print axioms Peaks.no_common_modified
+
+-- Finite first exits, tail maxima and a Mersenne excursion.
+example : Flux.optimum 5 = 257/1152 ∧ Flux.crest 5 = 9/128 ∧ Flux.least 5 = 3 :=
+  ⟨Flux.five_optimum,Flux.five_crest,Flux.five_least⟩
+
+example : Flux.least 4615 = 27 :=
+  (Flux.source_27 (by decide) (by decide : 4615 < 4616)).1
+
+example : Flux.launch 5 = 7381 ∧ Flux.seed 5 = 1023 := by decide +kernel
+
+example : ∀ c ≥ 0, ¬Flux.Scale Flux.exponent c :=
+  fun _ p h => (lt_irrefl _ (Flux.scale_gt p h))
+#print axioms Flux.supply_zero
+#print axioms Flux.supply_nonneg
+#print axioms Flux.supply_pos
+#print axioms Flux.supply_sum
+#print axioms Flux.discount_nonneg
+#print axioms Flux.even_rule
+#print axioms Flux.odd_rule
+#print axioms Flux.discount_exact
+#print axioms Flux.discount_lt
+#print axioms Flux.carried_start
+#print axioms Flux.carried_nonneg
+#print axioms Flux.carried_pos
+#print axioms Flux.carried_next
+#print axioms Flux.carried_strict
+#print axioms Flux.carried_limit
+#print axioms Flux.full_zero
+#print axioms Flux.full_pos
+#print axioms Flux.full_nonneg
+#print axioms Flux.upper
+#print axioms Flux.full_eq
+#print axioms Flux.full_origin
+#print axioms Flux.side_at
+#print axioms Flux.parents
+#print axioms Flux.from_side
+#print axioms Flux.incoming_sub
+#print axioms Flux.incoming_nonneg
+#print axioms Flux.incoming_le
+#print axioms Flux.le_incoming
+#print axioms Flux.incoming_sum
+#print axioms Flux.update_le_iff
+#print axioms Flux.update_supply
+#print axioms Flux.update_parent
+#print axioms Flux.update_mono
+#print axioms Flux.loss_mono
+#print axioms Flux.update_zero
+#print axioms Flux.loss_zero
+#print axioms Flux.loss_nonneg
+#print axioms Flux.stage_nonneg
+#print axioms Flux.stage_mono
+#print axioms Flux.update_sum
+#print axioms Flux.stage_sum
+#print axioms Flux.increment_nonneg
+#print axioms Flux.accounting
+#print axioms Flux.increment_anti
+#print axioms Flux.stage_zero
+#print axioms Flux.allowed
+#print axioms Flux.parent_attains
+#print axioms Flux.witness
+#print axioms Flux.stage_le
+#print axioms Flux.stage_at
+#print axioms Flux.stable
+#print axioms Flux.stationary
+#print axioms Flux.stable_loss
+#print axioms Flux.full_loss
+#print axioms Flux.full_loss_pos
+#print axioms Flux.sent_eq
+#print axioms Flux.no_send
+#print axioms Flux.positive_age
+#print axioms Flux.comes_from
+#print axioms Flux.incoming_sent
+#print axioms Flux.partition
+#print axioms Flux.stock_nonneg
+#print axioms Flux.stock_start
+#print axioms Flux.stock_strict
+#print axioms Flux.stock_off
+#print axioms Flux.stock_limit
+#print axioms Flux.drop_nonneg
+#print axioms Flux.drop_sum
+#print axioms Flux.stock_vertex
+#print axioms Flux.stock_next
+#print axioms Flux.drop_vertex
+#print axioms Flux.local_zero
+#print axioms Flux.local_pos
+#print axioms Flux.local_nonneg
+#print axioms Flux.account_vertex
+#print axioms Flux.initial_nonneg
+#print axioms Flux.initial_le
+#print axioms Flux.initial_sum
+#print axioms Flux.remainder_nonneg
+#print axioms Flux.remainder_le
+#print axioms Flux.remainder_sum
+#print axioms Flux.double_sum
+#print axioms Flux.split_loss
+#print axioms Flux.conservation
+#print axioms Flux.rate_nonneg
+#print axioms Flux.loss_limit
+#print axioms Flux.increment_limit
+#print axioms Flux.increment_bound
+#print axioms Flux.total_zero
+#print axioms Flux.total_eq
+#print axioms Flux.average_limit
+#print axioms Flux.total_lower
+#print axioms Flux.ray_bound
+#print axioms Flux.escape_bound
+#print axioms Flux.rate_zero
+#print axioms Flux.sublinear
+#print axioms Flux.bound_compare
+#print axioms Flux.bound_step
+#print axioms Flux.bound_limit
+#print axioms Flux.bound_strict
+#print axioms Flux.rate_lt_bound
+#print axioms Flux.supply_loss
+#print axioms Flux.certificate_strict
+#print axioms Flux.rate_lt
+#print axioms Flux.bound_mono
+#print axioms Flux.stable_block
+#print axioms Flux.two_cutoffs
+#print axioms Flux.certificate_limit
+#print axioms Flux.all_lost
+#print axioms Flux.small_certificate
+#print axioms Flux.short_source
+#print axioms Flux.finite_witness
+#print axioms Flux.finite_max
+#print axioms Flux.local_bound
+#print axioms Flux.mem_outward
+#print axioms Flux.mem_inward
+#print axioms Flux.split_outward
+#print axioms Flux.split_inward
+#print axioms Flux.landing_fiber
+#print axioms Flux.total_landing
+#print axioms Flux.supply_tail
+#print axioms Flux.net_eq
+#print axioms Flux.balance
+#print axioms Flux.net_limit
+#print axioms Flux.lower_net
+#print axioms Flux.no_outflow
+#print axioms Flux.loss_strict
+#print axioms Flux.loss_sum_strict
+#print axioms Flux.loss_sum
+#print axioms Flux.change_anti
+#print axioms Flux.change_strict
+#print axioms Flux.change_bound
+#print axioms Flux.deficit_nonneg
+#print axioms Flux.deficit_sum
+#print axioms Flux.price_eq
+#print axioms Flux.clipped_sum
+#print axioms Flux.clipped_le
+#print axioms Flux.rate_le_price
+#print axioms Flux.stage_price
+#print axioms Flux.infimum
+#print axioms Flux.Within.prefix
+#print axioms Flux.Within.next
+#print axioms Flux.confined_at
+#print axioms Flux.confined_support
+#print axioms Flux.confined_nonneg
+#print axioms Flux.confined_mono
+#print axioms Flux.confined_le
+#print axioms Flux.confined_allowed
+#print axioms Flux.confined_witness
+#print axioms Flux.first_short
+#print axioms Flux.profile_all
+#print axioms Flux.confined_le_profile
+#print axioms Flux.Supported.sum
+#print axioms Flux.profile_nonneg
+#print axioms Flux.profile_support
+#print axioms Flux.profile_sum
+#print axioms Flux.profile_le
+#print axioms Flux.profile_mono
+#print axioms Flux.profile_stable
+#print axioms Flux.profile_update
+#print axioms Flux.profile_supply
+#print axioms Flux.profile_good
+#print axioms Flux.profile_price
+#print axioms Flux.profile_winner
+#print axioms Flux.profile_limit
+#print axioms Flux.compare_profile
+#print axioms Flux.minimum
+#print axioms Flux.below_minimizer
+#print axioms Flux.minimum_anti
+#print axioms Flux.minimum_strict
+#print axioms Flux.minimum_lower
+#print axioms Flux.profile_loss
+#print axioms Flux.minimum_limit
+#print axioms Flux.optimum_limit
+#print axioms Flux.optimum_strict
+#print axioms Flux.finite_glb
+#print axioms Flux.optimum_zero
+#print axioms Flux.outside_box
+#print axioms Flux.exit_inj
+#print axioms Flux.exit_range
+#print axioms Flux.outbound
+#print axioms Flux.exit_mass
+#print axioms Flux.no_exit
+#print axioms Flux.deficit_inside
+#print axioms Flux.deficit_outside
+#print axioms Flux.tail_sum
+#print axioms Flux.extra_ge
+#print axioms Flux.optimum_eq
+#print axioms Flux.tail_lower
+#print axioms Flux.Exit.before
+#print axioms Flux.Exit.above
+#print axioms Flux.Exit.unique
+#print axioms Flux.Exit.start
+#print axioms Flux.Exit.parent
+#print axioms Flux.Exit.child
+#print axioms Flux.Exit.short
+#print axioms Flux.Exit.bound
+#print axioms Flux.exit_max
+#print axioms Flux.forest_size
+#print axioms Flux.exit_source
+#print axioms Flux.distinct_sources
+#print axioms Flux.optimum_upper
+#print axioms Flux.cross_by
+#print axioms Flux.Crossing.earlier
+#print axioms Flux.Crossing.last
+#print axioms Flux.Crossing.bound
+#print axioms Flux.supply_anti
+#print axioms Flux.supply_full
+#print axioms Flux.boxed_upper
+#print axioms Flux.next_mem
+#print axioms Flux.candidates_high
+#print axioms Flux.crest_at
+#print axioms Flux.crest_pos
+#print axioms Flux.outside_le
+#print axioms Flux.path_le_crest
+#print axioms Flux.tail_le
+#print axioms Flux.crest_spec
+#print axioms Flux.exact_tail
+#print axioms Flux.crest_anti
+#print axioms Flux.crest_le_optimum
+#print axioms Flux.tail_first
+#print axioms Flux.tail_peak
+#print axioms Flux.seen
+#print axioms Flux.all_maximizers
+#print axioms Flux.first_drop
+#print axioms Flux.full_le_normalized
+#print axioms Flux.survival_below
+#print axioms Flux.peak_lt_crest
+#print axioms Flux.crest_limit
+#print axioms Flux.crest_zero
+#print axioms Flux.first_charges
+#print axioms Flux.carried_lower
+#print axioms Flux.above_exists
+#print axioms Flux.least_spec
+#print axioms Flux.least_pos
+#print axioms Flux.Above.lower
+#print axioms Flux.least_le
+#print axioms Flux.least_mono
+#print axioms Flux.least_cross
+#print axioms Flux.least_floor
+#print axioms Flux.crest_above
+#print axioms Flux.least_optimum
+#print axioms Flux.crest_below
+#print axioms Flux.universal_lower
+#print axioms Flux.least_limit
+#print axioms Flux.ratio_upper
+#print axioms Flux.ratio_lower
+#print axioms Flux.ratio_limit
+#print axioms Flux.sqrt_le
+#print axioms Flux.sqrt_ge
+#print axioms Flux.from_scale
+#print axioms Flux.from_estimate
+#print axioms Flux.power_iff
+#print axioms Flux.launch_eq
+#print axioms Flux.nine_lift
+#print axioms Flux.launch_shift
+#print axioms Flux.launch_hit
+#print axioms Flux.launch_covers
+#print axioms Flux.launch_image
+#print axioms Flux.launch_unique
+#print axioms Flux.launch_count
+#print axioms Flux.seed_add
+#print axioms Flux.to_launch
+#print axioms Flux.after_count
+#print axioms Flux.summit_eq
+#print axioms Flux.summit_ge
+#print axioms Flux.second_run
+#print axioms Flux.index_large
+#print axioms Flux.seed_large
+#print axioms Flux.tall
+#print axioms Flux.exponent_gt
+#print axioms Flux.exponent_pos
+#print axioms Flux.exponent_eq
+#print axioms Flux.power_two
+#print axioms Flux.seed_power
+#print axioms Flux.log_factor
+#print axioms Flux.logarithmic_gain
+#print axioms Flux.endpoint_fails
+#print axioms Flux.scale_gt
+#print axioms Flux.estimate_gt
+#print axioms Flux.Late.no_escape
+#print axioms Flux.Outer.no_escape
+#print axioms Flux.Late.outer
+#print axioms Flux.relative_limit
+#print axioms Flux.Outer.late
+#print axioms Flux.coefficient_iff
+#print axioms Flux.late_gt
+#print axioms Flux.outer_gt
+#print axioms Flux.optimal_exists
+#print axioms Flux.Optimal.first
+#print axioms Flux.Optimal.bounds
+#print axioms Flux.Optimal.rises
+#print axioms Flux.Drops.exclude
+#print axioms Flux.Drops.mono
+#print axioms Flux.bounded_below
+#print axioms Flux.least_from_drops
+#print axioms Flux.Band.least_eq
+#print axioms Flux.Band.source
+#print axioms Flux.Band.evaluate
+#print axioms Flux.other_drops
+#print axioms Flux.high_point
+#print axioms Flux.band_27
+#print axioms Flux.source_27
+#print axioms Flux.five_out
+#print axioms Flux.five_profile
+#print axioms Flux.five_exit
+#print axioms Flux.five_optimum
+#print axioms Flux.five_crest
+#print axioms Flux.five_least
+
+/- Critical descent and the integer certificate. -/
+example : Descent.pathCount 20 = 27328 := Descent.paths_twenty
+example : 11 ∈ Descent.survivors 7 4 := Descent.waiting_27
+example : Descent.fastUnits 5 12 7 * 4^3 < 64^12 := by
+  rw [Descent.example_score]
+  decide
+example (x : ℕ) (h : 0 < x) (l : x < 16) : ReachesOne step x :=
+  Descent.through_fifteen h l
+
+#print axioms Descent.low_zero
+#print axioms Descent.low_succ
+#print axioms Descent.low_pos
+#print axioms Descent.low_le
+#print axioms Descent.le_low
+#print axioms Descent.low_le_one
+#print axioms Descent.slope_lift
+#print axioms Descent.low_lift
+#print axioms Descent.low_mod
+#print axioms Descent.pair
+#print axioms Descent.total_zero
+#print axioms Descent.total_step
+#print axioms Descent.total_mono
+#print axioms Descent.factor_pos
+#print axioms Descent.factor_eq
+#print axioms Descent.free_pair
+#print axioms Descent.free_total
+#print axioms Descent.mass_pos
+#print axioms Descent.mass_le
+#print axioms Descent.mix_same
+#print axioms Descent.mix_ge
+#print axioms Descent.fee_pos
+#print axioms Descent.fee_le
+#print axioms Descent.loss_ratio
+#print axioms Descent.loss_at_drop
+#print axioms Descent.budget_nonneg
+#print axioms Descent.budget_drop
+#print axioms Descent.mix_free
+#print axioms Descent.budget_step
+#print axioms Descent.reserve_nonneg
+#print axioms Descent.reserve_zero
+#print axioms Descent.reserve_step
+#print axioms Descent.cost_pos
+#print axioms Descent.cost_above
+#print axioms Descent.charge_pos
+#print axioms Descent.pay
+#print axioms Descent.cost_bound
+#print axioms Descent.cost_at
+#print axioms Descent.cost_total
+#print axioms Descent.mix_pos
+#print axioms Descent.mix_drop
+#print axioms Descent.mix_step
+#print axioms Descent.joint_zero
+#print axioms Descent.joint_nonneg
+#print axioms Descent.joint_step
+#print axioms Descent.joint_lower
+#print axioms Descent.joint_start
+#print axioms Descent.mix_split
+#print axioms Descent.joint_split
+#print axioms Descent.large_split
+#print axioms Descent.lower_bill
+#print axioms Descent.diverges_pos
+#print axioms Descent.diverges_zero
+#print axioms Descent.cost_mono
+#print axioms Descent.odds_gt
+#print axioms Descent.odds_lt
+#print axioms Descent.critical_pos
+#print axioms Descent.critical_lt
+#print axioms Descent.critical_pow
+#print axioms Descent.drift_eq
+#print axioms Descent.drift_zero
+#print axioms Descent.drift_nonpos
+#print axioms Descent.power_line
+#print axioms Descent.factor_line
+#print axioms Descent.factor_min
+#print axioms Descent.factor_anti
+#print axioms Descent.cost_diverges
+#print axioms Descent.drift_continuous
+#print axioms Descent.factor_bend
+#print axioms Descent.rate_gt
+#print axioms Descent.rate_pos
+#print axioms Descent.rate_pow
+#print axioms Descent.rate_lt
+#print axioms Descent.exponent_pos
+#print axioms Descent.exponent_lt
+#print axioms Descent.base_eq
+#print axioms Descent.critical_cost
+#print axioms Descent.critical_bound
+#print axioms Descent.frequency_pos
+#print axioms Descent.frequency_lt
+#print axioms Descent.frequency_pow
+#print axioms Descent.odds_eq
+#print axioms Descent.exponent_entropy
+#print axioms Descent.cut
+#print axioms Descent.mass_cut
+#print axioms Descent.cost_cut
+#print axioms Descent.cut_factor
+#print axioms Descent.below
+#print axioms Descent.prepend_comm
+#print axioms Descent.total_prepend
+#print axioms Descent.sums_prepend
+#print axioms Descent.sums_append
+#print axioms Descent.sums_le
+#print axioms Descent.mark_mono
+#print axioms Descent.count_le
+#print axioms Descent.count_nonneg
+#print axioms Descent.count_step
+#print axioms Descent.mass_step
+#print axioms Descent.mark_pay
+#print axioms Descent.combined
+#print axioms Descent.count_compare
+#print axioms Descent.factor_neg
+#print axioms Descent.negative_floor
+#print axioms Descent.low_extra
+#print axioms Descent.mass_extra
+#print axioms Descent.negative_bound
+#print axioms Descent.negative_above
+#print axioms Descent.negative_diverges
+#print axioms Descent.region_left
+#print axioms Descent.region_right
+#print axioms Descent.cost_left
+#print axioms Descent.cost_right
+#print axioms Descent.cost_iff
+#print axioms Descent.share_nonneg
+#print axioms Descent.share_le
+#print axioms Descent.share_iff
+#print axioms Descent.share_sum
+#print axioms Descent.follow_children
+#print axioms Descent.total_join
+#print axioms Descent.count_eq
+#print axioms Descent.two_kept
+#print axioms Descent.count_join
+#print axioms Descent.count_one
+#print axioms Descent.count_ge
+#print axioms Descent.count_bound
+#print axioms Descent.rootCount_pos
+#print axioms Descent.rootCount_le
+#print axioms Descent.count_no_bound
+#print axioms Descent.inv_count
+#print axioms Descent.rootCount_above
+#print axioms Descent.rootCount_limit
+#print axioms Descent.step_exact
+#print axioms Descent.endpoint
+#print axioms Descent.correction_charge
+#print axioms Descent.reciprocal_cap
+#print axioms Descent.correction_cap
+#print axioms Descent.growth_step
+#print axioms Descent.large_length
+#print axioms Descent.medium_length
+#print axioms Descent.cap_lt
+#print axioms Descent.stays_of_low
+#print axioms Descent.first_loss
+#print axioms Descent.delayed
+#print axioms Descent.stays_iff_of_cap
+#print axioms Descent.stays_iff
+#print axioms Descent.polynomial_time
+#print axioms Descent.longer_time
+#print axioms Descent.valley_le
+#print axioms Descent.valley_hit
+#print axioms Descent.stays_valley
+#print axioms Descent.low_hit
+#print axioms Descent.valley_floor
+#print axioms Descent.valley_add
+#print axioms Descent.valley_mul
+#print axioms Descent.block_nonneg
+#print axioms Descent.regroup
+#print axioms Descent.dyadic_iff
+#print axioms Descent.dyadic_bound
+#print axioms Descent.side_log
+#print axioms Descent.weight_zero
+#print axioms Descent.weight_pos
+#print axioms Descent.power_change
+#print axioms Descent.power_block
+#print axioms Descent.block_comp
+#print axioms Descent.weight_iff
+#print axioms Descent.compare_iff
+#print axioms Descent.weight_upper
+#print axioms Descent.relative_bounds
+#print axioms Descent.ratio_block
+#print axioms Descent.moment_nonneg
+#print axioms Descent.moment_bounds
+#print axioms Descent.moment_iff
+#print axioms Descent.base_iff
+#print axioms Descent.moment_right
+#print axioms Descent.window_shift
+#print axioms Descent.mark_iff
+#print axioms Descent.count_exact
+#print axioms Descent.mark_square
+#print axioms Descent.visits_bound
+#print axioms Descent.visits_total
+#print axioms Descent.test_nonneg
+#print axioms Descent.test_one
+#print axioms Descent.test_block
+#print axioms Descent.test_count
+#print axioms Descent.barrier_one
+#print axioms Descent.barrier_at
+#print axioms Descent.barrier_iff
+#print axioms Descent.barrier_total
+#print axioms Descent.stopped_nonneg
+#print axioms Descent.stopped_lift
+#print axioms Descent.stopped_at
+#print axioms Descent.stopped_before
+#print axioms Descent.stopped_pair
+#print axioms Descent.stopped_total
+#print axioms Descent.hurdle_pos
+#print axioms Descent.fast_hit
+#print axioms Descent.fast_nonneg
+#print axioms Descent.supply_fast
+#print axioms Descent.fast_block
+#print axioms Descent.weight_ok
+#print axioms Descent.weight_nonneg
+#print axioms Descent.residual_nonneg
+#print axioms Descent.residual_limit
+#print axioms Descent.residual_bound
+#print axioms Descent.saving_gt
+#print axioms Descent.saving_pos
+#print axioms Descent.slow_le
+#print axioms Descent.fast_sum
+#print axioms Descent.source_exists
+#print axioms Descent.source_family
+#print axioms Descent.Source.bounds
+#print axioms Descent.Source.pay
+#print axioms Descent.rapid_nonneg
+#print axioms Descent.exit_estimate
+#print axioms Descent.least_estimate
+#print axioms Descent.explicit_bound
+#print axioms Descent.rate_lower
+#print axioms Descent.scale_pos
+#print axioms Descent.scale_eq
+#print axioms Descent.scale_lt
+#print axioms Descent.scale_gt
+#print axioms Descent.height_low
+#print axioms Descent.height_high
+#print axioms Descent.bit_bound
+#print axioms Descent.least_digits
+#print axioms Descent.least_scale
+#print axioms Descent.rapid_bound
+#print axioms Descent.early_limit
+#print axioms Descent.digits_limit
+#print axioms Descent.rapid_limit
+#print axioms Descent.optimum_nonneg
+#print axioms Descent.least_factor
+#print axioms Descent.scaled_lower
+#print axioms Descent.scaled_upper
+#print axioms Descent.scaled_iff
+#print axioms Descent.rapid_vanish
+#print axioms Descent.rate_bound
+#print axioms Descent.mixed_zero
+#print axioms Descent.mixed_nonneg
+#print axioms Descent.critical_two
+#print axioms Descent.mix_lower_min
+#print axioms Descent.joint_critical
+#print axioms Descent.mixed_anti
+#print axioms Descent.remaining_nonneg
+#print axioms Descent.remaining_le
+#print axioms Descent.remaining_step
+#print axioms Descent.left_pos
+#print axioms Descent.right_pos
+#print axioms Descent.probs
+#print axioms Descent.centered
+#print axioms Descent.rise_bounds
+#print axioms Descent.fall_bounds
+#print axioms Descent.rise_pos
+#print axioms Descent.fall_pos
+#print axioms Descent.variance
+#print axioms Descent.variance_bounds
+#print axioms Descent.rate_rational
+#print axioms Descent.expect_zero
+#print axioms Descent.expect_const
+#print axioms Descent.expect_mono
+#print axioms Descent.expect_add
+#print axioms Descent.expect_mul
+#print axioms Descent.log_minimum
+#print axioms Descent.expect_step
+#print axioms Descent.overshoot_nonneg
+#print axioms Descent.update_linear
+#print axioms Descent.update_square
+#print axioms Descent.square_upper
+#print axioms Descent.square_lower
+#print axioms Descent.clipped_cube
+#print axioms Descent.cube_upper
+#print axioms Descent.depth_zero
+#print axioms Descent.second_zero
+#print axioms Descent.third_zero
+#print axioms Descent.depth_step
+#print axioms Descent.depth_mono
+#print axioms Descent.depth_nonneg
+#print axioms Descent.depth_one
+#print axioms Descent.second_step
+#print axioms Descent.second_loss
+#print axioms Descent.third_step
+#print axioms Descent.second_bounds
+#print axioms Descent.depth_sq
+#print axioms Descent.depth_upper
+#print axioms Descent.third_bound
+#print axioms Descent.interpolate_depth
+#print axioms Descent.depth_lower
+#print axioms Descent.profile_pos
+#print axioms Descent.expect_profile
+#print axioms Descent.profile_shift
+#print axioms Descent.profile_free
+#print axioms Descent.profile_mark
+#print axioms Descent.exp_error
+#print axioms Descent.profile_error
+#print axioms Descent.clip_error
+#print axioms Descent.profile_lower
+#print axioms Descent.mixed_payment
+#print axioms Descent.depth_payment
+#print axioms Descent.depth_interval
+#print axioms Descent.mixed_cumulative
+#print axioms Descent.mixed_sqrt
+#print axioms Descent.mixed_sqrt_lower
+#print axioms Descent.remaining_sqrt
+#print axioms Descent.remaining_limit
+#print axioms Descent.charge_two
+#print axioms Descent.allowance_nonneg
+#print axioms Descent.allowance_limit
+#print axioms Descent.allowance_sqrt
+#print axioms Descent.block_paid
+#print axioms Descent.bit_limit
+#print axioms Descent.paid_prefix
+#print axioms Descent.residual_le
+#print axioms Descent.residual_sqrt
+#print axioms Descent.free_loss
+#print axioms Descent.joint_loss
+#print axioms Descent.mixed_loss
+#print axioms Descent.share_block
+#print axioms Descent.mixed_block
+#print axioms Descent.mixed_limit
+#print axioms Descent.residual_step
+#print axioms Descent.mixed_residual
+#print axioms Descent.residual_sqrt_lower
+#print axioms Descent.allowance_sqrt_lower
+#print axioms Descent.tail_order
+#print axioms Descent.active_nonneg
+#print axioms Descent.active_le
+#print axioms Descent.active_eq
+#print axioms Descent.active_anti
+#print axioms Descent.sieve_nonneg
+#print axioms Descent.sieve_anti
+#print axioms Descent.atom_nonneg
+#print axioms Descent.current_bound
+#print axioms Descent.permanent
+#print axioms Descent.atom_sum
+#print axioms Descent.current_sum
+#print axioms Descent.sieve_limit
+#print axioms Descent.witness_lower
+#print axioms Descent.fixed_below
+#print axioms Descent.fixed_lower
+#print axioms Descent.miss_weight
+#print axioms Descent.certificate
+#print axioms Descent.mass_zero
+#print axioms Descent.sieve_iff
+#print axioms Descent.small_iff
+#print axioms Descent.pending_card
+#print axioms Descent.pending_five
+#print axioms Descent.count_five
+#print axioms Descent.distant_five
+#print axioms Descent.count_seven
+#print axioms Descent.one_delay
+#print axioms Descent.survivor_iff
+#print axioms Descent.survivors_anti
+#print axioms Descent.tested_anti
+#print axioms Descent.survivors_subset
+#print axioms Descent.tested_le
+#print axioms Descent.tested_nonneg
+#print axioms Descent.untested_lower
+#print axioms Descent.untested_upper
+#print axioms Descent.band_nonneg
+#print axioms Descent.band_time
+#print axioms Descent.band_size
+#print axioms Descent.envelope_pos
+#print axioms Descent.envelope_step
+#print axioms Descent.envelope_limit
+#print axioms Descent.score_pos
+#print axioms Descent.score_time
+#print axioms Descent.score_size
+#print axioms Descent.score_step
+#print axioms Descent.score_bound
+#print axioms Descent.diagonal_strict
+#print axioms Descent.floor_block
+#print axioms Descent.floor_band
+#print axioms Descent.envelope_lower
+#print axioms Descent.floor_score
+#print axioms Descent.score_certificate
+#print axioms Descent.cleared
+#print axioms Descent.tested_empty
+#print axioms Descent.score_empty
+#print axioms Descent.diagonal_le
+#print axioms Descent.diagonal_iff
+#print axioms Descent.band_value
+#print axioms Descent.band_units
+#print axioms Descent.score_units
+#print axioms Descent.units_iff
+#print axioms Descent.integer_certificate
+#print axioms Descent.integer_iff
+#print axioms Descent.completions_one
+#print axioms Descent.completions_zero
+#print axioms Descent.completions_bad
+#print axioms Descent.clipped_mark
+#print axioms Descent.completions_next
+#print axioms Descent.heightSlope_pos
+#print axioms Descent.heightSlope_ok
+#print axioms Descent.heightSlope_children
+#print axioms Descent.row_map
+#print axioms Descent.row_spec
+#print axioms Descent.pathCount_eq
+#print axioms Descent.pathCount_card
+#print axioms Descent.fastUnits_eq
+#print axioms Descent.fast_certificate
+#print axioms Descent.paths_twenty
+#print axioms Descent.waiting_27
+#print axioms Descent.example_score
+#print axioms Descent.through_fifteen
+#print axioms Descent.untested_nonneg
+#print axioms Descent.untested_step
+#print axioms Descent.envelope_block
+#print axioms Descent.block_floor
+#print axioms Descent.slope_budget
+#print axioms Descent.score_upper
+#print axioms Descent.envelope_triple
+#print axioms Descent.score_triple
+#print axioms Descent.untested_large
+#print axioms Descent.untested_critical
+#print axioms Descent.score_critical
+#print axioms Descent.score_necessary
+#print axioms Descent.score_speed_iff
+#print axioms Descent.waiting_cost
+#print axioms Descent.score_stops
+#print axioms Descent.untested_subset
+#print axioms Descent.path_table
+#print axioms Descent.three_blocks
+#print axioms Descent.requires_33
+#print axioms Descent.waiting_703
+#print axioms Descent.requires_81
+#print axioms Descent.waiting_1027431
+#print axioms Descent.requires_183
+
+example : Occupancy.scan 3 8 = {1, 7} := by decide +kernel
+example : Occupancy.scan 3 2 = ∅ := by decide +kernel
+example : Occupancy.scan 2 2 = {1} := by decide +kernel
+
+#print axioms Occupancy.strict_line
+#print axioms Occupancy.factor_strict
+#print axioms Occupancy.above_gt
+#print axioms Occupancy.above_le
+#print axioms Occupancy.above_two
+#print axioms Occupancy.below_lt
+#print axioms Occupancy.below_pos
+#print axioms Occupancy.moment_nonneg
+#print axioms Occupancy.decrease
+
+#print axioms Occupancy.scaled_mix
+#print axioms Occupancy.clip_low
+#print axioms Occupancy.clip_high
+#print axioms Occupancy.prepend_bound
+
+#print axioms Occupancy.profileConstant_pos
+#print axioms Occupancy.moment_bound
+#print axioms Occupancy.mix_mono
+#print axioms Occupancy.cost_le_moment
+#print axioms Occupancy.moment_mono
+
+#print axioms Occupancy.multiplier_ge
+#print axioms Occupancy.multiplier_pos
+#print axioms Occupancy.discount_pos
+#print axioms Occupancy.gain_pos
+#print axioms Occupancy.discount_eq
+#print axioms Occupancy.fee_half
+#print axioms Occupancy.fee_discount
+#print axioms Occupancy.bank_eq
+#print axioms Occupancy.bank_step
+#print axioms Occupancy.moment_step
+
+#print axioms Occupancy.credit_nonneg
+#print axioms Occupancy.credit_bound
+#print axioms Occupancy.credit_step
+
+#print axioms Occupancy.power_pos
+#print axioms Occupancy.power_lt
+#print axioms Occupancy.poly_pos
+#print axioms Occupancy.poly_increment
+#print axioms Occupancy.remainder_nonneg
+#print axioms Occupancy.summable_remainder
+#print axioms Occupancy.correction_bound
+
+#print axioms Occupancy.term_nonneg
+#print axioms Occupancy.balance_nonneg
+#print axioms Occupancy.polynomial_step
+#print axioms Occupancy.term_bound
+#print axioms Occupancy.term_summable
+
+#print axioms Occupancy.Inside.subset
+#print axioms Occupancy.Inside.separate
+#print axioms Occupancy.Inside.inj
+#print axioms Occupancy.Inside.size
+#print axioms Occupancy.value_nonneg
+#print axioms Occupancy.value_mod
+#print axioms Occupancy.Inside.total
+
+#print axioms Occupancy.weight_pos
+#print axioms Occupancy.normal_pos
+#print axioms Occupancy.difference
+#print axioms Occupancy.regular.value_bound
+#print axioms Occupancy.regular_card
+
+#print axioms Occupancy.Band.short
+#print axioms Occupancy.Band.slope
+#print axioms Occupancy.Band.no_lt
+#print axioms Occupancy.Band.same
+#print axioms Occupancy.band_of_small
+
+#print axioms Occupancy.barrier_pos
+#print axioms Occupancy.barrier_le
+#print axioms Occupancy.times_card
+#print axioms Occupancy.low_hit
+#print axioms Occupancy.small_band
+#print axioms Occupancy.early
+
+#print axioms Occupancy.irregular
+#print axioms Occupancy.cover
+#print axioms Occupancy.count_cover
+
+#print axioms Occupancy.Band.width
+#print axioms Occupancy.Band.place
+#print axioms Occupancy.Band.other
+
+#print axioms Occupancy.long.shrink
+#print axioms Occupancy.sizes_bdd
+#print axioms Occupancy.sizes_nonempty
+#print axioms Occupancy.capacity_attained
+#print axioms Occupancy.capacity_bound
+#print axioms Occupancy.capacity_le
+
+#print axioms Occupancy.labels_after
+#print axioms Occupancy.contracted_size
+#print axioms Occupancy.all_times
+
+#print axioms Occupancy.ratio_pos
+#print axioms Occupancy.ratio_lt
+#print axioms Occupancy.kernel_nonneg
+#print axioms Occupancy.kernel_summable
+#print axioms Occupancy.kernel_small
+#print axioms Occupancy.weight_shift
+
+#print axioms Occupancy.density_nonneg
+#print axioms Occupancy.normal_loss
+#print axioms Occupancy.recurrence
+
+#print axioms Occupancy.partial_shift
+#print axioms Occupancy.row_expand
+#print axioms Occupancy.repeated
+
+#print axioms Occupancy.partial_bound
+#print axioms Occupancy.density_summable
+#print axioms Occupancy.labelled_bound
+#print axioms Occupancy.uniform_labels
+
+#print axioms Occupancy.toll_nonneg
+#print axioms Occupancy.bill_nonneg
+#print axioms Occupancy.bill_zero
+#print axioms Occupancy.portion_inside
+#print axioms Occupancy.portion_sub
+#print axioms Occupancy.toll_block
+#print axioms Occupancy.bill_bound
+
+#print axioms Occupancy.bill_sum
+#print axioms Occupancy.track_count
+#print axioms Occupancy.track_block
+#print axioms Occupancy.track_sum
+#print axioms Occupancy.cycles_sum
+
+#print axioms Occupancy.enters.after
+#print axioms Occupancy.enters.count
+#print axioms Occupancy.ordered_equal
+#print axioms Occupancy.orbit_compare
+
+#print axioms Occupancy.image_inj
+#print axioms Occupancy.orbit_count
+#print axioms Occupancy.overhead_nonneg
+#print axioms Occupancy.orbit_block
+
+#print axioms Occupancy.overhead_summable
+#print axioms Occupancy.majorant_nonneg
+#print axioms Occupancy.majorant_summable
+#print axioms Occupancy.orbit_sum
+#print axioms Occupancy.uniform_orbits
+
+#print axioms Occupancy.track_packed
+#print axioms Occupancy.states_packed
+#print axioms Occupancy.weight_mono
+#print axioms Occupancy.binary_count
+#print axioms Occupancy.fit
+
+#print axioms Occupancy.uniform_count
+#print axioms Occupancy.segment_count
+
+#print axioms Occupancy.damp_pos
+#print axioms Occupancy.damp_lt
+#print axioms Occupancy.envelope_nonneg
+#print axioms Occupancy.envelope_row
+#print axioms Occupancy.envelope_step
+#print axioms Occupancy.envelope_summable
+
+#print axioms Occupancy.scale_pos
+#print axioms Occupancy.scale_eq
+#print axioms Occupancy.scale_step
+#print axioms Occupancy.Packed.slice
+#print axioms Occupancy.Packed.finite
+#print axioms Occupancy.Packed.reciprocals
+
+#print axioms Occupancy.gap_sum
+#print axioms Occupancy.gap_bound
+#print axioms Occupancy.adjustment
+#print axioms Occupancy.gaps_summable
+#print axioms Occupancy.adjustments_summable
+
+#print axioms Occupancy.rate_margin
+#print axioms Occupancy.margin
+#print axioms Occupancy.margin_decay
+
+#print axioms Occupancy.leaders_inj
+#print axioms Occupancy.leaders_bound
+#print axioms Occupancy.heads_packed
+#print axioms Occupancy.active_bound
+
+#print axioms Occupancy.partialRow_mono
+#print axioms Occupancy.partialRow_le
+#print axioms Occupancy.partialRow_step
+#print axioms Occupancy.partialRow_range
+
+#print axioms Occupancy.allowance_nonneg
+#print axioms Occupancy.allowance_sum
+#print axioms Occupancy.row_bound
+#print axioms Occupancy.uniform_rows
+#print axioms Occupancy.future_bound
+#print axioms Occupancy.limit_bound
+
+#print axioms Occupancy.omitted_nonneg
+#print axioms Occupancy.observed_nonneg
+#print axioms Occupancy.clock_ready
+#print axioms Occupancy.scale_poly
+#print axioms Occupancy.errors_summable
+
+#print axioms Occupancy.sample_le
+#print axioms Occupancy.sample_difference
+#print axioms Occupancy.sample_equiv
+#print axioms Occupancy.sample_limit
+#print axioms Occupancy.sample_zero
+
+#print axioms Occupancy.fiber_lt
+#print axioms Occupancy.scan_iff
+#print axioms Occupancy.threshold_iff
+#print axioms Occupancy.scan_eq
+
+#print axioms Occupancy.amount_nonneg
+#print axioms Occupancy.scan_target
+#print axioms Occupancy.threshold_term
+#print axioms Occupancy.amount_le
+
+#print axioms Occupancy.clock_le
+#print axioms Occupancy.clock_small
+#print axioms Occupancy.discarded
+#print axioms Occupancy.truncation_sum
+#print axioms Occupancy.scan_error
+#print axioms Occupancy.scan_lower
+
+#print axioms Occupancy.scaled_errors
+#print axioms Occupancy.weighted_errors
+#print axioms Occupancy.readout_limit
+#print axioms Occupancy.readout_zero
+
+#print axioms Occupancy.SurveyBound.weaken
+#print axioms Occupancy.survey_equiv
+#print axioms Occupancy.survey_transfer
+#print axioms Occupancy.degree_ten
+#print axioms Occupancy.degree_nineteen
+
+#print axioms LinearScan.retained_even
+#print axioms LinearScan.shift_all
+#print axioms LinearScan.shift_odds
+
+#print axioms LinearScan.retained_odd
+#print axioms LinearScan.stock_step
+#print axioms LinearScan.stock_zero
+#print axioms LinearScan.load_nonneg
+#print axioms LinearScan.load_anti
+#print axioms LinearScan.load_sum
+
+#print axioms LinearScan.payment_le
+#print axioms LinearScan.path_payment
+#print axioms LinearScan.first_load
+
+#print axioms LinearScan.lap_factor
+#print axioms LinearScan.stock_return
+#print axioms LinearScan.stock_lower
+#print axioms LinearScan.lap_loss
+
+#print axioms LinearScan.load_lower
+#print axioms LinearScan.retention
+#print axioms LinearScan.Window.period
+#print axioms LinearScan.Window.pos
+
+#print axioms LinearScan.visible_sum
+#print axioms LinearScan.load_bound
+
+#print axioms LinearScan.marked
+#print axioms LinearScan.marked_dyadic
+#print axioms LinearScan.marked_all
+#print axioms LinearScan.marked_high
+
+#print axioms LinearScan.extent
+#print axioms LinearScan.choose_window
+#print axioms LinearScan.Window.upper
+
+#print axioms LinearScan.amount_mono
+#print axioms LinearScan.clock_large
+#print axioms LinearScan.time_large
+#print axioms LinearScan.measured_limit
+#print axioms LinearScan.measured_zero
+#print axioms LinearScan.measured_nonneg
+
+#print axioms LinearScan.diagnostic_eq
+#print axioms LinearScan.cycle_test
+#print axioms LinearScan.diagnostic_grows
+#print axioms LinearScan.Small.no_escape
+
+#print axioms LinearScan.odd_floor
+#print axioms LinearScan.covered_reduction
+#print axioms LinearScan.reduced
+#print axioms LinearScan.sufficient
+#print axioms LinearScan.obstruction
+
+#print axioms LinearScan.scaled_nonneg
+#print axioms LinearScan.bounded.weaken
+#print axioms LinearScan.decays.no_escape
+#print axioms LinearScan.small_of_rate
+
+#print axioms LinearScan.Window.large
+#print axioms LinearScan.Window.power
+#print axioms LinearScan.high_obstruction
+
+#print axioms LinearScan.high_cover
+#print axioms LinearScan.sharp_reduction
+
+#print axioms LinearScan.unequal
+#print axioms LinearScan.scan_empty
+#print axioms LinearScan.empty_iff
+#print axioms LinearScan.empty_later
+
+#print axioms LinearScan.one_step
+#print axioms LinearScan.image_step
+#print axioms LinearScan.image_bound
+
+#print axioms LinearScan.chord
+#print axioms LinearScan.nearby
+#print axioms LinearScan.Near.interval
+
+#print axioms LinearScan.near_height
+#print axioms LinearScan.residue
+#print axioms LinearScan.strip_drop
+#print axioms LinearScan.strip_sufficient
+#print axioms LinearScan.empty_strip
+#print axioms LinearScan.empty_sufficient
+#print axioms LinearScan.peak_sufficient
+
+-- Least restored images, their odd parts and first-entry times.
+
+#print axioms Minima.bottom_le
+#print axioms Minima.attained
+#print axioms Minima.bottom_pos
+#print axioms Minima.bottom_zero
+#print axioms Minima.bottom_check
+#print axioms Minima.bottom_next
+#print axioms Minima.bottom_grow
+#print axioms Minima.decompose
+#print axioms Minima.target_odd
+#print axioms Minima.bottom_eq
+#print axioms Minima.target_pos
+#print axioms Minima.target_read
+#print axioms Minima.target_zero
+#print axioms Minima.target_unit
+#print axioms Minima.target_path
+#print axioms Minima.time_ge
+
+#print axioms Minima.normalized_pos
+#print axioms Minima.normalized_zero
+#print axioms Minima.normalized_strict
+#print axioms Minima.source_bound
+#print axioms Minima.normalized_ge
+#print axioms Minima.normalized_le
+#print axioms Minima.weight_attained
+#print axioms Minima.peak_normalized
+#print axioms Minima.upper_factor
+#print axioms Minima.log_increment
+#print axioms Minima.log_budget
+
+#print axioms Minima.peak_positive
+#print axioms Minima.peak_strict
+#print axioms Minima.top_sources
+#print axioms Minima.targets_separate
+#print axioms Minima.unbounded
+
+#print axioms Minima.Leg.ordered
+#print axioms Minima.Leg.unique
+#print axioms Minima.leg_exists
+#print axioms Minima.leg_count
+#print axioms Minima.late_visits
+
+#print axioms Minima.thin
+#print axioms Minima.image_bound
+#print axioms Minima.mem_seen
+#print axioms Minima.reachable
+#print axioms Minima.seen_count
+
+#print axioms Minima.bill_nonneg
+#print axioms Minima.bill_sum
+#print axioms Minima.block_bill
+#print axioms Minima.tail_finite
+#print axioms Minima.tail
+
+#print axioms Minima.residue_sum
+#print axioms Minima.unit_sum
+#print axioms Minima.distinct_cost
+
+#print axioms Minima.visits_mem
+#print axioms Minima.extra_pos
+#print axioms Minima.split_target
+#print axioms Minima.charge_limit
+#print axioms Minima.prefix_charge
+#print axioms Minima.excess_bound
+
+#print axioms Minima.overflow_limit
+#print axioms Minima.ten
+#print axioms Minima.Recurrent.weaken
+#print axioms Minima.visits_single
+#print axioms Minima.pair_excludes_escape
+#print axioms Minima.recurrence_iff
+#print axioms Minima.separate_iff
+
+#print axioms Minima.next_image
+#print axioms Minima.between
+#print axioms Minima.follows
+#print axioms Minima.continues_iff
+#print axioms Minima.jumped
+#print axioms Minima.jump_size
+#print axioms Minima.normal_path
+
+#print axioms Minima.drift_zero
+#print axioms Minima.drift_strict
+#print axioms Minima.drift_read
+#print axioms Minima.drift_sep
+#print axioms Minima.visit_bound
+
+#print axioms Minima.log_limit_of_stays
+#print axioms Minima.visits_of_stays
+#print axioms Minima.frequency_gain
+#print axioms Minima.sparse_of_stays
+#print axioms Minima.frequency_drop
+#print axioms Minima.frequency_sufficient
+
+#print axioms Minima.lower_power
+#print axioms Minima.lower_drift
+
+#print axioms Minima.gain_nonneg
+#print axioms Minima.gain_upper
+#print axioms Minima.window_bound
+#print axioms Minima.frequent_gain
+#print axioms Minima.frequent_prefix
+
+#print axioms Minima.low_count
+#print axioms Minima.low_charge
+#print axioms Minima.gain_many
+#print axioms Minima.cutoff
+
+#print axioms Minima.Fixed.frequent
+#print axioms Minima.fix_bounded
+#print axioms Minima.Bursts.fixed
+#print axioms Minima.frequent_iff
+#print axioms Minima.fixed_iff
+#print axioms Minima.exponential_iff
+
+#print axioms Minima.read_step
+#print axioms Minima.four_bound
+#print axioms Minima.read_time
+#print axioms Minima.level_positive
+#print axioms Minima.factor_gt
+#print axioms Minima.factor_le
+#print axioms Minima.level_step
+#print axioms Minima.log_step
+#print axioms Minima.log_initial
+
+#print axioms Minima.Hit.weaken
+#print axioms Minima.before_entry
+#print axioms Minima.hit_of_minimum
+#print axioms Minima.hit_of_frequency
+
+#print axioms Minima.Basin.repeats
+#print axioms Minima.Basin.uniform
+#print axioms Minima.after_entry
+#print axioms Minima.accumulated
+#print axioms Minima.Hit.growth
+
+#print axioms Minima.width_bound
+#print axioms Minima.entry_scale
+#print axioms Minima.growth_scale
+
+#print axioms Minima.Ultimately.sometimes
+#print axioms Minima.Sometimes.basin
+#print axioms Minima.bursts_iff
+#print axioms Minima.logarithmic_iff
+#print axioms Minima.fixed_deadline
+#print axioms Minima.uniform_deadline
+#print axioms Minima.frequency_basin
+
+#print axioms Minima.trial_le
+#print axioms Minima.checked
+#print axioms Minima.image_at
+#print axioms Minima.before_switch
+#print axioms Minima.after_switch
+
+#print axioms Minima.first_images
+#print axioms Minima.first_change
+#print axioms Minima.earlier_source
+#print axioms Minima.later_source
+#print axioms Minima.later_previous
+#print axioms Minima.reversal
+
+#print axioms Delays.Clock.path
+#print axioms Delays.Clock.first
+#print axioms Delays.Clock.unique
+#print axioms Delays.exists_clock
+#print axioms Delays.first_iff
+#print axioms Delays.Clock.later
+#print axioms Delays.Clock.member
+
+#print axioms Delays.cancel_power
+#print axioms Delays.bare
+#print axioms Delays.Clock.prepend
+#print axioms Delays.Clock.raise
+#print axioms Delays.five
+
+#print axioms Delays.band_exists
+#print axioms Delays.Band.raise
+#print axioms Delays.Band.change
+#print axioms Delays.predecessor
+
+#print axioms Delays.initial
+#print axioms Delays.Seed.extend
+#print axioms Delays.offset_seed
+#print axioms Delays.offset_zero
+#print axioms Delays.offset_step
+#print axioms Delays.offset_bounds
+
+#print axioms Delays.options
+#print axioms Delays.fit_band
+#print axioms Delays.fit
+#print axioms Delays.Fits.place
+
+#print axioms Delays.date_zero
+#print axioms Delays.date_step
+#print axioms Delays.date_bounds
+#print axioms Delays.date_strict
+#print axioms Delays.realize
+#print axioms Delays.Cell.same
+#print axioms Delays.Cell.count
+#print axioms Delays.cell_chain
+
+#print axioms Delays.detour
+#print axioms Delays.Series.more
+#print axioms Delays.start
+
+#print axioms Delays.Route.edge
+#print axioms Delays.Route.word
+#print axioms Delays.Route.width
+#print axioms Delays.blocks
+#print axioms Delays.Series.trim
+#print axioms Delays.long_series
+
+#print axioms Delays.Series.dates
+#print axioms Delays.spread
+#print axioms Delays.error_pair
+#print axioms Delays.prediction_limit
+
+#print axioms Delays.base_pos
+#print axioms Delays.base_log
+#print axioms Delays.six_log
+#print axioms Delays.residue_log
+#print axioms Delays.Clock.lower
+#print axioms Delays.forecast_mul
+#print axioms Delays.Clock.error
+#print axioms Delays.Clock.skew_time
+#print axioms Delays.Clock.odd_time
+
+#print axioms Delays.Clock.ceil_iff
+#print axioms Delays.Clock.depth_iff
+#print axioms Delays.Cell.drift
+#print axioms Delays.forecast_limit
+
+#print axioms Delays.Clock.before
+#print axioms Delays.Clock.distinct
+#print axioms Delays.Clock.simple
+#print axioms Delays.Clock.control
+#print axioms Delays.Clock.bracket
+#print axioms Delays.Clock.predict_depth
+
+#print axioms Delays.hits_spec
+#print axioms Delays.block_spec
+#print axioms Delays.block_join
+#print axioms Delays.low_table
+#print axioms Delays.low_clock
+
+#print axioms Delays.high_step
+#print axioms Delays.high_path
+#print axioms Delays.Cross.low
+
+#print axioms Delays.Clock.laps
+#print axioms Delays.Clock.skew_late
+#print axioms Delays.Clock.binary
+#print axioms Delays.Clock.cross
+#print axioms Delays.Clock.necessary
+
+#print axioms Delays.cross_iff
+#print axioms Delays.miss_counts
+#print axioms Delays.miss_skew
+#print axioms Delays.miss_limit
+#print axioms Delays.limit_iff
+
+#print axioms Delays.alarm_iff
+#print axioms Delays.Cross.deadline
+#print axioms Delays.Alarm.by_time
+#print axioms Delays.Alarm.short
+#print axioms Delays.Alarm.bounds
+#print axioms Delays.Alarm.interval
+
+#print axioms Delays.path_exact
+#print axioms Delays.ends_even
+#print axioms Delays.ends_four
+#print axioms Delays.Clock.last_even
+#print axioms Delays.earlier_impossible
+#print axioms Delays.clock_iff_sum
+#print axioms Delays.sum_formula
+#print axioms Delays.Clock.late
+#print axioms Delays.cycle_test
+
+#print axioms Delays.from_four
+#print axioms Delays.twenty_seven
+#print axioms Delays.cutoff_sharp
+#print axioms Delays.long_example
+#print axioms Delays.early_counts
+#print axioms Delays.first_alarm
+#print axioms Delays.interval_example
+
+#print axioms Contacts.source_exists
+#print axioms Contacts.Source.bound
+#print axioms Contacts.after_path
+#print axioms Contacts.Source.suffix
+#print axioms Contacts.Source.floor
+#print axioms Contacts.Source.interior
+#print axioms Contacts.Source.compare
+#print axioms Contacts.Source.shorter
+#print axioms Contacts.Source.tie
+
+#print axioms Contacts.breach_exists
+#print axioms Contacts.line_sufficient
+#print axioms Contacts.Breach.long
+#print axioms Contacts.Breach.room
+#print axioms Contacts.Breach.backward
+#print axioms Contacts.Breach.comparison
+#print axioms Contacts.Breach.loss
+
+#print axioms Contacts.initial_floor
+#print axioms Contacts.small_counts
+#print axioms Contacts.at_start
+#print axioms Contacts.Breach.large
+#print axioms Contacts.Breach.restricted
+#print axioms Contacts.failure_witness
+
+#print axioms Contacts.Restricted.odd
+#print axioms Contacts.Restricted.envelope
+#print axioms Contacts.Restricted.integer
+#print axioms Contacts.Restricted.height
+#print axioms Contacts.Restricted.all_times
+#print axioms Contacts.Restricted.delay
+#print axioms Contacts.Restricted.ordinary
+#print axioms Contacts.Restricted.residue
+
+#print axioms Contacts.saving_time
+#print axioms Contacts.ratio
+#print axioms Contacts.Restricted.cost
+#print axioms Contacts.Restricted.winner
+
+#print axioms Contacts.cheaper
+#print axioms Contacts.twice
+#print axioms Contacts.separated_iff
+#print axioms Contacts.separated_of_cap
+#print axioms Contacts.polynomial
+#print axioms Contacts.finite
+
+#print axioms Contacts.Breach.size
+#print axioms Contacts.Breach.penultimate
+#print axioms Contacts.Breach.unfinished
+#print axioms Contacts.Breach.required
+#print axioms Contacts.Breach.cutoff
+
+#print axioms Contacts.Breach.gain_floor
+#print axioms Contacts.increment
+#print axioms Contacts.Breach.price
+#print axioms Contacts.log_cut
+#print axioms Contacts.Breach.harvest
+
+#print axioms Contacts.Breach.cost_to
+#print axioms Contacts.Breach.location
+#print axioms Contacts.Breach.quarter
+#print axioms Contacts.Breach.floor
+#print axioms Contacts.Breach.prefix
+
+#print axioms Contacts.alternative
+#print axioms Contacts.Breach.simple
+#print axioms Contacts.log_lower
+#print axioms Contacts.correction
+#print axioms Contacts.Breach.adjust
+#print axioms Contacts.Breach.strip
+
+#print axioms Contacts.twenty
+#print axioms Contacts.Breach.window
+#print axioms Contacts.small_envelope
+#print axioms Contacts.power_window
+#print axioms Contacts.choose_scale
+#print axioms Contacts.Breach.proximity
+
+#print axioms Contacts.squeeze
+#print axioms Contacts.control_at
+#print axioms Contacts.common_bound
+#print axioms Contacts.Control.integral
+
+#print axioms Contacts.index_eq
+#print axioms Contacts.index_pos
+#print axioms Contacts.gap_small
+#print axioms Contacts.gap_scaled
+#print axioms Contacts.gap_extend
+#print axioms Contacts.index_gap
+#print axioms Contacts.index_mul
+#print axioms Contacts.gain_iff
+
+#print axioms Contacts.cheapest_exists
+#print axioms Contacts.Cheapest.stays
+#print axioms Contacts.corrected
+#print axioms Contacts.high_input
+#print axioms Contacts.Cheapest.charge
+
+#print axioms Contacts.lower_index
+#print axioms Contacts.improve
+#print axioms Contacts.Cheapest.best
+#print axioms Contacts.Best.cheapest
+#print axioms Contacts.order_iff
+
+#print axioms Contacts.high_target
+#print axioms Contacts.pass_iff
+#print axioms Contacts.time_bound
+#print axioms Contacts.pass_finite
+#print axioms Contacts.Pass.smaller
+#print axioms Contacts.Pass.prefix
+
+#print axioms Contacts.Best.move
+#print axioms Contacts.Best.move_iff
+#print axioms Contacts.shift_path
+#print axioms Contacts.pass_shift
+#print axioms Contacts.pass_mod
+#print axioms Contacts.pass_congr
+#print axioms Contacts.pass_large
+
+#print axioms Contacts.above
+#print axioms Contacts.arrival_iff
+#print axioms Contacts.transfer
+
+#print axioms Contacts.reduce_at
+#print axioms Contacts.reduce_class
+
+#print axioms Contacts.Restricted.pass
+#print axioms Contacts.least_miss
+#print axioms Contacts.LeastMiss.large
+#print axioms Contacts.LeastMiss.cheapest
+#print axioms Contacts.LeastMiss.pass
+#print axioms Contacts.LeastMiss.high
+#print axioms Contacts.Pass.nonfall
+#print axioms Contacts.odd_class
+#print axioms Contacts.surviving_class
+#print axioms Contacts.recurrence_example
+
+#print axioms Contacts.LeastMiss.stays
+#print axioms Contacts.LeastMiss.closeness
+#print axioms Contacts.log_gain
+#print axioms Contacts.small_log
+#print axioms Contacts.close_pair
+
+#print axioms Contacts.LeastMiss.guard
+#print axioms Contacts.clear_uniform
+#print axioms Contacts.clear_finite
+#print axioms Contacts.LeastMiss.uniform
+#print axioms Contacts.LeastMiss.finite
+
+#print axioms Contacts.best_exists
+#print axioms Contacts.best_unique
+#print axioms Contacts.Best.short
+#print axioms Contacts.tile_range
+#print axioms Contacts.tile_iff
+
+#print axioms Contacts.mem_classes
+#print axioms Contacts.classify
+#print axioms Contacts.class_count
+#print axioms Contacts.conservation
+
+#print axioms Contacts.inspect_spec
+#print axioms Contacts.inspect_max
+#print axioms Contacts.tie_check
+#print axioms Contacts.tie_paths
+#print axioms Contacts.tied_maximum
+#print axioms Contacts.tie_choice
+#print axioms Contacts.tie_dates
+
+#print axioms ResidueBounds.charge_nonneg
+#print axioms ResidueBounds.charge_le
+#print axioms ResidueBounds.charge_anti
+#print axioms ResidueBounds.back_mono
+#print axioms ResidueBounds.back_floor
+#print axioms ResidueBounds.balance
+#print axioms ResidueBounds.polynomial
+#print axioms ResidueBounds.two_branch
+
+#print axioms ResidueBounds.offset_floor
+#print axioms ResidueBounds.offset_mono
+#print axioms ResidueBounds.fee_nonneg
+#print axioms ResidueBounds.fee_le
+#print axioms ResidueBounds.fee_anti
+#print axioms ResidueBounds.lift_step
+#print axioms ResidueBounds.offset_lift
+#print axioms ResidueBounds.fee_lift
+#print axioms ResidueBounds.offset_mod
+#print axioms ResidueBounds.fee_mod
+#print axioms ResidueBounds.even_offset
+#print axioms ResidueBounds.odd_offset
+#print axioms ResidueBounds.even_fee
+#print axioms ResidueBounds.odd_fee
+
+#print axioms ResidueBounds.pair_sum
+#print axioms ResidueBounds.permute_odd
+#print axioms ResidueBounds.mean_step
+#print axioms ResidueBounds.amount_eq
+#print axioms ResidueBounds.amount_nonneg
+#print axioms ResidueBounds.mean_nonneg
+#print axioms ResidueBounds.mean_pays
+#print axioms ResidueBounds.amount_tail
+
+#print axioms ResidueBounds.tree_step
+#print axioms ResidueBounds.mean_tree
+#print axioms ResidueBounds.back_frac
+#print axioms ResidueBounds.upper_base
+#print axioms ResidueBounds.upper_spec
+#print axioms ResidueBounds.mean_upper
+
+#print axioms ResidueBounds.upper_table
+#print axioms ResidueBounds.mean_bound
+
+#print axioms ResidueBounds.weight_le
+#print axioms ResidueBounds.three_weights
+#print axioms ResidueBounds.six_weights
+
+#print axioms ResidueBounds.edge_mono
+#print axioms ResidueBounds.edge_succ
+#print axioms ResidueBounds.grade_bound
+#print axioms ResidueBounds.grade_eq
+#print axioms ResidueBounds.levy_nonneg
+#print axioms ResidueBounds.levy_eq
+#print axioms ResidueBounds.six_levies
+
+#print axioms ResidueBounds.chunk
+#print axioms ResidueBounds.six_chunks
+#print axioms ResidueBounds.sum_shell
+#print axioms ResidueBounds.sum_shells
+#print axioms ResidueBounds.levy_sum
+
+#print axioms ResidueBounds.shadow_step
+#print axioms ResidueBounds.shadow_floor
+#print axioms ResidueBounds.chase_sound
+#print axioms ResidueBounds.inspect_step
+#print axioms ResidueBounds.inspect_sound
+#print axioms ResidueBounds.no_fee
+
+#print axioms ResidueBounds.inspect_done
+#print axioms ResidueBounds.inspect_join
+#print axioms ResidueBounds.shadow_table
+#print axioms ResidueBounds.fee_vanish
+
+#print axioms ResidueBounds.shifted_step
+#print axioms ResidueBounds.positive_charge
+#print axioms ResidueBounds.shifted_pos
+#print axioms ResidueBounds.charge_ratio
+#print axioms ResidueBounds.bill_step
+#print axioms ResidueBounds.transport
+
+#print axioms ResidueBounds.test_bound
+#print axioms ResidueBounds.test_hits
+#print axioms ResidueBounds.block_bound
+#print axioms ResidueBounds.test_join
+
+#print axioms ResidueBounds.small_table
+#print axioms ResidueBounds.small_checked
+#print axioms ResidueBounds.small_hits
+#print axioms ResidueBounds.small_bound
+
+#print axioms ResidueBounds.late_nonneg
+#print axioms ResidueBounds.exception_nonneg
+#print axioms ResidueBounds.late_total
+#print axioms ResidueBounds.exception_total
+#print axioms ResidueBounds.debit_le
+#print axioms ResidueBounds.debit_unit
+#print axioms ResidueBounds.far_late
+#print axioms ResidueBounds.debit_estimate
+
+#print axioms ResidueBounds.bill_bound
+#print axioms ResidueBounds.terminal
+#print axioms ResidueBounds.error_step
+#print axioms ResidueBounds.high_bound
+#print axioms ResidueBounds.error_eq
+
+#print axioms ResidueBounds.small_error
+#print axioms ResidueBounds.log_gap
+#print axioms ResidueBounds.first_error
+#print axioms ResidueBounds.residue_lt_two
+#print axioms ResidueBounds.exact_time
+#print axioms ResidueBounds.integer_window
+
+#print axioms ResidueBounds.slot_le
+#print axioms ResidueBounds.slot_lower
+#print axioms ResidueBounds.slot_unique
+#print axioms ResidueBounds.slot_upper
+#print axioms ResidueBounds.slot_strict
+#print axioms ResidueBounds.slot_shift
+#print axioms ResidueBounds.update_mono
+#print axioms ResidueBounds.guesses_mono
+#print axioms ResidueBounds.guesses_le
+#print axioms ResidueBounds.fixed_after
+#print axioms ResidueBounds.guesses_stable
+#print axioms ResidueBounds.guesses_grow
+
+#print axioms ResidueBounds.cross_iff_slope
+#print axioms ResidueBounds.slot_cross
+#print axioms ResidueBounds.update_at_cross
+#print axioms ResidueBounds.crosses_iff_fixed
+#print axioms ResidueBounds.per_lap
+#print axioms ResidueBounds.repeated_crosses
+
+#print axioms ResidueBounds.error_nonneg
+#print axioms ResidueBounds.error_mono
+#print axioms ResidueBounds.cross_floor
+#print axioms ResidueBounds.first_cross
+#print axioms ResidueBounds.miss_large
+#print axioms ResidueBounds.crossing_simple
+#print axioms ResidueBounds.first_cross_simple
+
+#print axioms ResidueBounds.slot_time
+#print axioms ResidueBounds.clock_fixed
+#print axioms ResidueBounds.compare_count
+#print axioms ResidueBounds.recover_count
+#print axioms ResidueBounds.escaped_iff
+#print axioms ResidueBounds.no_escape_counts
+#print axioms ResidueBounds.guesses_escape
+#print axioms ResidueBounds.stop_hit
+#print axioms ResidueBounds.stop_cycle
+
+#print axioms ResidueBounds.three_advantage
+#print axioms ResidueBounds.later_band
+#print axioms ResidueBounds.recover_later
+#print axioms ResidueBounds.recover_visit
+
+#print axioms ResidueBounds.initial_bounds
+#print axioms ResidueBounds.stop_time
+#print axioms ResidueBounds.by_counts
+#print axioms ResidueBounds.counterexample_iff
+#print axioms ResidueBounds.integer_time
+#print axioms ResidueBounds.sample_steps
+#print axioms ResidueBounds.sample_total
+
+#print axioms Joint.more_upper
+#print axioms Joint.mean_bounds
+
+#print axioms Joint.prime_period
+#print axioms Joint.one_multiple
+#print axioms Joint.weight_pos
+#print axioms Joint.weight_floor
+#print axioms Joint.weight_roof
+#print axioms Joint.triple_lower
+#print axioms Joint.triple_upper
+
+#print axioms Joint.row_floor
+#print axioms Joint.row_roof
+#print axioms Joint.row_constants
+
+#print axioms Joint.band_next
+#print axioms Joint.slice
+#print axioms Joint.slice_three
+#print axioms Joint.partition
+#print axioms Joint.normalized
+#print axioms Joint.integrate
+
+#print axioms Joint.loss_nonneg
+#print axioms Joint.loss_lift
+#print axioms Joint.loss_mean
+#print axioms Joint.loss_sum
+#print axioms Joint.cost_step
+#print axioms Joint.cost_bound
+
+#print axioms Joint.tax_nonneg
+#print axioms Joint.cap_bound
+#print axioms Joint.cap_sum
+#print axioms Joint.tax_interval
+#print axioms Joint.tax_bands
+#print axioms Joint.tax_sum
+
+#print axioms Joint.far
+#print axioms Joint.debit_tax
+#print axioms Joint.debit_bound
+#print axioms Joint.path_tax
+#print axioms Joint.path_error
+#print axioms Joint.log_margin
+#print axioms Joint.high_error
+
+#print axioms Joint.upper_factor
+#print axioms Joint.lower_factor
+#print axioms Joint.endpoint_lower
+#print axioms Joint.endpoint_upper
+#print axioms Joint.read_count
+#print axioms Joint.read_high
+
+#print axioms Joint.escapes_miss
+#print axioms Joint.read_escape
+#print axioms Joint.count_floor
+#print axioms Joint.escape_reading
+#print axioms Joint.escape_margin
+#print axioms Joint.failure_forces_repeat
+
+#print axioms Joint.lap_high
+#print axioms Joint.lap_shift
+#print axioms Joint.lap_single
+#print axioms Joint.lap_initial
+#print axioms Joint.lap_tax
+#print axioms Joint.short_lap
+
+#print axioms Joint.premium_sum
+#print axioms Joint.trivial_gap
+#print axioms Joint.lap_bound
+#print axioms Joint.gap_total
+#print axioms Joint.Family.nonneg
+#print axioms Joint.Family.charge
+#print axioms Joint.Family.without_one
+#print axioms Joint.Family.tight
+#print axioms Joint.Family.bound
+
+#print axioms Joint.clock_interval
+#print axioms Joint.clock_ceilings
+#print axioms Joint.Family.window
+#print axioms Joint.Family.ceilings
+#print axioms Joint.Family.sharp
+#print axioms Joint.Family.odd_clock
+
+#print axioms Joint.debit_reciprocal
+#print axioms Joint.terminal_reciprocal
+#print axioms Joint.initial_bill
+#print axioms Joint.extended
+#print axioms Joint.extension
+
+#print axioms Joint.Separate.pos
+#print axioms Joint.Separate.sum
+#print axioms Joint.Separate.free
+#print axioms Joint.Separate.disjoint
+#print axioms Joint.Separate.paid
+#print axioms Joint.Separate.joint
+
+#print axioms Joint.clock_tax
+#print axioms Joint.clock_reaches
+#print axioms Joint.Family.avoids
+#print axioms Joint.disjoint_clock
+#print axioms Joint.combined
+#print axioms Joint.combined_strict
+
+#print axioms Joint.read_length
+#print axioms Joint.ratio_interval
+#print axioms Joint.ratio_clocks
+
+#print axioms Joint.error_gap
+#print axioms Joint.gap_add
+#print axioms Joint.Separate.products
+#print axioms Joint.combined_log
+#print axioms Joint.all_clocks
+#print axioms Joint.first_and_cycles
