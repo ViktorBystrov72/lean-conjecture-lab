@@ -42,6 +42,10 @@ import ConjectureLab.CollatzFluxExamples
 import ConjectureLab.CollatzDescentCutoffTest
 import ConjectureLab.CollatzLinearScanDiagonal
 import ConjectureLab.CollatzMinimumExamples
+import ConjectureLab.CollatzContactTie
+import ConjectureLab.CollatzResidueOutcome
+import ConjectureLab.CollatzJointProduct
+import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -5409,3 +5413,572 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Minima.later_source
 #print axioms Minima.later_previous
 #print axioms Minima.reversal
+
+#print axioms Delays.Clock.path
+#print axioms Delays.Clock.first
+#print axioms Delays.Clock.unique
+#print axioms Delays.exists_clock
+#print axioms Delays.first_iff
+#print axioms Delays.Clock.later
+#print axioms Delays.Clock.member
+
+#print axioms Delays.cancel_power
+#print axioms Delays.bare
+#print axioms Delays.Clock.prepend
+#print axioms Delays.Clock.raise
+#print axioms Delays.five
+
+#print axioms Delays.band_exists
+#print axioms Delays.Band.raise
+#print axioms Delays.Band.change
+#print axioms Delays.predecessor
+
+#print axioms Delays.initial
+#print axioms Delays.Seed.extend
+#print axioms Delays.offset_seed
+#print axioms Delays.offset_zero
+#print axioms Delays.offset_step
+#print axioms Delays.offset_bounds
+
+#print axioms Delays.options
+#print axioms Delays.fit_band
+#print axioms Delays.fit
+#print axioms Delays.Fits.place
+
+#print axioms Delays.date_zero
+#print axioms Delays.date_step
+#print axioms Delays.date_bounds
+#print axioms Delays.date_strict
+#print axioms Delays.realize
+#print axioms Delays.Cell.same
+#print axioms Delays.Cell.count
+#print axioms Delays.cell_chain
+
+#print axioms Delays.detour
+#print axioms Delays.Series.more
+#print axioms Delays.start
+
+#print axioms Delays.Route.edge
+#print axioms Delays.Route.word
+#print axioms Delays.Route.width
+#print axioms Delays.blocks
+#print axioms Delays.Series.trim
+#print axioms Delays.long_series
+
+#print axioms Delays.Series.dates
+#print axioms Delays.spread
+#print axioms Delays.error_pair
+#print axioms Delays.prediction_limit
+
+#print axioms Delays.base_pos
+#print axioms Delays.base_log
+#print axioms Delays.six_log
+#print axioms Delays.residue_log
+#print axioms Delays.Clock.lower
+#print axioms Delays.forecast_mul
+#print axioms Delays.Clock.error
+#print axioms Delays.Clock.skew_time
+#print axioms Delays.Clock.odd_time
+
+#print axioms Delays.Clock.ceil_iff
+#print axioms Delays.Clock.depth_iff
+#print axioms Delays.Cell.drift
+#print axioms Delays.forecast_limit
+
+#print axioms Delays.Clock.before
+#print axioms Delays.Clock.distinct
+#print axioms Delays.Clock.simple
+#print axioms Delays.Clock.control
+#print axioms Delays.Clock.bracket
+#print axioms Delays.Clock.predict_depth
+
+#print axioms Delays.hits_spec
+#print axioms Delays.block_spec
+#print axioms Delays.block_join
+#print axioms Delays.low_table
+#print axioms Delays.low_clock
+
+#print axioms Delays.high_step
+#print axioms Delays.high_path
+#print axioms Delays.Cross.low
+
+#print axioms Delays.Clock.laps
+#print axioms Delays.Clock.skew_late
+#print axioms Delays.Clock.binary
+#print axioms Delays.Clock.cross
+#print axioms Delays.Clock.necessary
+
+#print axioms Delays.cross_iff
+#print axioms Delays.miss_counts
+#print axioms Delays.miss_skew
+#print axioms Delays.miss_limit
+#print axioms Delays.limit_iff
+
+#print axioms Delays.alarm_iff
+#print axioms Delays.Cross.deadline
+#print axioms Delays.Alarm.by_time
+#print axioms Delays.Alarm.short
+#print axioms Delays.Alarm.bounds
+#print axioms Delays.Alarm.interval
+
+#print axioms Delays.path_exact
+#print axioms Delays.ends_even
+#print axioms Delays.ends_four
+#print axioms Delays.Clock.last_even
+#print axioms Delays.earlier_impossible
+#print axioms Delays.clock_iff_sum
+#print axioms Delays.sum_formula
+#print axioms Delays.Clock.late
+#print axioms Delays.cycle_test
+
+#print axioms Delays.from_four
+#print axioms Delays.twenty_seven
+#print axioms Delays.cutoff_sharp
+#print axioms Delays.long_example
+#print axioms Delays.early_counts
+#print axioms Delays.first_alarm
+#print axioms Delays.interval_example
+
+#print axioms Contacts.source_exists
+#print axioms Contacts.Source.bound
+#print axioms Contacts.after_path
+#print axioms Contacts.Source.suffix
+#print axioms Contacts.Source.floor
+#print axioms Contacts.Source.interior
+#print axioms Contacts.Source.compare
+#print axioms Contacts.Source.shorter
+#print axioms Contacts.Source.tie
+
+#print axioms Contacts.breach_exists
+#print axioms Contacts.line_sufficient
+#print axioms Contacts.Breach.long
+#print axioms Contacts.Breach.room
+#print axioms Contacts.Breach.backward
+#print axioms Contacts.Breach.comparison
+#print axioms Contacts.Breach.loss
+
+#print axioms Contacts.initial_floor
+#print axioms Contacts.small_counts
+#print axioms Contacts.at_start
+#print axioms Contacts.Breach.large
+#print axioms Contacts.Breach.restricted
+#print axioms Contacts.failure_witness
+
+#print axioms Contacts.Restricted.odd
+#print axioms Contacts.Restricted.envelope
+#print axioms Contacts.Restricted.integer
+#print axioms Contacts.Restricted.height
+#print axioms Contacts.Restricted.all_times
+#print axioms Contacts.Restricted.delay
+#print axioms Contacts.Restricted.ordinary
+#print axioms Contacts.Restricted.residue
+
+#print axioms Contacts.saving_time
+#print axioms Contacts.ratio
+#print axioms Contacts.Restricted.cost
+#print axioms Contacts.Restricted.winner
+
+#print axioms Contacts.cheaper
+#print axioms Contacts.twice
+#print axioms Contacts.separated_iff
+#print axioms Contacts.separated_of_cap
+#print axioms Contacts.polynomial
+#print axioms Contacts.finite
+
+#print axioms Contacts.Breach.size
+#print axioms Contacts.Breach.penultimate
+#print axioms Contacts.Breach.unfinished
+#print axioms Contacts.Breach.required
+#print axioms Contacts.Breach.cutoff
+
+#print axioms Contacts.Breach.gain_floor
+#print axioms Contacts.increment
+#print axioms Contacts.Breach.price
+#print axioms Contacts.log_cut
+#print axioms Contacts.Breach.harvest
+
+#print axioms Contacts.Breach.cost_to
+#print axioms Contacts.Breach.location
+#print axioms Contacts.Breach.quarter
+#print axioms Contacts.Breach.floor
+#print axioms Contacts.Breach.prefix
+
+#print axioms Contacts.alternative
+#print axioms Contacts.Breach.simple
+#print axioms Contacts.log_lower
+#print axioms Contacts.correction
+#print axioms Contacts.Breach.adjust
+#print axioms Contacts.Breach.strip
+
+#print axioms Contacts.twenty
+#print axioms Contacts.Breach.window
+#print axioms Contacts.small_envelope
+#print axioms Contacts.power_window
+#print axioms Contacts.choose_scale
+#print axioms Contacts.Breach.proximity
+
+#print axioms Contacts.squeeze
+#print axioms Contacts.control_at
+#print axioms Contacts.common_bound
+#print axioms Contacts.Control.integral
+
+#print axioms Contacts.index_eq
+#print axioms Contacts.index_pos
+#print axioms Contacts.gap_small
+#print axioms Contacts.gap_scaled
+#print axioms Contacts.gap_extend
+#print axioms Contacts.index_gap
+#print axioms Contacts.index_mul
+#print axioms Contacts.gain_iff
+
+#print axioms Contacts.cheapest_exists
+#print axioms Contacts.Cheapest.stays
+#print axioms Contacts.corrected
+#print axioms Contacts.high_input
+#print axioms Contacts.Cheapest.charge
+
+#print axioms Contacts.lower_index
+#print axioms Contacts.improve
+#print axioms Contacts.Cheapest.best
+#print axioms Contacts.Best.cheapest
+#print axioms Contacts.order_iff
+
+#print axioms Contacts.high_target
+#print axioms Contacts.pass_iff
+#print axioms Contacts.time_bound
+#print axioms Contacts.pass_finite
+#print axioms Contacts.Pass.smaller
+#print axioms Contacts.Pass.prefix
+
+#print axioms Contacts.Best.move
+#print axioms Contacts.Best.move_iff
+#print axioms Contacts.shift_path
+#print axioms Contacts.pass_shift
+#print axioms Contacts.pass_mod
+#print axioms Contacts.pass_congr
+#print axioms Contacts.pass_large
+
+#print axioms Contacts.above
+#print axioms Contacts.arrival_iff
+#print axioms Contacts.transfer
+
+#print axioms Contacts.reduce_at
+#print axioms Contacts.reduce_class
+
+#print axioms Contacts.Restricted.pass
+#print axioms Contacts.least_miss
+#print axioms Contacts.LeastMiss.large
+#print axioms Contacts.LeastMiss.cheapest
+#print axioms Contacts.LeastMiss.pass
+#print axioms Contacts.LeastMiss.high
+#print axioms Contacts.Pass.nonfall
+#print axioms Contacts.odd_class
+#print axioms Contacts.surviving_class
+#print axioms Contacts.recurrence_example
+
+#print axioms Contacts.LeastMiss.stays
+#print axioms Contacts.LeastMiss.closeness
+#print axioms Contacts.log_gain
+#print axioms Contacts.small_log
+#print axioms Contacts.close_pair
+
+#print axioms Contacts.LeastMiss.guard
+#print axioms Contacts.clear_uniform
+#print axioms Contacts.clear_finite
+#print axioms Contacts.LeastMiss.uniform
+#print axioms Contacts.LeastMiss.finite
+
+#print axioms Contacts.best_exists
+#print axioms Contacts.best_unique
+#print axioms Contacts.Best.short
+#print axioms Contacts.tile_range
+#print axioms Contacts.tile_iff
+
+#print axioms Contacts.mem_classes
+#print axioms Contacts.classify
+#print axioms Contacts.class_count
+#print axioms Contacts.conservation
+
+#print axioms Contacts.inspect_spec
+#print axioms Contacts.inspect_max
+#print axioms Contacts.tie_check
+#print axioms Contacts.tie_paths
+#print axioms Contacts.tied_maximum
+#print axioms Contacts.tie_choice
+#print axioms Contacts.tie_dates
+
+#print axioms ResidueBounds.charge_nonneg
+#print axioms ResidueBounds.charge_le
+#print axioms ResidueBounds.charge_anti
+#print axioms ResidueBounds.back_mono
+#print axioms ResidueBounds.back_floor
+#print axioms ResidueBounds.balance
+#print axioms ResidueBounds.polynomial
+#print axioms ResidueBounds.two_branch
+
+#print axioms ResidueBounds.offset_floor
+#print axioms ResidueBounds.offset_mono
+#print axioms ResidueBounds.fee_nonneg
+#print axioms ResidueBounds.fee_le
+#print axioms ResidueBounds.fee_anti
+#print axioms ResidueBounds.lift_step
+#print axioms ResidueBounds.offset_lift
+#print axioms ResidueBounds.fee_lift
+#print axioms ResidueBounds.offset_mod
+#print axioms ResidueBounds.fee_mod
+#print axioms ResidueBounds.even_offset
+#print axioms ResidueBounds.odd_offset
+#print axioms ResidueBounds.even_fee
+#print axioms ResidueBounds.odd_fee
+
+#print axioms ResidueBounds.pair_sum
+#print axioms ResidueBounds.permute_odd
+#print axioms ResidueBounds.mean_step
+#print axioms ResidueBounds.amount_eq
+#print axioms ResidueBounds.amount_nonneg
+#print axioms ResidueBounds.mean_nonneg
+#print axioms ResidueBounds.mean_pays
+#print axioms ResidueBounds.amount_tail
+
+#print axioms ResidueBounds.tree_step
+#print axioms ResidueBounds.mean_tree
+#print axioms ResidueBounds.back_frac
+#print axioms ResidueBounds.upper_base
+#print axioms ResidueBounds.upper_spec
+#print axioms ResidueBounds.mean_upper
+
+#print axioms ResidueBounds.upper_table
+#print axioms ResidueBounds.mean_bound
+
+#print axioms ResidueBounds.weight_le
+#print axioms ResidueBounds.three_weights
+#print axioms ResidueBounds.six_weights
+
+#print axioms ResidueBounds.edge_mono
+#print axioms ResidueBounds.edge_succ
+#print axioms ResidueBounds.grade_bound
+#print axioms ResidueBounds.grade_eq
+#print axioms ResidueBounds.levy_nonneg
+#print axioms ResidueBounds.levy_eq
+#print axioms ResidueBounds.six_levies
+
+#print axioms ResidueBounds.chunk
+#print axioms ResidueBounds.six_chunks
+#print axioms ResidueBounds.sum_shell
+#print axioms ResidueBounds.sum_shells
+#print axioms ResidueBounds.levy_sum
+
+#print axioms ResidueBounds.shadow_step
+#print axioms ResidueBounds.shadow_floor
+#print axioms ResidueBounds.chase_sound
+#print axioms ResidueBounds.inspect_step
+#print axioms ResidueBounds.inspect_sound
+#print axioms ResidueBounds.no_fee
+
+#print axioms ResidueBounds.inspect_done
+#print axioms ResidueBounds.inspect_join
+#print axioms ResidueBounds.shadow_table
+#print axioms ResidueBounds.fee_vanish
+
+#print axioms ResidueBounds.shifted_step
+#print axioms ResidueBounds.positive_charge
+#print axioms ResidueBounds.shifted_pos
+#print axioms ResidueBounds.charge_ratio
+#print axioms ResidueBounds.bill_step
+#print axioms ResidueBounds.transport
+
+#print axioms ResidueBounds.test_bound
+#print axioms ResidueBounds.test_hits
+#print axioms ResidueBounds.block_bound
+#print axioms ResidueBounds.test_join
+
+#print axioms ResidueBounds.small_table
+#print axioms ResidueBounds.small_checked
+#print axioms ResidueBounds.small_hits
+#print axioms ResidueBounds.small_bound
+
+#print axioms ResidueBounds.late_nonneg
+#print axioms ResidueBounds.exception_nonneg
+#print axioms ResidueBounds.late_total
+#print axioms ResidueBounds.exception_total
+#print axioms ResidueBounds.debit_le
+#print axioms ResidueBounds.debit_unit
+#print axioms ResidueBounds.far_late
+#print axioms ResidueBounds.debit_estimate
+
+#print axioms ResidueBounds.bill_bound
+#print axioms ResidueBounds.terminal
+#print axioms ResidueBounds.error_step
+#print axioms ResidueBounds.high_bound
+#print axioms ResidueBounds.error_eq
+
+#print axioms ResidueBounds.small_error
+#print axioms ResidueBounds.log_gap
+#print axioms ResidueBounds.first_error
+#print axioms ResidueBounds.residue_lt_two
+#print axioms ResidueBounds.exact_time
+#print axioms ResidueBounds.integer_window
+
+#print axioms ResidueBounds.slot_le
+#print axioms ResidueBounds.slot_lower
+#print axioms ResidueBounds.slot_unique
+#print axioms ResidueBounds.slot_upper
+#print axioms ResidueBounds.slot_strict
+#print axioms ResidueBounds.slot_shift
+#print axioms ResidueBounds.update_mono
+#print axioms ResidueBounds.guesses_mono
+#print axioms ResidueBounds.guesses_le
+#print axioms ResidueBounds.fixed_after
+#print axioms ResidueBounds.guesses_stable
+#print axioms ResidueBounds.guesses_grow
+
+#print axioms ResidueBounds.cross_iff_slope
+#print axioms ResidueBounds.slot_cross
+#print axioms ResidueBounds.update_at_cross
+#print axioms ResidueBounds.crosses_iff_fixed
+#print axioms ResidueBounds.per_lap
+#print axioms ResidueBounds.repeated_crosses
+
+#print axioms ResidueBounds.error_nonneg
+#print axioms ResidueBounds.error_mono
+#print axioms ResidueBounds.cross_floor
+#print axioms ResidueBounds.first_cross
+#print axioms ResidueBounds.miss_large
+#print axioms ResidueBounds.crossing_simple
+#print axioms ResidueBounds.first_cross_simple
+
+#print axioms ResidueBounds.slot_time
+#print axioms ResidueBounds.clock_fixed
+#print axioms ResidueBounds.compare_count
+#print axioms ResidueBounds.recover_count
+#print axioms ResidueBounds.escaped_iff
+#print axioms ResidueBounds.no_escape_counts
+#print axioms ResidueBounds.guesses_escape
+#print axioms ResidueBounds.stop_hit
+#print axioms ResidueBounds.stop_cycle
+
+#print axioms ResidueBounds.three_advantage
+#print axioms ResidueBounds.later_band
+#print axioms ResidueBounds.recover_later
+#print axioms ResidueBounds.recover_visit
+
+#print axioms ResidueBounds.initial_bounds
+#print axioms ResidueBounds.stop_time
+#print axioms ResidueBounds.by_counts
+#print axioms ResidueBounds.counterexample_iff
+#print axioms ResidueBounds.integer_time
+#print axioms ResidueBounds.sample_steps
+#print axioms ResidueBounds.sample_total
+
+#print axioms Joint.more_upper
+#print axioms Joint.mean_bounds
+
+#print axioms Joint.prime_period
+#print axioms Joint.one_multiple
+#print axioms Joint.weight_pos
+#print axioms Joint.weight_floor
+#print axioms Joint.weight_roof
+#print axioms Joint.triple_lower
+#print axioms Joint.triple_upper
+
+#print axioms Joint.row_floor
+#print axioms Joint.row_roof
+#print axioms Joint.row_constants
+
+#print axioms Joint.band_next
+#print axioms Joint.slice
+#print axioms Joint.slice_three
+#print axioms Joint.partition
+#print axioms Joint.normalized
+#print axioms Joint.integrate
+
+#print axioms Joint.loss_nonneg
+#print axioms Joint.loss_lift
+#print axioms Joint.loss_mean
+#print axioms Joint.loss_sum
+#print axioms Joint.cost_step
+#print axioms Joint.cost_bound
+
+#print axioms Joint.tax_nonneg
+#print axioms Joint.cap_bound
+#print axioms Joint.cap_sum
+#print axioms Joint.tax_interval
+#print axioms Joint.tax_bands
+#print axioms Joint.tax_sum
+
+#print axioms Joint.far
+#print axioms Joint.debit_tax
+#print axioms Joint.debit_bound
+#print axioms Joint.path_tax
+#print axioms Joint.path_error
+#print axioms Joint.log_margin
+#print axioms Joint.high_error
+
+#print axioms Joint.upper_factor
+#print axioms Joint.lower_factor
+#print axioms Joint.endpoint_lower
+#print axioms Joint.endpoint_upper
+#print axioms Joint.read_count
+#print axioms Joint.read_high
+
+#print axioms Joint.escapes_miss
+#print axioms Joint.read_escape
+#print axioms Joint.count_floor
+#print axioms Joint.escape_reading
+#print axioms Joint.escape_margin
+#print axioms Joint.failure_forces_repeat
+
+#print axioms Joint.lap_high
+#print axioms Joint.lap_shift
+#print axioms Joint.lap_single
+#print axioms Joint.lap_initial
+#print axioms Joint.lap_tax
+#print axioms Joint.short_lap
+
+#print axioms Joint.premium_sum
+#print axioms Joint.trivial_gap
+#print axioms Joint.lap_bound
+#print axioms Joint.gap_total
+#print axioms Joint.Family.nonneg
+#print axioms Joint.Family.charge
+#print axioms Joint.Family.without_one
+#print axioms Joint.Family.tight
+#print axioms Joint.Family.bound
+
+#print axioms Joint.clock_interval
+#print axioms Joint.clock_ceilings
+#print axioms Joint.Family.window
+#print axioms Joint.Family.ceilings
+#print axioms Joint.Family.sharp
+#print axioms Joint.Family.odd_clock
+
+#print axioms Joint.debit_reciprocal
+#print axioms Joint.terminal_reciprocal
+#print axioms Joint.initial_bill
+#print axioms Joint.extended
+#print axioms Joint.extension
+
+#print axioms Joint.Separate.pos
+#print axioms Joint.Separate.sum
+#print axioms Joint.Separate.free
+#print axioms Joint.Separate.disjoint
+#print axioms Joint.Separate.paid
+#print axioms Joint.Separate.joint
+
+#print axioms Joint.clock_tax
+#print axioms Joint.clock_reaches
+#print axioms Joint.Family.avoids
+#print axioms Joint.disjoint_clock
+#print axioms Joint.combined
+#print axioms Joint.combined_strict
+
+#print axioms Joint.read_length
+#print axioms Joint.ratio_interval
+#print axioms Joint.ratio_clocks
+
+#print axioms Joint.error_gap
+#print axioms Joint.gap_add
+#print axioms Joint.Separate.products
+#print axioms Joint.combined_log
+#print axioms Joint.all_clocks
+#print axioms Joint.first_and_cycles
