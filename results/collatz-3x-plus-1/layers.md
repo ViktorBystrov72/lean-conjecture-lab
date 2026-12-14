@@ -15,6 +15,12 @@ $L+1$, a modulus $M>0$ and a residue $r$. We prove two statements.
 The constants below are sufficient. For adjacent pairs the
 [optimal ordinary shift](pairs.md) is much smaller.
 
+For related results see [Counting consecutive Collatz blocks with a
+prescribed first arrival](https://rstation.ai/problems/collatz/papers/307)
+on fixed odd budgets and first arrivals from above. Its first row
+for five consecutive starts gives the prefix beginning at 98 used in
+the [arithmetic tests](test_pairs.py).
+
 ## Synchronizing the prefix
 
 Take $a<2^s$ with the property that $a,\ldots,a+L$ all reach $z$ after
