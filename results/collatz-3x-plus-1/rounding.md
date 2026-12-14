@@ -8,7 +8,7 @@ $$
  I_x(t)=\left\lfloor\log_3\left(\frac{2^t v_t}{x}\right)^2\right\rfloor .
 $$
 
-Only the two endpoints and the time enter the reading. We use the leading ternary position of the integer $\lfloor(2^t v_t)^2/x^2\rfloor$, which is at least 1. If the $t$ inputs are distinct and greater than 1, then
+Only the two endpoints and the time enter the reading. The integer $\lfloor(2^t v_t)^2/x^2\rfloor$ is positive. Its leading ternary position, numbered from zero, gives $I_x(t)$. If the $t$ inputs are distinct and greater than 1, then
 
 $$
  (x3^{u_t})^2\le (2^t v_t)^2 < 3(x3^{u_t})^2,\qquad I_x(t)=2u_t. \tag{1}
@@ -39,7 +39,7 @@ $$
 
 For $x=27$, $I_x(70)=82$ and the first odd reading is at $s=73$. The count $41$ gives $D=111$. For $x=1723519$, $s=352$ and $I_x(349)=414$ give $D=556$. The alternatives for $s$ are bounds. The proof does not assert that both are attained.
 
-These tests still require orbit information. Any finite run of even readings can end later. For instance $2^m$ first reaches 1 at $m$ and has no odd reading up through $m$. We have no uniform bound on $s$ as a function of $x$ and have found no positive counterexample.
+These tests still require orbit information. A run of even readings can be arbitrarily long. For instance $2^m$ first reaches 1 at $m$ and has its first odd reading at $m+3$. The readings at $m,m+1,m+2,m+3$ are $0,2,2,5$. We have no uniform bound on $s$ as a function of $x$ and have found no positive counterexample.
 
 ### Why four further steps suffice
 
@@ -115,7 +115,7 @@ $$
  2 B_{n+1}(r)=B_n(2r)+B_n(B(r))+C(r).
 $$
 
-The [period average](residue.md#averaging-over-a-binary-period) gives $B_n(2)=\sum_{i<n} A_i$. We certify $B_n(2)\le2.91$ for **every** $n$ by 1728 inequalities on a grid, 216 points per octave from 2 up to 512. At a lower endpoint $r_i$ store an upper bound $p_i/10^6$ valid for every $r\ge r_i$. Use the next octave for $2r_i$ and a grid point at most $B(r_i)$ for the other branch. Above the grid the analytic bound $27/(2r+4)$ suffices. With $p'$ and $p''$ the two bounds in millionths, check $p'+p''+10^6 C(r_i)\le 2p_i$. Since $B$ is nondecreasing and $C$ is nonincreasing, induction on $n$ proves the claim. The first entry is $2909138$. No monotonicity of the stored numbers is needed.
+The [period average](residue.md#averaging-over-a-binary-period) gives $B_n(2)=\sum_{i<n} A_i$. We certify $B_n(2)\le2.91$ for **every** $n$ by 1728 inequalities on a grid, with 216 points per octave on $[2,512)$. At a lower endpoint $r_i$ store an upper bound $p_i/10^6$ valid for every $r\ge r_i$. Use the next octave for $2r_i$ and a grid point at most $B(r_i)$ for the other branch. Above the grid the analytic bound $27/(2r+4)$ suffices. With $p'$ and $p''$ the two bounds in millionths, check $p'+p''+10^6 C(r_i)\le 2p_i$. Since $B$ is nondecreasing and $C$ is nonincreasing, induction on $n$ proves the claim. The first entry is $2909138$. No monotonicity of the stored numbers is needed.
 
 An exact integer recursion for $L_k(a,b)=6^k b B_k(a/b)$ with $a\ge2b>0$ gives
 
