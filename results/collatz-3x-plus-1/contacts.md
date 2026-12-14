@@ -141,7 +141,7 @@ The following finite counts use [verify_contacts.py](verify_contacts.py). Each r
 | 16 | 2114 | 1363 | 2726 | 6815 | 20445 | 58609 |
 | 20 | 27328 | 15870 | 31740 | 79350 | 238050 | 682366 |
 
-No row in the table had a rejection due solely to the tie rule. **The tie rule is necessary in general.** At $y=13\,581\,056\,558$ and $I=22$, exactly two paths attain the largest slope $3^{22}/2^{34}$. Their sources are $7\,435\,082\,747$ and $7\,435\,082\,751$. Only the first passes. The [Lean certificate](../../ConjectureLab/CollatzContactTie.lean) checks the binary inverse tree with the time and odd counts still available. At a node with $r$ remaining steps and $i$ remaining odd inputs, $r<i$ precludes a tie or improvement even if all further inputs are odd. For $r\ge i$ the search checks the node itself and both legal parents. Any path omitted beyond time 34 has strictly smaller slope by the time bound. By direct transfer at this meeting, adding $2^{34}n$ to both sources gives equal first-visit times for every $n\ge0$ whenever either reaches 1. At $n=0$ both times are 214.
+No row in the table had a rejection due solely to the tie rule. **The tie rule is necessary in general.** At $y=13\,581\,056\,558$ and $I=22$, exactly two paths attain the largest slope $3^{22}/2^{34}$. Their sources are $7\,435\,082\,747$ and $7\,435\,082\,751$. Only the first passes. The [Lean certificate](../../ConjectureLab/CollatzContactTie.lean) checks the binary inverse tree with the time and odd counts still available. At a node with $r$ remaining steps and $i$ remaining odd inputs, $r<i$ precludes a tie or improvement even if all further inputs are odd. For $r\ge i$ the search checks the node itself. It visits each legal parent only if $r>0$. Any path omitted beyond time 34 has strictly smaller slope by the time bound. By direct transfer at this meeting, adding $2^{34}n$ to both sources gives equal first-visit times for every $n\ge0$ whenever either reaches 1. At $n=0$ both times are 214.
 
 The counts at $h=4$ already show interaction between the two parts of the test. For example, $2571$ passes $(t,h)=(4,0)$ and $(0,4)$ separately. At $(4,4)$ it reaches 4340 with $(t,j)=(4,3)$ while 2031 reaches the same target with $(s,i)=(10,7)$ and a larger slope. The time from 4340 to 1 is 46 ordinary steps. Thus $D(2571)=53$ and $D(2031)=63$, an example where reducing the source increases the first-visit time.
 
@@ -180,7 +180,7 @@ $$
 (x-(j-i))w'<xw.
 $$
 
-For $i<j$ and $w'\le w$ this last inequality follows directly. In particular, for $j\le x+64$, the path from $x$ wins against **every** odd count whenever
+For $i<j$ and $w'\le w$ this last inequality follows directly. In particular, for $j\le x+64$, the path from $x$ wins against **every** odd count if the following inequality holds for every pair $(k,b)$ in the indicated range.
 
 $$
 k2^b\le x(2^b-3^k)
