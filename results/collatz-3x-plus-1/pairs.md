@@ -164,8 +164,9 @@ $$
 608P_{B+13j}(304^j X)\le M_{B+13j}(304^j X),
 $$
 
-then every positive start through $X$ reaches 1 by $B$. Indeed
-$608^J M_B(X)\le304^J X$. The existence of such $B,J$ for every
+then every positive start through $X$ reaches 1 by $B$. Iteration gives
+$608^J M_B(X)\le304^J X$, so the nonnegative integer $M_B(X)$ is at most
+$X/2^J<1$ and must vanish. The existence of such $B,J$ for every
 $X$ is equivalent to Collatz. For the forward implication one can
 take $J=X$ and a common deadline for all starts through $304^X X$.
 The converse uses the finite test. No uniform construction of these
