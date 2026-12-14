@@ -92,7 +92,11 @@ def from_later_visit(x: int, s: int) -> Clock:
 
 
 def _cycle(x: int, t: int) -> Cycle:
-    """Recover the actual repeated state, with entry and period in ordinary time."""
+    """Recover a repeated shortcut input and its period in ordinary steps.
+
+    Cycle.entry dates the first appearance of this vertex among the shortcut
+    inputs, in ordinary time. The ordinary orbit may enter the cycle earlier.
+    """
     seen = {}
     elapsed = 0
     for _ in range(t):
