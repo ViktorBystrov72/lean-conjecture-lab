@@ -55,7 +55,7 @@ For $x=27$ the guesses are $0,4,9,15,21,29,35,39,41,41$, giving $t=70$ and $D=11
 
 To see the first claim, an orbit with a repeated state has a positive-length lap. Its slope $3^a/2^b$ is strictly below 1 by the positive affine correction and the distinct powers of two and three. Repeating the lap eventually gives $x3^{u_s}\le2^s$, so $f_x(u_s)\le u_s$. Conversely, an injective orbit never visits 1. The small table below shows all its states are at least 16384. The high-segment bound (4) excludes a crossing on every such simple prefix. Injectivity is equivalent to leaving every finite set for a deterministic orbit of integers.
 
-For the second claim, if the orbit reaches 1, (3) gives $d_n=d$. Otherwise every input is at least 16384. A fixed point gives a crossing, so (4) forces a repeated input before the slot. The return from that input takes $j-i$ shortcuts plus the odd count along the return in ordinary steps. A finite list of strict increases proves neither type of counterexample.
+For the second claim, if the orbit reaches 1, (3) gives $d_n=d$. Otherwise every input is at least 16384. A fixed point gives a crossing, so (4) forces a repeated input before the slot. The return from that input takes $j-i$ shortcuts plus the odd count along the return in ordinary steps. A finite list of strict increases proves neither type of counterexample. For example, at $x=1$ iteration from zero stops immediately. The same map has another fixed point at $j=3$, whose slot is 5 and whose endpoint is 2. Testing that fixed point in isolation would give the wrong verdict.
 
 [Repeated orbits](../../ConjectureLab/CollatzResidueReturnTest.lean) · [Cycle witness](../../ConjectureLab/CollatzResidueFixed.lean) · [Two failure cases](../../ConjectureLab/CollatzResidueOutcome.lean)
 
@@ -67,7 +67,7 @@ $$
  x3^j4^r\le 2^b4^j .
 $$
 
-Then $j\le d\le j+2$. In fact $d$ passes by (2), and $d-j\ge3$ would give $2\cdot3^{d-j}\le4^{d-j}$, contradicting the strict side of (2). Testing (3) at $j$ and, if necessary, at $j+1$ resolves the three possibilities.
+Then $j\le d\le j+2$. In fact $d$ passes by (2). The test at $j$ and $b+2d=t+2r$ give $2^t\ge x3^j4^{d-j}$. If $d-j\ge3$, then $2\cdot3^{d-j}\le4^{d-j}$, contradicting the strict side of (2). Testing (3) at $j$ and, if necessary, at $j+1$ resolves the three possibilities.
 
 [Three-count window](../../ConjectureLab/CollatzResidueWindow.lean)
 
@@ -128,7 +128,7 @@ $$
  M_{k+1}+A_k\le M_k,\qquad \sum_{k=m}^{m+n-1}A_k\le M_m .
 $$
 
-The bound is on **future** charges starting at $m$. This is an identity of averages over full residue classes. No probabilistic assumption on the orbit is used.
+The bound is on **future** charges starting at $m$. This inequality comes from averaging over full residue classes. No probabilistic assumption on the orbit is used.
 
 We certify $M_{17}\le853/1000$ by a binary tree beginning at $2/1$. From $n/d$ the children are $2n/d$ and $\max(6d,2n-d)/(3d)$. The integer upper sum uses $\lfloor1350000d/(n+2d)\rfloor+1$ at each leaf, even in the divisible case. It gives $11179331229/(100000\cdot2^{17})$ as an upper bound.
 
