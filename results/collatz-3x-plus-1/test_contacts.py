@@ -107,6 +107,18 @@ class ContactTests(unittest.TestCase):
             self.assertEqual(literal(54 * n + 13, 1)[:2], (81 * n + 20, 1))
             self.assertEqual(depth(64 * n + 15), depth(54 * n + 13) + 8)
 
+    def test_maximal_tie(self):
+        first, last = 7435082747, 7435082751
+        for n in (0, 1, 2, 17):
+            x, z = first + (n << 34), last + (n << 34)
+            y = 13581056558 + n * 3**22
+            for v in (x, z):
+                self.assertEqual(literal(v, 34), (y, 22, True))
+            self.assertIsNone(competitor(x, y, 34, 22, 0))
+            self.assertEqual(competitor(z, y, 34, 22, 0), (x, 34, 22))
+            self.assertEqual(depth(x), depth(z))
+        self.assertEqual(depth(first), 214)
+
     def test_joint_comparison(self):
         x, y = 2571, 4340
         self.assertEqual(walk(x, 4), (y, 3))
