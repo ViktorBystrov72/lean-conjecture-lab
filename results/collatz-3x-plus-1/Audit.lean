@@ -40,6 +40,7 @@ import ConjectureLab.CollatzPeakExamples
 import ConjectureLab.CollatzPeakObstruction
 import ConjectureLab.CollatzFluxExamples
 import ConjectureLab.CollatzDescentCutoffTest
+import ConjectureLab.CollatzLinearScanDiagonal
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
 import ConjectureLab.CollatzDyadic
@@ -4917,3 +4918,331 @@ example (x : ℕ) (h : 0 < x) (l : x < 16) : ReachesOne step x :=
 #print axioms Descent.requires_81
 #print axioms Descent.waiting_1027431
 #print axioms Descent.requires_183
+
+example : Occupancy.scan 3 8 = {1, 7} := by decide +kernel
+example : Occupancy.scan 3 2 = ∅ := by decide +kernel
+example : Occupancy.scan 2 2 = {1} := by decide +kernel
+
+#print axioms Occupancy.strict_line
+#print axioms Occupancy.factor_strict
+#print axioms Occupancy.above_gt
+#print axioms Occupancy.above_le
+#print axioms Occupancy.above_two
+#print axioms Occupancy.below_lt
+#print axioms Occupancy.below_pos
+#print axioms Occupancy.moment_nonneg
+#print axioms Occupancy.decrease
+
+#print axioms Occupancy.scaled_mix
+#print axioms Occupancy.clip_low
+#print axioms Occupancy.clip_high
+#print axioms Occupancy.prepend_bound
+
+#print axioms Occupancy.profileConstant_pos
+#print axioms Occupancy.moment_bound
+#print axioms Occupancy.mix_mono
+#print axioms Occupancy.cost_le_moment
+#print axioms Occupancy.moment_mono
+
+#print axioms Occupancy.multiplier_ge
+#print axioms Occupancy.multiplier_pos
+#print axioms Occupancy.discount_pos
+#print axioms Occupancy.gain_pos
+#print axioms Occupancy.discount_eq
+#print axioms Occupancy.fee_half
+#print axioms Occupancy.fee_discount
+#print axioms Occupancy.bank_eq
+#print axioms Occupancy.bank_step
+#print axioms Occupancy.moment_step
+
+#print axioms Occupancy.credit_nonneg
+#print axioms Occupancy.credit_bound
+#print axioms Occupancy.credit_step
+
+#print axioms Occupancy.power_pos
+#print axioms Occupancy.power_lt
+#print axioms Occupancy.poly_pos
+#print axioms Occupancy.poly_increment
+#print axioms Occupancy.remainder_nonneg
+#print axioms Occupancy.summable_remainder
+#print axioms Occupancy.correction_bound
+
+#print axioms Occupancy.term_nonneg
+#print axioms Occupancy.balance_nonneg
+#print axioms Occupancy.polynomial_step
+#print axioms Occupancy.term_bound
+#print axioms Occupancy.term_summable
+
+#print axioms Occupancy.Inside.subset
+#print axioms Occupancy.Inside.separate
+#print axioms Occupancy.Inside.inj
+#print axioms Occupancy.Inside.size
+#print axioms Occupancy.value_nonneg
+#print axioms Occupancy.value_mod
+#print axioms Occupancy.Inside.total
+
+#print axioms Occupancy.weight_pos
+#print axioms Occupancy.normal_pos
+#print axioms Occupancy.difference
+#print axioms Occupancy.regular.value_bound
+#print axioms Occupancy.regular_card
+
+#print axioms Occupancy.Band.short
+#print axioms Occupancy.Band.slope
+#print axioms Occupancy.Band.no_lt
+#print axioms Occupancy.Band.same
+#print axioms Occupancy.band_of_small
+
+#print axioms Occupancy.barrier_pos
+#print axioms Occupancy.barrier_le
+#print axioms Occupancy.times_card
+#print axioms Occupancy.low_hit
+#print axioms Occupancy.small_band
+#print axioms Occupancy.early
+
+#print axioms Occupancy.irregular
+#print axioms Occupancy.cover
+#print axioms Occupancy.count_cover
+
+#print axioms Occupancy.Band.width
+#print axioms Occupancy.Band.place
+#print axioms Occupancy.Band.other
+
+#print axioms Occupancy.long.shrink
+#print axioms Occupancy.sizes_bdd
+#print axioms Occupancy.sizes_nonempty
+#print axioms Occupancy.capacity_attained
+#print axioms Occupancy.capacity_bound
+#print axioms Occupancy.capacity_le
+
+#print axioms Occupancy.labels_after
+#print axioms Occupancy.contracted_size
+#print axioms Occupancy.all_times
+
+#print axioms Occupancy.ratio_pos
+#print axioms Occupancy.ratio_lt
+#print axioms Occupancy.kernel_nonneg
+#print axioms Occupancy.kernel_summable
+#print axioms Occupancy.kernel_small
+#print axioms Occupancy.weight_shift
+
+#print axioms Occupancy.density_nonneg
+#print axioms Occupancy.normal_loss
+#print axioms Occupancy.recurrence
+
+#print axioms Occupancy.partial_shift
+#print axioms Occupancy.row_expand
+#print axioms Occupancy.repeated
+
+#print axioms Occupancy.partial_bound
+#print axioms Occupancy.density_summable
+#print axioms Occupancy.labelled_bound
+#print axioms Occupancy.uniform_labels
+
+#print axioms Occupancy.toll_nonneg
+#print axioms Occupancy.bill_nonneg
+#print axioms Occupancy.bill_zero
+#print axioms Occupancy.portion_inside
+#print axioms Occupancy.portion_sub
+#print axioms Occupancy.toll_block
+#print axioms Occupancy.bill_bound
+
+#print axioms Occupancy.bill_sum
+#print axioms Occupancy.track_count
+#print axioms Occupancy.track_block
+#print axioms Occupancy.track_sum
+#print axioms Occupancy.cycles_sum
+
+#print axioms Occupancy.enters.after
+#print axioms Occupancy.enters.count
+#print axioms Occupancy.ordered_equal
+#print axioms Occupancy.orbit_compare
+
+#print axioms Occupancy.image_inj
+#print axioms Occupancy.orbit_count
+#print axioms Occupancy.overhead_nonneg
+#print axioms Occupancy.orbit_block
+
+#print axioms Occupancy.overhead_summable
+#print axioms Occupancy.majorant_nonneg
+#print axioms Occupancy.majorant_summable
+#print axioms Occupancy.orbit_sum
+#print axioms Occupancy.uniform_orbits
+
+#print axioms Occupancy.track_packed
+#print axioms Occupancy.states_packed
+#print axioms Occupancy.weight_mono
+#print axioms Occupancy.binary_count
+#print axioms Occupancy.fit
+
+#print axioms Occupancy.uniform_count
+#print axioms Occupancy.segment_count
+
+#print axioms Occupancy.damp_pos
+#print axioms Occupancy.damp_lt
+#print axioms Occupancy.envelope_nonneg
+#print axioms Occupancy.envelope_row
+#print axioms Occupancy.envelope_step
+#print axioms Occupancy.envelope_summable
+
+#print axioms Occupancy.scale_pos
+#print axioms Occupancy.scale_eq
+#print axioms Occupancy.scale_step
+#print axioms Occupancy.Packed.slice
+#print axioms Occupancy.Packed.finite
+#print axioms Occupancy.Packed.reciprocals
+
+#print axioms Occupancy.gap_sum
+#print axioms Occupancy.gap_bound
+#print axioms Occupancy.adjustment
+#print axioms Occupancy.gaps_summable
+#print axioms Occupancy.adjustments_summable
+
+#print axioms Occupancy.rate_margin
+#print axioms Occupancy.margin
+#print axioms Occupancy.margin_decay
+
+#print axioms Occupancy.leaders_inj
+#print axioms Occupancy.leaders_bound
+#print axioms Occupancy.heads_packed
+#print axioms Occupancy.active_bound
+
+#print axioms Occupancy.partialRow_mono
+#print axioms Occupancy.partialRow_le
+#print axioms Occupancy.partialRow_step
+#print axioms Occupancy.partialRow_range
+
+#print axioms Occupancy.allowance_nonneg
+#print axioms Occupancy.allowance_sum
+#print axioms Occupancy.row_bound
+#print axioms Occupancy.uniform_rows
+#print axioms Occupancy.future_bound
+#print axioms Occupancy.limit_bound
+
+#print axioms Occupancy.omitted_nonneg
+#print axioms Occupancy.observed_nonneg
+#print axioms Occupancy.clock_ready
+#print axioms Occupancy.scale_poly
+#print axioms Occupancy.errors_summable
+
+#print axioms Occupancy.sample_le
+#print axioms Occupancy.sample_difference
+#print axioms Occupancy.sample_equiv
+#print axioms Occupancy.sample_limit
+#print axioms Occupancy.sample_zero
+
+#print axioms Occupancy.fiber_lt
+#print axioms Occupancy.scan_iff
+#print axioms Occupancy.threshold_iff
+#print axioms Occupancy.scan_eq
+
+#print axioms Occupancy.amount_nonneg
+#print axioms Occupancy.scan_target
+#print axioms Occupancy.threshold_term
+#print axioms Occupancy.amount_le
+
+#print axioms Occupancy.clock_le
+#print axioms Occupancy.clock_small
+#print axioms Occupancy.discarded
+#print axioms Occupancy.truncation_sum
+#print axioms Occupancy.scan_error
+#print axioms Occupancy.scan_lower
+
+#print axioms Occupancy.scaled_errors
+#print axioms Occupancy.weighted_errors
+#print axioms Occupancy.readout_limit
+#print axioms Occupancy.readout_zero
+
+#print axioms Occupancy.SurveyBound.weaken
+#print axioms Occupancy.survey_equiv
+#print axioms Occupancy.survey_transfer
+#print axioms Occupancy.degree_ten
+#print axioms Occupancy.degree_nineteen
+
+#print axioms LinearScan.retained_even
+#print axioms LinearScan.shift_all
+#print axioms LinearScan.shift_odds
+
+#print axioms LinearScan.retained_odd
+#print axioms LinearScan.stock_step
+#print axioms LinearScan.stock_zero
+#print axioms LinearScan.load_nonneg
+#print axioms LinearScan.load_anti
+#print axioms LinearScan.load_sum
+
+#print axioms LinearScan.payment_le
+#print axioms LinearScan.path_payment
+#print axioms LinearScan.first_load
+
+#print axioms LinearScan.lap_factor
+#print axioms LinearScan.stock_return
+#print axioms LinearScan.stock_lower
+#print axioms LinearScan.lap_loss
+
+#print axioms LinearScan.load_lower
+#print axioms LinearScan.retention
+#print axioms LinearScan.Window.period
+#print axioms LinearScan.Window.pos
+
+#print axioms LinearScan.visible_sum
+#print axioms LinearScan.load_bound
+
+#print axioms LinearScan.marked
+#print axioms LinearScan.marked_dyadic
+#print axioms LinearScan.marked_all
+#print axioms LinearScan.marked_high
+
+#print axioms LinearScan.extent
+#print axioms LinearScan.choose_window
+#print axioms LinearScan.Window.upper
+
+#print axioms LinearScan.amount_mono
+#print axioms LinearScan.clock_large
+#print axioms LinearScan.time_large
+#print axioms LinearScan.measured_limit
+#print axioms LinearScan.measured_zero
+#print axioms LinearScan.measured_nonneg
+
+#print axioms LinearScan.diagnostic_eq
+#print axioms LinearScan.cycle_test
+#print axioms LinearScan.diagnostic_grows
+#print axioms LinearScan.Small.no_escape
+
+#print axioms LinearScan.odd_floor
+#print axioms LinearScan.covered_reduction
+#print axioms LinearScan.reduced
+#print axioms LinearScan.sufficient
+#print axioms LinearScan.obstruction
+
+#print axioms LinearScan.scaled_nonneg
+#print axioms LinearScan.bounded.weaken
+#print axioms LinearScan.decays.no_escape
+#print axioms LinearScan.small_of_rate
+
+#print axioms LinearScan.Window.large
+#print axioms LinearScan.Window.power
+#print axioms LinearScan.high_obstruction
+
+#print axioms LinearScan.high_cover
+#print axioms LinearScan.sharp_reduction
+
+#print axioms LinearScan.unequal
+#print axioms LinearScan.scan_empty
+#print axioms LinearScan.empty_iff
+#print axioms LinearScan.empty_later
+
+#print axioms LinearScan.one_step
+#print axioms LinearScan.image_step
+#print axioms LinearScan.image_bound
+
+#print axioms LinearScan.chord
+#print axioms LinearScan.nearby
+#print axioms LinearScan.Near.interval
+
+#print axioms LinearScan.near_height
+#print axioms LinearScan.residue
+#print axioms LinearScan.strip_drop
+#print axioms LinearScan.strip_sufficient
+#print axioms LinearScan.empty_strip
+#print axioms LinearScan.empty_sufficient
+#print axioms LinearScan.peak_sufficient
