@@ -27,7 +27,7 @@ Let $T(n,k)$ count arrays with $i\le x_i\le i+k$ and at most two
 occurrences of any value. A sum over set partitions gives every entry.
 For $k\ge n-2$ the row is a monic polynomial of degree $n$.
 We prove that this cutoff is sharp and compute the polynomial in
-$O(n^4)$ arithmetic operations. For fixed $k\ge2$ we compute the stable
+$O(n^3)$ arithmetic operations. For fixed $k\ge2$ we compute the stable
 rank of a transfer matrix over every field. It yields a recurrence
 of order $3\cdot 2^{k-2}$ and a generating function whose denominator
 has degree exactly $3(k-1)$ more than its numerator. We prove all
@@ -234,35 +234,72 @@ R.~J.~Mathar gave direct counts for rows three and four in
 
 \subsection*{Computing all coefficients in a row}
 
-In ordinary polynomial variables $a,z,v$, define
-\[
- H_0=v,\qquad H_{j+1}=(v+\partial_a)\big(g(a)g(z-a)H_j\big).
-\]
-Then for $n\ge1$
-\begin{equation}\label{eq:algorithm}
- R_n(k)=\sum_{m=1}^n m!\,[z^m v^m]\,g(z)^{k+2-n} H_{n-1}(0,z,v).
-\end{equation}
-To prove this, replace $S$ by an independent variable $z$ in
-\eqref{eq:ramps} before taking the mixed derivative at zero.
-Restoring $z=S$ changes each derivative to $\partial_{x_i}+\partial_z$.
-Use $v$ to record the choice $\partial_z$ and postpone all such
-derivatives. The derivative for $x_n$ must choose $v$. Process the
-remaining variables from $x_{n-1}$ down to $x_1$, setting each to
-zero after differentiation. At position $i$ the accumulated expression
-depends on $X_i$ through $g(X_i)g(z-X_i)H_{n-1-i}(X_i,z,v)$.
-The earlier prefix factors are independent of $x_i$. Differentiating
-or choosing $v$ and then setting $x_i=0$ replaces $X_i$ by $X_{i-1}$
-and gives precisely the next $H$. Finally $m$ postponed derivatives
-give $m![z^m]$, proving \eqref{eq:algorithm}.
+Write $(t)_{\underline i}=t(t-1)\cdots(t-i+1)$, with
+$(t)_{\underline 0}=1$. We first count partial arrays using the
+prefix and suffix values of \eqref{eq:ramps}, leaving holes for
+common values. This part of the calculation is independent of $k$.
 
-Each of the three degrees in $H_j$ is $O(n)$ and each monomial has a
-bounded number of successors. Thus $O(n^4)$ arithmetic operations and
-$O(n^3)$ storage suffice, including expansion in the binomial basis
-and conversion to powers of $k$. To keep integer coefficients one may
-use $4g(a)g(z-a)$ at each step and divide by $4^{n-1}$ at the end.
-The coefficient of $\binom ti$ counts assignments using each of $i$
-specified common values. Permuting their labels acts freely, so this
-coefficient is a multiple of $i!$.
+Start with weight $1$ at $(a,b)=(0,0)$. Read positions from left to
+right. The counter $a$ counts open positions already read. The counter
+$b$ is the length of a list of reserved suffix values in the order
+in which they will be used. Add weights when two paths meet.
+\begin{itemize}
+\item At a position, leave it open and move to $(a+1,b)$, or, if
+$b>0$, take the first reservation and move to $(a,b-1)$.
+\item At each cut after position $j<n$, process the prefix value $j$
+and the suffix value $k+1+j$. Use the transitions
+\[
+ (a,b)\longrightarrow(a-p,b+q)
+ \quad\text{with weight}\quad\binom ap\binom{b+q}q,
+ \qquad 0\le p\le\min(a,2),\quad 0\le q\le2 .
+\]
+Discard a state if its reservations outnumber the unread positions.
+\end{itemize}
+Indeed the prefix value fills $p$ of the $a$ open positions. All
+unread positions are eligible for the suffix value. Insert $q$ copies
+of it in any $q$ slots of the new list of length $b+q$. Since the new
+value is distinct from all earlier ones, the slots are recoverable.
+No later step needs to inspect the values in the list. Given a partial
+array, each prefix value determines its chosen positions, and each cut
+determines its list by reading the reserved values in the unread part.
+This inverts the construction, including when a value is unused.
+
+Let $A_{n,a}$ be the final weight at $(a,0)$. Partition the holes
+into $i$ blocks of size one or two. Their number $U_i(a)$ satisfies
+\[
+ U_0(a)=[a=0],\quad U_{i+1}(0)=0,\quad
+ U_{i+1}(a+1)=U_i(a)+aU_i(a-1),
+\]
+with $U_i(-1)=0$, by considering the block of the first hole.
+The $i$ blocks require distinct common values. Thus, with $t=k+2-n$,
+\begin{equation}\label{eq:algorithm}
+ R_n(k)=\sum_{i=0}^n C_{n,i}(t)_{\underline i},
+ \qquad C_{n,i}=\sum_{a=0}^n A_{n,a}U_i(a).
+\end{equation}
+This also gives $R_0=1$. For instance, at $n=4$ we obtain
+\[
+ (A_{4,a})_{a=0}^4=(75,106,54,12,1),\qquad
+ (C_{4,i})_{i=0}^4=(75,160,93,18,1).
+\]
+
+At each of $n$ steps there are $O(n^2)$ states and a bounded number
+of transitions per state. Only two consecutive layers are needed.
+Computing the $U_i(a)$ and $C_{n,i}$ takes $O(n^2)$ further operations.
+Starting at $C_{n,n}$, multiply by $t-i$ and add $C_{n,i}$ for
+$i=n-1,\ldots,0$. This gives the coefficients in ordinary powers of
+$k$ in another $O(n^2)$ operations. Altogether the algorithm uses
+$O(n^3)$ arithmetic operations and $O(n^2)$ integer storage locations.
+
+For $n\ge2$, any $i$ positions may be left open at $k=n-2$ by
+filling the others with $x_j=j$. Thus $C_{n,i}\ge A_{n,i}\ge\binom ni$.
+Writing $\Delta f(k)=f(k+1)-f(k)$, we obtain
+\begin{equation}\label{eq:positive}
+ \Delta^r T(n,n-2)=r!\,C_{n,r},\qquad
+ \Delta^r T(n,k)\ge(n)_{\underline r}>0
+ \quad(0\le r\le n,\ k\ge n-2).
+\end{equation}
+Indeed $\Delta(t)_{\underline i}=i(t)_{\underline{i-1}}$ for $i>0$,
+so all other contributions to the inequality are nonnegative.
 
 \section{A transfer on subsets}\label{sec:transfer}
 
@@ -1200,7 +1237,11 @@ both the numerator identity and the formula for $b_j$ using the same
 compressed matrix. The formal proof uses the row and reflected column
 of $S^{-(k-2)}e$ to realize the moments $\tau_{j+1-\ell}$.
 
-The fast row algorithm has a written proof in Section~\ref{sec:cutoff}.
+Lean verifies the row algorithm in \eqref{eq:algorithm} by evaluating
+the two transitions backwards on terminal weights. It proves the
+identity of integer polynomials, the nested conversion to ordinary
+powers and \eqref{eq:positive}. The operation count is given in
+Section~\ref{sec:cutoff}.
 Theorems~\ref{thm:even} and~\ref{thm:five} and Corollary~\ref{cor:proportion}
 use the finite binary identities in Appendix~\ref{app:even}.
 Theorem~\ref{thm:eight} uses a spectral calculation in Appendix~\ref{app:eight}.
