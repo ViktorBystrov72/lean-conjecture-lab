@@ -132,9 +132,12 @@ class GapTests(unittest.TestCase):
         self.assertEqual((pow(2, visit.k, q)*visit.v-pow(2, visit.j, q)-3*p.z) % q, 0)
 
     def test_thresholds(self):
-        for d, h in enumerate([1, 3, 7, 13, 16, 25, 30, 35, 40, 45, 50, 55, 67]):
+        states = [1, 5, 15, 36, 84, 180, 374, 770, 1588, 3224, 6541, 13389,
+                  27554, 56657, 116542]
+        for d, h in enumerate([1, 3, 7, 13, 16, 25, 30, 35, 40, 45, 50, 55, 67, 70, 87]):
             row = threshold(d)
             self.assertEqual(row.threshold, h)
+            self.assertEqual(row.states, states[d])
             x = row.witness
             a, b = literal(x, h-1), literal(x+1, h-1)
             self.assertNotEqual(a, b)
