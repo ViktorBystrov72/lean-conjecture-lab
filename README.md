@@ -97,7 +97,7 @@ For $a=\log_2 3$ and arbitrarily large $x=2^k-1$, [two odd runs](results/collatz
 
 For the [smallest relative value in the first $\lfloor\log_2 x\rfloor$ shortcut steps](results/collatz-3x-plus-1/descent.md), the weighted moment series has an exact convergence region. The critical exponent for starts with no strict drop is $h=H_2(\log_3 2)<19/20$, including convergence at $h$.
 
-The [critical tail and the integer descent test](results/collatz-3x-plus-1/descent-sieve.md) have different rates. At the critical exponent the tail from $2^k$ has order $1/\sqrt{k+1}$. A rational test gives a geometric bound for untested blocks. The existence of successful tests at arbitrarily large scales remains equivalent to Collatz.
+The [critical tail and the integer descent test](results/collatz-3x-plus-1/descent-sieve.md) have different rates. At the critical exponent the tail from $2^k$ has order $1/\sqrt{k+1}$. A rational test gives a geometric bound for untested blocks. Collatz holds exactly when for arbitrarily large integers $b$ some test certifies all positive starts below $2^{b+1}$.
 
 The [cycle lengths report](results/collatz-3x-plus-1/periods.md) proves zero upper Banach density for the set of least periods of positive cycles. The [stronger window estimates](results/collatz-3x-plus-1/windows.md) give at most $203H^{95/108}$ distinct least periods in every interval of $H$ consecutive integers. The exponent improves to $19/39$ for $H\le2^{4000}$ and on arbitrarily long finite ranges of lengths. An [integer certificate for two logarithms](results/collatz-3x-plus-1/approximations.md) supplies the finite range.
 
