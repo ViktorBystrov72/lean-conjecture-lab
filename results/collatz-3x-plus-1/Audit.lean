@@ -44,6 +44,7 @@ import ConjectureLab.CollatzLinearScanDiagonal
 import ConjectureLab.CollatzMinimumExamples
 import ConjectureLab.CollatzContactTie
 import ConjectureLab.CollatzResidueOutcome
+import ConjectureLab.CollatzJointProduct
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -5868,3 +5869,116 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms ResidueBounds.integer_time
 #print axioms ResidueBounds.sample_steps
 #print axioms ResidueBounds.sample_total
+
+#print axioms Joint.more_upper
+#print axioms Joint.mean_bounds
+
+#print axioms Joint.prime_period
+#print axioms Joint.one_multiple
+#print axioms Joint.weight_pos
+#print axioms Joint.weight_floor
+#print axioms Joint.weight_roof
+#print axioms Joint.triple_lower
+#print axioms Joint.triple_upper
+
+#print axioms Joint.row_floor
+#print axioms Joint.row_roof
+#print axioms Joint.row_constants
+
+#print axioms Joint.band_next
+#print axioms Joint.slice
+#print axioms Joint.slice_three
+#print axioms Joint.partition
+#print axioms Joint.normalized
+#print axioms Joint.integrate
+
+#print axioms Joint.loss_nonneg
+#print axioms Joint.loss_lift
+#print axioms Joint.loss_mean
+#print axioms Joint.loss_sum
+#print axioms Joint.cost_step
+#print axioms Joint.cost_bound
+
+#print axioms Joint.tax_nonneg
+#print axioms Joint.cap_bound
+#print axioms Joint.cap_sum
+#print axioms Joint.tax_interval
+#print axioms Joint.tax_bands
+#print axioms Joint.tax_sum
+
+#print axioms Joint.far
+#print axioms Joint.debit_tax
+#print axioms Joint.debit_bound
+#print axioms Joint.path_tax
+#print axioms Joint.path_error
+#print axioms Joint.log_margin
+#print axioms Joint.high_error
+
+#print axioms Joint.upper_factor
+#print axioms Joint.lower_factor
+#print axioms Joint.endpoint_lower
+#print axioms Joint.endpoint_upper
+#print axioms Joint.read_count
+#print axioms Joint.read_high
+
+#print axioms Joint.escapes_miss
+#print axioms Joint.read_escape
+#print axioms Joint.count_floor
+#print axioms Joint.escape_reading
+#print axioms Joint.escape_margin
+#print axioms Joint.failure_forces_repeat
+
+#print axioms Joint.lap_high
+#print axioms Joint.lap_shift
+#print axioms Joint.lap_single
+#print axioms Joint.lap_initial
+#print axioms Joint.lap_tax
+#print axioms Joint.short_lap
+
+#print axioms Joint.premium_sum
+#print axioms Joint.trivial_gap
+#print axioms Joint.lap_bound
+#print axioms Joint.gap_total
+#print axioms Joint.Family.nonneg
+#print axioms Joint.Family.charge
+#print axioms Joint.Family.without_one
+#print axioms Joint.Family.tight
+#print axioms Joint.Family.bound
+
+#print axioms Joint.clock_interval
+#print axioms Joint.clock_ceilings
+#print axioms Joint.Family.window
+#print axioms Joint.Family.ceilings
+#print axioms Joint.Family.sharp
+#print axioms Joint.Family.odd_clock
+
+#print axioms Joint.debit_reciprocal
+#print axioms Joint.terminal_reciprocal
+#print axioms Joint.initial_bill
+#print axioms Joint.extended
+#print axioms Joint.extension
+
+#print axioms Joint.Separate.pos
+#print axioms Joint.Separate.sum
+#print axioms Joint.Separate.free
+#print axioms Joint.Separate.disjoint
+#print axioms Joint.Separate.paid
+#print axioms Joint.Separate.joint
+
+#print axioms Joint.clock_tax
+#print axioms Joint.clock_reaches
+#print axioms Joint.Family.avoids
+#print axioms Joint.disjoint_clock
+#print axioms Joint.combined
+#print axioms Joint.combined_strict
+
+#print axioms Joint.read_length
+#print axioms Joint.ratio_interval
+#print axioms Joint.ratio_clocks
+
+#print axioms Joint.error_gap
+#print axioms Joint.gap_add
+#print axioms Joint.Separate.products
+#print axioms Joint.combined_log
+#print axioms Joint.all_clocks
+#print axioms Joint.first_and_cycles
