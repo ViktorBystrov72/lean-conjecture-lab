@@ -1193,11 +1193,14 @@ in every characteristic. For the sign of $h_r(2)$ it checks
 nonnegative forward differences in place of polynomial coefficients.
 It also proves the fixed minor, determinant and rank tests of
 Appendix~\ref{app:pivots} and an integral right inverse for the
-first $3(k-1)$ orbit vectors written as rows. The formal proof uses
-a triangular change of basis with the coefficients of $1/F_k$.
+first $3(k-1)$ orbit vectors written as rows. For the smaller Hankel matrix it
+uses a triangular change of basis with the coefficients of $1/F_k$.
+It also constructs integral coordinates on the complement and proves
+both the numerator identity and the formula for $b_j$ using the same
+compressed matrix. The formal proof uses the row and reflected column
+of $S^{-(k-2)}e$ to realize the moments $\tau_{j+1-\ell}$.
 
-The fast row algorithm and the identification of the numerator with a
-compressed determinant in Appendix~\ref{app:pivots} have written proofs here.
+The fast row algorithm has a written proof in Section~\ref{sec:cutoff}.
 Theorems~\ref{thm:even} and~\ref{thm:five} and Corollary~\ref{cor:proportion}
 use the finite binary identities in Appendix~\ref{app:even}.
 Theorem~\ref{thm:eight} uses a spectral calculation in Appendix~\ref{app:eight}.
@@ -1951,16 +1954,19 @@ Let $k\ge2$, $d=d_k$, $\ell=3(k-1)$ and $m=d-\ell$. Write
  b_j=-[z^{\ell+1+j}]\,\frac{1}{F_k(z)}\qquad(j\ge0).
 \]
 Here $a_k$ is the integer in Theorem~\ref{thm:hankel}.
+Set $\epsilon_k=-1$ for $2\le k\le4$ and $\epsilon_k=1$ for $k\ge5$.
 For $X$ take the matrix of $e,Me,\ldots,M^{d-1}e$ in monomial
 coordinates, retaining the rows for subsets $I$ with
 $k\notin I$ or $k-1\in I$. Then $X$ is square and
 \[
  |\det X|=|a_k|,\qquad
- \left|\det(b_{i+j})_{0\le i,j<m}\right|=a_k^2,\qquad
+ \det(b_{i+j})_{0\le i,j<m}=\epsilon_k(-1)^{\lfloor\ell/2\rfloor}a_k^2,\qquad
  \rank_{\mathbb Q}(b_{i+j})_{0\le i,j<m}=L_k-\ell .
 \]
 The empty matrix has rank zero and determinant one. The first $\ell$
 orbit vectors extend to a basis of the integral stable image.
+The compression $D$ to the complementary lattice defined below has
+size $m$ and satisfies $\det(I-zD)=P_k(z)$.
 \end{theorem}
 
 \begin{proof}
@@ -1990,44 +1996,68 @@ lattice splits as $C\oplus V$ with $V=C^\perp$ because orthogonal
 projection uses the integral inverse Gram matrix.
 
 Let $\pi$ denote projection onto $V$, $D=\pi S|_V$ and $w=\pi c_\ell$.
-For $v\in V$ we have
+Write $v$ for the row $u\mapsto(c_0,u)$ and put
 \[
- Sv=(v,w)c_0+Dv,\qquad
- Sc_{\ell-1}=\sum_{i=0}^{\ell-1}u_i c_i+w .
+ r=vS^\ell,\qquad B=S-c_0r.
 \]
-Indeed pair $Sv$ with the basis of $C$ and use self-adjointness.
-The $V$ components of $c_\ell,\ldots,c_{d-1}$ are obtained from
-$w,Dw,\ldots,D^{m-1}w$ by a unit triangular change of columns.
-Consequently the absolute determinant of this latter list in any
-integral basis of $V$ is $|a_k|$.
+The row $v S^i B$ equals $v S^{i+1}$ for $0\le i<\ell-1$
+and vanishes at $i=\ell-1$. Thus $B$ preserves $V$, the common
+kernel of these $\ell$ rows $vS^i$, and $B^\ell U\subseteq V$.
+On $V$ we have $B=D$ since $\pi c_0=0$.
+In particular $B$ is nilpotent on the quotient $U/V$.
 
-Put $x=(I-zS)^{-1}c_0$. Its $c_{\ell-1}$ coordinate is
-$(c_0,x)=z^{\ell-1}F_k(z)$. Cramer's rule gives the same coordinate as
-$z^{\ell-1}\det(I-zD)/Q_k(z)$. In the numerator replace column
-$c_{\ell-1}$ of $I-zS$ by $c_0$. Expansion along that column leaves
-a triangular block with diagonal $-z$ and the block $I-zD$.
-Thus $\det(I-zD)=P_k(z)$ even before any cancellation.
-The $V$ component of $x$ is
-$z^\ell F_k(z)(I-zD)^{-1}w$. Substituting into the $C$ coordinates
-of $x=c_0+zSx$ gives
+The rank-one determinant identity gives
 \[
- \frac{1}{F_k(z)}
- =1-\sum_{i=0}^{\ell-1} u_i z^{\ell-i}
-       -z^{\ell+1}(w,(I-zD)^{-1}w).
+ \det(I-zD)=\det(I-zB)
+ =Q_k(z)\big(1+z r(I-zS)^{-1}c_0\big)
+ =Q_k(z)F_k(z)=P_k(z).
 \]
-Thus $b_j=(w,D^j w)$. Since $D$ is self-adjoint on the unimodular
-lattice $V$, the asserted determinant follows by taking the Gram
-matrix. Finally the displayed series for the $b_j$ is proper with
-reduced denominator of degree $L_k-\ell$. Indeed subtract the Taylor polynomial through degree $\ell$
-from $1/F_k$ and divide by $-z^{\ell+1}$. This operation
-preserves coprimality and gives a numerator of smaller degree than
-the denominator (the zero series has denominator one). The same independence argument as in
-\eqref{eq:finite-rank} gives the rank formula.
+Indeed $r S^j c_0=T(j+1,k)$. The identity follows by factoring
+out $I-zS$ and using $\det(I+xy)=1+yx$ for a column $x$ and
+a row $y$. It holds before any common factors are removed.
+Reversing the rank-one change gives
+\[
+ \frac{1}{F_k(z)}=1-z r(I-zB)^{-1}c_0.
+\]
+Replacing $S$ by $B$ changes each $c_j$ by an integral combination
+of $c_0,\ldots,c_{j-1}$, by induction. Hence $B^\ell c_0=w$
+and $B^{\ell+j}c_0=D^j w$ for $j\ge0$.
+As $r u=(c_\ell,u)=(w,u)$ on $V$, we obtain
+\[
+ b_j=rD^j w=(w,D^j w).
+\]
+The same triangular change of columns shows that
+$w,Dw,\ldots,D^{m-1}w$ have determinant of absolute value $|a_k|$
+in any integral basis of $V$.
+
+Write $H_k=(T(i+j,k))_{0\le i,j<d}$ and let $G$ be the Gram matrix of
+$(\, ,\, )$ in an integral basis of $U$. The Gram matrix of
+$c_0,\ldots,c_{d-1}$ has determinant $a_k^2\det G$.
+Multiplying the second argument by $S^{\ell-1}$ gives $H_k$,
+so $\det H_k=(\det S)^{\ell-1}a_k^2\det G$.
+On $C$ the Gram determinant is $(-1)^{\lfloor\ell/2\rfloor}$
+by reversing the columns. On $V$ the compression $D$ is self-adjoint.
+Its orbit has Gram matrix $(b_{i+j})$ and therefore
+\[
+ \det(b_{i+j})=(-1)^{\lfloor\ell/2\rfloor}a_k^2\det G
+   =(-1)^{\lfloor\ell/2\rfloor}(\det S)^{\ell-1}\det H_k.
+\]
+This reasoning also applies when $a_k=0$. By Corollary~\ref{cor:sign},
+$\det S=(-1)^d[z^d]Q_k$ is negative exactly at $k=2,3,4$.
+The sign of $\det H_k$ in Theorem~\ref{thm:hankel} gives the stated result.
+
+Finally, subtract the Taylor polynomial through degree $\ell$ from
+$1/F_k$ and divide by $-z^{\ell+1}$. The resulting series
+$\sum_{j\ge0} b_j z^j$ has reduced denominator of degree $L_k-\ell$.
+Indeed these operations preserve coprimality and give a numerator
+of smaller degree than the denominator, with denominator one for
+the zero series. The independence argument of \eqref{eq:finite-rank}
+gives the rank formula.
 \end{proof}
 
 For instance, at $k=4$ we have $\ell=9$ and $m=3$.
 The first five $b_j$ are $-42,-49,9,42,49$. Their $3\times3$
-Hankel determinant has absolute value $99856=316^2$, certifying
+Hankel determinant is $-99856=-316^2$, certifying
 the full order $12$. In general the smaller test needs counts only
 through index $2d-\ell-1$ when $m>0$.
 
