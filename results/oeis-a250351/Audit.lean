@@ -4,6 +4,7 @@ import ConjectureLab.ShiftedArraysModular
 import ConjectureLab.ShiftedArraysCoprime
 import ConjectureLab.ShiftedArraysReciprocal
 import ConjectureLab.ShiftedArraysSignature
+import ConjectureLab.ShiftedArraysCompression
 import ConjectureLab.ShiftedArraysIndex
 import ConjectureLab.ShiftedArraysBinaryBound
 import ConjectureLab.ShiftedArraysSeries
@@ -116,10 +117,20 @@ example (n : ℕ) :
 #print axioms Hankel.shifted_square
 #print axioms Reciprocal.fixed_square
 #print axioms Reciprocal.prefix_splits
+#print axioms Reciprocal.signed_det
+#print axioms Reciprocal.signed_square
 #print axioms Reciprocal.abs_det
 #print axioms Reciprocal.rank
 #print axioms Reciprocal.order_iff_rank
 #print axioms Reciprocal.minimal_iff
+#print axioms Compression.moments
+#print axioms Compression.pairing_unit
+#print axioms Compression.complement
+#print axioms Compression.IsComplement.rows
+#print axioms Compression.IsComplement.cols
+#print axioms Compression.numerator
+#print axioms Compression.IsComplement.evolve
+#print axioms Compression.reciprocal
 #print axioms Modular.det_bound
 #print axioms Modular.independent_iff
 #print axioms Modular.lift_order
