@@ -10,8 +10,8 @@ import Mathlib.Tactic.Positivity
 # From a binary sum to a series over positive integers
 
 A dyadic sum may be replaced by any uniformly comparable
-nonnegative sequence. For nonnegative weights the comparison
-in the upper direction needs no constant within each block.
+nonnegative sequence. For a nonnegative exponent a, the
+upper bound uses x⁻ᵃ ≤ (2ᵏ)⁻ᵃ throughout each block.
 -/
 
 @[expose] public section
