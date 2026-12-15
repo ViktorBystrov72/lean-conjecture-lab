@@ -54,6 +54,7 @@ import ConjectureLab.CollatzPalindromeSharp
 import ConjectureLab.CollatzMismatchModular
 import ConjectureLab.CollatzDualPair
 import ConjectureLab.CollatzSyncCylinder
+import ConjectureLab.CollatzTiltMinimum
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -7773,3 +7774,275 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 
 #print axioms Synchronization.conditioned_lower
 #print axioms Synchronization.boundary_lower
+
+#print axioms Tilt.parity_sum
+#print axioms Tilt.parity_le
+#print axioms Tilt.branch_step
+#print axioms Tilt.vote_bounds
+#print axioms Tilt.vote_pos
+#print axioms Tilt.vote_sum
+#print axioms Tilt.mix_same
+#print axioms Tilt.mix_mono
+#print axioms Tilt.mix_le
+#print axioms Tilt.mix_plus
+#print axioms Tilt.mix_scale
+
+#print axioms Tilt.digits_zero
+#print axioms Tilt.digits_succ
+#print axioms Tilt.digits_const
+#print axioms Tilt.choose_digits
+#print axioms Tilt.digits_lower
+
+#print axioms Tilt.seen_order
+#print axioms Tilt.seen_rev
+#print axioms Tilt.seen_cases
+#print axioms Tilt.alive_eq
+#print axioms Tilt.alive_nonneg
+#print axioms Tilt.alive_le
+#print axioms Tilt.alive_risk
+#print axioms Tilt.alive_next
+#print axioms Tilt.first_step
+#print axioms Tilt.gap_value
+#print axioms Tilt.gap_next
+
+#print axioms Tilt.SymmetricValue.flip
+#print axioms Tilt.SymmetricValue.next
+#print axioms Tilt.funds_nonneg
+#print axioms Tilt.funds_sym
+#print axioms Tilt.energy_sym
+#print axioms Tilt.gap_sym
+#print axioms Tilt.next_gap
+#print axioms Tilt.mixed_iff
+
+#print axioms Tilt.mean_zero
+#print axioms Tilt.mean_const
+#print axioms Tilt.mean_succ
+#print axioms Tilt.mean_advance
+#print axioms Tilt.mean_add
+#print axioms Tilt.visits_eq
+#print axioms Tilt.telescope
+#print axioms Tilt.survival_anti
+#print axioms Tilt.survival_le
+
+#print axioms Tilt.survival_loss
+#print axioms Tilt.tilted_saving
+#print axioms Tilt.window_loss
+#print axioms Tilt.close_time
+
+#print axioms Tilt.gauge_pos
+#print axioms Tilt.gauge_le
+#print axioms Tilt.returns_nonneg
+#print axioms Tilt.motion_nonneg
+#print axioms Tilt.mixed_return
+#print axioms Tilt.decay_step
+#print axioms Tilt.mix_lower
+#print axioms Tilt.gauge_step
+#print axioms Tilt.motion_sum
+
+#print axioms Tilt.bits_log
+#print axioms Tilt.fund_bound
+#print axioms Tilt.held_nonneg
+#print axioms Tilt.held_bound
+#print axioms Tilt.held_le
+#print axioms Tilt.mix_drop
+#print axioms Tilt.funds_drop
+#print axioms Tilt.gauge_child
+
+#print axioms Tilt.rent_le
+#print axioms Tilt.held_child
+#print axioms Tilt.waiting_cost
+#print axioms Tilt.charge
+#print axioms Tilt.rent_sum
+
+#print axioms Tilt.flux_nonneg
+#print axioms Tilt.flux_step
+#print axioms Tilt.flux_sum
+#print axioms Tilt.high_flux
+#print axioms Tilt.return_split
+#print axioms Tilt.uniform_returns
+
+#print axioms Tilt.radix_gt
+#print axioms Tilt.radix_pos
+#print axioms Tilt.ratio_pos
+#print axioms Tilt.ratio_ge
+#print axioms Tilt.ratio_le
+#print axioms Tilt.ratio_one
+#print axioms Tilt.ratio_step
+#print axioms Tilt.ratio_hold
+#print axioms Tilt.ratio_shift
+#print axioms Tilt.ratio_move
+#print axioms Tilt.ratio_mean
+
+#print axioms Tilt.loss_zero
+#print axioms Tilt.loss_cube
+#print axioms Tilt.loss_anti
+#print axioms Tilt.cube_gain
+#print axioms Tilt.loss_step
+#print axioms Tilt.boundary_cost
+
+#print axioms Tilt.above_ratio
+#print axioms Tilt.below_ratio
+#print axioms Tilt.crossing_cost
+#print axioms Tilt.excess_bound
+
+#print axioms Tilt.bias_square
+#print axioms Tilt.rate_le
+#print axioms Tilt.rate_small
+#print axioms Tilt.rate_factor
+#print axioms Tilt.potential_nonneg
+#print axioms Tilt.bounded_funds
+#print axioms Tilt.potential_up
+#print axioms Tilt.potential_le
+#print axioms Tilt.potential_down
+#print axioms Tilt.live_cover
+
+#print axioms Tilt.mixed_alive
+#print axioms Tilt.positive_alive
+#print axioms Tilt.active_drift
+#print axioms Tilt.wait_drift
+#print axioms Tilt.equal_drift
+
+#print axioms Tilt.gap_follow
+#print axioms Tilt.drift
+#print axioms Tilt.drift_mean
+#print axioms Tilt.exp_decay
+#print axioms Tilt.biased_pair
+
+#print axioms Tilt.reference_est
+#print axioms Tilt.Inside.gap
+#print axioms Tilt.weight_decay
+#print axioms Tilt.offset_expr
+#print axioms Tilt.Inside.flux_le
+
+#print axioms Tilt.centre_zero
+#print axioms Tilt.centre_next
+#print axioms Tilt.centre_nonneg
+#print axioms Tilt.rest_step
+#print axioms Tilt.rest_start
+#print axioms Tilt.rest_nonneg
+#print axioms Tilt.rest_root
+
+#print axioms Tilt.factor_mix
+#print axioms Tilt.root_mix
+#print axioms Tilt.digit_split
+#print axioms Tilt.root_succ
+#print axioms Tilt.root_decay
+#print axioms Tilt.root_est
+
+#print axioms Tilt.tally_true
+#print axioms Tilt.tally_false
+#print axioms Tilt.tally_start
+#print axioms Tilt.tally_sum
+#print axioms Tilt.tally_succ
+
+#print axioms Tilt.growth_pos
+#print axioms Tilt.one_bit
+#print axioms Tilt.bit_moment
+#print axioms Tilt.moment_step
+#print axioms Tilt.count_moment
+
+#print axioms Tilt.radix_lower
+#print axioms Tilt.radix_upper
+#print axioms Tilt.growth_bound
+#print axioms Tilt.count_tail
+
+#print axioms Tilt.Ready.big
+#print axioms Tilt.Ready.jpos
+#print axioms Tilt.Ready.upos
+#print axioms Tilt.Ready.below
+#print axioms Tilt.Ready.wpos
+#print axioms Tilt.Ready.wbig
+#print axioms Tilt.Ready.widen
+#print axioms Tilt.Ready.wide
+#print axioms Tilt.Ready.wmono
+#print axioms Tilt.Ready.steps
+
+#print axioms Tilt.Ready.eta_mul
+#print axioms Tilt.Ready.time_mul
+#print axioms Tilt.Ready.rate_mul
+#print axioms Tilt.Ready.ratio_cost
+#print axioms Tilt.Ready.window
+
+#print axioms Tilt.polynomial
+#print axioms Tilt.exponential_small
+#print axioms Tilt.Ready.tail_small
+#print axioms Tilt.Ready.counts_small
+
+#print axioms Tilt.binary_large
+#print axioms Tilt.root_product
+#print axioms Tilt.Ready.overflow_small
+
+#print axioms Tilt.Inside.ratio_start
+#print axioms Tilt.Ready.unroll
+#print axioms Tilt.Ready.free_decay
+#print axioms Tilt.Ready.paid
+
+#print axioms Tilt.Ready.returns_paid
+#print axioms Tilt.Ready.survivors
+
+#print axioms Tilt.Inside.propagate
+#print axioms Tilt.Inside.outside_le
+#print axioms Tilt.Ready.band_risk
+
+#print axioms Tilt.fee_nonneg
+#print axioms Tilt.kept
+#print axioms Tilt.fewer
+
+#print axioms Tilt.Ready.expense_lt
+#print axioms Tilt.Ready.reduce
+
+#print axioms Tilt.reach_succ
+#print axioms Tilt.duration_mono
+#print axioms Tilt.append_lt
+#print axioms Tilt.branch_empty
+#print axioms Tilt.iterate
+
+#print axioms Tilt.label_mem
+#print axioms Tilt.starts_nonempty
+#print axioms Tilt.initial_bits
+#print axioms Tilt.starts_fit
+
+#print axioms Tilt.sheet_card
+#print axioms Tilt.spot_sheet
+#print axioms Tilt.visits_le
+#print axioms Tilt.appearances_bound
+
+#print axioms Tilt.linear_card
+#print axioms Tilt.initial_set
+#print axioms Tilt.one_image
+
+#print axioms Tilt.timed
+
+#print axioms Tilt.largest_eq
+#print axioms Tilt.longest_eq
+#print axioms Tilt.time_lower
+#print axioms Tilt.schedule
+
+#print axioms Tilt.room_for_time
+#print axioms Tilt.scaled_run
+
+#print axioms Tilt.parameter
+#print axioms Tilt.previous
+#print axioms Tilt.time_power
+#print axioms Tilt.choose_scale
+
+#print axioms Tilt.uniform
+#print axioms Tilt.near_linear
+
+#print axioms Tilt.extend_count
+#print axioms Tilt.set_counts
+#print axioms Tilt.prescribed
+
+#print axioms Tilt.even_length
+#print axioms Tilt.remaining
+#print axioms Tilt.odd_restriction
+
+#print axioms Tilt.odd_member
+#print axioms Tilt.counts_lower
+#print axioms Tilt.even_bound
+#print axioms Tilt.lower
+
+#print axioms Tilt.attained
+#print axioms Tilt.minimum_lower
+#print axioms Tilt.minimum_upper
+#print axioms Tilt.minimum_order
