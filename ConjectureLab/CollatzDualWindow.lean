@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 -/
 
 @[expose] public section
-namespace ConjectureLab.Collatz.Dual
+namespace ConjectureLab.Collatz.BinaryReadings
 
 open Filter Finset LeadTrit Partners Real Periods
 open Palindrome (rank residue ones ones_step ones_add ones_sum)
@@ -60,4 +60,4 @@ theorem six (p : 0 < x) (a : bit x = 0) (l : ones 6 x = 3) :
   rcases (test_iff (shortcut_positive p 1)).mp h with m|m <;> rw [m] <;> rfl
 
 end
-end ConjectureLab.Collatz.Dual
+end ConjectureLab.Collatz.BinaryReadings
