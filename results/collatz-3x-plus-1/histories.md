@@ -16,8 +16,8 @@ We prove two statements about maximizing this score.
   third of the largest sum of odd balance weights on a two-sided
   path in that component.
 
-The first result gives a counterexample to a proposed rule for
-choosing optimal paths. **The Collatz conjecture remains open.**
+Gaps of size one or two alone do not guarantee optimality at every depth.
+**The Collatz conjecture remains open.**
 Neither result supplies a nontrivial cycle or an escaping start.
 
 ## Short gaps
