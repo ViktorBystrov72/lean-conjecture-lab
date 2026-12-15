@@ -52,6 +52,7 @@ import ConjectureLab.CollatzRoundDecoder
 import ConjectureLab.CollatzTritReduction
 import ConjectureLab.CollatzPalindromeSharp
 import ConjectureLab.CollatzMismatchModular
+import ConjectureLab.CollatzDualPair
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -7378,3 +7379,124 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Mismatch.mod_order
 #print axioms Mismatch.mod_endpoint
 #print axioms Mismatch.pick_iff
+
+#print axioms BinaryReadings.grows
+#print axioms BinaryReadings.cut
+#print axioms BinaryReadings.grid
+#print axioms BinaryReadings.raw
+#print axioms BinaryReadings.smaller
+
+#print axioms BinaryReadings.at_iff
+#print axioms BinaryReadings.monotone
+#print axioms BinaryReadings.OneAt.unique
+#print axioms BinaryReadings.position_lt
+#print axioms BinaryReadings.restored
+#print axioms BinaryReadings.initial_lt
+#print axioms BinaryReadings.initial
+
+#print axioms BinaryReadings.enough
+#print axioms BinaryReadings.restart
+#print axioms BinaryReadings.at_position
+#print axioms BinaryReadings.binary
+#print axioms BinaryReadings.remainder
+
+#print axioms BinaryReadings.odd_power
+#print axioms BinaryReadings.baseline_lt
+#print axioms BinaryReadings.prefix_rank
+#print axioms BinaryReadings.compare_before
+#print axioms BinaryReadings.before
+#print axioms BinaryReadings.number
+
+#print axioms BinaryReadings.index_eq
+#print axioms BinaryReadings.actual
+#print axioms BinaryReadings.predicted
+#print axioms BinaryReadings.earlier
+#print axioms BinaryReadings.first
+
+#print axioms BinaryReadings.plateau
+#print axioms BinaryReadings.formula
+#print axioms BinaryReadings.forecast_first
+
+#print axioms BinaryReadings.next_one
+#print axioms BinaryReadings.stride
+#print axioms BinaryReadings.ordered
+#print axioms BinaryReadings.spread
+
+#print axioms BinaryReadings.triple_mark
+#print axioms BinaryReadings.triple_power
+#print axioms BinaryReadings.power_triple
+
+#print axioms BinaryReadings.ending
+#print axioms BinaryReadings.last_window
+#print axioms BinaryReadings.two_bits
+#print axioms BinaryReadings.six
+
+#print axioms BinaryReadings.start_zero
+#print axioms BinaryReadings.start_one
+#print axioms BinaryReadings.shifted
+#print axioms BinaryReadings.height
+#print axioms BinaryReadings.reading_iff
+#print axioms BinaryReadings.reading_stride
+
+#print axioms BinaryReadings.signal_window
+#print axioms BinaryReadings.signal_exact
+#print axioms BinaryReadings.signal_of_power
+#print axioms BinaryReadings.power_iff
+
+#print axioms BinaryReadings.from_clock
+#print axioms BinaryReadings.onset_iff
+#print axioms BinaryReadings.decode
+#print axioms BinaryReadings.visit
+#print axioms BinaryReadings.by_lengths
+#print axioms BinaryReadings.unpadded
+
+#print axioms BinaryReadings.low
+#print axioms BinaryReadings.tail
+
+#print axioms BinaryReadings.unequal
+#print axioms BinaryReadings.stable
+
+#print axioms BinaryReadings.threshold
+#print axioms BinaryReadings.window_lt
+#print axioms BinaryReadings.common
+
+#print axioms BinaryReadings.lift_three
+#print axioms BinaryReadings.exponent
+#print axioms BinaryReadings.seed
+
+#print axioms BinaryReadings.Seed.close_left
+#print axioms BinaryReadings.radius_left
+#print axioms BinaryReadings.Seed.start_right
+#print axioms BinaryReadings.Seed.right
+
+#print axioms BinaryReadings.smaller_budget
+#print axioms BinaryReadings.Seed.late
+#print axioms BinaryReadings.Seed.same
+#print axioms BinaryReadings.Seed.delay
+
+#print axioms BinaryReadings.valuation
+#print axioms BinaryReadings.Seed.carried
+#print axioms BinaryReadings.Seed.offset_eq
+
+#print axioms BinaryReadings.rem_time
+#print axioms BinaryReadings.rem_depth
+#print axioms BinaryReadings.rem_ordinary
+
+#print axioms BinaryReadings.Seed.matches
+#print axioms BinaryReadings.Match.excludes
+#print axioms BinaryReadings.Match.lower
+#print axioms BinaryReadings.Seed.delay_bound
+
+#print axioms BinaryReadings.family
+#print axioms BinaryReadings.sharp
+#print axioms BinaryReadings.no_earlier_test
+
+#print axioms BinaryReadings.shared_grid
+#print axioms BinaryReadings.quotient
+#print axioms BinaryReadings.exists_bits
+#print axioms BinaryReadings.agree
+
+#print axioms BinaryReadings.replicate
+
+#print axioms BinaryReadings.pair
+#print axioms BinaryReadings.paired_iff
