@@ -19,7 +19,7 @@ $$
  B_1=\lfloor\log_2(16x/3)\rfloor,\quad B_{a+2}=P_a+4.
 $$
 
-Both initial divisions may be rounded down before taking the binary logarithm. Every difference $B_{d+1}-B_d$ is 1 or 2. At every depth, including zero and one,
+Both initial divisions may be rounded down before taking the binary logarithm. Every difference $B_{d+1}-B_d$ is 1 or 2, including the [initial transitions](../../ConjectureLab/CollatzDualStart.lean). At every depth, including zero and one,
 
 $$
  \boxed{\quad B_{d+3}=B_d+6\quad\Longleftrightarrow\quad W_d=2^{B_d}.\quad} \tag{1}
