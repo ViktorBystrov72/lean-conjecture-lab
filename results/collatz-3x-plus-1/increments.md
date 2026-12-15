@@ -190,6 +190,36 @@ from all cases.
 [Clocks](../../ConjectureLab/CollatzIncrementTiming.lean) ·
 [Bounds](../../ConjectureLab/CollatzIncrementDifference.lean)
 
+## How long can the correction stay constant?
+
+At any fixed $3\nmid z$ there are **at most two consecutive zero
+differences**. The bound is sharp. At $z=211$, the optimal sources
+for depths $10,11,12$ are $14913,4971,1657$, all with clock 22.
+The corrections coincide at these depths for every
+$z=211+3^{12}i$ with $i\ge0$ by periodicity.
+
+For a proof, shift an even target by a sufficiently large power of
+three, preserving all the corrections in question. At an odd target
+the odd optimal sources retain their minima at their respective
+depths. Equality of consecutive corrections forces $2^t y=2^s(3x)$,
+so $s=t$ and $y=3x$. The first difference is positive. The second
+cannot vanish, since $F^2x>9x+3>F(3x)$. The third cannot vanish
+either. A retained odd source $y$ has $8\nmid Fy$, whence
+$F^2 y\le9y+7$, while $F^3x>27x+9$.
+
+An odd source retained for at least two steps avoids both
+$5\bmod8$ and $3\bmod16$. For the second exclusion,
+$F^2(16i+2)=F^2(16i+3)$. If two consecutive differences vanish,
+the three sources $x,3x,9x$ in descending depth must all avoid
+those classes. This leaves only $x\equiv9\bmod16$. A third zero
+would require $27x\equiv3\bmod16$ to retain its minimum, which
+is impossible.
+
+[Residues](../../ConjectureLab/CollatzIncrementSixteen.lean) ·
+[Equal clocks](../../ConjectureLab/CollatzIncrementEqual.lean) ·
+[Three zeros excluded](../../ConjectureLab/CollatzIncrementZero.lean) ·
+[Sharp family](../../ConjectureLab/CollatzIncrementConsecutive.lean)
+
 ## Three lifts at every ternary digit
 
 Write $W_d(z)=3^d/2^{\tau_d(z)}$ and $\Delta_d=V_{d+1}-V_d$.
