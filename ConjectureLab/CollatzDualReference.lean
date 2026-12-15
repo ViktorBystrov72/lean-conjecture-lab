@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 -/
 
 @[expose] public section
-namespace ConjectureLab.Collatz.Dual
+namespace ConjectureLab.Collatz.BinaryReadings
 
 open Filter Finset LeadTrit Partners Real Periods
 open Palindrome (rank residue ones ones_step ones_add ones_sum)
@@ -58,4 +58,4 @@ theorem number (f : Frame n p x w j k) : Nat.log 3 x < ones j x := by
   simpa only [add_zero] using (position_lt f.positive j 0).mp e
 
 end
-end ConjectureLab.Collatz.Dual
+end ConjectureLab.Collatz.BinaryReadings
