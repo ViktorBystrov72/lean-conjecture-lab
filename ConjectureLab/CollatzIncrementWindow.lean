@@ -35,8 +35,8 @@ theorem Window.bounded (h : Window m B) (q : 0 < x) (l : x ≤ m) (t : ℕ) :
   have g : (32:ℝ)*x < 32*m+1 := by exact_mod_cast (by omega : 32*x < 32*m+1)
   exact (one_div_lt_one_div_of_lt (by positivity) g).not_ge (f.trans (h.edge z a b u))
 
-theorem Window.reaches (h : Window m B) (q : 0 < x) (l : x ≤ m) : ReachesOne step x := by
-  have f := h.bounded q l
+theorem bounded_hits (q : 0 < x) (f : ∀ t, orbit shortcut t x ≤ B)
+    (reject : ∀ ⦃z p N⦄, Top z p N → 2 < z → N ≤ B → False) : ReachesOne step x := by
   have bad : ¬InjectiveOrbit x := by
     intro a
     obtain ⟨t,e⟩ := ((tendsto_height a).eventually (eventually_gt_atTop B)).exists
@@ -52,12 +52,16 @@ theorem Window.reaches (h : Window m B) (q : 0 < x) (l : x ≤ m) : ReachesOne s
       obtain ⟨j,_,e⟩ := mem_image.mp c.at_top
       rw [← e]
       exact (shortcut_orbit_add i j x) ▸ f (i+j)
-    exact (c.flag b).not_ge (h.inside _ w (b.trans_le (c.bound _ c.lap.start)) c.residue)
+    exact reject c b w
   apply reachesOne_of_shortcut_meeting (n:=x) (m:=z) (k:=i) (l:=0) rfl
   apply (reachesOne_iff_shortcut _).mpr
   rcases (by omega : z=1 ∨ z=2) with e|e
   · exact ⟨0,e⟩
   exact ⟨1,by rw [e]; rfl⟩
+
+theorem Window.reaches (h : Window m B) (q : 0 < x) (l : x ≤ m) : ReachesOne step x :=
+  bounded_hits q (h.bounded q l) fun _ _ _ c r w =>
+    (c.flag r).not_ge (h.inside _ w (r.trans_le (c.bound _ c.lap.start)) c.residue)
 
 theorem window_iff : CollatzConjecture ↔ ∀ m, ∃ B, Window m B := by
   constructor
