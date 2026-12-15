@@ -1,0 +1,422 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Four tests for cancellation in the column transfer of OEIS A250351}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rev}{\operatorname{rev}}
+\title{Four tests for cancellation in the column transfer of OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+The column transfer at width $k$ has $3\cdot 2^{k-2}$ nonzero
+eigenvalues counted with multiplicity. Does its scalar generating
+function retain all of them? We give equivalent tests using consistent
+deletions of a position, partitions, a grid with three values per
+coordinate, and a quadratic matrix polynomial on $k-2$ positions.
+The grid test also gives a tensor representation by a local nilpotent
+operator of index three. These reductions leave the question open.
+\end{abstract}
+
+\section{The obstruction}
+
+Write $T(n,k)$ for the number of integer arrays with $i\le x_i\le i+k$
+for $1\le i\le n$ and no value occurring more than twice.
+Fix $k\ge2$. We use the transfer and the stable rank theorem
+of \cite{columns}. Over $\mathbb C$ let
+\[
+ H_k=\mathbb C[x_1,\ldots,x_k]/(x_1^2,\ldots,x_k^2),
+ \qquad e_k=x_1\cdots x_k,\qquad f(u)=1+u+u^2/2.
+\]
+Here the $x_i$ in the algebra are formal variables. Write an input
+as $a+x_1 b$, with $a,b$ on $x_2,\ldots,x_k$. On the output list
+$x_2,\ldots,x_k,y$ the transfer is
+\[
+   M_k(a+x_1 b)=(1+u)a+f(u)b,\qquad u=x_2+\cdots+x_k+y.
+\]
+Relabel the output list in order as $x_1,\ldots,x_k$.
+Put $M=M_k$ and let $\ct$ denote the constant coefficient.
+The results we need are
+\[
+ T(n,k)=\ct M^{n+k}e_k,\qquad F_k(z)=\sum_{n\ge0}T(n,k)z^n
+ =\frac{P_k(z)}{Q_k(z)},\qquad Q_k(z)=\det(I-zM).
+\]
+The polynomials are taken before cancellation. The degree of $Q_k$
+is $d=3\cdot 2^{k-2}$, and the minimal order over $\mathbb Q$ is
+$d-\deg\gcd(P_k,Q_k)$. Also $\ct M^j e_k=0$ for $0\le j<k$
+since at most one occupied position leaves per step.
+
+The symmetric bilinear form
+$\langle u,v\rangle=[e_k]u(x)v(\rev x)$, where $\rev$ reverses
+the variables, pairs a subset with its reflected complement.
+The matrix $M$ is self-adjoint for this form \cite{columns}.
+Indeed, taking the coefficient of the full monomial on $k+1$ slots
+after multiplying the two inputs on overlapping lists by
+$f(x_1+\cdots+x_{k+1})$ gives the pairing with $M$ on either side.
+In particular $e_k^\dagger=\ct$, where $\dagger$ denotes the adjoint.
+
+On the stable image, $M$ is invertible and the form is nondegenerate.
+The vector $e_k$ belongs to this image \cite{columns}. Its first $d$
+iterates span the stable image exactly when the Hankel matrix
+$(T(i+j,k))_{0\le i,j<d}$ is invertible, by the pairing with $M^k$.
+If the span is proper, its orthogonal complement in the stable image
+is nonzero and invariant and hence contains an eigenvector.
+Conversely, such an eigenvector annihilates the entire orbit.
+Thus cancellation is equivalent to the existence of
+\begin{equation}\label{eq:obs}
+ \lambda\ne0,\qquad Mv=\lambda v,\qquad v\ne0,\qquad \ct v=0 .
+\end{equation}
+Equivalently a nonzero left eigenvector at a nonzero eigenvalue
+vanishes on $e_k$. We refer to such vectors as invisible.
+
+\section{Deleting one position}
+
+Let $m=k-1$ and $D=M_m$. The map $\rho_i$ sets position $i+1$
+to zero and deletes it, numbering the remaining positions in order.
+We use the same notation for every input length.
+For $b\in H_m$ put $r_i=\lambda^{i-m}D^{m-i}b$ for $0\le i\le m$.
+
+\begin{proposition}\label{prop:delete}
+For fixed $\lambda\ne0$ the equations
+\begin{equation}\label{eq:del}
+   \lambda^h\rho_{m-h} b=\rho_{m-1}D^h b
+                  \qquad(1\le h\le m)
+\end{equation}
+have solution space of dimension
+$1+\dim(\ker(M-\lambda I)\cap\ker\ct)$.
+In particular full order is equivalent to dimension one at every
+nonzero $\lambda$.
+\end{proposition}
+
+\begin{proof}
+Deleting a passive position gives $\rho_{i-1}M=D\rho_i$ for
+$1\le i\le m$, directly from the transfer formula.
+If $(M-\lambda I)v$ is a multiple of $e_k$, the deletions of $v$
+are therefore the $r_i$ with $b=\rho_m v$.
+Two deletions in either order must agree, giving
+\[
+ \Delta_{i,j}:=\rho_i r_j-\rho_{j-1}r_i=0
+                     \qquad(0\le i<j\le m).
+\]
+Equation \eqref{eq:del} gives precisely $\Delta_{i,m}=0$.
+These imply all the others by
+$\lambda\Delta_{i-1,j-1}=M_{m-1}\Delta_{i,j}$ for $0<i<j\le m$.
+When $m=1$ there is just one condition.
+
+Conversely, these consistencies determine every coefficient of $v$
+except that of $e_k$. Take any deletion outside the monomial in question.
+The agreements ensure independence of that choice. All the first $m$
+deletions of $(M-\lambda I)v$ vanish, so only the monomials
+$x_1\cdots x_m$ and $e_k$ can occur. Since $Me_k=x_1\cdots x_m+e_k$,
+one choice of the remaining coefficient cancels the first monomial.
+This gives an isomorphism with the solutions of
+$(M-\lambda I)v=c e_k$, with $c$ allowed to vary.
+The matrix of this last system has one more column than rows.
+Under the pairing its left kernel is $\ker(M-\lambda I)\cap\ker\ct$.
+Rank-nullity gives the result.
+\end{proof}
+
+\section{A basis on words and a determinant on partitions}
+
+Use $X$ for an occupied position and $Y$ for a free one.
+A word of length $k$ with $X$ in the set $I$ stands for
+$x_I=\prod_{i\in I}x_i$. Put $s_j=x_1+\cdots+x_j$, $s_0=0$ and
+\[
+ U x_I=x_I\prod_{j\notin I} f(s_j),\qquad T=U^{-1}MU .
+\]
+This is an integral unitriangular change of basis fixing $e_k$ and
+preserving $\ct$. For a word $a$ of length $k-1$ put $v=aY$.
+Number its $r$ free places from left to right.
+Write $v_B$ for the word with the free places numbered by $B$ filled.
+Then
+\begin{equation}\label{eq:word}
+ TXa=v,\qquad
+ TYa=\sum_{\substack{B\subseteq[1,r]\\ |B|\ {\rm even}}}
+       (-1)^{|B|/2}(r+1-\max B)v_B,\qquad \max\varnothing=0 .
+\end{equation}
+Here $TXa$ means $T(Xa)$, and likewise for $Y$.
+
+To see this, use the formal series
+\[
+ \Phi(t)=\int_0^t\frac{ds}{f(s)}=2\arctan(1+t)-\pi/2,\qquad
+ g(t)=\frac{f'(t)}{f(t)}=\cos\Phi(t).
+\]
+Writing $\xi_j=\Phi(s_j)-\Phi(s_{j-1})=x_j/f(s_{j-1})$, we have
+$Up=(\prod_j f(s_j))p(\xi)$. To apply $M$ to $U(Xa)$ or $U(Ya)$,
+multiply by $f(s_{k+1})$ and take the coefficient of $x_1$.
+The first input gives $Uv$. The second gives $Uv$ multiplied by
+$1+\sum_{j:v_j=Y}g(s_j)$ on the relabelled list. In the $\xi$
+variables each $g(s_j)$ is a cosine of a prefix sum. The coefficient
+of a product of $2l$ distinct variables in that prefix is $(-1)^l$,
+and odd products have coefficient zero. Counting prefixes that reach
+the last selected free position proves \eqref{eq:word}.
+
+For any word $w$, let $\mu(w)$ list the number of $X$ to the right
+of each $Y$, omitting trailing zeros. These partitions satisfy
+$\mu_1+\ell(\mu)\le k$, with $\varnothing_1=0$.
+The operation $Xa\mapsto aY$ preserves $\mu$ and removes one $X$.
+Each class has exactly one representative starting with $Y$.
+Indeed the partition of that representative, padded to length
+$k-\mu_1$ by zeros, specifies all the gaps between the $X$.
+There are $2^{k-1}$ classes.
+
+Define a polynomial matrix $D_k(z)$ by starting with zero and using
+each representative $Ya$ once. For each $B$ in \eqref{eq:word} add
+\[
+    (-1)^{|B|/2}(r+1-\max B)z^{1+|B|}
+       \quad\text{to entry }(\mu(Ya),\mu(v_B)).
+\]
+There are $3^{k-1}$ additions, since $r-1$ is the number of $Y$ in $a$
+and the number of even subsets is $2^{r-1}$.
+
+\begin{proposition}\label{prop:partition}
+Before cancellation we have
+\[
+ Q_k=\det(I-D_k),\qquad
+ P_k=\det(I-D_k)_{\mu,\nu\ne\varnothing}.
+\]
+A nonzero kernel vector of $I-D_k(z)$ vanishing at $\varnothing$
+for some $z\ne0$ is equivalent to \eqref{eq:obs}.
+\end{proposition}
+\begin{proof}
+Solve $\ell(I-zT)=\ct$ with $\ell(w)=z^{\#X(w)}h(w)$.
+Dividing each equation by the same power of $z$ used for its variable
+preserves the determinant. The equations $h(Xa)=h(aY)$ eliminate
+variables with unit pivots in decreasing order of the number of $X$.
+The remaining system is $(I-D_k)h=\delta_\varnothing$ by
+\eqref{eq:word}. This proves the claim about $Q_k$.
+Now $\ell(X^k)=z^k h(Y^k)=z^k F_k(z)$, the last equality by the
+resolvent and the first $k$ vanishing terms. Cramer's rule gives the
+numerator. In the homogeneous system the elimination is reversible
+for $z\ne0$ and $h(Y^k)=0$ is precisely $\ell(e_k)=0$.
+\end{proof}
+
+
+\section{A grid with three values per coordinate}
+
+Let $\ii^2=-1$, $V(u)=Y+\ii u X$, $u_j=b_j+\cdots+b_k$ and
+$d'=(b_2,\ldots,b_k,0)$. For a linear functional $\ell$ on words let
+\[
+  \mathcal F_\ell(b)=\ell\big(V(u_1)\cdots V(u_k)\big).
+\]
+These functions are precisely the polynomials multiaffine in the $u_j$.
+The grid $b\in\{-1,0,1\}^k$ determines them uniquely. Interpolate
+first in $b_1$ at fixed tail, then apply induction to the coefficients
+of $1,u_1$. Even two distinct values per position suffice.
+
+For functions on this grid define
+\begin{equation}\label{eq:grid}
+ (\mathcal W F)(b)=(1+\ii u_1)F(d')
+ +\sum_{j=1}^k\sum_{\epsilon=\pm1}
+   \frac{1-\epsilon d'_j}{2}F(d'+\epsilon\delta^{(j)}),
+\end{equation}
+where $\delta^{(j)}$ is the $j$-th unit coordinate vector. Omit terms with
+zero weight, so every argument stays on the grid.
+
+\begin{proposition}\label{prop:grid}
+We have $\mathcal W\mathcal F_\ell=\mathcal F_{\ell T}$.
+The image of $\mathcal W^k$ lies in the space of the
+$\mathcal F_\ell$. In particular
+\[
+ \det(xI-\mathcal W)=x^{3^k-2^k}\det(xI-M).
+\]
+Cancellation is equivalent to a nonzero eigenfunction of $\mathcal W$
+at a nonzero eigenvalue that vanishes at $b=0$.
+\end{proposition}
+
+\begin{proof}
+For each sign $\epsilon$ let $L$ be the homomorphism on words with
+$LV(u)=V(u+\epsilon)$ and $LX=X$. Define $DY=Y$, $DX=0$ and
+$D(ab)=(Da)b+L(a)Db$. With an average over the signs,
+\eqref{eq:word} reads
+\[
+       T(Xa)=aY,\qquad T(Ya)=\mathbb E_\epsilon(D(aY)+L(aY)).
+\]
+Indeed the last selected free place contributes through $L$ and through
+each differentiated free place to its right. For
+$u'=(u_2,\ldots,u_k,0)$, write the differentiated letter at $j$ as
+\[
+ Y=(1+\epsilon u'_j)V(u'_j)-\epsilon u'_j V(u'_j+\epsilon).
+\]
+Combining successive terms leaves coefficient $1-\epsilon d'_j$
+for shifting the first $j$ arguments by $\epsilon$, including $j=k$.
+The unshifted product has mean coefficient one. The first letter $X$
+contributes $\ii u_1$ times that product. This proves \eqref{eq:grid}.
+
+For the image statement, on a single site put $v=1$, $\phi h=h(0)$ and
+\[
+ (Ah)(b)=\ii b h(b)+\tfrac12\sum_{\epsilon=\pm1}
+                  (1-\epsilon b)h(b+\epsilon).
+\]
+Then $Av=1+\ii b$, $A^2v=1+\ii b-b^2$ and $A^3v=0$.
+In the basis $v,Av,A^2v$, the operator is multiplication by $t$
+modulo $t^3$, and $\phi$ is the sum $\mathcal L$ of the three coefficients.
+Let $A_j$ act in tensor factor $j$. Formula \eqref{eq:grid} reads
+\[
+ \mathcal W=(I^{\otimes k}\otimes\phi)
+          \left(\sum_{j=1}^{k+1}A_j\right)(v\otimes I^{\otimes k}).
+\]
+Thus on polynomials modulo the cubes of the variables it becomes
+\[
+ p\longmapsto\mathcal L_y\left(
+       (t_1+\cdots+t_k+y)\,p(t_2,\ldots,t_k,y)\right).
+\]
+After $k$ steps all old variables have been evaluated. Each factor
+introduced at a step contributes either an old variable or the sum
+of precisely the new variables present then. Hence the image is
+contained in the span of products of distinct suffix sums $t_j+\cdots+t_k$.
+
+To return to the grid, $t^a\mapsto A^av$ maps $\exp(xt)$ to
+$f(x)\exp(\ii b\Phi(x))$. This follows for $b=0,\pm1$ from
+\[
+    \exp(\ii\Phi(x))=\frac{1+(1+\ii)x/2}{1+(1-\ii)x/2}.
+\]
+Using the square-zero variables $x_j$ to mark each suffix sum,
+the transformation is
+\[
+ \prod_j(1+x_j(t_j+\cdots+t_k))
+   \longmapsto
+ \prod_j f(s_j)\exp\left(\ii\sum_j b_j\Phi(s_j)\right)
+ =\prod_j f(s_j)\prod_j(1+\ii u_j\xi_j).
+\]
+Each coefficient on the right is multiaffine in $u$.
+The induced operator on the quotient by this function space is
+therefore nilpotent. On the function space it is the transpose
+of $T$ in the indicated coordinates, giving the determinant formula.
+Finally, for $\ell T=\lambda\ell$ one has
+$\lambda^k\ell(X^k)=\ell(Y^k)=\mathcal F_\ell(0)$ by \eqref{eq:word}.
+This proves the last assertion.
+\end{proof}
+
+There is a simple local decomposition of this representation.
+Write $a=Av-v$, $b=Av-A^2v$ in the one-site space.
+Then $a,b$ span $\ker\phi$, and
+\[
+        Av=v+a,\qquad Aa=-b,\qquad Ab=v+a-b.
+\]
+The compression $(I-v\phi)A|_{\ker\phi}$ has matrix
+$\left(\begin{smallmatrix}0&1\\-1&-1\end{smallmatrix}\right)$
+and cube equal to the identity. In \eqref{eq:grid} the observation
+at the origin is the coefficient of $v^{\otimes k}$ in this basis.
+The identity for the cube concerns only the one-site compression.
+
+\section{A quadratic matrix polynomial on the interior positions}
+
+Put $m=k-2$, $W=H_m$ on the variables $x_2,\ldots,x_{k-1}$.
+In this section $X=x_1$, $Y=x_k$, $E=\sum_{j=1}^k x_j$,
+$s=E-X$, $S=s-Y$. We also use these symbols for multiplication.
+Write $\pi p=p|_{X=Y=0}$ and $\iota w=XYw$. For $\lambda\ne0$ let
+\[
+  A=\lambda I-M,\qquad B=EA-As=\lambda X-YM .
+\]
+The identity $Mx_{j+1}=x_jM$ for $j<k$ gives $EB=Bs$ and hence
+\begin{equation}\label{eq:exp}
+ A+tB=e^{tE}Ae^{-ts}.
+\end{equation}
+For instance, when $A$ is invertible the operator $D=A^{-1}B$
+satisfies $[D,s]=D^2$, since $A^{-1}EA=s+D$ and $(s+D)D=Ds$.
+This is a matrix relation of the Jordan plane \cite{burde,iyudu}.
+
+\begin{proposition}\label{prop:quad}
+There are unique maps $Z:W\to H_k$ and $C:W\to W$ with
+$\pi Z=I$ and $AZ=\iota C$. The map $Z$ identifies
+$\ker C$ with $\ker A$ and preserves the constant coefficient.
+Furthermore
+\begin{align*}
+ Z(t)&=e^{ts}Ze^{-tS}=Z+tZ_1,\\
+ C(t)&=e^{tS}Ce^{-tS}=C+t[S,C]+\tfrac12 t^2[S,[S,C]].
+\end{align*}
+The matrix $C$ is self-adjoint for the reflected complement on $W$.
+Condition \eqref{eq:obs} at $\lambda$ is equivalent to the existence
+of a nonzero polynomial vector in $\ker C(t)$ of degree strictly
+less than $m$.
+\end{proposition}
+
+\begin{proof}
+First solve for $p$ with $\pi p=w$ and $(A+tB)p$ supported on
+monomials containing both $X$ and $Y$. Conjugate $M$ by multiplication
+by $\mathcal A=\prod_{j=1}^k f(s_j)$, using $\mathcal A^{-1}M\mathcal A$.
+This preserves the conditions after the change of coordinates on $W$
+by multiplication by $\pi\mathcal A$. Indeed
+$\pi(\mathcal A p)=(\pi\mathcal A)\pi p$ and
+$\mathcal A\iota=\iota(\pi\mathcal A)$. The conjugation commutes with
+all multiplication operators and leaves degrees in $t$ unchanged.
+
+In these coordinates write $p=a+Xb$, $a=w+Yc$, $b=b_0+Yb_1$,
+with $w,c,b_0,b_1\in W$. Subscripts $L,R$ on a polynomial shift
+all variable indices left or right by one. Taking the coefficient
+of the first variable as in the proof of \eqref{eq:word} now gives
+\begin{align*}
+ Mp&=b_L+\left(1+\sum_{j=1}^k g(s_j)\right)a_L=h+Yd,\\
+ h&=b_L+U_0a_L,\qquad d=\gamma(X+S)a_L,\qquad \gamma=g',\\
+ U_0&=1+\sum_{j=1}^{k-1}g(s_j)+g(s_{k-1}).
+\end{align*}
+The final summand in $U_0$ comes from setting $Y=0$ in $g(s_k)$.
+Here $U_0$ is a multiplier, and $M$ in this calculation denotes the
+conjugated transfer. Define maps on $W$ by
+\[
+ \sigma w=w_R|_{Y=0},\quad \tau w=w_L|_{X=0},\qquad
+ L_0=\lambda x_2\sigma,\qquad R_0=\lambda^{-1}\gamma(S)x_{k-1}\tau .
+\]
+For $k=2$ set $\sigma=\tau=I$, $L_0=R_0=0$.
+For $k>2$ let $W_{\ge d}$ be the span of monomials of degree at least $d$.
+Both $L_0$ and $R_0$ map $W_{\ge d}$ into $W_{\ge d+1}$.
+
+The rows without $Y$ give $h=\lambda(w+Xb_0+tXw)$.
+The rows with $Y$ and without $X$ give
+$\lambda c=d|_{X=0}+t\lambda w$. Equivalently,
+\begin{align*}
+ (I-L_0)b_0&=(\lambda\sigma-(U_0)_R|_{Y=0})w+t L_0w,\\
+ (I-R_0)c&=\lambda^{-1}\gamma(S)\tau w+t w,\\
+ b&=h_R-(U_0)_R a .
+\end{align*}
+The first two equations have invertible left sides by nilpotence,
+and the last determines the remaining part of $b$.
+Thus $p$ is unique and affine in $t$. This calculation also covers
+$k=2$, where shifting $X$ right in $h$ gives $Y$.
+
+At $t=0$ this proves existence and uniqueness of $Z,C$ in the
+original coordinates. A vector killed by $A$ is the unique lift
+of its projection, so restriction to the kernels gives the asserted
+isomorphism. Since $\iota=\pi^\dagger$, we have $C=Z^\dagger A Z$.
+Now \eqref{eq:exp} gives
+\[
+       (A+tB)Z(t)=\iota C(t),\qquad \pi Z(t)=I .
+\]
+Uniqueness identifies $Z(t)w$ with the affine lift just constructed.
+Thus $C(t)$ has degree at most two, with the stated coefficients
+by expansion of the exponentials.
+
+Finally the polynomial kernel consists of $e^{tS}w(t)$ with
+$w(t)\in(\ker C)[t]$. On $W$, $S^m/m!$ is the full interior
+monomial times $\ct$. If every nonzero vector in $\ker C$ has
+nonzero constant coefficient, the highest coefficient of any
+nonzero $w(t)$ contributes a nonzero term at degree $m+\deg w$.
+Conversely an invisible eigenvector projects to a nonzero constant
+vector $w$ in $\ker C$ with $\ct w=0$. Then $e^{tS}w$ has degree
+less than $m$. For $m=0$ neither condition for invisibility can hold.
+\end{proof}
+
+This last test uses $2^{k-2}$ coordinates. Proving that its short
+polynomial vectors never occur for the unweighted transfer at any
+nonzero $\lambda$ would settle the original order question.
+
+\begin{thebibliography}{9}
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/ccaecab4ce29719d9fb21f724b074acde968dea5/results/oeis-a250351/A250351.pdf}{Sections 4--8}.
+\bibitem{burde}
+D. Burde, \emph{On the matrix equation $XA-AX=X^p$},
+\href{https://arxiv.org/abs/math/0409512}{arXiv:math/0409512}.
+\bibitem{iyudu}
+N. Iyudu, \emph{Representation spaces of the Jordan plane},
+\href{https://arxiv.org/abs/1209.0746}{arXiv:1209.0746}.
+\end{thebibliography}
+\end{document}
