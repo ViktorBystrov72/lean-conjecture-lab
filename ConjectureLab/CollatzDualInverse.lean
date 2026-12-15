@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 -/
 
 @[expose] public section
-namespace ConjectureLab.Collatz.Dual
+namespace ConjectureLab.Collatz.BinaryReadings
 
 open Filter Finset LeadTrit Partners Real Periods
 open Palindrome (rank residue ones ones_step ones_add ones_sum)
@@ -59,4 +59,4 @@ theorem forecast_first (h : Neighbor p u q v) (f : Frame n p x w j k) :
   exact (lt_irrefl _) l
 
 end
-end ConjectureLab.Collatz.Dual
+end ConjectureLab.Collatz.BinaryReadings
