@@ -58,6 +58,7 @@ import ConjectureLab.CollatzTiltMinimum
 import ConjectureLab.CollatzRouteTest
 import ConjectureLab.CollatzLinearSyncIntervals
 import ConjectureLab.CollatzLinearRouteTest
+import ConjectureLab.CollatzSpectrumDelay
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -8736,3 +8737,169 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms LinearRoute.missed_empty
 #print axioms LinearRoute.missed_large
 #print axioms LinearRoute.criterion
+
+#print axioms Spectrum.mem_pool
+#print axioms Spectrum.mem_checked
+#print axioms Spectrum.checked_sub
+#print axioms Spectrum.mem_row
+#print axioms Spectrum.cut_iff
+#print axioms Spectrum.at_cut
+#print axioms Spectrum.central
+
+#print axioms Spectrum.mem_targets
+#print axioms Spectrum.decompose
+#print axioms Spectrum.by_time
+#print axioms Spectrum.Bound.census
+
+#print axioms Spectrum.lift
+#print axioms Spectrum.row_fibre
+#print axioms Spectrum.Bound.stable
+#print axioms Spectrum.Bound.exact_count
+
+#print axioms Spectrum.balanced
+#print axioms Spectrum.unique_scale
+#print axioms Spectrum.avoid
+#print axioms Spectrum.nonrepeating
+
+#print axioms Spectrum.propagate
+#print axioms Spectrum.escape_bound
+
+#print axioms Spectrum.retreat
+#print axioms Spectrum.along
+#print axioms Spectrum.before_meeting
+#print axioms Spectrum.no_repeat
+#print axioms Spectrum.transient_square
+
+#print axioms Spectrum.early
+#print axioms Spectrum.first_square
+#print axioms Spectrum.ratio
+#print axioms Spectrum.ratio_lt
+
+#print axioms Spectrum.OnCycle.later
+#print axioms Spectrum.cycle_entry
+#print axioms Spectrum.OnCycle.limit
+#print axioms Spectrum.OnCycle.bound
+#print axioms Spectrum.crosses
+#print axioms Spectrum.periodic_bound
+
+#print axioms Spectrum.increases
+#print axioms Spectrum.low_center
+#print axioms Spectrum.below_iff
+#print axioms Spectrum.below_level
+#print axioms Spectrum.no_cutoff
+
+#print axioms Spectrum.abundant
+#print axioms Spectrum.exponential
+
+#print axioms Spectrum.fibre_upper
+#print axioms Spectrum.Bound.upper
+#print axioms Spectrum.Bound.order
+
+#print axioms Spectrum.fibre_lower
+#print axioms Spectrum.row_lower
+#print axioms Spectrum.dominates
+#print axioms Spectrum.order_iff
+#print axioms Spectrum.polynomial_iff
+
+#print axioms Spectrum.stride_dvd
+#print axioms Spectrum.Bound.newton
+#print axioms Spectrum.Bound.formula
+#print axioms Spectrum.Bound.step
+
+#print axioms Spectrum.basis_step
+#print axioms Spectrum.term_step
+#print axioms Spectrum.differences
+#print axioms Spectrum.smaller
+#print axioms Spectrum.last
+
+#print axioms Spectrum.leading
+#print axioms Spectrum.diff_eq
+#print axioms Spectrum.Bound.recover
+#print axioms Spectrum.Bound.constant
+
+#print axioms Spectrum.power_min
+#print axioms Spectrum.power_at
+#print axioms Spectrum.power_floor
+#print axioms Spectrum.power_witness
+#print axioms Spectrum.power_row
+
+#print axioms Spectrum.stop_later
+#print axioms Spectrum.beyond
+#print axioms Spectrum.degree_iff
+#print axioms Spectrum.clock_degree
+
+#print axioms Spectrum.Power.later
+#print axioms Spectrum.Power.same
+#print axioms Spectrum.nonpower_step
+#print axioms Spectrum.nonpower
+
+#print axioms Spectrum.force
+#print axioms Spectrum.Budget.finish
+#print axioms Spectrum.Budget.row_iff
+
+#print axioms Spectrum.Budget.scale
+#print axioms Spectrum.Budget.check
+#print axioms Spectrum.Budget.later
+#print axioms Spectrum.budget_of_stop
+#print axioms Spectrum.effective
+
+#print axioms Spectrum.stops_above
+#print axioms Spectrum.top_power
+#print axioms Spectrum.top_iff
+
+#print axioms Spectrum.local_below
+#print axioms Spectrum.local_bound
+#print axioms Spectrum.local_top
+#print axioms Spectrum.local_lower
+#print axioms Spectrum.reaches_upper
+
+#print axioms Spectrum.advance_miss
+#print axioms Spectrum.partner_miss
+#print axioms Spectrum.Floor.single
+#print axioms Spectrum.Floor.growth
+
+#print axioms Spectrum.local_source
+#print axioms Spectrum.Floor.extend
+#print axioms Spectrum.at_next
+#print axioms Spectrum.next_fails
+
+#print axioms Spectrum.isolated
+#print axioms Spectrum.stop_root
+#print axioms Spectrum.singleton_top
+
+#print axioms Spectrum.compare_size
+#print axioms Spectrum.next_choose
+#print axioms Spectrum.adjacent
+#print axioms Spectrum.adjacent_local
+
+#print axioms Spectrum.lower_rows
+#print axioms Spectrum.upper_row
+#print axioms Spectrum.regular_of_visit
+
+#print axioms Spectrum.local_upper
+#print axioms Spectrum.overwhelms
+#print axioms Spectrum.irregular
+#print axioms Spectrum.often_of_eventual
+#print axioms Spectrum.not_often
+#print axioms Spectrum.collatz_iff
+
+#print axioms Spectrum.verified_floor
+#print axioms Spectrum.log_margin
+#print axioms Spectrum.margin
+
+#print axioms Spectrum.miss_jump
+#print axioms Spectrum.miss_irregular
+#print axioms Spectrum.pointwise
+#print axioms Spectrum.stable_answer
+#print axioms Spectrum.escape_cut
+#print axioms Spectrum.repeat_iff
+#print axioms Spectrum.escape_count
+
+#print axioms Spectrum.run_image
+#print axioms Spectrum.run_block
+#print axioms Spectrum.empty_left
+
+#print axioms Spectrum.many_right
+#print axioms Spectrum.wins
+#print axioms Spectrum.misleads
+#print axioms Spectrum.long_run
