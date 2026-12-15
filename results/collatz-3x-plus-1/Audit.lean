@@ -51,6 +51,7 @@ import ConjectureLab.CollatzGapFixed
 import ConjectureLab.CollatzRoundDecoder
 import ConjectureLab.CollatzTritReduction
 import ConjectureLab.CollatzPalindromeSharp
+import ConjectureLab.CollatzMismatchModular
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -7196,3 +7197,184 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Palindrome.transfer
 #print axioms Palindrome.sufficient
 #print axioms Palindrome.predict_iff
+
+#print axioms Mismatch.record_rank
+#print axioms Mismatch.schedule
+
+#print axioms Mismatch.narrow_first
+#print axioms Mismatch.width
+#print axioms Mismatch.Schedule.small
+#print axioms Mismatch.Schedule.bound
+#print axioms Mismatch.Schedule.finite
+
+#print axioms Mismatch.peak
+#print axioms Mismatch.moved
+#print axioms Mismatch.scaled
+#print axioms Mismatch.Peak.high
+
+#print axioms Mismatch.charge
+#print axioms Mismatch.cheap
+#print axioms Mismatch.Schedule.paid
+
+#print axioms Mismatch.during_halves
+#print axioms Mismatch.halves_cost
+#print axioms Mismatch.Peak.prefix
+#print axioms Mismatch.Schedule.after
+#print axioms Mismatch.Schedule.cross
+
+#print axioms Mismatch.Schedule.stop
+#print axioms Mismatch.Break.pos
+#print axioms Mismatch.Break.prefix
+#print axioms Mismatch.Break.last
+#print axioms Mismatch.Break.drift_eq
+
+#print axioms Mismatch.rank_step
+#print axioms Mismatch.Break.matching
+#print axioms Mismatch.Break.change
+#print axioms Mismatch.reading
+
+#print axioms Mismatch.Break.suffix
+#print axioms Mismatch.pick
+#print axioms Mismatch.Pick.unique
+#print axioms Mismatch.Pick.record
+
+#print axioms Mismatch.Break.prior
+#print axioms Mismatch.Break.picked
+#print axioms Mismatch.Break.locate
+#print axioms Mismatch.Break.first_narrow
+
+#print axioms Mismatch.size_of_phase
+#print axioms Mismatch.Peak.large
+#print axioms Mismatch.Peak.lift
+
+#print axioms Mismatch.Frame.lower
+#print axioms Mismatch.Frame.matching
+#print axioms Mismatch.Frame.change
+#print axioms Mismatch.Frame.exit_mem
+
+#print axioms Mismatch.on_orbit
+#print axioms Mismatch.Frame.minimum
+
+#print axioms Mismatch.wide
+#print axioms Mismatch.Schedule.lower
+#print axioms Mismatch.short_cost
+#print axioms Mismatch.Frame.cost
+
+#print axioms Mismatch.turn
+#print axioms Mismatch.arc_mono
+#print axioms Mismatch.arc_zero
+#print axioms Mismatch.arc_full
+#print axioms Mismatch.arc_range
+#print axioms Mismatch.slot_inverse
+#print axioms Mismatch.slot_lt
+
+#print axioms Mismatch.arc_balance
+#print axioms Mismatch.wraps
+#print axioms Mismatch.arc_formula
+#print axioms Mismatch.slot_rank
+#print axioms Mismatch.arc_eq
+#print axioms Mismatch.ordered
+
+#print axioms Mismatch.rank_lower
+#print axioms Mismatch.phase_sum
+#print axioms Mismatch.phase_le
+#print axioms Mismatch.compare_phase
+#print axioms Mismatch.phase_add
+#print axioms Mismatch.phase_wrap
+
+#print axioms Mismatch.below_iff
+#print axioms Mismatch.bisect_spec
+#print axioms Mismatch.cut_spec
+
+#print axioms Mismatch.maximizer
+#print axioms Mismatch.chosen
+#print axioms Mismatch.phase_injective
+#print axioms Mismatch.Peak.unique
+
+#print axioms Mismatch.phase_clear
+#print axioms Mismatch.Peak.unshift
+#print axioms Mismatch.shift_eq
+
+#print axioms Mismatch.Peak.unwrapped
+#print axioms Mismatch.Peak.place
+#print axioms Mismatch.Peak.close
+#print axioms Mismatch.Peak.precision
+#print axioms Mismatch.Peak.decode
+#print axioms Mismatch.same_input
+
+#print axioms Mismatch.Schedule.unique
+#print axioms Mismatch.Schedule.scan
+#print axioms Mismatch.Frame.unique
+#print axioms Mismatch.Frame.power
+
+#print axioms Mismatch.Schedule.earned
+#print axioms Mismatch.Frame.before
+#print axioms Mismatch.Frame.clear
+#print axioms Mismatch.Frame.counts
+
+#print axioms Mismatch.split_visit
+#print axioms Mismatch.Frame.arrival
+#print axioms Mismatch.Frame.status
+
+#print axioms Mismatch.jump_exists
+#print axioms Mismatch.Jump.unique
+#print axioms Mismatch.Jump.bounds
+#print axioms Mismatch.Jump.short
+#print axioms Mismatch.Jump.clear
+#print axioms Mismatch.Jump.price
+
+#print axioms Mismatch.Frame.five
+#print axioms Mismatch.Jump.five
+#print axioms Mismatch.Jump.one
+#print axioms Mismatch.Jump.unit
+
+#print axioms Mismatch.select_pair
+#print axioms Mismatch.state_pos
+#print axioms Mismatch.jump
+#print axioms Mismatch.date_step
+#print axioms Mismatch.next
+#print axioms Mismatch.date_lower
+#print axioms Mismatch.symbol_pos
+#print axioms Mismatch.symbol_record
+
+#print axioms Mismatch.above
+#print axioms Mismatch.state_one
+#print axioms Mismatch.forever_five
+#print axioms Mismatch.hit_iff
+#print axioms Mismatch.short_iff
+
+#print axioms Mismatch.charge_pos
+#print axioms Mismatch.account
+#print axioms Mismatch.costs
+#print axioms Mismatch.escape_bound
+#print axioms Mismatch.total
+
+#print axioms Mismatch.floor_residue
+#print axioms Mismatch.lengths_large
+#print axioms Mismatch.lengths_bounded
+#print axioms Mismatch.escape_lengths
+#print axioms Mismatch.escape_limit
+#print axioms Mismatch.exit_limit
+
+#print axioms Mismatch.gap_sum
+#print axioms Mismatch.carry_iff
+#print axioms Mismatch.carry_repeat
+#print axioms Mismatch.carry_clear
+#print axioms Mismatch.escape_carry
+#print axioms Mismatch.cycle_iff
+
+#print axioms Mismatch.count_weight
+#print axioms Mismatch.count_carry
+#print axioms Mismatch.count_escape
+
+#print axioms Mismatch.test_sound
+#print axioms Mismatch.test_iff
+#print axioms Mismatch.classification
+#print axioms Mismatch.reduction
+
+#print axioms Mismatch.divide
+#print axioms Mismatch.rank_formula
+#print axioms Mismatch.reference_formula
+#print axioms Mismatch.mod_order
+#print axioms Mismatch.mod_endpoint
+#print axioms Mismatch.pick_iff

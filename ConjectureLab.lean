@@ -54,6 +54,7 @@ public import ConjectureLab.CollatzGapFixed
 public import ConjectureLab.CollatzRoundDecoder
 public import ConjectureLab.CollatzTritReduction
 public import ConjectureLab.CollatzPalindromeSharp
+public import ConjectureLab.CollatzMismatchModular
 public import ConjectureLab.CollatzDelayExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
