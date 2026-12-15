@@ -8,6 +8,7 @@ the row expansion. Use small degrees for this second calculation.
 from __future__ import annotations
 
 from argparse import ArgumentParser
+from bisect import bisect_left
 from typing import Iterator
 
 from verify_census import size
@@ -53,11 +54,12 @@ def checked(n: int, bound: int, k: int) -> list[int]:
 
 def compare(n: int, bound: int, k: int) -> tuple[int, int, bool]:
     """Counts below n and bound, followed by the finite inequality."""
-    if bound < n:
-        raise ValueError("the outer cutoff must be at least n")
-    points = checked(n, bound, k)
-    left = sum(y < n << k for y in points)
-    return left, len(points), len(points) <= (k+1)*(left+1)
+    if bound < 0:
+        raise ValueError("negative cutoff")
+    points = checked(n, max(n, bound), k)
+    left = bisect_left(points, n << k)
+    total = bisect_left(points, bound << k)
+    return left, total, total <= (k+1)*(left+1)
 
 
 def degree(hit: Clock, bound: int) -> int:
