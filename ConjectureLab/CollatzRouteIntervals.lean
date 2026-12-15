@@ -54,10 +54,10 @@ theorem pack (h : Channels n d t) (a : family z k B m)
   rw [f,e]
   exact ((higher_of_first (first x hx i hi)).join (q x hx).2.2).first
 
-/-- Width and multiplicity at the uniform inverse slope, with the
+/-- Width and multiplicity below the uniform inverse slope, with the
 two clocks, target and residue all prescribed. -/
 theorem intervals {q : ℕ} (p : 0 < q) :
-    ∀ᶠ n : ℕ in Filter.atTop, ∀ d t, n^(q+1) ≤ d^q → Routing.clock d ≤ t →
+    ∀ᶠ n : ℕ in Filter.atTop, ∀ d t, n^(q+1) ≤ d^q → early d ≤ t →
       ∀ z, ¬3 ∣ z → ∀ r < 2^n, Packed n d t z r := by
   obtain ⟨B,k,b⟩ := block_exists
   filter_upwards [b.room p] with n h
