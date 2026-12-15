@@ -77,6 +77,12 @@ class TritTests(unittest.TestCase):
             w = word(x, expected+5)
             self.assertEqual(obstruction(w), expected)
             self.assertIsNone(obstruction(w[:expected-1]))
+            if x in (27, 1723519):
+                # The earliest obstructed prefix ends in a 46-digit witness.
+                self.assertEqual(w[expected-5:expected], "11212")
+                length = next(k for k in range(1, expected+1)
+                              if 1 << k >= 3**(1+w[expected-k:expected].count("1")))
+                self.assertEqual(length, 46)
         # Every realization of an obstructed word is below 2**(length-1).
         for x in range(1, 1000):
             n = x.bit_length()
