@@ -49,6 +49,7 @@ import ConjectureLab.CollatzQueryTest
 import ConjectureLab.CollatzCoalescenceOrdinary
 import ConjectureLab.CollatzGapFixed
 import ConjectureLab.CollatzRoundDecoder
+import ConjectureLab.CollatzTritReduction
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -6958,3 +6959,130 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Rounding.last_reading
 #print axioms Rounding.decode
 #print axioms Rounding.by_readings
+
+#print axioms LeadTrit.place_bounds
+#print axioms LeadTrit.bit_cases
+#print axioms LeadTrit.two_iff
+#print axioms LeadTrit.one_iff
+#print axioms LeadTrit.from_two
+#print axioms LeadTrit.from_one
+#print axioms LeadTrit.rank_step
+
+#print axioms LeadTrit.pair
+#print axioms LeadTrit.mark_iff
+#print axioms LeadTrit.reach_iff
+
+#print axioms LeadTrit.count_identity
+#print axioms LeadTrit.First.unique
+#print axioms LeadTrit.last_three
+#print axioms LeadTrit.locate
+#print axioms LeadTrit.clocks
+#print axioms LeadTrit.decode
+
+#print axioms LeadTrit.no_adjacent
+#print axioms LeadTrit.no_triple
+#print axioms LeadTrit.fill
+#print axioms LeadTrit.test_iff
+#print axioms LeadTrit.observations
+#print axioms LeadTrit.two_digit_criterion
+
+#print axioms LeadTrit.cut
+#print axioms LeadTrit.horizontal
+#print axioms LeadTrit.cylinder
+#print axioms LeadTrit.plenty
+
+#print axioms LeadTrit.row_examples
+#print axioms LeadTrit.local_words
+#print axioms LeadTrit.lift_five
+#print axioms LeadTrit.lift_four
+#print axioms LeadTrit.sharp
+
+#print axioms LeadTrit.head_select
+#print axioms LeadTrit.split_bounds
+#print axioms LeadTrit.preserve
+#print axioms LeadTrit.room
+
+#print axioms LeadTrit.fixed_paths
+#print axioms LeadTrit.prescribed
+
+#print axioms LeadTrit.prescribed_clocks
+#print axioms LeadTrit.prepend
+#print axioms LeadTrit.proportion
+
+#print axioms LeadTrit.broad_iff
+#print axioms LeadTrit.broad_short
+#print axioms LeadTrit.broad_five
+#print axioms LeadTrit.word_layers
+#print axioms LeadTrit.word_clocks
+
+#print axioms LeadTrit.phase_bounds
+#print axioms LeadTrit.drift_eq
+#print axioms LeadTrit.drift_bounds
+#print axioms LeadTrit.drift_add
+#print axioms LeadTrit.positive_loop
+#print axioms LeadTrit.repeat_laps
+#print axioms LeadTrit.unbounded
+
+#print axioms LeadTrit.excess_iff
+#print axioms LeadTrit.excess_error
+#print axioms LeadTrit.injective_iff
+#print axioms LeadTrit.before_excess
+#print axioms LeadTrit.certificate_sound
+#print axioms LeadTrit.certificate_repeat
+#print axioms LeadTrit.certificate_iff
+
+#print axioms LeadTrit.weight_zero
+#print axioms LeadTrit.weight_step
+#print axioms LeadTrit.digit_cut
+#print axioms LeadTrit.interval_word
+#print axioms LeadTrit.word_interval
+#print axioms LeadTrit.exact_interval
+
+#print axioms LeadTrit.weight_log
+#print axioms LeadTrit.below_three
+#print axioms LeadTrit.weight_overlap
+#print axioms LeadTrit.broad_criterion
+#print axioms LeadTrit.obstruction
+#print axioms LeadTrit.small_source
+
+#print axioms LeadTrit.single_error
+#print axioms LeadTrit.price
+#print axioms LeadTrit.count_le
+#print axioms LeadTrit.overshoot
+
+#print axioms LeadTrit.high_word
+#print axioms LeadTrit.uniform_floor
+#print axioms LeadTrit.finite_floor
+#print axioms LeadTrit.late_words
+#print axioms LeadTrit.escape_by_words
+
+#print axioms LeadTrit.small_gap
+#print axioms LeadTrit.far
+#print axioms LeadTrit.reciprocal_pair
+#print axioms LeadTrit.separated
+
+#print axioms LeadTrit.packed
+#print axioms LeadTrit.reciprocal_cap
+#print axioms LeadTrit.nineteen
+#print axioms LeadTrit.reciprocal_sum
+
+#print axioms LeadTrit.reciprocal_bill
+#print axioms LeadTrit.packed_error
+#print axioms LeadTrit.positive_endpoint
+#print axioms LeadTrit.negative_endpoint
+#print axioms LeadTrit.farey
+
+#print axioms LeadTrit.high_broad
+#print axioms LeadTrit.forced_visit
+#print axioms LeadTrit.cycle_length
+#print axioms LeadTrit.same_parities
+#print axioms LeadTrit.compatible
+
+#print axioms LeadTrit.large_endpoints
+#print axioms LeadTrit.large_farey
+#print axioms LeadTrit.large_broad
+#print axioms LeadTrit.conditional
+
+#print axioms LeadTrit.counterexample_intervals
+#print axioms LeadTrit.reduction
+#print axioms LeadTrit.word_iff_late
