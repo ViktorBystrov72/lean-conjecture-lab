@@ -25,8 +25,10 @@ variable {d r s z u D B T : ℕ}
 
 variable {H : ℕ}
 
+def early (d : ℕ) := Routing.clock d - d/250000
+
 theorem Block.allocate (b : Block B k) (l : H+B*(H+reserve k+B) ≤ d)
-    (t0 : Routing.clock d ≤ t) :
+    (t0 : early d ≤ t) :
     ∃ m, d/165 ≤ m*(B/165+2) ∧ H+B*m ≤ d ∧
       H+Routing.clock (d-B*m)+(k*m+reserve k) ≤ t := by
   let m := (d-H)/B
@@ -41,7 +43,9 @@ theorem Block.allocate (b : Block B k) (l : H+B*(H+reserve k+B) ≤ d)
     rw [mul_add,mul_comm m 2]
     omega
   have e := Nat.mul_le_mul_right m b.saving
-  rw [mul_assoc,mul_assoc 419,add_mul,one_mul] at e
+  rw [mul_assoc,mul_assoc 199523,add_mul,one_mul] at e
+  have v : m ≤ B*m := Nat.le_mul_of_pos_left _ p
+  unfold early at t0
   unfold Routing.clock at *
   omega
 
