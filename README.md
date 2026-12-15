@@ -93,7 +93,9 @@ $$
 V=6-\sum_{k=0}^{\infty}\frac{8A_{2^k}-A_{2^{k+1}}}{8^{k+1}}.
 $$
 
-The gap is at most $72/n$. The finite search grows quickly, so we used separate geometric estimates and computer checks to get $1.9254401072553100\ldots\le V\le 2.25$. Whether a body of volume exactly $V$ can make both turns by a continuous motion remains open.
+The gap is at most $72/n$. Separate geometric estimates and computer checks give $1.9254401072553100\ldots\le V\le 2.25$. [Extending Khy Bolt’s gap-four construction](research/orourke-3d-sofa/attainment/BOLT_EXTENSION.md) gives the stronger lower bound $V>1.929463$ using the published passage.
+
+**Attainment remains open.** Can a body of volume exactly $V$ make both turns by a continuous motion? The [research notes](research/orourke-3d-sofa/attainment/) describe the remaining obstructions and give partial results with their checks.
 
 [Result and proof](results/orourke-3d-sofa/) · [Paper (PDF)](results/orourke-3d-sofa/orourke-distant-turns.pdf) · [Lean theorem](ConjectureLab/Orourke/Distant.lean) · [Numerical checks](results/orourke-3d-sofa/#numerical-bounds)
 
