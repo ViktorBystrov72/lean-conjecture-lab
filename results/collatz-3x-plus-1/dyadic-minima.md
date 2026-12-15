@@ -83,6 +83,9 @@ Indeed doubling preserves every witness, and all larger denominators
 give the same normalized least input.
 See [doubling](../../ConjectureLab/CollatzDyadicMinLeft.lean) and
 [precision](../../ConjectureLab/CollatzDyadicMinPrecision.lean).
+For each fixed $d$, `low_pos` and `low_image` supply a member of $S_d(n)$
+and `low_le` compares it with every denominator. The next section concerns
+one minimum over the union of all depths.
 
 ## Attainment over all depths
 
