@@ -4,8 +4,9 @@ from fractions import Fraction
 import unittest
 
 from verify_dyadic import minimum, rows
-from verify_increments import (changes, competitor, correction, first_drop,
-                               increment, passes, read, retained, window_check)
+from verify_increments import (avoids, barrier_check, budget_size, changes,
+                               competitor, correction, first_drop, increment,
+                               passes, passes_at, read, retained, window_check)
 
 
 def forward(x, t):
@@ -85,6 +86,23 @@ class IncrementTests(unittest.TestCase):
                 if r <= 0:
                     self.assertEqual(f.source(d-1, z) % 3, 0)
 
+    def test_equal_corrections(self):
+        for d, x in [(10, 14913), (11, 4971), (12, 1657)]:
+            self.assertEqual(read(x, d), (22, 211))
+            self.assertTrue(retained(x, d))
+            self.assertEqual(3**d*x, 3**12*1657)
+        for d in range(3, 9):
+            for v in self.data[d]:
+                zeroes = []
+                for k in range(d-2, d+1):
+                    row = self.data[k]
+                    old = self.data[k-1]
+                    z = v if v % 2 else v + 3**d
+                    zeroes.append(increment(k, z, old, row) == 0)
+                self.assertFalse(all(zeroes))
+                if zeroes[-2:] == [True, True]:
+                    self.assertEqual(self.data[d][v].source(d, z) % 16, 9)
+
     def test_means(self):
         lines = list(changes(8))
         for line in lines:
@@ -108,6 +126,51 @@ class IncrementTests(unittest.TestCase):
                 self.assertFalse(passes(z, share.numerator-1, share.denominator))
             self.assertEqual(passes(z, 3, 7), share <= Fraction(3, 7))
 
+    def test_portion(self):
+        for d in range(1, 9):
+            for z in range(1, 9):
+                r = correction(d, z, self.data[d])/z if z % 3 else Fraction()
+                self.assertTrue(passes_at(d, z, r.numerator, r.denominator))
+                if r:
+                    self.assertFalse(passes_at(d, z, r.numerator-1, r.denominator))
+                self.assertEqual(passes_at(d, z, 1, 32), r <= Fraction(1, 32))
+
+    def test_budget(self):
+        for bound in [0, 1, 7, 15**20-1, 15**20]:
+            self.assertEqual(budget_size(bound), bound)
+        for r in (15, 16, 100, 10**15):
+            self.assertEqual(budget_size(r**20), 15*r**19)
+            for j in (-2, -1, 0, 1, 2):
+                b = r**20+j
+                d = budget_size(b)
+                self.assertLessEqual(d, b)
+                self.assertLess((d-1)**20, 15**20*b**19)
+                self.assertTrue(d == b or d**20 >= 15**20*b**19)
+
+    def test_returns(self):
+        self.assertFalse(avoids(1, 2))
+        self.assertTrue(avoids(2, 1))
+        for z in range(1, 35):
+            for d in range(20):
+                self.assertEqual(avoids(z, d), all(forward(z, j)[0] != z
+                                 for j in range(1, d+1)))
+
+    def test_barrier(self):
+        self.assertTrue(barrier_check(2, 2))
+        self.assertFalse(barrier_check(3, 3))
+        self.assertFalse(barrier_check(1, 8, 7))
+        for b in range(8):
+            for d in range(8):
+                for m in range(b+2):
+                    expected = m <= b <= d
+                    for z in range(b+1, (3*b+1)//2+1):
+                        if z % 3 == 2:
+                            v = correction(d+1, z, self.data[d+1])
+                            expected &= v*(32*m+1) <= z
+                    self.assertEqual(barrier_check(m, b, d), expected)
+                    if b == d:
+                        self.assertEqual(barrier_check(m, b), expected)
+
     def test_window(self):
         for m in range(6):
             for bound in range(6):
@@ -121,6 +184,9 @@ class IncrementTests(unittest.TestCase):
         for f, args in [(retained, (2, 1)), (read, (1, -1)), (passes, (1, 2, 1)),
                         (passes, (0, 1, 2)), (window_check, (-1, 1)),
                         (competitor, (1, 1, 1, 1, 0)),
+                        (passes_at, (0, 1, 0, 1)), (budget_size, (-1,)),
+                        (avoids, (0, 1)), (avoids, (1, -1)),
+                        (barrier_check, (-1, 2)), (barrier_check, (1, 2, -1)),
                         (increment, (1, 2, {}, {})), (first_drop, (0, 5))]:
             with self.assertRaises(ValueError):
                 f(*args)
