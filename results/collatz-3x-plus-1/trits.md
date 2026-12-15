@@ -79,13 +79,13 @@ Indeed whenever $2^i\le y$, the leading digit at time $i$ is the leading digit o
 
 It suffices to have **one** realization $y\ge 2^{N-1}$. Appending any number of arbitrary lower ternary digits to $y$ preserves the observations, by the same truncation identity. Hence failure of extendibility forces every realization below $2^{N-1}$. Each realized four-digit word is extendible. Of the seven realized five-digit words only `21212` fails. The other six are realized by $16,18,24,27,32,36$. Thus span four, including both end observations, is minimal for a positive arrival certificate from the observation string alone **if a nonterminating orbit exists**, as the construction below shows.
 
-Since $\log W_i=b\log3+G_i$, the interval is nonempty exactly when the range of $G_i$ has width less than $\log3$. On every subword the drift is strictly greater than $-\log3$. Consequently failure is equivalent to a subword of length $t$ with $G_t\ge\log3$, measuring drift from that subword's start. The first such failure for 27 occurs at length 54. For 1723519 it occurs at length 333.
+Since $\log W_i=b\log3+G_i$, the interval is nonempty exactly when the range of $G_i$ has width less than $\log3$. On every subword the drift is strictly greater than $-\log3$. Consequently failure is equivalent to a subword of length $t$ with $G_t\ge\log3$, measuring drift from that subword's start. The first nonextendible prefix has length 54 for 27 and length 333 for 1723519. In both cases the shortest subword witnessing failure within that prefix has length 46 and ends at its right edge.
 
 [Truncation](../../ConjectureLab/CollatzTritPrefix.lean) · [Short words](../../ConjectureLab/CollatzTritSharp.lean) · [Exact interval](../../ConjectureLab/CollatzTritInterval.lean) · [Subwords](../../ConjectureLab/CollatzTritSpacing.lean)
 
 ## Prescribing a time and a residue
 
-Fix $M>0$, any residue $R$, and a width $L+1$. For an extendible word there is a constant $C$ such that for every $m\ge0$ and every $D\ge C+9m$ there are at least $2^m$ disjoint intervals of this width. Their left endpoints are $R\bmod M$. Every member of every interval has the word and the same first-visit clock $(t,d)$ with $t+d=D$. For $M=2^k$ and $R=x$, the left endpoints share the first $k$ shortcut parities of $x$, and the same comparison holds after adding any $i\le L$ to both.
+Fix $M>0$, any residue $R$, and a width $L+1$. For an extendible word there is a constant $C$ such that for every $m\ge0$ and every $D\ge C+9m$ there are at least $2^m$ disjoint intervals of this width. Their left endpoints are $R\bmod M$. Every member of every interval has the word and the same first-visit clock $(t,d)$ with $t+d=D$. For $M=2^k$ and $R=x$, the left endpoints share the first $k$ shortcut parities of $x$, and the [same comparison](../../ConjectureLab/CollatzTritHorizon.lean) holds after adding any $i\le L$ to both.
 
 Conversely, realizations at every sufficiently late first-visit time imply extendibility, since a bounded set of starts allows only finitely many first times. Thus (3) also decides this question. Furthermore there exists $J$ such that for every $D\ge J$ we can place at least $2^{-J}$ times the size of the whole first-visit layer as disjoint intervals with these observations and residue. Here only $D$ needs to be common to the different intervals.
 
@@ -127,7 +127,7 @@ If the minimum input of the full word is $m$, then $3mg<t$. The [two-logarithm b
 
 ### A sharper finite range
 
-Set $H=3145728$. If all inputs are at least $H$, any two in a block of 19 have ratio at least $41/39$ when ordered by size. For a time difference $1\le r<19$ and any odd count $j$, $|r\log2-j\log3|\ge0.052$. The correction is at most $18/(3H)$ and $\log(41/39)\le2/39$. The reciprocals therefore sum to at most $\sum_{j=0}^{18}(39/41)^j/H<38/(3H)$. Summing over full blocks and at most 18 remaining terms, then telescoping the second inequality for $e$, gives
+Set $H=3145728$. If all inputs are at least $H$, any two in a block of 19 have ratio at least $41/39$ when ordered by size. For a time difference $1\le r<19$ and any odd count $j$, $|r\log2-j\log3|\ge0.052$. The correction is at most $18/(3H)$ and $\log z\le z-1$ bounds the log of a ratio $z<41/39$ by less than $2/39$. The reciprocals therefore sum to at most $\sum_{j=0}^{18}(39/41)^j/H<38/(3H)$. Summing over full blocks and at most 18 remaining terms, then telescoping the second inequality for $e$, gives
 $$
  4H E_t\le 2t/3+7 .
 $$
