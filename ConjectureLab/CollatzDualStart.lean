@@ -53,5 +53,22 @@ theorem reading_iff (p : 0 < x) (d t : ℕ) :
     Nat.div_one]
   rfl
 
+/-- Consecutive readings, including the two initial divisions. -/
+theorem reading_stride (p : 0 < x) (d : ℕ) :
+    reading x (d+1) = reading x d+1 ∨ reading x (d+1) = reading x d+2 := by
+  let t := reading x d
+  obtain ⟨a,b⟩ := (reading_iff p d t).mp rfl
+  have h := ones_step t (16*x)
+  rw [b] at h
+  rcases bit_cases (orbit shortcut (t+1) (16*x)) with e|e
+  · exact Or.inl ((reading_iff p _ (t+1)).mpr ⟨by omega,e⟩)
+  have l := ones_step (t+1) (16*x)
+  rw [e] at l
+  right
+  apply (reading_iff p _ (t+1+1)).mpr
+  refine ⟨by omega,?_⟩
+  rw [shortcut_orbit_add (t+1) 1]
+  exact no_adjacent (shortcut_positive (by positivity) _) e
+
 end
 end ConjectureLab.Collatz.BinaryReadings
