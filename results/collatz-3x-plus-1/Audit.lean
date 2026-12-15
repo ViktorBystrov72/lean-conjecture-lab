@@ -56,6 +56,7 @@ import ConjectureLab.CollatzDualPair
 import ConjectureLab.CollatzSyncCylinder
 import ConjectureLab.CollatzTiltMinimum
 import ConjectureLab.CollatzRouteTest
+import ConjectureLab.CollatzLinearSyncIntervals
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -8421,3 +8422,164 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Route.pass
 #print axioms Route.fail
 #print axioms Route.criterion
+
+#print axioms LinearSync.strip_mem
+#print axioms LinearSync.strip_end
+#print axioms LinearSync.strip_step
+#print axioms LinearSync.strip_eq
+
+#print axioms LinearSync.extra
+#print axioms LinearSync.strip_size
+#print axioms LinearSync.spot_strip
+
+#print axioms LinearSync.frequency_bound
+#print axioms LinearSync.presence_sum
+#print axioms LinearSync.frequency_sum
+
+#print axioms LinearSync.good_count
+#print axioms LinearSync.label_count
+
+#print axioms LinearSync.rare_cost
+#print axioms LinearSync.coefficient
+#print axioms LinearSync.count_mean
+
+#print axioms LinearSync.below_mean
+#print axioms LinearSync.few_at
+#print axioms LinearSync.few
+
+#print axioms LinearSync.lag_pos
+#print axioms LinearSync.funds_le
+#print axioms LinearSync.prob
+#print axioms LinearSync.slope_eq
+#print axioms LinearSync.slope_pos
+#print axioms LinearSync.slope_bound
+
+#print axioms LinearSync.dist_succ
+#print axioms LinearSync.dist_zero
+#print axioms LinearSync.dist_mono
+#print axioms LinearSync.dist_growth
+#print axioms LinearSync.lag_sum_step
+#print axioms LinearSync.dist_telescope
+#print axioms LinearSync.dist_bound
+
+#print axioms LinearSync.score_pos
+#print axioms LinearSync.score_zero
+#print axioms LinearSync.score_bound
+#print axioms LinearSync.score_growth
+#print axioms LinearSync.gap_move
+#print axioms LinearSync.gap_expect
+
+#print axioms LinearSync.dist_move
+#print axioms LinearSync.move_decrease
+#print axioms LinearSync.decrease
+
+#print axioms LinearSync.square_pos
+#print axioms LinearSync.square_mono
+#print axioms LinearSync.square_change
+#print axioms LinearSync.mix_square
+#print axioms LinearSync.mix_sum
+#print axioms LinearSync.pick_digit
+
+#print axioms LinearSync.change_sq
+#print axioms LinearSync.shifted
+
+#print axioms LinearSync.top_exists
+#print axioms LinearSync.act_mem
+#print axioms LinearSync.act_size
+#print axioms LinearSync.act_add
+#print axioms LinearSync.centre_add
+#print axioms LinearSync.Valid.act
+#print axioms LinearSync.branch_bounds
+#print axioms LinearSync.Below.act
+#print axioms LinearSync.Top.next
+
+#print axioms LinearSync.total_pos
+#print axioms LinearSync.after_le
+#print axioms LinearSync.total_mix
+#print axioms LinearSync.within
+#print axioms LinearSync.nearby
+
+#print axioms LinearSync.hundred
+#print axioms LinearSync.damp
+#print axioms LinearSync.smooth
+#print axioms LinearSync.rest_growth
+
+#print axioms LinearSync.fuse_word
+#print axioms LinearSync.fuse_tie
+#print axioms LinearSync.tie
+#print axioms LinearSync.omit_top
+
+#print axioms LinearSync.forced_bound
+#print axioms LinearSync.resolve
+
+#print axioms LinearSync.bar_le
+#print axioms LinearSync.bar_drop
+#print axioms LinearSync.bar_last
+#print axioms LinearSync.smaller
+#print axioms LinearSync.allowance_bound
+#print axioms LinearSync.bill_bound
+
+#print axioms LinearSync.energy_pos
+#print axioms LinearSync.total_le_value
+#print axioms LinearSync.term_mono
+#print axioms LinearSync.energy_image
+#print axioms LinearSync.erase_image
+#print axioms LinearSync.finished
+
+#print axioms LinearSync.next_bound
+#print axioms LinearSync.mean_energy
+#print axioms LinearSync.strict_step
+
+#print axioms LinearSync.gap_growth
+#print axioms LinearSync.paid_term
+#print axioms LinearSync.tie_step
+
+#print axioms LinearSync.transition
+#print axioms LinearSync.act_zero
+#print axioms LinearSync.value_add
+
+#print axioms LinearSync.Plan.iterate
+#print axioms LinearSync.Plan.merge
+
+#print axioms LinearSync.wide
+#print axioms LinearSync.limits
+#print axioms LinearSync.Small.mono
+#print axioms LinearSync.Small.bounds
+
+#print axioms LinearSync.room
+#print axioms LinearSync.initial_zero
+#print axioms LinearSync.small_bill
+
+#print axioms LinearSync.low_merge
+#print axioms LinearSync.merge_rows
+
+#print axioms LinearSync.fourth
+#print axioms LinearSync.enough
+#print axioms LinearSync.available
+#print axioms LinearSync.ready
+
+#print axioms LinearSync.initial_below
+#print axioms LinearSync.complete
+#print axioms LinearSync.uniform
+#print axioms LinearSync.prescribed
+
+#print axioms LinearSync.all_sizes
+#print axioms LinearSync.minimum_bounds
+#print axioms LinearSync.minimum_large
+
+#print axioms LinearSync.scale_width
+#print axioms LinearSync.scale_time
+#print axioms LinearSync.seed
+#print axioms LinearSync.overhead
+
+#print axioms LinearSync.allocation
+#print axioms LinearSync.windows
+
+#print axioms LinearSync.ternary_grid
+#print axioms LinearSync.readings
+
+#print axioms LinearSync.locate
+#print axioms LinearSync.under_prefix
+
+#print axioms LinearSync.next_prefix
+#print axioms LinearSync.intervals
