@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 -/
 
 @[expose] public section
-namespace ConjectureLab.Collatz.Dual
+namespace ConjectureLab.Collatz.BinaryReadings
 
 open Filter Finset LeadTrit Partners Real Periods
 open Palindrome (rank residue ones ones_step ones_add ones_sum)
@@ -74,4 +74,4 @@ theorem replicate (p : 0 < M) (r L : ℕ) :
   exact (agree (q _ (hi x i b)) e).symm.trans (agree (q _ (hi x 0 (by omega))) e)
 
 end
-end ConjectureLab.Collatz.Dual
+end ConjectureLab.Collatz.BinaryReadings
