@@ -8,6 +8,8 @@ Let $T(n,k)$ count arrays of length $n$ with $i\le x_i\le i+k$ and at most two c
 
 **Columns.** For every $k\ge2$ there is an integer recurrence of order $d=3\cdot2^{k-2}$ valid from the first possible index. The denominator degree of the generating function exceeds the numerator degree by exactly $3(k-1)$. We prove minimality through width 24. Whether the order is minimal for every width remains open here.
 
+**Follow-up research.** The [five companion notes](../../research/oeis-a250351/) give a [superlinear lower bound](../../research/oeis-a250351/Superlinear.pdf) for the minimal order $L_k$. For some absolute $c>0$ and all sufficiently large $k$, we have $L_k\ge c\,k\log k$. The notes also study the growth constant, the leading poles and equivalent tests for cancellation. These further results are outside the paper and the Lean formalization.
+
 ## The 14 OEIS formulas
 
 The FORMULA section of [A250351, revision 10](https://oeis.org/A250351/internal) lists seven empirical row polynomials and seven empirical column recurrences. **All 14 hold for every index in the stated ranges.** The [Lean kernel](#lean) checks the general arguments and the finite calculations in [ShiftedArraysFormulas.lean](../../ConjectureLab/ShiftedArraysFormulas.lean).
