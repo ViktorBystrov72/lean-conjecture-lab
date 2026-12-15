@@ -73,11 +73,15 @@ def first_drop(x: int, budget: int) -> int | None:
     return hi
 
 
+def passes_at(d: int, z: int, a: int, b: int) -> bool:
+    """Compare V_d(z)/z with a/b, using zero for multiples of three."""
+    if min(z, d, b) < 1 or not 0 <= a <= b:
+        raise ValueError("positive depth and target, threshold in [0,1] required")
+    return z % 3 == 0 or competitor(4*d, d, z, (b-a)*z, b*3**d) is None
+
+
 def passes(z: int, a: int, b: int) -> bool:
-    """Compare V_z(z)/z with a/b, using zero for multiples of three."""
-    if z < 1 or b < 1 or not 0 <= a <= b:
-        raise ValueError("positive target and threshold in [0,1] required")
-    return z % 3 == 0 or competitor(4*z, z, z, (b-a)*z, b*3**z) is None
+    return passes_at(z, z, a, b)
 
 
 def window_check(m: int, bound: int) -> bool:
@@ -92,6 +96,48 @@ def window_check(m: int, bound: int) -> bool:
         if z % 3 == 2 and not passes(z, 1, 32*m+1):
             return False
     return True
+
+
+def budget_size(bound: int) -> int:
+    """Least D with D >= B or D^20 >= 15^20 B^19."""
+    if bound < 0:
+        raise ValueError("negative bound")
+    target = 15**20 * bound**19
+    lo, hi = -1, bound
+    while hi - lo > 1:
+        mid = (hi+lo)//2
+        if mid**20 >= target:
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+def avoids(z: int, steps: int) -> bool:
+    """Return True if no positive return time to z is at most steps."""
+    check(z, steps)
+    y = z
+    for _ in range(steps):
+        y = (3*y+1)//2 if y % 2 else y//2
+        if y == z:
+            return False
+    return True
+
+
+def barrier_check(m: int, bound: int, steps: int | None = None) -> bool:
+    """Check possible cycle maxima and the entire outer window at depth D+1."""
+    size = budget_size(bound)
+    if steps is None:
+        steps = size
+    if min(m, steps) < 0:
+        raise ValueError("negative range or budget")
+    if bound < m or steps < size:
+        return False
+    for z in range(3, bound+1):
+        if z % 18 in (2, 8) and not avoids(z, steps):
+            return False
+    return all(passes_at(steps+1, z, 1, 32*m+1)
+               for z in range(bound+1, (3*bound+1)//2+1) if z % 3 == 2)
 
 
 def correction(d: int, z: int, row: Table) -> Fraction:
@@ -176,6 +222,8 @@ def main() -> None:
     modes.add_argument("--changes", type=int, metavar="D")
     modes.add_argument("--window", type=int, nargs=2, metavar=("M", "B"))
     modes.add_argument("--test", type=int, nargs=3, metavar=("Z", "A", "B"))
+    modes.add_argument("--barrier", type=int, nargs=2, metavar=("M", "B"))
+    modes.add_argument("--size", type=int, metavar="B")
     parser.add_argument("--budget", type=int, default=40)
     args = parser.parse_args()
     if args.drops:
@@ -189,6 +237,10 @@ def main() -> None:
             print(*row)
     elif args.window:
         print(window_check(*args.window))
+    elif args.barrier:
+        print("steps", budget_size(args.barrier[1]), "passed", barrier_check(*args.barrier))
+    elif args.size is not None:
+        print(budget_size(args.size))
     else:
         print(passes(*args.test))
 
