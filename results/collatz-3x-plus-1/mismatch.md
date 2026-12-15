@@ -45,7 +45,7 @@ $$
 
 On the orbit from $2^w x$ the word of length $t$ contains exactly one minimal obstruction. It begins at $t-k$ and ends at the changed digit. Its exit is **on the original orbit**, at $y=T^{j+1}x$. The original orbit also contains its minimum $m$ over the $k$ inputs, even if the word begins before the original start. We have $3m<kp$.
 
-For the sequence in the table use $n=x$ at each comparison, starting afresh at $y$. The comparison always includes the first disagreement. A length counts the entire palindrome, including any part before $x$. The number of actual shortcuts is $j+1$.
+For the sequence in the table use $n=x$ at each comparison, starting afresh at $y$. A different common bound can change the exit. For $x=71$ the choices $n=71$ and $n=10000$ give $y=244$ and $y=251$, respectively. The comparison always includes the first disagreement. A length counts the entire palindrome, including any part before $x$. The number of actual shortcuts is $j+1$.
 
 [Schedule](../../ConjectureLab/CollatzMismatchNext.lean) · [First change](../../ConjectureLab/CollatzMismatchDigit.lean) · [Original orbit](../../ConjectureLab/CollatzMismatchFrame.lean) · [Existence and uniqueness](../../ConjectureLab/CollatzMismatchScan.lean) · [Iteration](../../ConjectureLab/CollatzMismatchSequence.lean)
 
@@ -78,7 +78,7 @@ $$
  E_1(x)=\log(1+1/(3x))\ge 1/(3x+1)>g_q+g_p.
 $$
 
-Consequently $G_i(z)>g_p$ for all $i>w$. At $i=p$ a drift in $[0,L)$ would equal $g_p$, so a crossing of $L$ must have occurred. At the first such $t$ the leading-one counts are $r_i$ for $i<t$ and $r_t-1$ at $t$, giving exactly the stated change.
+Indeed $g_q+g_p<2g_q\le 2/(6n+3)<1/(3x+1)$. Consequently $G_i(z)>g_p$ for all $i>w$. At $i=p$ a drift in $[0,L)$ would equal $g_p$, so a crossing of $L$ must have occurred. At the first such $t$ the leading-one counts are $r_i$ for $i<t$ and $r_t-1$ at $t$, giving exactly the stated change.
 
 For $x=2^s x'$ with $x'$ odd, the maximizing shift for $x'$ is $w+s$. To see this, its chosen multiple is at least $6n+3$ by the strict lower bound on $B/2^w-x$ coming from integrality of $B-2^w x$. Thus its exponent is at least $s+3$. Dropping the first $s$ candidates cannot remove the maximum. The new candidates at indices $p,\ldots,p+s-1$ for $x'$ each come from a number $b\le n$ with phase increased by at most $g_p$. The bound $\phi(b)+g_p+g_q<L$ follows from $L-\phi(b)\ge\log(1+1/b)$. This proves the shift assertion and extends the comparison to every positive input.
 
@@ -132,7 +132,7 @@ $$
 
 Indeed $u_{j+1}(x)+h(x)+r_w+1=r_t+h(y)$ from the leading-one count, and the actual segment takes $j+1+u_{j+1}(x)$ ordinary steps. No decrease of the input value is assumed. For example the first exit from 27 is 251.
 
-By iterating, any first visit forces a length 5 since each comparison advances by at least two shortcuts. After a 5 the new start is 1. Also **any** term below 12079 guarantees that a 5 will eventually occur by the [unconditional finite horizon](palindromes.md#a-reduction-covering-every-positive-orbit).
+By iterating, any first visit forces a length 5 since each comparison advances by at least two shortcuts. After a 5 the new start is 1. Also **any** selected length below 12079 guarantees that a 5 will eventually occur by the [unconditional finite horizon](palindromes.md#a-reduction-covering-every-positive-orbit).
 
 [No early visit](../../ConjectureLab/CollatzMismatchBefore.lean) · [Exact recursion](../../ConjectureLab/CollatzMismatchArrival.lean) · [Five](../../ConjectureLab/CollatzMismatchFive.lean) · [Prefix with no five](../../ConjectureLab/CollatzMismatchHit.lean)
 
@@ -147,7 +147,7 @@ $$
 
 Here $j,w,t$ are local to the comparison at $x_i$. The errors add over adjacent actual paths.
 
-On escape all inputs are distinct and at least 3145728. The [high-input estimate](../../ConjectureLab/CollatzRoundBound.lean) gives
+On escape all inputs are distinct and [at least 16384](../../ConjectureLab/CollatzResidueThreshold.lean), which suffices here. The [high-input estimate](../../ConjectureLab/CollatzRoundBound.lean) gives
 
 $$
  E_{t_n}(x)\le 0.31122 + 91/16382 + 2/8190 < 1/3.
@@ -195,6 +195,8 @@ Run in `results/collatz-3x-plus-1` with Python 3.9 or later. The budget counts a
 ```sh
 python3 -B verify_mismatch.py --budget 1000 1 7 27 993 1455 1456 2838 1723519
 python3 -B verify_mismatch.py --range 4096 27 993 1455 1456
+python3 -B verify_mismatch.py --range 71 71
+python3 -B verify_mismatch.py --range 10000 71
 python3 -B verify_mismatch.py --budget 71 27
 python3 -B -m unittest test_mismatch
 ```
