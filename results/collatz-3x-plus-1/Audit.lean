@@ -52,6 +52,7 @@ import ConjectureLab.CollatzRoundDecoder
 import ConjectureLab.CollatzTritReduction
 import ConjectureLab.CollatzPalindromeSharp
 import ConjectureLab.CollatzMismatchModular
+import ConjectureLab.CollatzDualPair
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -7378,3 +7379,123 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Mismatch.mod_order
 #print axioms Mismatch.mod_endpoint
 #print axioms Mismatch.pick_iff
+
+#print axioms Dual.grows
+#print axioms Dual.cut
+#print axioms Dual.grid
+#print axioms Dual.raw
+#print axioms Dual.smaller
+
+#print axioms Dual.at_iff
+#print axioms Dual.monotone
+#print axioms Dual.OneAt.unique
+#print axioms Dual.position_lt
+#print axioms Dual.restored
+#print axioms Dual.initial_lt
+#print axioms Dual.initial
+
+#print axioms Dual.enough
+#print axioms Dual.restart
+#print axioms Dual.at_position
+#print axioms Dual.binary
+#print axioms Dual.remainder
+
+#print axioms Dual.odd_power
+#print axioms Dual.baseline_lt
+#print axioms Dual.prefix_rank
+#print axioms Dual.compare_before
+#print axioms Dual.before
+#print axioms Dual.number
+
+#print axioms Dual.index_eq
+#print axioms Dual.actual
+#print axioms Dual.predicted
+#print axioms Dual.earlier
+#print axioms Dual.first
+
+#print axioms Dual.plateau
+#print axioms Dual.formula
+#print axioms Dual.forecast_first
+
+#print axioms Dual.next_one
+#print axioms Dual.stride
+#print axioms Dual.ordered
+#print axioms Dual.spread
+
+#print axioms Dual.triple_mark
+#print axioms Dual.triple_power
+#print axioms Dual.power_triple
+
+#print axioms Dual.ending
+#print axioms Dual.last_window
+#print axioms Dual.two_bits
+#print axioms Dual.six
+
+#print axioms Dual.start_zero
+#print axioms Dual.start_one
+#print axioms Dual.shifted
+#print axioms Dual.height
+#print axioms Dual.reading_iff
+
+#print axioms Dual.signal_window
+#print axioms Dual.signal_exact
+#print axioms Dual.signal_of_power
+#print axioms Dual.power_iff
+
+#print axioms Dual.from_clock
+#print axioms Dual.onset_iff
+#print axioms Dual.decode
+#print axioms Dual.visit
+#print axioms Dual.by_lengths
+#print axioms Dual.unpadded
+
+#print axioms Dual.low
+#print axioms Dual.tail
+
+#print axioms Dual.unequal
+#print axioms Dual.stable
+
+#print axioms Dual.threshold
+#print axioms Dual.window_lt
+#print axioms Dual.common
+
+#print axioms Dual.lift_three
+#print axioms Dual.exponent
+#print axioms Dual.seed
+
+#print axioms Dual.Seed.close_left
+#print axioms Dual.radius_left
+#print axioms Dual.Seed.start_right
+#print axioms Dual.Seed.right
+
+#print axioms Dual.smaller_budget
+#print axioms Dual.Seed.late
+#print axioms Dual.Seed.same
+#print axioms Dual.Seed.delay
+
+#print axioms Dual.valuation
+#print axioms Dual.Seed.carried
+#print axioms Dual.Seed.offset_eq
+
+#print axioms Dual.rem_time
+#print axioms Dual.rem_depth
+#print axioms Dual.rem_ordinary
+
+#print axioms Dual.Seed.matches
+#print axioms Dual.Match.excludes
+#print axioms Dual.Match.lower
+#print axioms Dual.Seed.delay_bound
+
+#print axioms Dual.family
+#print axioms Dual.sharp
+#print axioms Dual.no_earlier_test
+
+#print axioms Dual.shared_grid
+#print axioms Dual.quotient
+#print axioms Dual.exists_bits
+#print axioms Dual.agree
+
+#print axioms Dual.replicate
+
+#print axioms Dual.pair
+#print axioms Dual.paired_iff
