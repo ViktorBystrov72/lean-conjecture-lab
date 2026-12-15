@@ -59,6 +59,7 @@ import ConjectureLab.CollatzRouteTest
 import ConjectureLab.CollatzLinearSyncIntervals
 import ConjectureLab.CollatzLinearRouteTest
 import ConjectureLab.CollatzSpectrumDelay
+import ConjectureLab.CollatzDyadicMinCopies
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -8903,3 +8904,206 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Spectrum.wins
 #print axioms Spectrum.misleads
 #print axioms Spectrum.long_run
+
+#print axioms DyadicMin.unit_scale
+#print axioms DyadicMin.lift16
+#print axioms DyadicMin.large_offset
+
+#print axioms DyadicMin.Guard.down
+#print axioms DyadicMin.obstruction
+#print axioms DyadicMin.guarded
+
+#print axioms DyadicMin.possible
+#print axioms DyadicMin.left_image
+#print axioms DyadicMin.left_le
+#print axioms DyadicMin.left_self
+#print axioms DyadicMin.left_pos
+#print axioms DyadicMin.left_guard
+#print axioms DyadicMin.double
+#print axioms DyadicMin.raise
+
+#print axioms DyadicMin.time_divides
+#print axioms DyadicMin.enough
+#print axioms DyadicMin.low_image
+#print axioms DyadicMin.low_pos
+#print axioms DyadicMin.low_le
+#print axioms DyadicMin.exact_precision
+#print axioms DyadicMin.monotone
+
+#print axioms DyadicMin.low_same
+#print axioms DyadicMin.attain
+#print axioms DyadicMin.Attains.bottom
+#print axioms DyadicMin.Attains.fixed
+#print axioms DyadicMin.floor_exists
+
+#print axioms DyadicMin.bottom_scale
+#print axioms DyadicMin.bottom_iff
+#print axioms DyadicMin.power_bottom
+#print axioms DyadicMin.odd_bottom
+#print axioms DyadicMin.miss_to_bottom
+
+#print axioms DyadicMin.drop_iff
+#print axioms DyadicMin.Drop.later
+#print axioms DyadicMin.bottom_no_drop
+#print axioms DyadicMin.reduction
+#print axioms DyadicMin.single_test
+
+#print axioms DyadicMin.optimal_iff
+#print axioms DyadicMin.odd_pow_unique
+#print axioms DyadicMin.Optimal.unique
+
+#print axioms DyadicMin.low_scale
+#print axioms DyadicMin.drop_scale
+#print axioms DyadicMin.left_stays
+#print axioms DyadicMin.exists_odd
+#print axioms DyadicMin.Optimal.time
+
+#print axioms DyadicMin.translate
+#print axioms DyadicMin.retract
+#print axioms DyadicMin.odd_shift
+#print axioms DyadicMin.transfer
+#print axioms DyadicMin.Optimal.block
+#print axioms DyadicMin.Optimal.reduce
+
+#print axioms DyadicMin.power_odd
+#print axioms DyadicMin.anchor_odd
+#print axioms DyadicMin.anchor_mod
+#print axioms DyadicMin.anchor_lt
+#print axioms DyadicMin.anchor_unit
+#print axioms DyadicMin.decompose
+#print axioms DyadicMin.unit_residue
+#print axioms DyadicMin.code_exists
+#print axioms DyadicMin.code
+
+#print axioms DyadicMin.code_bounds
+#print axioms DyadicMin.term_optimal
+#print axioms DyadicMin.term_read
+#print axioms DyadicMin.term_nodrop
+#print axioms DyadicMin.classes
+#print axioms DyadicMin.disjoint
+
+#print axioms DyadicMin.mem_survivors
+#print axioms DyadicMin.term_lt
+#print axioms DyadicMin.period_count
+#print axioms DyadicMin.probability
+
+#print axioms DyadicMin.density_nonneg
+#print axioms DyadicMin.density_le
+#print axioms DyadicMin.exponential
+#print axioms DyadicMin.summable
+#print axioms DyadicMin.limit
+#print axioms DyadicMin.antitone
+
+#print axioms DyadicMin.in_slice
+#print axioms DyadicMin.window_count
+#print axioms DyadicMin.window_bound
+
+#print axioms DyadicMin.slot_price
+#print axioms DyadicMin.price_clock
+#print axioms DyadicMin.price_window
+
+#print axioms DyadicMin.ternary_term
+#print axioms DyadicMin.binary_term
+#print axioms DyadicMin.interval
+#print axioms DyadicMin.permanent
+
+#print axioms DyadicMin.optimal_prefix
+#print axioms DyadicMin.gap_path
+#print axioms DyadicMin.end_even
+#print axioms DyadicMin.earlier
+#print axioms DyadicMin.read_next
+
+#print axioms DyadicMin.Extension.prefixOpt
+#print axioms DyadicMin.Extension.shift
+#print axioms DyadicMin.Extension.down
+#print axioms DyadicMin.Allowed.down
+#print axioms DyadicMin.Allowed.parity
+
+#print axioms DyadicMin.Allowed.next
+#print axioms DyadicMin.Allowed.exact
+#print axioms DyadicMin.Allowed.length
+#print axioms DyadicMin.mem_gaps
+#print axioms DyadicMin.consecutive
+
+#print axioms DyadicMin.next_congr
+#print axioms DyadicMin.extend_le
+#print axioms DyadicMin.extend_iff
+#print axioms DyadicMin.next_test
+
+#print axioms DyadicMin.split_optimal
+#print axioms DyadicMin.parent_le
+#print axioms DyadicMin.parent_eq
+#print axioms DyadicMin.clock_eq
+
+#print axioms DyadicMin.Child.unit
+#print axioms DyadicMin.Child.law
+#print axioms DyadicMin.Child.time
+#print axioms DyadicMin.Child.unique
+#print axioms DyadicMin.Child.parent
+#print axioms DyadicMin.onto
+#print axioms DyadicMin.child_exists
+#print axioms DyadicMin.edge
+
+#print axioms DyadicMin.gap_set
+#print axioms DyadicMin.allowed_iff
+#print axioms DyadicMin.by_parent
+#print axioms DyadicMin.average
+#print axioms DyadicMin.distribution
+
+#print axioms DyadicMin.geometric
+#print axioms DyadicMin.loss
+#print axioms DyadicMin.strict
+#print axioms DyadicMin.threshold
+
+#print axioms DyadicMin.le_peak
+#print axioms DyadicMin.at_peak
+#print axioms DyadicMin.peak_bounds
+#print axioms DyadicMin.peak_precise
+#print axioms DyadicMin.flip
+
+#print axioms DyadicMin.by_residue
+#print axioms DyadicMin.periodic
+#print axioms DyadicMin.period_iff
+
+#print axioms DyadicMin.clock_solution
+#print axioms DyadicMin.left_optimal
+#print axioms DyadicMin.denominator
+
+#print axioms DyadicMin.precision_le
+#print axioms DyadicMin.realizes_cost
+#print axioms DyadicMin.uniform
+
+#print axioms DyadicMin.read_one
+#print axioms DyadicMin.one_optimal
+#print axioms DyadicMin.one_clock
+#print axioms DyadicMin.linear_lower
+#print axioms DyadicMin.linear
+
+#print axioms DyadicMin.power_formula
+#print axioms DyadicMin.power_attains
+#print axioms DyadicMin.attained_power
+#print axioms DyadicMin.attains_iff
+
+#print axioms DyadicMin.first_minimum
+#print axioms DyadicMin.final_digits
+#print axioms DyadicMin.strict_example
+
+#print axioms DyadicMin.OptionAt.path
+#print axioms DyadicMin.OptionAt.odd
+#print axioms DyadicMin.option_of_optimal
+#print axioms DyadicMin.bellman
+#print axioms DyadicMin.base
+
+#print axioms DyadicMin.score_order
+#print axioms DyadicMin.score_step
+#print axioms DyadicMin.score_shift
+#print axioms DyadicMin.score_mod
+#print axioms DyadicMin.score_test
+
+#print axioms DyadicMin.term_gap
+#print axioms DyadicMin.immediate
+#print axioms DyadicMin.first_loss
+
+#print axioms DyadicMin.out_copy
+#print axioms DyadicMin.out_iff
+#print axioms DyadicMin.delayed
