@@ -60,7 +60,7 @@ import ConjectureLab.CollatzLinearSyncIntervals
 import ConjectureLab.CollatzLinearRouteTest
 import ConjectureLab.CollatzSpectrumDelay
 import ConjectureLab.CollatzDyadicMinCopies
-import ConjectureLab.CollatzIncrementConsecutive
+import ConjectureLab.CollatzIncrementBarrierCheck
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -9314,6 +9314,8 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Increments.cycle_maximum
 
 #print axioms Increments.diag_eq
+#print axioms Increments.portion_eq
+#print axioms Increments.portion_le
 #print axioms Increments.diag_nonneg
 #print axioms Increments.diag_upper
 #print axioms Increments.diag_cycle
@@ -9334,11 +9336,13 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Increments.diag_limit
 
 #print axioms Increments.Window.bounded
+#print axioms Increments.bounded_hits
 #print axioms Increments.Window.reaches
 #print axioms Increments.window_iff
 #print axioms Increments.diagonal_iff
 
 #print axioms Increments.score_bound
+#print axioms Increments.passesAt_iff
 #print axioms Increments.passes_iff
 #print axioms Increments.windowCheck_iff
 #print axioms Increments.certified
@@ -9370,3 +9374,115 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Increments.double_at_211
 #print axioms Increments.double_family
 #print axioms Increments.double_residue
+
+#print axioms Increments.join_once
+#print axioms Increments.detour_floor
+#print axioms Increments.score_floor
+
+#print axioms Increments.last_count
+#print axioms Increments.Forces.preserve
+#print axioms Increments.last_score
+
+#print axioms Increments.score_short
+#print axioms Increments.force_edge
+#print axioms Increments.escape_forces
+
+#print axioms Increments.Follows.extend
+#print axioms Increments.Follows.bottom
+#print axioms Increments.Follows.tail
+#print axioms Increments.escape_follows
+
+#print axioms Increments.high_forces
+#print axioms Increments.high_along
+#print axioms Increments.high_extend
+#print axioms Increments.high_bottom
+#print axioms Increments.Top.follows
+
+#print axioms Increments.Follows.permanent
+#print axioms Increments.Permanent.miss
+#print axioms Increments.miss_follows
+#print axioms Increments.miss_iff
+#print axioms Increments.all_depths
+
+#print axioms Increments.periodic_follows
+#print axioms Increments.late_base
+#print axioms Increments.common_time
+
+#print axioms Increments.Offset.unique
+#print axioms Increments.Offset.tail
+#print axioms Increments.Offset.injective
+#print axioms Increments.offset_floor
+
+#print axioms Increments.relative_nonneg
+#print axioms Increments.score_small
+#print axioms Increments.deficit_bound
+#print axioms Increments.bounded_deficit
+
+#print axioms Increments.late_unit
+#print axioms Increments.small_fraction
+#print axioms Increments.moving_zero
+#print axioms Increments.moving_lower
+#print axioms Increments.along_diagonal
+
+#print axioms Increments.Follows.transport
+#print axioms Increments.Follows.residual_eq
+#print axioms Increments.Follows.error_eq
+#print axioms Increments.Follows.error_bound
+
+#print axioms Increments.fraction_eq
+#print axioms Increments.fraction_range
+#print axioms Increments.fraction_steps
+#print axioms Increments.fraction_bounded
+#print axioms Increments.summit_tendsto
+#print axioms Increments.summit_range
+#print axioms Increments.summit_escape
+#print axioms Increments.summit_one
+#print axioms Increments.summit_tail
+
+#print axioms Increments.uniform_error
+#print axioms Increments.surplus_limit
+#print axioms Increments.diagonal_surplus
+
+#print axioms Increments.orbit_track
+#print axioms Increments.record_power
+#print axioms Increments.records
+
+#print axioms Increments.deep_diagonal
+#print axioms Increments.record_room
+#print axioms Increments.record_limit
+#print axioms Increments.first_exit_limit
+#print axioms Increments.diagonal_records
+
+#print axioms Increments.room_for_labels
+#print axioms Increments.label_cost
+#print axioms Increments.trimmed_count
+#print axioms Increments.segment_power
+
+#print axioms Increments.Budget.enough
+#print axioms Increments.first_injective
+#print axioms Increments.Budget.exit
+#print axioms Increments.Budget.visit
+#print axioms Increments.Budget.period
+#print axioms Increments.Top.returns
+
+#print axioms Increments.barrier_hit
+#print axioms Increments.Barrier.bounded
+
+#print axioms Increments.Barrier.reaches
+#print axioms Increments.Barrier.deadline
+#print axioms Increments.barriers
+#print axioms Increments.budget_iff
+
+#print axioms Increments.budget_ok
+#print axioms Increments.budget_min
+#print axioms Increments.budget_le
+#print axioms Increments.budget_small
+#print axioms Increments.budget_exact
+#print axioms Increments.budget_power
+#print axioms Increments.sublinear_budget
+#print axioms Increments.budget_windows
+
+#print axioms Increments.avoids_iff
+#print axioms Increments.barrierCheck_iff
+#print axioms Increments.barrier_criterion
+#print axioms Increments.barrier_examples
