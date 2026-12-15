@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 -/
 
 @[expose] public section
-namespace ConjectureLab.Collatz.Dual
+namespace ConjectureLab.Collatz.BinaryReadings
 
 open Filter Finset LeadTrit Partners Real Periods
 open Palindrome (rank residue ones ones_step ones_add ones_sum)
@@ -70,4 +70,4 @@ theorem Seed.delay_bound (f : Seed x t d) (a : 0 < i) (b : i ≤ m)
   exact rem_ordinary c e u v (Nat.lt_pow_succ_log_self (by decide) _)
 
 end
-end ConjectureLab.Collatz.Dual
+end ConjectureLab.Collatz.BinaryReadings
