@@ -111,10 +111,17 @@ class SpectrumTests(unittest.TestCase):
                 self.assertEqual(left, 0)
                 self.assertGreaterEqual(total, 1 << (k//6))
 
+    def test_comparison_at_smaller_cutoffs(self):
+        for n in (1, 3, 5, 11):
+            for k in range(7):
+                left = len(checked(n, n, k))
+                for b in range(n+1):
+                    self.assertEqual(compare(n, b, k), (left, len(checked(n, b, k)), True))
+
     def test_bounds(self):
         self.assertIsInstance(clock(27, 2), Unresolved)
         for call in (lambda: checked(0, 1, 2), lambda: checked(1, -1, 0),
-                     lambda: checked(1, 2, -1), lambda: compare(5, 4, 1),
+                     lambda: checked(1, 2, -1), lambda: compare(5, -1, 1),
                      lambda: top(Clock(0, 0), -1), lambda: pool([], -1)):
             with self.assertRaises(ValueError):
                 call()
