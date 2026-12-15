@@ -7380,122 +7380,122 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Mismatch.mod_endpoint
 #print axioms Mismatch.pick_iff
 
-#print axioms Dual.grows
-#print axioms Dual.cut
-#print axioms Dual.grid
-#print axioms Dual.raw
-#print axioms Dual.smaller
+#print axioms BinaryReadings.grows
+#print axioms BinaryReadings.cut
+#print axioms BinaryReadings.grid
+#print axioms BinaryReadings.raw
+#print axioms BinaryReadings.smaller
 
-#print axioms Dual.at_iff
-#print axioms Dual.monotone
-#print axioms Dual.OneAt.unique
-#print axioms Dual.position_lt
-#print axioms Dual.restored
-#print axioms Dual.initial_lt
-#print axioms Dual.initial
+#print axioms BinaryReadings.at_iff
+#print axioms BinaryReadings.monotone
+#print axioms BinaryReadings.OneAt.unique
+#print axioms BinaryReadings.position_lt
+#print axioms BinaryReadings.restored
+#print axioms BinaryReadings.initial_lt
+#print axioms BinaryReadings.initial
 
-#print axioms Dual.enough
-#print axioms Dual.restart
-#print axioms Dual.at_position
-#print axioms Dual.binary
-#print axioms Dual.remainder
+#print axioms BinaryReadings.enough
+#print axioms BinaryReadings.restart
+#print axioms BinaryReadings.at_position
+#print axioms BinaryReadings.binary
+#print axioms BinaryReadings.remainder
 
-#print axioms Dual.odd_power
-#print axioms Dual.baseline_lt
-#print axioms Dual.prefix_rank
-#print axioms Dual.compare_before
-#print axioms Dual.before
-#print axioms Dual.number
+#print axioms BinaryReadings.odd_power
+#print axioms BinaryReadings.baseline_lt
+#print axioms BinaryReadings.prefix_rank
+#print axioms BinaryReadings.compare_before
+#print axioms BinaryReadings.before
+#print axioms BinaryReadings.number
 
-#print axioms Dual.index_eq
-#print axioms Dual.actual
-#print axioms Dual.predicted
-#print axioms Dual.earlier
-#print axioms Dual.first
+#print axioms BinaryReadings.index_eq
+#print axioms BinaryReadings.actual
+#print axioms BinaryReadings.predicted
+#print axioms BinaryReadings.earlier
+#print axioms BinaryReadings.first
 
-#print axioms Dual.plateau
-#print axioms Dual.formula
-#print axioms Dual.forecast_first
+#print axioms BinaryReadings.plateau
+#print axioms BinaryReadings.formula
+#print axioms BinaryReadings.forecast_first
 
-#print axioms Dual.next_one
-#print axioms Dual.stride
-#print axioms Dual.ordered
-#print axioms Dual.spread
+#print axioms BinaryReadings.next_one
+#print axioms BinaryReadings.stride
+#print axioms BinaryReadings.ordered
+#print axioms BinaryReadings.spread
 
-#print axioms Dual.triple_mark
-#print axioms Dual.triple_power
-#print axioms Dual.power_triple
+#print axioms BinaryReadings.triple_mark
+#print axioms BinaryReadings.triple_power
+#print axioms BinaryReadings.power_triple
 
-#print axioms Dual.ending
-#print axioms Dual.last_window
-#print axioms Dual.two_bits
-#print axioms Dual.six
+#print axioms BinaryReadings.ending
+#print axioms BinaryReadings.last_window
+#print axioms BinaryReadings.two_bits
+#print axioms BinaryReadings.six
 
-#print axioms Dual.start_zero
-#print axioms Dual.start_one
-#print axioms Dual.shifted
-#print axioms Dual.height
-#print axioms Dual.reading_iff
+#print axioms BinaryReadings.start_zero
+#print axioms BinaryReadings.start_one
+#print axioms BinaryReadings.shifted
+#print axioms BinaryReadings.height
+#print axioms BinaryReadings.reading_iff
 
-#print axioms Dual.signal_window
-#print axioms Dual.signal_exact
-#print axioms Dual.signal_of_power
-#print axioms Dual.power_iff
+#print axioms BinaryReadings.signal_window
+#print axioms BinaryReadings.signal_exact
+#print axioms BinaryReadings.signal_of_power
+#print axioms BinaryReadings.power_iff
 
-#print axioms Dual.from_clock
-#print axioms Dual.onset_iff
-#print axioms Dual.decode
-#print axioms Dual.visit
-#print axioms Dual.by_lengths
-#print axioms Dual.unpadded
+#print axioms BinaryReadings.from_clock
+#print axioms BinaryReadings.onset_iff
+#print axioms BinaryReadings.decode
+#print axioms BinaryReadings.visit
+#print axioms BinaryReadings.by_lengths
+#print axioms BinaryReadings.unpadded
 
-#print axioms Dual.low
-#print axioms Dual.tail
+#print axioms BinaryReadings.low
+#print axioms BinaryReadings.tail
 
-#print axioms Dual.unequal
-#print axioms Dual.stable
+#print axioms BinaryReadings.unequal
+#print axioms BinaryReadings.stable
 
-#print axioms Dual.threshold
-#print axioms Dual.window_lt
-#print axioms Dual.common
+#print axioms BinaryReadings.threshold
+#print axioms BinaryReadings.window_lt
+#print axioms BinaryReadings.common
 
-#print axioms Dual.lift_three
-#print axioms Dual.exponent
-#print axioms Dual.seed
+#print axioms BinaryReadings.lift_three
+#print axioms BinaryReadings.exponent
+#print axioms BinaryReadings.seed
 
-#print axioms Dual.Seed.close_left
-#print axioms Dual.radius_left
-#print axioms Dual.Seed.start_right
-#print axioms Dual.Seed.right
+#print axioms BinaryReadings.Seed.close_left
+#print axioms BinaryReadings.radius_left
+#print axioms BinaryReadings.Seed.start_right
+#print axioms BinaryReadings.Seed.right
 
-#print axioms Dual.smaller_budget
-#print axioms Dual.Seed.late
-#print axioms Dual.Seed.same
-#print axioms Dual.Seed.delay
+#print axioms BinaryReadings.smaller_budget
+#print axioms BinaryReadings.Seed.late
+#print axioms BinaryReadings.Seed.same
+#print axioms BinaryReadings.Seed.delay
 
-#print axioms Dual.valuation
-#print axioms Dual.Seed.carried
-#print axioms Dual.Seed.offset_eq
+#print axioms BinaryReadings.valuation
+#print axioms BinaryReadings.Seed.carried
+#print axioms BinaryReadings.Seed.offset_eq
 
-#print axioms Dual.rem_time
-#print axioms Dual.rem_depth
-#print axioms Dual.rem_ordinary
+#print axioms BinaryReadings.rem_time
+#print axioms BinaryReadings.rem_depth
+#print axioms BinaryReadings.rem_ordinary
 
-#print axioms Dual.Seed.matches
-#print axioms Dual.Match.excludes
-#print axioms Dual.Match.lower
-#print axioms Dual.Seed.delay_bound
+#print axioms BinaryReadings.Seed.matches
+#print axioms BinaryReadings.Match.excludes
+#print axioms BinaryReadings.Match.lower
+#print axioms BinaryReadings.Seed.delay_bound
 
-#print axioms Dual.family
-#print axioms Dual.sharp
-#print axioms Dual.no_earlier_test
+#print axioms BinaryReadings.family
+#print axioms BinaryReadings.sharp
+#print axioms BinaryReadings.no_earlier_test
 
-#print axioms Dual.shared_grid
-#print axioms Dual.quotient
-#print axioms Dual.exists_bits
-#print axioms Dual.agree
+#print axioms BinaryReadings.shared_grid
+#print axioms BinaryReadings.quotient
+#print axioms BinaryReadings.exists_bits
+#print axioms BinaryReadings.agree
 
-#print axioms Dual.replicate
+#print axioms BinaryReadings.replicate
 
-#print axioms Dual.pair
-#print axioms Dual.paired_iff
+#print axioms BinaryReadings.pair
+#print axioms BinaryReadings.paired_iff
