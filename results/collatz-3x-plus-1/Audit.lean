@@ -60,6 +60,7 @@ import ConjectureLab.CollatzLinearSyncIntervals
 import ConjectureLab.CollatzLinearRouteTest
 import ConjectureLab.CollatzSpectrumDelay
 import ConjectureLab.CollatzDyadicMinCopies
+import ConjectureLab.CollatzIncrementSamples
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -9107,3 +9108,241 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms DyadicMin.out_copy
 #print axioms DyadicMin.out_iff
 #print axioms DyadicMin.delayed
+
+#print axioms Increments.value_pos
+#print axioms Increments.value_upper
+#print axioms Increments.unchanged
+#print axioms Increments.value_steps
+#print axioms Increments.value_scale
+#print axioms Increments.value_compares
+#print axioms Increments.value_stable
+
+#print axioms Increments.late_integer
+#print axioms Increments.late_scaled
+
+#print axioms Increments.late_minimum
+#print axioms Increments.compare_height
+#print axioms Increments.above_start
+
+#print axioms Increments.least_le
+#print axioms Increments.least_self
+#print axioms Increments.settled
+#print axioms Increments.least_scale
+#print axioms Increments.least_same
+#print axioms Increments.least_bottom
+
+#print axioms Increments.rise_exists
+#print axioms Increments.rising_scale
+#print axioms Increments.rising_same
+#print axioms Increments.rising_odd
+#print axioms Increments.witness
+
+#print axioms Increments.Live.pos
+#print axioms Increments.Live.down
+#print axioms Increments.increment_le
+#print axioms Increments.rate_nonneg
+#print axioms Increments.rate_live
+#print axioms Increments.rate_le
+#print axioms Increments.rate_steps
+
+#print axioms Increments.forever
+#print axioms Increments.rate_stable
+#print axioms Increments.lasting_le
+#print axioms Increments.lasting_pos
+#print axioms Increments.positive_iff
+
+#print axioms Increments.run_survives
+#print axioms Increments.run_rate
+#print axioms Increments.run_positive
+
+#print axioms Increments.run_bound
+#print axioms Increments.maximum_spec
+#print axioms Increments.rate_bound
+#print axioms Increments.maximum_pos
+#print axioms Increments.maximum_steps
+#print axioms Increments.restrict
+
+#print axioms Increments.stable_above
+#print axioms Increments.small_iff
+#print axioms Increments.fixed_winner
+#print axioms Increments.plateau_iff
+
+#print axioms Increments.decreases_iff
+#print axioms Increments.vanishes_iff
+#print axioms Increments.persistent_source
+
+#print axioms Increments.skip_lower
+#print axioms Increments.lower_succ
+
+#print axioms Increments.lower_zero
+#print axioms Increments.scan_iff
+#print axioms Increments.retain_test
+
+#print axioms Increments.full_iff
+#print axioms Increments.Cleared.later
+#print axioms Increments.Cleared.bound
+#print axioms Increments.Cleared.equality
+
+#print axioms Increments.retains_iff
+#print axioms Increments.cleared_iff
+#print axioms Increments.Cleared.test
+#print axioms Increments.cleared_bound
+
+#print axioms Increments.back_bound
+#print axioms Increments.back_step
+#print axioms Increments.back_image
+#print axioms Increments.short_first
+
+#print axioms Increments.pair_exists
+#print axioms Increments.Pair.weak
+#print axioms Increments.Pair.value_eq
+#print axioms Increments.Pair.upper
+#print axioms Increments.Pair.lower
+
+#print axioms Increments.Pair.unit
+#print axioms Increments.Pair.negative
+#print axioms Increments.Pair.zero
+#print axioms Increments.Pair.full
+
+#print axioms Increments.Pair.signed
+#print axioms Increments.Pair.sign
+#print axioms Increments.Pair.cases
+
+#print axioms Increments.small
+#print axioms Increments.last27
+#print axioms Increments.last41
+#print axioms Increments.lost27
+#print axioms Increments.lost41
+#print axioms Increments.first_drops
+#print axioms Increments.early
+
+#print axioms Increments.plateau_end
+#print axioms Increments.passed
+#print axioms Increments.plateau27
+#print axioms Increments.arrival_drop
+#print axioms Increments.range_bound
+
+#print axioms Increments.correction_mod
+#print axioms Increments.correction_eq
+#print axioms Increments.opt_at
+#print axioms Increments.correction_bounds
+#print axioms Increments.largest
+
+#print axioms Increments.bonus_eq
+#print axioms Increments.Pair.diff_bounds
+#print axioms Increments.diff_odd
+
+#print axioms Increments.correction_shift
+#print axioms Increments.diff_bounds
+#print axioms Increments.lift_bounds
+#print axioms Increments.bonuses
+
+#print axioms Increments.next_weight
+#print axioms Increments.net
+#print axioms Increments.variation
+#print axioms Increments.growth
+
+#print axioms Increments.sum_triples
+#print axioms Increments.sum_weights
+#print axioms Increments.sum_diff
+#print axioms Increments.density_lower
+
+#print axioms Increments.average_change
+#print axioms Increments.spread_bounds
+#print axioms Increments.spread_le
+#print axioms Increments.spread_bound
+
+#print axioms Increments.weight_le
+#print axioms Increments.diff_control
+#print axioms Increments.point_variation
+#print axioms Increments.spread_sum
+#print axioms Increments.correction_limit
+#print axioms Increments.average_limit
+
+#print axioms Increments.ceiling_bounds
+#print axioms Increments.score_gain
+#print axioms Increments.score_concat
+#print axioms Increments.append
+#print axioms Increments.propagate
+#print axioms Increments.unit_score
+#print axioms Increments.unit_credit
+#print axioms Increments.lower
+#print axioms Increments.strict_unit
+
+#print axioms Increments.remove_first
+#print axioms Increments.approximate
+#print axioms Increments.ceiling_lub
+#print axioms Increments.ceiling_test
+
+#print axioms Increments.via_eq
+#print axioms Increments.via_le
+#print axioms Increments.via_candidate
+#print axioms Increments.candidate_nonneg
+#print axioms Increments.equation
+
+#print axioms Increments.residual_nonneg
+#print axioms Increments.residual_path
+#print axioms Increments.on_cycle
+#print axioms Increments.finite_gap
+#print axioms Increments.gap
+#print axioms Increments.below_three_sevenths
+#print axioms Increments.cycle_test
+#print axioms Increments.cycle_iff
+
+#print axioms Increments.unit_pos
+#print axioms Increments.share_bounds
+#print axioms Increments.share_mono
+#print axioms Increments.ancestor_lower
+#print axioms Increments.finite_mass
+#print axioms Increments.ceiling_mass
+#print axioms Increments.share_le
+#print axioms Increments.share_small
+
+#print axioms Increments.Top.positive
+#print axioms Increments.Top.previous
+#print axioms Increments.consecutive_size
+#print axioms Increments.pair_cost
+
+#print axioms Increments.factor_pos
+#print axioms Increments.odd_factor
+#print axioms Increments.Top.two
+#print axioms Increments.Top.segment
+
+#print axioms Increments.extend_to
+#print axioms Increments.blocks
+#print axioms Increments.Top.detect
+#print axioms Increments.cycle_maximum
+
+#print axioms Increments.diag_eq
+#print axioms Increments.diag_nonneg
+#print axioms Increments.diag_upper
+#print axioms Increments.diag_cycle
+#print axioms Increments.cycle_diagonal
+#print axioms Increments.initial_credit
+#print axioms Increments.early_path
+#print axioms Increments.diag_path
+
+#print axioms Increments.short_unit
+#print axioms Increments.diag_early
+#print axioms Increments.crossing
+#print axioms Increments.cross_high
+
+#print axioms Increments.Top.residue
+#print axioms Increments.top_exists
+#print axioms Increments.Top.flag
+#print axioms Increments.crest_test
+#print axioms Increments.diag_limit
+
+#print axioms Increments.Window.bounded
+#print axioms Increments.Window.reaches
+#print axioms Increments.window_iff
+#print axioms Increments.diagonal_iff
+
+#print axioms Increments.score_bound
+#print axioms Increments.passes_iff
+#print axioms Increments.windowCheck_iff
+#print axioms Increments.certified
+
+#print axioms Increments.five
+#print axioms Increments.eight
+#print axioms Increments.small_windows
