@@ -27,6 +27,8 @@ There is an explicit continuous passage at each lower endpoint. After $k$ terms 
 
 [Paper (PDF)](orourke-distant-turns.pdf) · [LaTeX source](orourke-distant-turns.tex) · [Lean theorem](../../ConjectureLab/Orourke/Distant.lean) · [Proof guide](upper/REMOTE_LEAN.md)
 
+The [follow-up notes on attainment](../../research/orourke-3d-sofa/attainment/) give geometric restrictions on maximizing bodies and study two ways the passage argument could fail. The [auxiliary Lean checks](../../research/orourke-3d-sofa/attainment/#verification) cover individual steps of these arguments.
+
 ## Proof
 
 **Bound the diameter.** Follow a chord of the moving body. Before a long chord can turn, either its horizontal projection reaches a diagonal or the body reaches the second corner. Comparing the two linear forms $y+x$ and $y-x$ along a chord joining the entrance support planes rules out both events for a sufficiently long chord. A second application to arbitrary chords bounds the diameter by $\sqrt{33}<6$. The body therefore fits in a $6\times1\times1$ box at entry, and it cannot reach across the clear stretch. [Diameter proof](upper/REMOTE_NORMALIZATION.md#a-short-diameter-argument-for-the-distant-case)
@@ -48,19 +50,19 @@ For example, the first two searches give the following intervals. The proof of $
 
 ## Numerical bounds
 
-The following estimates use separate geometric arguments and integer calculations. They give a much tighter interval than the first two series terms.
+For $M\ge6$, we combine the extension of Khy Bolt’s gap-four passage with the upper bound from parallel sections to obtain
 
 $$
-\frac{82249929726018575}{42717469848109056}\le V\le\frac94,
-\qquad 1.9254401072553100\ldots\le V\le2.25.
+1.929463 < \frac{208548717602189011}{108086391056891904}\le V\le\frac94=2.25.
 $$
 
 | Bound | Argument | Verification |
 | --- | --- | --- |
-| Lower, $M\ge4$ | A rational motion adapted from [Shane Fan’s double screw](variational/NOTICE.md) carries a connected union of cubes and triangular prisms. | [Construction](variational/DOUBLE_SCREW.md#reproduction) · [Separate check of 48,897,159 cubes over 7,304 intervals](variational/DOUBLE_SCREW_REPLAY.md) |
+| Lower, $M\ge4$ | [Khy Bolt’s free-end construction](https://doi.org/10.5281/zenodo.24747014) has diameter less than four. A continuous translation extends the passage to every longer corridor. | [Lengthening argument and volume check](../../research/orourke-3d-sofa/attainment/BOLT_EXTENSION.md) |
+| Earlier lower, $M\ge4$ | A rational motion adapted from [Shane Fan’s double screw](variational/NOTICE.md) carries a connected union of cubes and triangular prisms of volume $82249929726018575/42717469848109056=1.9254401072553100\ldots$. | [Construction](variational/DOUBLE_SCREW.md#reproduction) · [Separate check of 48,897,159 cubes over 7,304 intervals](variational/DOUBLE_SCREW_REPLAY.md) |
 | Upper, $M\ge6$ | A long section must cross the corner while the same pose accommodates every other section. Integrating the resulting constraints bounds the volume. | [Section comparison](upper/REMOTE_EXPOSURE.md) · [Two finite covers](upper/REMOTE_EXPOSURE.md#reproduction-and-scope-of-verification) |
 
-Lean checks supporting lemmas for both estimates. The interval calculations, connectivity checks and counts use C++ and Python. The series theorem is independent of those computations.
+The stronger lower bound uses Bolt’s published proof of the gap-four passage. The local code checks the volume sum and diameter estimate. Lean verifies the extension conditional on that passage. For the double screw and the upper bound, Lean checks supporting lemmas and the interval calculations, connectivity checks and counts use C++ and Python. The series theorem is independent of these computations.
 
 ## Verification
 
