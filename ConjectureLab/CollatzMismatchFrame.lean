@@ -29,21 +29,6 @@ structure Frame (n p x w j k : ℕ) : Prop where
   stop : Break (w+j+1) (2^w*x)
   suffix : Pick (w+j+1) k
 
-theorem Schedule.frame (h : Schedule n p u q v) (a : 0 < x) (b : x ≤ n) :
-    ∃ w j k, Frame n p x w j k := by
-  obtain ⟨s,y,o,e⟩ := Nat.exists_eq_pow_mul_and_not_dvd a.ne' 2 (by decide)
-  have l : 0 < y := by omega
-  have c : y ≤ n := (Nat.le_mul_of_pos_left y (by positivity : 0 < 2^s)).trans (e ▸ b)
-  obtain ⟨r,f⟩ := peak y (h.pair.pos.trans h.pair.short)
-  obtain ⟨g,d⟩ := f.lift h l e b
-  obtain ⟨t,i,z,m⟩ := h.stop (by omega) c f
-  obtain ⟨k,hk⟩ := pick m.pos
-  have v := f.large h l
-  rw [d] at v m
-  obtain ⟨j,rj⟩ := Nat.exists_eq_add_of_le (show r-s+1 ≤ t by omega)
-  rw [show t = r-s+j+1 by omega] at z m hk
-  exact ⟨_,_,_,a,by omega,v,z,m,hk⟩
-
 theorem Frame.lower (f : Frame n p x w j k) : Nat.log 2 x < j := by
   have a := f.positive
   have h := small_source (f.stop.first_narrow (by positivity)).1
