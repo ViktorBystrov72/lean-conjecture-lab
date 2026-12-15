@@ -53,6 +53,7 @@ import ConjectureLab.CollatzTritReduction
 import ConjectureLab.CollatzPalindromeSharp
 import ConjectureLab.CollatzMismatchModular
 import ConjectureLab.CollatzDualPair
+import ConjectureLab.CollatzSyncCylinder
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -7500,3 +7501,275 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 
 #print axioms BinaryReadings.pair
 #print axioms BinaryReadings.paired_iff
+
+#print axioms Synchronization.Mass.zero
+#print axioms Synchronization.Mass.nonneg
+#print axioms Synchronization.Mass.minus
+#print axioms Synchronization.Mass.sum
+#print axioms Synchronization.avg_const
+#print axioms Synchronization.avg_zero
+
+#print axioms Synchronization.avg_split
+#print axioms Synchronization.avg_one
+#print axioms Synchronization.OnBits.twist
+
+#print axioms Synchronization.label_add
+#print axioms Synchronization.branch_add
+#print axioms Synchronization.one_label
+#print axioms Synchronization.child_eq
+#print axioms Synchronization.tick_zero
+#print axioms Synchronization.tick_one
+#print axioms Synchronization.child_gap
+
+#print axioms Synchronization.walk_zero
+#print axioms Synchronization.walk_succ
+#print axioms Synchronization.walk_move
+#print axioms Synchronization.walk_const
+#print axioms Synchronization.walk_add
+#print axioms Synchronization.spent_eq
+#print axioms Synchronization.flow
+#print axioms Synchronization.spent_step
+
+#print axioms Synchronization.yes
+#print axioms Synchronization.no
+#print axioms Synchronization.mark_nonneg
+#print axioms Synchronization.mark_le
+#print axioms Synchronization.mark_mono
+#print axioms Synchronization.live_eq
+#print axioms Synchronization.risk_sorted
+#print axioms Synchronization.walk_live
+#print axioms Synchronization.live_nonneg
+#print axioms Synchronization.live_le
+#print axioms Synchronization.move_live
+
+#print axioms Synchronization.equal_risk
+#print axioms Synchronization.edge_risk
+#print axioms Synchronization.meet_mod
+#print axioms Synchronization.miss_bound
+#print axioms Synchronization.rescue
+
+#print axioms Synchronization.live_anti
+#print axioms Synchronization.live_bound
+#print axioms Synchronization.saving
+#print axioms Synchronization.live_telescope
+#print axioms Synchronization.near_bound
+
+#print axioms Synchronization.same_gap
+#print axioms Synchronization.start_gap
+#print axioms Synchronization.two_gaps
+#print axioms Synchronization.level_move
+#print axioms Synchronization.level_eq
+
+#print axioms Synchronization.crossing
+#print axioms Synchronization.current_anti
+#print axioms Synchronization.active_bound
+
+#print axioms Synchronization.credit_le
+#print axioms Synchronization.credit_ok
+#print axioms Synchronization.credit_ge
+#print axioms Synchronization.mod_delay
+#print axioms Synchronization.double
+#print axioms Synchronization.reverse_wait
+#print axioms Synchronization.match_back
+#print axioms Synchronization.even_back
+
+#print axioms Synchronization.equal_tick
+#print axioms Synchronization.waiting
+#print axioms Synchronization.wait_match
+#print axioms Synchronization.wait_le
+
+#print axioms Synchronization.not_full
+#print axioms Synchronization.wait_drop
+
+#print axioms Synchronization.debt_range
+#print axioms Synchronization.debt_move
+#print axioms Synchronization.zero_nonneg
+#print axioms Synchronization.occupation
+
+#print axioms Synchronization.diff_shift
+#print axioms Synchronization.step_cast
+#print axioms Synchronization.diff_step
+#print axioms Synchronization.tick_le
+#print axioms Synchronization.abs_noise
+#print axioms Synchronization.abs_step
+
+#print axioms Synchronization.offset_step
+#print axioms Synchronization.child_offset
+#print axioms Synchronization.factor_sq
+#print axioms Synchronization.factor_pos
+#print axioms Synchronization.amp_step
+
+#print axioms Synchronization.weight_pos
+#print axioms Synchronization.energy_nonneg
+#print axioms Synchronization.amp_move
+#print axioms Synchronization.weight_step
+#print axioms Synchronization.energy_move
+#print axioms Synchronization.energy_sum
+
+#print axioms Synchronization.weight_next
+#print axioms Synchronization.weight_one
+#print axioms Synchronization.weight_anti
+#print axioms Synchronization.weighted_sum
+#print axioms Synchronization.weighted_occupation
+#print axioms Synchronization.weighted_total
+
+#print axioms Synchronization.home_nonneg
+#print axioms Synchronization.home_time
+#print axioms Synchronization.home_live
+#print axioms Synchronization.cost_cover
+#print axioms Synchronization.spent_const
+#print axioms Synchronization.cost_total
+#print axioms Synchronization.energy_control
+
+#print axioms Synchronization.reserve_pos
+#print axioms Synchronization.distant
+#print axioms Synchronization.zero_cover
+#print axioms Synchronization.uniform
+#print axioms Synchronization.level_bound
+
+#print axioms Synchronization.delay_sum
+#print axioms Synchronization.low_bound
+#print axioms Synchronization.cover_live
+
+#print axioms Synchronization.pair_pos
+#print axioms Synchronization.time_lower
+#print axioms Synchronization.time_upper
+#print axioms Synchronization.time_spent
+#print axioms Synchronization.pair_bound
+
+#print axioms Synchronization.cubic_move
+#print axioms Synchronization.level_inc
+#print axioms Synchronization.cubic_bound
+#print axioms Synchronization.third_moment
+
+#print axioms Synchronization.tangent
+#print axioms Synchronization.pair_lower
+
+#print axioms Synchronization.meet_label
+#print axioms Synchronization.run_eq
+#print axioms Synchronization.translated
+#print axioms Synchronization.extreme
+#print axioms Synchronization.extremes_lower
+#print axioms Synchronization.block_lower
+
+#print axioms Synchronization.OnBits.weaken
+#print axioms Synchronization.OnBits.lift
+#print axioms Synchronization.OnBits.avg_eq
+#print axioms Synchronization.OnBits.prod
+#print axioms Synchronization.restrict_one
+#print axioms Synchronization.condition
+
+#print axioms Synchronization.bits_risk
+#print axioms Synchronization.vertical_eq
+#print axioms Synchronization.bits_vertical
+#print axioms Synchronization.vertical_bound
+
+#print axioms Synchronization.links_nonneg
+#print axioms Synchronization.bits_links
+#print axioms Synchronization.links_bound
+#print axioms Synchronization.links_lt
+
+#print axioms Synchronization.next_cell
+#print axioms Synchronization.relabel
+#print axioms Synchronization.Sound.horizontal
+#print axioms Synchronization.Sound.next
+#print axioms Synchronization.row_nonneg
+#print axioms Synchronization.row_lt
+
+#print axioms Synchronization.row_base
+#print axioms Synchronization.base_step
+#print axioms Synchronization.same_base
+#print axioms Synchronization.row_hit
+
+#print axioms Synchronization.buffer_lower
+#print axioms Synchronization.distant_buffer
+#print axioms Synchronization.next_odd
+#print axioms Synchronization.buffer_step
+
+#print axioms Synchronization.buffer_cost
+#print axioms Synchronization.buffer_total
+#print axioms Synchronization.visit_rate
+#print axioms Synchronization.many_visits
+
+#print axioms Synchronization.spine_nonneg
+#print axioms Synchronization.rows_nonneg
+#print axioms Synchronization.spine_lt
+#print axioms Synchronization.row_charge
+#print axioms Synchronization.visits_charge
+
+#print axioms Synchronization.divide
+#print axioms Synchronization.missed
+#print axioms Synchronization.loss
+
+#print axioms Synchronization.counts_mod
+#print axioms Synchronization.rare_bits
+#print axioms Synchronization.score_sum
+#print axioms Synchronization.score_point
+
+#print axioms Synchronization.rare_total
+#print axioms Synchronization.part_nonneg
+#print axioms Synchronization.part_bound
+
+#print axioms Synchronization.cell_shift
+#print axioms Synchronization.links_cond
+#print axioms Synchronization.subadd
+#print axioms Synchronization.row_cond
+#print axioms Synchronization.spine_cond
+
+#print axioms Synchronization.rows_cond
+#print axioms Synchronization.row_pos
+#print axioms Synchronization.loss_bound
+
+#print axioms Synchronization.remain_le
+#print axioms Synchronization.separate
+#print axioms Synchronization.tail_le
+#print axioms Synchronization.small_scale
+#print axioms Synchronization.scaled
+
+#print axioms Synchronization.square_le_exp
+#print axioms Synchronization.prepaid
+#print axioms Synchronization.rare_mass
+
+#print axioms Synchronization.block_pos
+#print axioms Synchronization.small_time
+#print axioms Synchronization.conditional
+#print axioms Synchronization.block_upper
+
+#print axioms Synchronization.constant_size
+#print axioms Synchronization.root_bound
+#print axioms Synchronization.rate
+#print axioms Synchronization.failure_bits
+#print axioms Synchronization.tail_anti
+#print axioms Synchronization.sharp_order
+
+#print axioms Synchronization.pick_bits
+#print axioms Synchronization.pick_nonneg
+#print axioms Synchronization.pick_le
+#print axioms Synchronization.pick_avg
+#print axioms Synchronization.pick_one
+#print axioms Synchronization.prefix_rate
+
+#print axioms Synchronization.time_ge
+#print axioms Synchronization.some_block
+#print axioms Synchronization.short_run
+
+#print axioms Synchronization.add_odd
+#print axioms Synchronization.fixed_count
+#print axioms Synchronization.capacity
+
+#print axioms Synchronization.same_of_meet
+#print axioms Synchronization.together
+#print axioms Synchronization.exception_le
+
+#print axioms Synchronization.total_mono
+#print axioms Synchronization.total_failure
+#print axioms Synchronization.initial
+#print axioms Synchronization.exception_sandwich
+#print axioms Synchronization.interval_tail
+
+#print axioms Synchronization.half_root
+#print axioms Synchronization.interval_upper
+#print axioms Synchronization.interval_order
+
+#print axioms Synchronization.conditioned_lower
+#print axioms Synchronization.boundary_lower
