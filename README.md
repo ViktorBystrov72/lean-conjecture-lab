@@ -114,6 +114,8 @@ For fixed $k$, process the possible values in order. A subset records which of t
 
 **Is this order always minimal?** The [certificates](results/oeis-a250351/#certified-minimal-orders) prove it through width 24. For every $k\ge2$ the minimal order $L_k$ equals the rank over $\mathbb Q$ of $(T(i+j,k))_{0\le i,j<d}$. A [smaller determinant](results/oeis-a250351/#when-is-the-order-minimal) of size $d-3(k-1)$ gives an equivalent test in Lean. The [compressed transfer](ConjectureLab/ShiftedArraysCompression.lean) of the same size gives the numerator before cancellation. The [paper and binary certificates](results/oeis-a250351/#a-recurrence-for-every-column) give the lower bounds $24k/5$ and $5k-799$ for $k\ge5$, and $L_k\ge 9k-O(1)$ as $k$ grows. For the Hankel determinant, [Lean](ConjectureLab/ShiftedArraysSigns.lean) proves the exact sign in $\det H_k=\pm a_k^2$. Whether $a_k$ is always nonzero remains open.
 
+The [follow-up notes](research/oeis-a250351/) prove **$L_k\ge c\,k\log k$** for some absolute $c>0$ and all sufficiently large $k$. They also give four tests for cancellation. For all sufficiently large widths, the reciprocals of the seven eigenvalues of largest modulus are poles of the generating function. These results are outside the Lean formalization.
+
 With [independent weights for the allowed offsets](results/oeis-a250351/#weights-for-the-allowed-offsets), the paper proves minimality at every width. Specialization can lower the order even for positive symmetric weights, so this argument alone does not settle the unweighted case.
 
 [Result and verification](results/oeis-a250351/) · [Paper (PDF)](results/oeis-a250351/A250351.pdf) · [Lean audit](results/oeis-a250351/Audit.lean)
