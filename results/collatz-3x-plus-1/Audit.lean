@@ -60,7 +60,7 @@ import ConjectureLab.CollatzLinearSyncIntervals
 import ConjectureLab.CollatzLinearRouteTest
 import ConjectureLab.CollatzSpectrumDelay
 import ConjectureLab.CollatzDyadicMinCopies
-import ConjectureLab.CollatzProfileEquality
+import ConjectureLab.CollatzHistoryThreshold
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -9596,3 +9596,92 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Profiles.full_link
 #print axioms Profiles.link_iff
 #print axioms Profiles.mass_equality
+
+#print axioms Histories.remainder_limit
+#print axioms Histories.remainder_mono
+#print axioms Histories.remainder_nonneg
+#print axioms Histories.remainder_transport
+#print axioms Histories.low_mass
+#print axioms Histories.mass_cut
+
+#print axioms Histories.gain_decay
+#print axioms Histories.uniform_tail
+#print axioms Histories.uniform_width
+#print axioms Histories.uniform_gain
+
+#print axioms Histories.History.path
+#print axioms Histories.History.target
+#print axioms Histories.History.count_succ
+#print axioms Histories.History.slope_succ
+#print axioms Histories.History.credit_succ
+#print axioms Histories.History.cap_succ
+#print axioms Histories.History.increasing
+#print axioms Histories.History.decreasing
+
+#print axioms Histories.credit_zero
+#print axioms Histories.History.cap_zero
+#print axioms Histories.History.strict
+#print axioms Histories.History.bounded
+#print axioms Histories.History.credit_limit
+#print axioms Histories.History.width_limit
+#print axioms Histories.History.cap_limit
+#print axioms Histories.History.bracket
+#print axioms Histories.History.bounds
+#print axioms Histories.History.cap_eq
+
+#print axioms Histories.winner
+#print axioms Histories.History.maximum
+#print axioms Histories.parent_spec
+#print axioms Histories.branch_unit
+#print axioms Histories.branch_spec
+#print axioms Histories.greatest
+
+#print axioms Histories.term_nonneg
+#print axioms Histories.one_edge
+#print axioms Histories.History.contribution
+#print axioms Histories.History.partial_sum
+#print axioms Histories.History.series
+#print axioms Histories.History.unbounded_odds
+
+#print axioms Histories.bound_eq
+#print axioms Histories.mark_strict
+#print axioms Histories.bound_mono
+#print axioms Histories.bound_le
+#print axioms Histories.History.mark_eq
+#print axioms Histories.History.bound_eq
+#print axioms Histories.History.reward_limit
+#print axioms Histories.History.reward_le
+#print axioms Histories.History.reward_eq
+#print axioms Histories.branch_reward
+
+#print axioms Histories.charge_nonneg
+#print axioms Histories.charge_eq
+#print axioms Histories.mark_limit
+#print axioms Histories.future
+#print axioms Histories.History.past
+#print axioms Histories.History.weight_eq
+
+#print axioms Histories.History.summit_eq
+#print axioms Histories.attainment
+#print axioms Histories.variational
+#print axioms Histories.unit_mark_lt
+
+#print axioms Histories.Short.spec
+#print axioms Histories.certificate
+
+#print axioms Histories.gaps_test
+#print axioms Histories.cut_down
+#print axioms Histories.discard
+#print axioms Histories.split_difference
+
+#print axioms Histories.next_state
+#print axioms Histories.compare_paths
+
+#print axioms Histories.Short.optimal
+#print axioms Histories.Short.retain
+#print axioms Histories.Short.prepend
+#print axioms Histories.check_sound
+#print axioms Histories.twenty
+#print axioms Histories.Short.drop
+#print axioms Histories.smaller
+#print axioms Histories.first_short_loss
