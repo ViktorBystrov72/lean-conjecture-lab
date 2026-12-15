@@ -60,6 +60,7 @@ public import ConjectureLab.CollatzSyncCylinder
 public import ConjectureLab.CollatzTiltMinimum
 public import ConjectureLab.CollatzRouteTest
 public import ConjectureLab.CollatzLinearSyncIntervals
+public import ConjectureLab.CollatzLinearRouteTest
 public import ConjectureLab.CollatzDelayExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts

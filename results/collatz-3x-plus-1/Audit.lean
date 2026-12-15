@@ -57,6 +57,7 @@ import ConjectureLab.CollatzSyncCylinder
 import ConjectureLab.CollatzTiltMinimum
 import ConjectureLab.CollatzRouteTest
 import ConjectureLab.CollatzLinearSyncIntervals
+import ConjectureLab.CollatzLinearRouteTest
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -8583,3 +8584,155 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 
 #print axioms LinearSync.next_prefix
 #print axioms LinearSync.intervals
+
+#print axioms LinearRoute.turn_pow
+#print axioms LinearRoute.turn_int
+#print axioms LinearRoute.turn_quotient
+#print axioms LinearRoute.turn_diff
+#print axioms LinearRoute.near_zero
+#print axioms LinearRoute.perturb
+
+#print axioms LinearRoute.scaled_small
+#print axioms LinearRoute.jump_bound
+#print axioms LinearRoute.jump_weight
+
+#print axioms LinearRoute.coarse
+#print axioms LinearRoute.shift_gap
+#print axioms LinearRoute.shift_distinct
+
+#print axioms LinearRoute.visible.pos
+#print axioms LinearRoute.log_side
+#print axioms LinearRoute.log_distance
+#print axioms LinearRoute.log_shift
+#print axioms LinearRoute.same_scale
+
+#print axioms LinearRoute.bottom_cons
+#print axioms LinearRoute.difference
+#print axioms LinearRoute.unique
+#print axioms LinearRoute.tight
+#print axioms LinearRoute.scaled
+
+#print axioms LinearRoute.Candidate.exact
+#print axioms LinearRoute.Candidate.make
+
+#print axioms LinearRoute.mem_lengths
+#print axioms LinearRoute.atom_width
+#print axioms LinearRoute.atom_match
+#print axioms LinearRoute.cost_nonneg
+#print axioms LinearRoute.cost_sum
+
+#print axioms LinearRoute.trail_nil
+#print axioms LinearRoute.trail_last
+#print axioms LinearRoute.trail_le
+#print axioms LinearRoute.trail_full
+#print axioms LinearRoute.trail_append
+#print axioms LinearRoute.trail_split
+#print axioms LinearRoute.trail_keep
+#print axioms LinearRoute.trail_marks
+
+#print axioms LinearRoute.last_jump
+#print axioms LinearRoute.unpack
+#print axioms LinearRoute.factor
+
+#print axioms LinearRoute.constants
+#print axioms LinearRoute.earned
+#print axioms LinearRoute.edge_nonneg
+#print axioms LinearRoute.edge_append
+#print axioms LinearRoute.chargeFor_pos
+#print axioms LinearRoute.packet_factor
+
+#print axioms LinearRoute.compare_sum
+#print axioms LinearRoute.key_inj
+#print axioms LinearRoute.packet_sum
+
+#print axioms LinearRoute.ceiling_sum
+#print axioms LinearRoute.letter_sum
+#print axioms LinearRoute.alphabet_sum
+
+#print axioms LinearRoute.layer_sum
+#print axioms LinearRoute.packet_bound
+
+#print axioms LinearRoute.size_pos
+#print axioms LinearRoute.last_zeros
+#print axioms LinearRoute.fits_lower
+#print axioms LinearRoute.run_test
+#print axioms LinearRoute.fee_zero
+#print axioms LinearRoute.fee_pos
+#print axioms LinearRoute.fee_append
+
+#print axioms LinearRoute.ancestor_at
+#print axioms LinearRoute.pay_nonneg
+#print axioms LinearRoute.packet_nonneg
+#print axioms LinearRoute.pay_split
+
+#print axioms LinearRoute.distribute
+#print axioms LinearRoute.divide
+#print axioms LinearRoute.separate
+
+#print axioms LinearRoute.lower_rest
+#print axioms LinearRoute.forward_base
+#print axioms LinearRoute.forward
+
+#print axioms LinearRoute.split_lower
+#print axioms LinearRoute.prefix_code
+
+#print axioms LinearRoute.encode_lower
+#print axioms LinearRoute.used_pos
+
+#print axioms LinearRoute.recover_middle
+#print axioms LinearRoute.label_mass
+
+#print axioms LinearRoute.by_cost
+#print axioms LinearRoute.code_sum
+
+#print axioms LinearRoute.shares
+#print axioms LinearRoute.Shares.discount_le
+#print axioms LinearRoute.Shares.cancel
+
+#print axioms LinearRoute.Shares.bound
+#print axioms LinearRoute.short_mass
+#print axioms LinearRoute.long_mass
+
+#print axioms LinearRoute.Shares.finish
+#print axioms LinearRoute.Shares.profile
+
+#print axioms LinearRoute.choose_widths
+#print axioms LinearRoute.cubes
+
+#print axioms LinearRoute.full_words
+#print axioms LinearRoute.adjustable
+#print axioms LinearRoute.budgets
+
+#print axioms LinearRoute.span_branch
+#print axioms LinearRoute.exponent_inj
+#print axioms LinearRoute.branch_eq
+#print axioms LinearRoute.odd_deadline
+
+#print axioms LinearRoute.next_band
+
+#print axioms LinearRoute.bands
+#print axioms LinearRoute.start_band
+#print axioms LinearRoute.multiplicity
+
+#print axioms LinearRoute.threshold_bound
+#print axioms LinearRoute.allocate
+#print axioms LinearRoute.windows
+
+#print axioms LinearRoute.double_to
+#print axioms LinearRoute.center
+#print axioms LinearRoute.scales
+
+#print axioms LinearRoute.expansion
+#print axioms LinearRoute.space
+#print axioms LinearRoute.Inside.enough
+#print axioms LinearRoute.Inside.location
+
+#print axioms LinearRoute.Inside.deadline
+#print axioms LinearRoute.dyadic
+
+#print axioms LinearRoute.large_scale
+#print axioms LinearRoute.every
+
+#print axioms LinearRoute.missed_empty
+#print axioms LinearRoute.missed_large
+#print axioms LinearRoute.criterion
