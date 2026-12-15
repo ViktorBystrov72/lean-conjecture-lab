@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A determinant correction for assignments with capacity two}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbb I}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\capval}{\operatorname{cap}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\title{A determinant correction for assignments with capacity two}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Each of $N$ rows chooses one of $w$ distinct columns.
+Each column is offered to at most $w$ rows and may be chosen
+at most twice. We approximate the logarithm of the number of
+assignments by a convex minimum and a log determinant, with
+error $O(N/w^2)$ uniform in the sets of choices.
+In particular the growth constant of column $k$ of OEIS A250351 is
+$(1+\sqrt2)(k+1+C)/e+O(1/k)$, where $C=0.24475447417\ldots$.
+The determinant comes from summing the probabilities of paths
+in a two-colour switching argument.
+\end{abstract}
+
+\section{Statement}
+
+Let $W_i$ be a set of $w$ columns for each row $i\in I$,
+where $|I|=N$. Assume that each column belongs to at most $w$
+sets $W_i$. The number $Z$ of assignments with no column used
+more than twice is the coefficient of $\prod_{i\in I}x_i$ in
+\[
+   P(x)=\prod_c f\left(\sum_{i:\,c\in W_i}x_i\right),\qquad
+   f(t)=1+t+t^2/2 .
+\]
+Indeed a mixed term in the square has coefficient one.
+We take products over the union of the $W_i$. Write
+\[
+ g(t)=(\log f)'(t)=\frac{1+t}{f(t)},\qquad
+ p(t)=-g'(t)=\frac{t+t^2/2}{f(t)^2}.
+\]
+We use the positive solution $u_i$ of
+\begin{equation}\label{eq:fixed}
+   t_c=\sum_{i:\,c\in W_i} u_i,\qquad
+   u_i^{-1}=\sum_{c\in W_i}g(t_c).
+\end{equation}
+Put
+\[
+ B_{ij}=u_i u_j\sum_{c\in W_i\cap W_j}p(t_c),
+ \qquad
+ \capval P=\inf_{x_i>0}\frac{P(x)}{\prod_i x_i}.
+\]
+
+\begin{theorem}\label{thm:cap}
+The solution of \eqref{eq:fixed} exists, is unique and attains the
+capacity. The matrix $I-B$ is positive definite. For all $w$,
+\[
+              Z\ge e^{-N}\capval P
+                   \ge \left(\frac{1+\sqrt2}{e}\,w\right)^N .
+\]
+As $w\to\infty$, uniformly in $N$ and the allowed sets,
+\begin{equation}\label{eq:main}
+    \log Z=\log\capval P-N-\tfrac12\log\det(I-B)
+                            +O(N/w^2).
+\end{equation}
+\end{theorem}
+
+For $W_i=[i,i+k]\cap\mathbb Z$, $1\le i\le n$, put $w=k+1$
+and $Z=T(n,k)$, as in \href{https://oeis.org/A250351}{OEIS A250351}.
+Define $\Lambda_k=\lim_{n\to\infty}T(n+1,k)/T(n,k)$.
+\begin{corollary}\label{cor:rate}
+This limit exists and
+\[
+ \Lambda_k=\frac{1+\sqrt2}{e}\left(k+1+C+O(k^{-1})\right),\qquad
+ C=-\frac1{4\pi}\int_{\R}\log\left(
+             1-(\sqrt2-1)\sinc^2(x/2)\right)\,dx,
+\]
+where $\sinc(x)=\sin(x)/x$ with the continuous value at zero.
+\end{corollary}
+
+Our argument uses the one-variable capacity inequality of Gurvits
+\cite[Lemma~3.3]{gurvits}. The two-colour construction is related
+to the work of Kahn and Neiman on competing urns \cite{urns} and
+to winding in the sense of McQuillan \cite{wind}. For a different
+regime of local constraints, Salez \cite{salez} derives limiting
+equations for asymptotically tree-like graphs. Here degrees grow
+and there is no restriction on short cycles. The correction in
+\eqref{eq:main} accounts in particular for steps that use the same
+row or column at both ends of a short closed walk.
+
+We write $C_0,C_1,\ldots$ or $A$ for positive absolute constants,
+allowing $A$ to increase between estimates.
+
+\section{The fixed point}
+
+For $t\ge0$,
+\[
+ 0\le t p(t)/g(t)=
+ \frac{t^2(1+t/2)}{(1+t)(1+t+t^2/2)}<1.
+\]
+Consequently the map
+\[
+       d_i\ \longmapsto\ \frac1w\sum_{c\in W_i}
+            g\left(s_c+\frac1w\sum_{j\in J:\,c\in W_j}d_j^{-1}\right),
+              \qquad i\in J\subseteq I,
+\]
+for $0\le s_c\le 3$, contracts the maximum distance of logarithms
+on $[1/16,1]^J$ with a uniform constant below one.
+Indeed, the inner sum including $s_c$ is at most $19$,
+the relative change in such a sum is bounded in logarithmic
+distance by that of the inputs, and one can take
+$\max_{[0,19]} t p(t)/g(t)$ as contraction factor. Zero inner
+sums, if present, are constant. The box is preserved since
+$g(19)>1/16$.
+At $s=0$ even the box $[1/2,1]^J$ is preserved.
+Taking $J=I$ and $s=0$ gives \eqref{eq:fixed} with
+$1/w\le u_i=1/(w d_i)\le2/w$. The equations are precisely the
+stationarity equations for $\log P(x)-\sum_i\log x_i$ in the
+variables $\log x_i$. Strict convexity follows from the
+logarithm of a sum of exponentials, since the support includes
+zero and all unit vectors. This gives uniqueness and the minimum.
+The row sums of $B$ satisfy
+\begin{equation}\label{eq:rowsum}
+ \sum_j B_{ij}=u_i\sum_{c\in W_i} t_c p(t_c)\le\theta,\qquad
+             \theta=\max_{[0,2]}t p(t)/g(t)<1 .
+\end{equation}
+Also $0\le B_{ij}\le A/w$. This proves positive definiteness.
+
+Since $\log f$ is concave, at each column we have
+$\log f(\sum_{i:\,c\in W_i} x_i)\ge w^{-1}
+\sum_{i:\,c\in W_i}\log f(w x_i)$, padding with zeros.
+Thus $\capval P\ge(\inf_{x>0} f(wx)/x)^N=(w(1+\sqrt2))^N$.
+
+\section{Switching with column weights}
+
+For a row set $J$ let $Z_J(s)$ count assignments with column
+weight $a_m=f^{(m)}(s_c)$ at column $c$ of occupancy $m$,
+where $s_c\ge0$. In particular $a_2=1$ and $a_m=0$ for $m>2$.
+The notation $J+i$ means adding a specified new row.
+The following switching rule works with any nonnegative
+$a_0,a_1,a_2$ satisfying $a_1^2\ge a_0 a_2$, with different
+weights allowed at different columns.
+
+\begin{lemma}\label{lem:pair}
+For distinct new rows $x,y$,
+\[
+           Z_{J+x} Z_{J+y}-Z_J Z_{J+x+y}\ge0 .
+\]
+With the pairings below the difference is the weight in the first
+product of pairs of assignments for which the path from $x$ ends at
+$y$.
+\end{lemma}
+\begin{proof}
+Use a red and a blue assignment, joining the two edges of each
+common row. In the first product $x$ is red and $y$ blue. In the
+second take both red. At a column join ends of opposite colours.
+With zero or one end use no pairs and the original product of
+weights. With two ends leave them unpaired with weight $a_0a_2$,
+and if they have opposite colours allow also the pairing with
+weight $a_1^2-a_0 a_2$. With three ends make one pair, either
+choice of weight $a_1a_2/2$. With four ends use either of the two
+complete pairings, each of weight $a_2^2/2$. The local weights sum
+to the original product. Parallel edges at the same row can be
+labelled in both ways with weight $1/2$ each.
+
+The pairs form alternating paths and cycles. Unless the path from
+$y$ ends at $x$, switch its colours to exchange the two products.
+Admissibility and weights are preserved. A path connecting the two
+extra rows has even length and needs opposite endpoint colours,
+so can occur only in the first product.
+\end{proof}
+
+The polynomial $H(y)=Z_J(s+y\ind_{W_i})$ has derivatives
+$H'(y),H''(y)$ counting the addition of one and two labelled copies
+of row $i$, respectively, at the new column parameters. In
+particular $H$ is log concave on $y\ge0$ by Lemma~\ref{lem:pair}.
+For subsets of the original rows, any $m$ rows have at least $m$
+neighbours by counting incidences. Hall's theorem gives an injective
+assignment for $J+i$. A second copy of $i$ may use the column of
+the first copy since the capacity is two.
+The bound $H(y)\le H(0)\exp(y H'(0)/H(0))$ yields
+$e x H'(0)\ge H(x)$ at $x=H(0)/H'(0)$, and hence
+$H'(0)\ge e^{-1}\inf_{x>0}H(x)/x$.
+Apply this inequality successively to the variables of $P$,
+taking each derivative at zero. At any stage the polynomial has
+the form $Z_J(s)$ with $s_c$ the sum of the unprocessed variables
+at $c$. Taking infima gives $Z\ge e^{-N}\capval P$.
+
+We will need a uniform effect of adding rows. For arbitrary
+positive allowed column weights, adding a row increases the
+ordinary occupancy of each column in stochastic order. To see this
+at one column, temporarily give it weights $1,t,t^2$.
+Forced test rows at this column and Lemma~\ref{lem:pair} show
+that both the probability of occupancy at most one and the
+probability of occupancy zero decrease weakly when a row is added.
+For the second assertion use two successive forced rows, multiplying
+the two ratios. A zero intermediate count is handled by the first
+inequality. Write $b_m,b'_m$ for the total weights at occupancy
+$m$ before and after adding the row, omitting the weight of this
+column. By considering the probability of zero as $t\downarrow0$
+and the probability of two as $t\to\infty$, we obtain
+$b_0 b'_1\ge b'_0 b_1$ and $b_1 b'_2\ge b'_1 b_2$.
+The comparisons also give $b_0 b'_2\ge b'_0 b_2$.
+These inequalities remain true after multiplying the two lists
+by the same positive weights termwise, proving the assertion.
+
+In our model the factor for inserting a row with choices $W$ is
+the expected sum over $c\in W$ of
+\[
+               a_{m+1}/a_m\quad(m=0,1,2).
+\]
+These three values are decreasing in $[0,1]$.
+The total increase of the mean occupancies is one. It follows
+that inserting one other row decreases this factor by at most one.
+Forbidding a column to the ordinary rows is equivalent, up to
+a constant, to putting two forced rows there. Thus forbidding
+$d$ columns decreases the factor by at most $2d$ when feasible.
+
+\section{Uniform estimates for a mixture of fixed and variable rows}
+
+For the rest of the proof $0\le s_c\le3$ and $w$ is sufficiently
+large. For $j\in J$ put $D_j=Z_J(s)/Z_{J-j}(s)$.
+For an insertion into a row set we call the analogous ratio the
+insertion factor. Uniformly,
+\begin{equation}\label{eq:lowerD}
+                        w/16\le D_j\le w .
+\end{equation}
+For the lower bound use induction on the number of rows.
+Consider the base assignment before inserting a new row, and
+forbid a particular column $c$. Relative to this restricted count,
+the contributions for occupancies $0,1,2$ at $c$ are proportional
+to $a_0,a_1 S_1,S_2$, where $S_1,S_2$ are sums over one and two
+rows sent to $c$. Each summand is the ratio of counts with the
+specified rows deleted and with $c$ forbidden in both counts.
+By induction and the effect of forbidding the column,
+\[
+                         S_2\le\frac{w S_1}{2(w/16-2)}.
+\]
+Indeed after deleting one row one can select at most $w$ others,
+and each pair is counted twice. Forbidding up to $w/2$ columns
+is feasible by Hall's theorem with capacity two.
+The expected insertion contribution at $c$ is
+\[
+ \frac{a_1+S_1}{a_0+a_1 S_1+S_2}
+ \ge\min\left\{g(s_c),\frac1{a_1+w/(2(w/16-2))}\right\}
+ \ge1/16 .
+\]
+This proves the induction including the empty base set.
+
+Here is the small-set estimate we will use. Write
+$\sigma_c=\sum_{j\in J:\,c\in W_j} D_j^{-1}$. For $d=O(\log w)$
+specified columns, the probability that exactly the disjoint
+sets $R_c$ of ordinary rows go to those columns is
+\begin{equation}\label{eq:local}
+ (1+O(d^2/w))\prod_c\left(
+     \frac{a_{|R_c|}}{f(s_c+\sigma_c)}
+                   \prod_{j\in R_c}D_j^{-1}\right).
+\end{equation}
+Here each $R_c$ must be allowed and have size at most two, and the
+factor $a_{|R_c|}$ uses $s_c$.
+To prove this, compare to avoiding all specified columns.
+Deleting the prescribed rows in any order contributes the product
+of $D_j^{-1}$ up to a relative $O(d^2/w)$ by \eqref{eq:lowerD}
+and the effect of changing rows and forbidding columns. Restore
+the weights $a_{|R_c|}$ at the specified columns.
+Ignoring disjointness, and allowing ordered choices divided by
+$2!$ at occupancy two even with repetition, gives normalizer
+$\prod_c f(s_c+\sigma_c)$. In the corresponding normalized product
+the chance to use a given row at any one column is $O(1/w)$.
+The probability of any repeated row, including repetition within
+a column, is $O(d^2/w)$ by summing over pairs of positions.
+This last bound follows directly by fixing the first row in a pair
+and using $D_j^{-1}\le16/w$ for the second, with all $\sigma_c\le16$.
+This proves \eqref{eq:local}.
+
+Suppose now that $s_c$ is the sum of $u_i$ for rows $i\notin J$
+offered column $c$, up to an error of at most $A/w$ at each column.
+We claim that
+\begin{equation}\label{eq:cavity}
+           D_j^{-1}=u_j(1+O(1/w)),\qquad
+           s_c+\sigma_c=t_c+O(1/w).
+\end{equation}
+Indeed, with one specified column in \eqref{eq:local}, the
+expected insertion contribution at $c$ equals
+$g(s_c+\sigma_c)+O(1/w)$, by summing with the weight $a_{m+1}/a_m$.
+Removing row $j$ changes each $\sigma_c$ by $O(1/w)$ by
+\eqref{eq:lowerD} and the bound of one on the change of each
+remaining $D_i$. Hence $D_j/w$ satisfies the fixed point equations
+of Section 2 on $J$ with errors $O(1/w)$. The values $1/(wu_j)$
+also satisfy these equations with the same accuracy. Contraction
+in logarithmic distance gives \eqref{eq:cavity}. An additional
+test row $i\notin J$ has insertion factor $u_i^{-1}+O(1)$ by
+the same one-column estimate, also when $s_c$ is held fixed.
+
+\section{The path sum}
+
+Fix $i\notin J$ and use the column parameters of
+\eqref{eq:cavity}. Add two distinct test rows $x,y$ with choices
+$W_i$. Let $E_i(J)$ be the probability of the connecting path
+in Lemma~\ref{lem:pair}, in the product with $x$ red and $y$
+blue. Matrices below use subscripts for restrictions to the
+specified rows and columns.
+
+\begin{lemma}\label{lem:path}
+Uniformly in the mixture just described,
+\[
+ E_i(J)=B_{ii}+B_{iJ}(I-B_{JJ})^{-1}B_{Ji}+O(w^{-2}).
+\]
+\end{lemma}
+\begin{proof}
+The probability of a path using more than $L=C_0\log w$ column
+visits is $O(w^{-3})$ for large enough $C_0$. To see this,
+reveal all incident edges and pairings on the first visit to
+a column. The remaining assignments are independent between
+colours, with the original weights on the unrevealed columns and
+the revealed columns forbidden. On arrival at a fresh column,
+the opposite colour has conditional probability at least a fixed
+constant of avoiding it. Indeed, after forbidding $O(\log w)$
+columns the insertion factors are still at least $w/32$ by
+\eqref{eq:lowerD}. Releasing one column has bounded effect by the
+same count with zero, one or two rows used for \eqref{eq:lowerD}.
+If the opposite colour avoids the column the path stops.
+Each column can be traversed at most twice. Thus at least
+$L/2$ fresh visits are needed, proving the claim.
+
+Consider a path using $l\le L$ columns $c_1,\ldots,c_l$ and
+intermediate rows $j_1,\ldots,j_{l-1}$ of $J$. Put $j_0=j_l=i$,
+using the red and blue copies at the two ends.
+The intermediate rows are distinct because each has a single
+pair of edges. At $c_r$ the incoming edge must be red from
+$j_{r-1}$ and the outgoing edge blue from $j_r$.
+In particular $c_r\in W_{j_{r-1}}\cap W_{j_r}$.
+
+Suppose first that all the columns are distinct.
+Up to a common relative error $O(l^2/w)$, the path contributes
+\begin{equation}\label{eq:pathweight}
+      \prod_{r=1}^l\left[u_{j_{r-1}}u_{j_r}
+                      \left(p(t_{c_r})+O(l/w)\right)\right].
+\end{equation}
+To justify the error terms we give the local calculation and
+bounds on the summation. Apply \eqref{eq:local} to both colours,
+then replace the $D_j^{-1}$ and the normalizers using
+\eqref{eq:cavity}. The relative error in each nonnegative term
+is $O(l^2/w)$, also with one extra test row in each colour.
+The designated edges give the $u$ factors in \eqref{eq:pathweight}.
+At $c=c_r$ let $\sigma$ denote the sum of $u_j$ over remaining
+eligible rows. Before excluding the path rows it is
+$t_c-s_c+O(1/w)$. There can be at most one extra edge of each
+colour. With no extra edge the weight of pairing the designated
+edges is $a_1^2-a_0$. With one extra edge the pairing has weight
+$a_1/2$, and with two it has weight $1/2$. Thus the local factor,
+including the two normalizers, is
+\[
+ \frac{a_1^2-a_0+a_1\sigma+\sigma^2/2}{f(t_c)^2}
+       =\frac{(s_c+\sigma)+(s_c+\sigma)^2/2}{f(t_c)^2}.
+\]
+In a sequential choice of the extra edges the available sums
+for the two colours may differ. Both are within $O(l/w)$ of
+$t_c-s_c$, since at most $O(l)$ rows are excluded. The local
+sum is bounded above and below by using a common upper and lower
+bound for both sums. This brackets the total by products of
+$p(t_c)+Al/w$ and $\max(0,p(t_c)-Al/w)$, as meant in
+\eqref{eq:pathweight}.
+
+We detail the summation because individual $p(t_c)$ may be small.
+Define $K^c_{ab}=u_a u_b\ind_{\{c\in W_a\cap W_b\}}$ and
+$K=\sum_c K^c$. Each $K^c$ has maximum row sum at most $4/w$
+and entries at most $4/w^2$. The corresponding bounds for $K$
+are $4$ and $4/w$. Replace $B$ by $B'=B+(Al/w)K$ to bound the
+upper product. This matrix has row sums at most a fixed
+$\theta'<1$ by \eqref{eq:rowsum}, and entries at most $A/w$.
+The difference between upper and lower products summed over walks
+from $i$ to $i$ of length $l$ is at most
+\[
+              A l^2(\theta')^{l-1}/w^2 .
+\]
+Indeed, telescope at a single exceptional step bounded by
+$(2Al/w)K$, use row sums for every step except the last, and use
+the entry bound at that step. The common relative error $O(l^2/w)$
+in \eqref{eq:pathweight} has the same summed bound.
+Allowing an intermediate row to repeat in the $B$ walk expansion
+costs $O(l^2(\theta')^{l-2}/w^2)$, since at the repeat as well
+as at the last step one must use an entry bound.
+
+If a column is used twice it has exactly the four prescribed
+edges. Its local factor for the two prescribed pairs is
+$1/(2 f(t_c)^2)\le1$. This bounds the actual repeated-column
+contribution after extracting the edge factors. It also suffices
+to use a constant bound for the corresponding unrestricted
+$B$ walks. For $a\ge1$ disjoint pairs of visits to equal columns,
+bound each first such step by $K$ up to a constant, retaining
+the column chosen, and the second by $K^c$ for that column.
+Use $B'$ at other steps. At the final step use the entry bound
+instead of the row sum. Successive summation, or induction on the
+number of remaining steps uniformly in the retained columns,
+gives at most
+\[
+                 \frac{A}{w}(\theta')^{l-2a}(A/w)^a .
+\]
+There are at most $l^{2a}$ ways to specify the pairs, so their
+total over $a\ge1$ and $l\le L$ is $O(w^{-2})$.
+For the unrestricted $B$ walks it suffices to specify one repeated
+pair even when a column is visited more than twice.
+
+It follows that we may sum the $B$ weights of unrestricted walks
+from $i$ to $i$ with all internal rows in $J$, at error $O(w^{-2})$.
+Their tail beyond $L$ is negligible by \eqref{eq:rowsum}, increasing
+$C_0$ if needed. Summing the geometric series proves the lemma.
+\end{proof}
+
+\section{Taking one coefficient at a time}
+
+\begin{proof}[Proof of \eqref{eq:main}]
+Process the rows in any order. Before processing row $i$,
+the set $J$ consists of those already processed. Take the partial
+derivatives for $J$ at zero, keep $x_i=y$ free, and set all
+remaining variables to $u_j$. This gives
+\[
+ H(y)=Z_J(s(y)),\qquad
+ s_c(y)=y\ind_{\{c\in W_i\}}+
+        \sum_{j\notin J+i:\,c\in W_j}u_j.
+\]
+For $0\le y\le u_i$ the hypotheses of \eqref{eq:cavity} hold.
+Write
+\[
+ m_i=B_{ii}+B_{iJ}(I-B_{JJ})^{-1}B_{Ji}.
+\]
+Then $m_i=O(1/w)$ by the entry and row sum bounds. The logarithmic
+derivative $d(y)=H'(y)/H(y)$ is $u_i^{-1}+O(1)$ by
+\eqref{eq:cavity}. By Lemmas~\ref{lem:pair} and \ref{lem:path},
+\[
+         (\log H)''(y)=-d(y)^2 E_i(J)
+                        =-u_i^{-2}m_i+O(1),
+\]
+where the probability uses the parameters at $y$.
+Integrating twice and using $u_i=O(1/w)$,
+\[
+ \log\frac{e u_i H'(0)}{H(u_i)}
+       =1+\log(u_i d(0))-u_i d(0)+\tfrac12m_i+O(w^{-2})
+       =-\tfrac12\log(1-m_i)+O(w^{-2}).
+\]
+Here $u_i d(0)=1+O(1/w)$, so its first-order error has cancelled.
+The factor $1-m_i$ is the Schur complement for extending
+$I-B_{JJ}$ by row and column $i$. Multiplying over $i$ gives
+$\det(I-B)$ exactly. On the left, the coefficient extractions
+telescope to $\log(e^N Z/\capval P)$. This proves the theorem.
+\end{proof}
+
+\section{The interval model}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rate}]
+The successive ratios $T(n+1,k)/T(n,k)$ are decreasing weakly by
+Lemma~\ref{lem:pair} applied to the two end rows. They are at
+least one since the new rightmost column is free. Their limit
+is also the limit of $T(n,k)^{1/n}$.
+
+Use cyclic windows of length $w$ on $n>w$ rows and columns.
+Deleting the last $k$ rows gives exactly the open array of length
+$n-k$. Each insertion to restore these rows has factor between
+$w/16$ and $w$ by \eqref{eq:lowerD} for sufficiently large fixed
+$w$. Thus the cyclic counts have the same exponential growth
+constant as the open counts.
+
+In the cyclic problem $u_i=\sqrt2/w$, $t_c=\sqrt2$ and
+$\capval P=(w(1+\sqrt2))^n$. Write $D$ for the incidence matrix
+divided by $w$. Then $B=(\sqrt2-1)D D^\top$.
+The eigenvalues of $D$ are the values of
+$\sum_{j=0}^{w-1}e^{ijx}/w$ on the uniform $n$-point grid.
+By \eqref{eq:main}, passing to a Riemann integral as $n\to\infty$
+for fixed $w$ gives, with $\xi=\sqrt2-1$,
+\[
+ \log\frac{\Lambda_k}{w(1+\sqrt2)/e}
+ =-\frac1{4\pi}\int_{-\pi}^{\pi}
+    \log\left(1-\xi\left(\frac{\sin(wx/2)}{w\sin(x/2)}\right)^2\right)
+        dx+O(w^{-2}).
+\]
+Substitute $v=wx$. Replacing $\sinc^{-2}(v/(2w))$ by one costs
+$O(v^2/w^2)$ times $\sinc^2(v/2)$ inside the integral.
+The logarithm has bounded derivative on the required range.
+Including the prefactor $1/w$, this gives error $O(w^{-2})$,
+as does extending the integral beyond $|v|\le\pi w$.
+The right side is therefore $C/w+O(w^{-2})$. Exponentiation
+proves the stated expansion.
+\end{proof}
+
+For a reproducible value of the constant, expand the logarithm.
+Fourier inversion of the sum of $2m$ independent uniform variables
+on $[-1/2,1/2]$ gives
+\[
+ C=\frac12\sum_{m\ge1}\frac{(\sqrt2-1)^m}{m}\,
+       \frac{\sum_{j=0}^{m-1}(-1)^j\binom{2m}{j}(m-j)^{2m-1}}
+            {(2m-1)!}.
+\]
+The fraction is the density at zero, by inclusion-exclusion on
+the cube. It lies between zero and one by convolution. With
+$\xi=\sqrt2-1$ the remainder after $M$ terms is at most
+$\xi^{M+1}/(2(M+1)(1-\xi))$. Using $M=54$ gives
+$0.244754474171874434<C<0.244754474171874435$.
+
+\begin{thebibliography}{9}
+\bibitem{gurvits}
+L. Gurvits, \emph{On multivariate Newton-like inequalities},
+\href{https://arxiv.org/abs/0812.3687}{arXiv:0812.3687}.
+\bibitem{urns}
+J. Kahn and M. Neiman, \emph{Conditional negative association for
+competing urns}, \href{https://arxiv.org/abs/1001.0610}{arXiv:1001.0610}.
+\bibitem{wind}
+C. McQuillan, \emph{Approximating Holant problems by winding},
+\href{https://arxiv.org/abs/1301.2880}{arXiv:1301.2880}.
+\bibitem{salez}
+J. Salez, \emph{The cavity method for counting spanning subgraphs
+subject to local constraints},
+\href{https://arxiv.org/abs/1103.3281}{arXiv:1103.3281}.
+\end{thebibliography}
+\end{document}

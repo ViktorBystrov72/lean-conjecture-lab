@@ -1,0 +1,1200 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A superlinear lower bound for the column orders of OEIS A250351}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ev}{\mathcal E}
+\newcommand{\ind}{\mathbb I}
+\newcommand{\D}{\Delta}
+\newcommand{\rk}{\operatorname{rank}}
+\title{A superlinear lower bound for the column orders of OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $T_n$ count arrays of length $n$ with $i\le x_i\le i+k$ in which
+each integer occurs at most twice. The minimal order of a linear
+recurrence with constant coefficients for $(T_n)_{n\ge0}$ is at least
+$c k\log k$ for some absolute $c>0$ and all sufficiently large $k$.
+The proof uses a switching argument for two arrays and an expansion
+of high finite differences by moving marked positions and values.
+Near $n=hk$ the first term that reaches the left end of the array
+has a fixed sign. After normalization it gives a triangular matrix,
+up to a small error in the maximum absolute row sum.
+We also find a sequence of concentric annuli inside the disk of
+convergence, each containing $k+o(k)$ zeros of the generating
+function. In the outer half of this family we locate $k-o(k)$
+simple zeros per annulus, at angles $2\pi j/(k+1)+o(1/k)$.
+\end{abstract}
+
+\section{The bound and the idea}
+
+Put $w=k+1$. A row $i$ chooses a column in the integer interval
+$[i,i+k]$, called its window. Each column has capacity two.
+Write $T_n=T(n,k)$ for the number of assignments of rows
+$1,\ldots,n$, with $T_0=1$. These numbers form
+\href{https://oeis.org/A250351}{OEIS A250351}.
+For fixed $k$ let $L_k$ be the minimum order of a recurrence over
+$\mathbb Q$ valid from its first possible index.
+An order $3\cdot 2^{k-2}$ is known for $k\ge2$, as is the lower bound
+$9k-O(1)$ \cite{columns}.
+
+\begin{theorem}\label{thm:main}
+There are constants $c>0$ and $k_0$ such that
+\[
+                         L_k\ge c k\log k\qquad(k\ge k_0).
+\]
+\end{theorem}
+In particular, $L_k/k\to\infty$. Whether $L_k=3\cdot 2^{k-2}$ for all
+$k\ge2$ remains open.
+
+Here is how the length $hk$ enters. Normalize $T_n$ by a geometric
+progression so that its maximum is at $b=hk$. A forward difference
+introduces a new row. Moving this row one step changes its window
+at just two columns. Moving a single marked column in turn affects
+only two rows, one of them $k$ places to the left. Alternating the
+two operations can reach the left end in $h$ such moves to the left.
+At the lowest order in $1/w$ there is just one way to do so.
+We estimate the error uniformly for $h$ up to a small multiple
+of $\log w$.
+
+All constants in the proof are absolute. We use $A$ for positive
+absolute constants that can increase from one estimate to the next.
+Write $(\D f)_n=f_{n+1}-f_n$.
+
+\section{Switching and concentration}
+
+We first allow an arbitrary finite set of rows with arbitrary finite
+sets of permitted columns. Denote the number of assignments by $Z(I)$
+for a row set $I$. In this section a column can also be required to
+have at most one entry or exactly two entries. The two-colour argument
+below is related to winding in counting problems \cite{wind} and to
+conditional negative correlation for competing urns
+\cite[Theorem~14]{urns}. We include the proof and keep track of the
+positive part of the difference.
+
+\begin{lemma}\label{lem:switch}
+For two distinct new rows $x,y$,
+\[
+ Z(I+x)Z(I+y)-Z(I)Z(I+x+y)\ge0.
+\]
+Here $I+x$ denotes adjoining $x$. With the pairings below, the
+difference is the total weight in the first product for which
+$x$ and $y$ are joined by a path.
+\end{lemma}
+\begin{proof}
+Consider a red and a blue assignment. In the first product $x$ is red
+and $y$ is blue, and in the second both are red. Join the two edges
+of each common row. At a column, pair ends of opposite colours by the
+following rules.
+\begin{itemize}
+\item For capacity two and at most two ends, leave all ends unpaired.
+With three ends make one pair, and with four make two pairs.
+In either of the latter two cases there are two choices, each
+of weight $1/2$.
+\item For a column required to be full there are four ends. Use the
+same rule as for four ends above.
+\item For capacity one, pair the ends if there are two.
+\end{itemize}
+All unspecified weights are one. Weights multiply, so summing over
+the pairings counts each pair of assignments once. Parallel edges
+at a common row can be distinguished by two labels in both ways,
+giving each labelling weight $1/2$.
+
+These pairs decompose the edges into alternating paths and cycles.
+If the path from $y$ does not end at $x$, reverse the colours along
+it. This preserves admissibility and weights and exchanges the two
+products. A path from $y$ to $x$ has even length since both are row
+vertices, so their colours must differ. This leaves precisely the
+claimed contribution.
+\end{proof}
+
+Return to capacity two. In a uniform assignment let $U_j$ indicate
+that column $j$ has a place available. Adding one row, whenever
+possible, decreases $\E U_j$ weakly by Lemma~\ref{lem:switch}
+applied with a test row forced to $j$. The probability of an empty
+column also decreases weakly, by applying the same argument to two
+successive test rows at $j$. If the first test row is impossible
+the assertion follows from the single-row inequality.
+The mean occupancy of each column thus increases weakly, by at
+least the decrease of $\E U_j$. Since the occupancies sum to the
+number of rows, the expectation of $\sum_{j\in J}U_j$ decreases by
+at most one for every $J$.
+
+In particular, write $q_n=T_{n+1}/T_n$. It is the expected number
+of available columns for row $n+1$ after assigning rows $1,\ldots,n$.
+Adding the leftmost row to $2,\ldots,n$ gives
+\begin{equation}\label{eq:q}
+                    0\le q_{n-1}-q_n\le1\qquad(n\ge1).
+\end{equation}
+
+For distinct $i,j$, the indicators $U_i,U_j$ have nonpositive
+covariance even after fixing any of the other indicators, provided
+the conditioning event has positive probability. Indeed, a fixed
+indicator imposes one of the two extra restrictions in
+Lemma~\ref{lem:switch}, and we can use test rows at $i,j$.
+The same holds for $1-U_i,1-U_j$. Thus the probability that any
+subset of the indicators are all one is at most the product of
+their probabilities, by conditioning one at a time. Expanding
+$\prod_{j\in J}(1+(e^t-1)U_j)$ for $t\ge0$ bounds its expectation
+by the product of expectations. Applying the usual Hoeffding bound
+also to the complementary indicators, for $V=\sum_{j\in J}U_j$,
+$|J|\le w$, we get
+\begin{equation}\label{eq:conc}
+ \Pr(|V-\E V|\ge s)\le 2e^{-2s^2/w},\qquad
+ \|V-\E V\|_p\le A\sqrt{p w}\quad(p\ge1).
+\end{equation}
+The second inequality follows by integration of the first.
+
+\section{Uniform estimates for windows}
+
+\begin{lemma}\label{lem:avail}
+For a finite subset of distinct integer rows with their original
+windows, $\E U_j\ge1/2$ for every $j$. In particular $w/2\le q_n\le w$.
+Let $D$ consist of $d\le w/8$ columns. Prescribe a feasible assignment
+of $a$ specific rows into $D$. The probability of that assignment
+and of all other rows avoiding $D$ is at least $13^{-d}w^{-a}$.
+\end{lemma}
+\begin{proof}
+Embed the rows and all their windows in a sufficiently large cycle.
+Add all missing rows with the same cyclic windows. There is a full
+assignment by the diagonal, and the mean occupancy at every column
+is one by cyclic symmetry. Removing rows cannot increase the mean
+occupancy. Hence the probability of occupancy two is at most $1/2$.
+
+Forbidding $D$ amounts to adding two forced rows at each of its
+columns. When the resulting assignments exist, the expected number
+of available columns in any window decreases by at most $2d$,
+counting the forced rows in the occupancy. Adding a new ordinary
+row therefore multiplies the count by at least $w/2-2d\ge w/4$.
+Starting with the forced rows alone proves existence throughout.
+
+On releasing a forbidden column, choose the $l\le2$ rows assigned
+to it. There are at most $\binom wl$ choices. All remaining rows
+still avoid $D$, and restoring the deleted rows with $D$ forbidden
+multiplies their count by at least $(w/4)^l$. Thus the gain from
+releasing one column is at most $1+4+8=13$. Delete the $a$
+prescribed rows at cost at most $w$ each, forbid $D$ to the others
+and restore the prescribed assignment. This gives the probability
+bound.
+\end{proof}
+
+For the rest of the proof take $1\le h\le\log w$ integral, $b=hk$,
+$\lambda=q_b$ and
+\[
+                 a_n=\frac{\lambda^{b-n}T_n}{T_b}.
+\]
+In particular $a_b=a_{b+1}=1$ and $a_n\le1$.
+
+\begin{lemma}\label{lem:shape}
+Uniformly for sufficiently large $w$ we have
+\begin{align}
+ q_{n-1}-q_n&\ge e^{-Ah} &&(|n-b|\le w/4), \label{eq:curv}\\
+ a_n&\le \exp(-w e^{-Ah}) &&(|n-b|\ge w/10),\label{eq:far}\\
+ a_n&\le 2\exp(-|q_n-\lambda|^2/(8w)) &&(n\ge0).\label{eq:near}
+\end{align}
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{lem:switch} use rows $0,\ldots,n$ with $x=0$, $y=n$.
+After division by $T_n^2$ the difference is $1-q_n/q_{n-1}$.
+We lower bound the probability of a path from $0$ to $n$ under
+the two independent assignments in the first product and their
+random pairings.
+
+Let $r=2h+2$ and take $0=i_0<i_1<\cdots<i_r=n$ with
+$|i_j-jn/r|\le w/100$. Consecutive distances are between $w/8$
+and $3w/4$ for large $w$. Choose distinct columns $s_j$ in the
+intersections of the windows of $i_{j-1},i_j$, and additional rows
+$t_j$ strictly between those two indices. Their windows contain
+the chosen columns. The $r-1$ intermediate rows, $r$ columns
+and $r$ additional rows yield at least $(w/100)^{3r-1}$ choices
+in total since $r=O(\log w)$.
+
+At every $s_j$ require a red edge from $i_{j-1}$, a blue edge from
+$i_j$, another red edge from $t_j$ and no other edges.
+By Lemma~\ref{lem:avail} the probability is at least
+$w^{-3r}13^{-2r}$. Pair the first two edges at each $s_j$, at
+additional cost $2^{-r}$. The resulting events are disjoint since
+the path from $0$ determines all its rows and columns, and the
+third edge at each such column determines $t_j$.
+Thus $1-q_n/q_{n-1}\ge e^{-Ah}/w$.
+Using $q_{n-1}\ge w/2$ proves \eqref{eq:curv}.
+
+Summing \eqref{eq:curv} bounds the distance of $q_i$ from $\lambda$
+below by $|i-b|e^{-Ah}$ in the specified interval.
+In the product expressing $a_n$ use
+$|\log(q_i/\lambda)|\ge |q_i-\lambda|/w$ and monotonicity to obtain
+\eqref{eq:far}. For \eqref{eq:near} put $d=|q_n-\lambda|$.
+By \eqref{eq:q}, the $\lfloor d/2\rfloor$ ratios closest to $n$
+on the way to $b$ differ from $\lambda$ by at least $d/2$.
+For $d\ge4$ this gives the bound, and for $d<4$ use $a_n\le1$.
+\end{proof}
+
+\section{Moving marks by forward differences}
+
+Introduce commuting indeterminates $t_s$ for integer columns.
+Let $\Ev$ be the linear functional equal to one on monomials
+with all exponents at most two, and zero on every other monomial.
+In particular it is invariant under every permutation of the columns.
+Set
+\[
+ A_i=\lambda^{-1}\sum_{s=i}^{i+k}t_s,\qquad Z_i=A_i-1,\qquad
+ P_n^H=\prod_{i\in[1,n]\setminus H} A_i,\qquad K=\lambda^b/T_b .
+\]
+Here and below intervals of indices contain only integers.
+We have $a_n=K\Ev P_n^\varnothing$.
+
+We will apply up to $R=6h+6$ differences. Throughout the central
+range $|n-b|\le w/8+R$, consider expressions
+\begin{equation}\label{eq:marked}
+ B(n)=K\lambda^{-u}\Ev\left(P_n^H C J\right),\qquad
+ C=\prod_{\alpha=1}^{c} Z_{r_\alpha}.
+\end{equation}
+The set $H$ records omitted rows, the list $r_\alpha$ may contain
+repetitions, and $J$ is a monomial in the $t_s$. Indices in $H,C,J$
+vary with $n$ and have the form $n-dk+e$ for integers $d,e=O(R)$.
+The indices in $H$ never exceed $n$. We define the expression
+to be zero if some index in $H$ is less than one.
+Call $2u+c$ the cost. The initial expression $a_n$ has cost zero.
+
+\subsection{Expansion rules}
+
+If $H$ becomes admissible at $n=n_*$, the difference has the term
+\begin{equation}\label{eq:onset}
+                    B(n_*)\ind_{\{n=n_*-1\}} .
+\end{equation}
+We retain such terms separately, applying any further differences
+directly to the displayed indicator. All the remaining terms are
+again of type \eqref{eq:marked}, with signs. Write a superscript
+$+$ for increasing each index of the marked data by one. For an
+admissible $H$ the difference inside $\Ev$ is
+\begin{align*}
+ &(P_{n+1}^{H^+}-P_{n+1}^{H}) C^+J^+
+ +P_n^H Z_{n+1} C^+J^+\\
+ &\hspace{15mm}{}+P_n^H(C^+-C)J^+
+ +P_n^H C(J^+-J).
+\end{align*}
+We describe the four terms in this order.
+
+\begin{enumerate}
+\item Move the omitted indices one by one from right to left,
+telescoping the difference of products. Moving the omission $i$
+to $i+1$ changes $A_{i+1}$ to $A_i$. Omit both indices in the
+corresponding summand and insert
+\[
+                 A_i-A_{i+1}=(t_i-t_{i+w})/\lambda .
+\]
+The omissions above $i$ have already moved right. If row $n+1$
+is present, expand $A_{n+1}=1+Z_{n+1}$.
+Drop $n+1$ from the omissions if it was omitted. The cost increases
+by two or three.
+\item Insert a new $Z_{n+1}$, increasing the cost by one.
+\item Telescope the factors in $C$ using
+$Z_{r+1}-Z_r=(t_{r+w}-t_r)/\lambda$.
+This increases $u$ by one and decreases $c$ by one, at cost one.
+\item Move the powers in $J$ one occupied column at a time, from
+right to left. When moving $t_s^v$ the other powers use neither
+$s$ nor $s+1$. In $P_n^H C$ only factors at rows $s-k$ and $s+1$
+can distinguish these two columns. Subtract $t_s/\lambda$ in
+each such factor at $s-k$, and $t_{s+1}/\lambda$ at $s+1$.
+The resulting product is invariant under swapping the two columns.
+Its contribution with $t_{s+1}^v-t_s^v$ therefore vanishes under
+$\Ev$.
+
+Subtract this invariant product from the original and expand.
+Each nonempty subset of $l$ affected factors gives one summand
+with sign $(-1)^{l+1}$ in which the selected factors are replaced
+by the subtracted monomials. Keep the factor $t_{s+1}^v-t_s^v$.
+Each selected ordinary factor produces an omission in $H$.
+A selected $Z$ disappears from $C$. In all, $u$ increases by $l$
+and the cost increases by at least $l$, counting two for each
+ordinary factor and one for each $Z$.
+\end{enumerate}
+
+In rule 4 an ordinary row above $n$ or already omitted cannot be
+selected. We can allow a selection below 1 since the resulting
+term is zero by our convention on $H$. All other index comparisons
+are independent of $n$. When $H$ itself is inadmissible the expanded
+terms are zero, since each retains the smallest omission, including
+in rule 1. This verifies the rules together with \eqref{eq:onset}.
+In applying them $j$ times we may restrict to $|n-b|\le w/8+R-j$.
+
+Each step increases the cost by at least one. By step $R$ we have
+\begin{equation}\label{eq:sizes}
+ c\le R,\quad |H|\le 2R,\quad \deg J\le u\le3R,\quad
+                 |r_\alpha-n|\le R+1 .
+\end{equation}
+Indeed, at most one $Z$ is created per step and at most two ordinary
+factors are selected. The total number of $Z$ factors consumed
+cannot exceed the number created. The form $n-dk+e$ of all indices
+is preserved, with $|d|,|e|\le 2R+2$, directly by the rules.
+
+\subsection{Bounding each expression}
+
+\begin{lemma}\label{lem:size}
+For terms produced in at most $R$ steps,
+\[
+             |B(n)|\le e^{AR}(AR)^{Ac} w^{-u-c/2}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:avail},
+$K\Ev P_n^H\le 2^{|H|}a_n$. Take a uniform assignment of the
+ordinary rows in this product. The monomial $J$ uses fixed extra
+places in the columns. If any capacity is exceeded the contribution
+is zero. Otherwise denote the remaining capacities by $b_j$.
+The contribution from $C$ is the coefficient of $y_1\cdots y_c$ in
+\[
+ \exp\left(-\sum_{\alpha=1}^c y_\alpha\right)
+ \prod_j g_{b_j}\left(
+    \lambda^{-1}\!\!\sum_{\alpha:\, r_\alpha\le j\le r_\alpha+k}
+                   y_\alpha\right),
+ \qquad g_d(v)=\sum_{i=0}^d v^i/i!.
+\]
+Indeed, the exponential accounts for the choice of $-1$ in each
+$Z$, and the remaining rows can choose columns up to their
+remaining capacities.
+
+Taking the logarithm and expanding its exponential expresses the
+coefficient as a sum over set partitions, with one coefficient of
+the logarithm for each block. A block of size $l\ge2$ has factor
+bounded in modulus by $2(l-1)!w\lambda^{-l}$. At most $w$ columns
+are in all the windows, and each $g_d$ factors into at most two
+linear factors with constant terms one and other coefficients of
+modulus at most one.
+
+A singleton gives $V_\alpha/\lambda-1$, with $V_\alpha$ the
+number of available columns in its window after consuming $J$.
+Before consuming $J$ the mean differs from $q_n$ by $O(R)$, by
+\eqref{eq:sizes}, the effect of removing $|H|$ rows, and shifting
+the window by at most $R+1$. Using $J$ changes the count by at
+most $3R$. Thus \eqref{eq:conc} bounds the $L^c$ norm of the
+singleton factor on admissible assignments, extended by zero, by
+\[
+                     A(\sqrt{R/w}+|q_n-\lambda|/w).
+\]
+Apply H\"older's inequality to the singleton factors and use
+$w\lambda^{-l}\le 2^l w^{-l/2}$ for $l\ge2$.
+Equation \eqref{eq:near} gives
+\[
+ a_n(\sqrt{R/w}+|q_n-\lambda|/w)^c
+                  \le 2(A\sqrt{R/w})^c .
+\]
+There are at most $c^c$ partitions for $c>0$, and the product of
+the factorials is at most $c!$. Since $\lambda^{-u}\le(2/w)^u$,
+the stated estimate follows. For $c=0$ it follows from the
+first bound of the proof.
+\end{proof}
+
+\section{Reaching the left end}
+
+Call $d$ the depth of an index $n-dk+e$. For the range of offsets
+above and sufficiently large $w$, the depth is unique.
+Within $|n-b|\le w/8+R$ a term of type \eqref{eq:onset} requires
+an omission at depth $h$. We now identify the first possible
+contribution and bound all others.
+
+\begin{lemma}\label{lem:path}
+An expression that reaches an omission of depth $h$ has $u\ge2h$.
+At cost $4h$ the entire contribution that reaches this depth,
+grouping the signs of the column differences, occurs in
+$\D^{2h+1}a_n$ and is
+\begin{equation}\label{eq:leading}
+ B_*(n)=-K\lambda^{-2h}\Ev\left(
+           P_n^{H_*}\prod_{j=1}^h\Psi_{s_j+2(h-j)}\right),
+ \qquad \Psi_s=t_s(t_{s+1}-t_s),
+\end{equation}
+where
+\[
+ s_j=n+1-(j-1)k,\qquad i_j=s_j-k,\qquad
+ H_*=\{i_h\}\cup\bigcup_{j<h}\{i_j+h-j-1,i_j+h-j\}.
+\]
+It becomes admissible at $n=b$, and
+\begin{equation}\label{eq:nonzero}
+                        -B_*(b)\ge e^{-Ah} w^{-2h}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A column mark must first be produced by rule 3, at depth at
+most zero. Rule 4 can move from a column mark of depth $d$ to
+an omission of depth at most $d+1$, and changes no column
+depths. Rule 1 can produce a column mark at depth at most that
+of its omission. Rules 2 and 3 cannot help reach a positive
+depth directly. Thus reaching an omission of depth $h$ requires,
+in order, the first occurrences
+\begin{equation}\label{eq:records}
+             J_0,\ H_1,\ J_1,\ H_2,\ \ldots,\ J_{h-1},\ H_h,
+\end{equation}
+where $J_d$ denotes a mark at depth $d$ and $H_d$ an omission
+at depth $d$. Each requires an increase of $u$ by at least one.
+This proves $u\ge2h$.
+
+At cost $4h$ no other increase of $u$ is possible and no $Z$
+can remain. Only one $Z$ can have been created, the one
+consumed to make the initial mark. The first two steps give
+$-K\lambda^{-1}\Ev(P_n^\varnothing t_{n+1})$ by taking the
+left column in rule 3. For $j=1,\ldots,h$, rule 4 at the unique
+new leftmost mark $t_{s_j}$ must choose only the ordinary factor
+at $i_j$. This produces $\Psi_{s_j}/\lambda$ and the omission $i_j$.
+When $j<h$, use rule 1 on this omission. Take its left column
+$t_{i_j}/\lambda=t_{s_{j+1}}/\lambda$, taking the constant
+part of any extra $A_{n+1}$. Each previous $\Psi$ moves one
+place right in both steps, because the column moves in rule 4
+begin on the right. The older omissions move right once per
+application of rule 1, and the new pair begins at $i_j,i_j+1$.
+This proves \eqref{eq:leading}. Its smallest omission is $n+1-hk$.
+
+At $n=b$ the factors $\Psi_s$ use disjoint adjacent pairs of
+columns. Fix the ordinary rows sent into each pair and the
+assignments outside all pairs. With zero or more than two
+ordinary rows in one pair the difference from $\Psi_s$ vanishes.
+For one or two rows the term $t_st_{s+1}$ allows at most one
+ordinary entry in each column. The subtracted $t_s^2$ requires
+all entries on the right. Whenever the latter is possible the
+former is also possible. With two rows this uses the fact that
+only row $s+1$ can use the right column without being able to
+use the left one. Hence the net count at every pair is
+nonnegative. For a single row allowing both columns it is one.
+
+The leftmost $s$ is $k+1$ and the rightmost $s$ is $b+2h-1$.
+For each pair at least $w-O(h)$ ordinary rows can use both
+columns. Select one distinct such row per pair, assign it on the
+left and send all remaining rows outside the pairs.
+There are at least $(w/2)^h$ choices of these rows. Each such
+event has probability at least $13^{-2h}w^{-h}$ under the ordinary
+assignment by Lemma~\ref{lem:avail}, and the events are disjoint.
+Within every fixed group described above they count exactly one
+assignment when there is one common row per pair, just as in the
+net count. Now $K\Ev P_b^{H_*}\ge(\lambda/w)^{|H_*|}\ge2^{-2h}$.
+This gives \eqref{eq:nonzero}.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+There are at most $(AR)^{AR}$ terms in the expansion through
+order $R$, keeping the terms \eqref{eq:onset} separately.
+For $m\ge0$ the number of terms \eqref{eq:onset} in the central
+range arising at cost $4h+m$ is at most
+\[
+                         e^{AR}(AR)^{A(m+1)}.
+\]
+\end{lemma}
+\begin{proof}
+An application of rule 4 selecting $l$ factors has at most
+$(AR)^{l+1}$ choices by \eqref{eq:sizes}. The sum of all such $l$
+along a branch is at most $3R$. Each other step has at most $AR$
+choices. The list of rules, the numbers $l$ and the times of the
+first occurrences \eqref{eq:records} can be encoded in $O(R)$
+bits, for example by recording each $l$ in unary. This proves
+the first assertion.
+
+For the second assertion, distinguish the $2h-1$ steps in
+\eqref{eq:records} after $J_0$. Each increases the cost by
+at least two, using rule 4 for a new depth of omission and
+rule 1 for a new positive depth of column mark. All other steps,
+including those up to $J_0$, and all extra costs in distinguished
+steps together use at most $m+2$ units. By the previous count the
+other steps take at most $(AR)^{A(m+2)}$ choices. In distinguished
+steps of rule 4 one selection is forced once the moving column is
+known. Every additional selection costs at least one and takes
+at most $AR$ choices.
+
+It remains to count the choices of the moving column or omission
+at a distinguished step. When the preceding step is distinguished,
+there is only one candidate. That step was the first to reach the
+required depth for its type of index. It created at most one such
+index since rule 1 moves a single omission in its summand, and
+in rule 4 just one ordinary row can be the new leftmost omission.
+When the preceding step is not distinguished there are at most
+$AR$ candidates, with at most $m+2$ such interruptions.
+All residual choices of signs or of terms in two-term expressions
+give at most $e^{AR}$ possibilities. This proves the bound.
+\end{proof}
+
+\section{The triangular matrix}
+
+\begin{proposition}\label{prop:error}
+For an absolute $\epsilon>0$, all large $w$ and
+$1\le h\le\epsilon\log w$, put $D=R-2h-2$. Then
+\begin{equation}\label{eq:error}
+ \sum_{n=0}^{2b}
+ \left|\frac{(\D^R a)_n}{B_*(b)}
+               -(\D^D \ind_{\{b-1\}})_n\right|\le w^{-1/4}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The term in \eqref{eq:leading} gives exactly
+$B_*(b)\ind_{\{b-1\}}$ as its contribution of type
+\eqref{eq:onset} at step $2h+2$. There are $D$ more differences.
+
+Consider the errors before dividing by $B_*(b)$.
+The expressions \eqref{eq:marked} remaining after $R$ steps
+have cost at least $R$. By Lemmas~\ref{lem:size} and
+\ref{lem:count} the sum of their absolute values over
+$|n-b|\le w/8$ is bounded by
+\[
+                    w(AR)^{AR} w^{-3h-3}
+                       \le w^{-2h-1}
+\]
+for sufficiently large $w$, uniformly for $h\le\log w$ since
+$R=6h+6$. All other contributions \eqref{eq:onset} come from
+cost $4h+m$ with $1\le m\le7R$. They have $c\le m$ since
+$u\ge2h$. Further differences multiply the sum of absolute
+values of each such term by at most $2^R$. The same two lemmas
+give a total at most
+\[
+              e^{AR}w^{-2h}
+                  \sum_{m=1}^{7R}\left((AR)^A w^{-1/2}\right)^m .
+\]
+Outside $|n-b|\le w/8$, every term used in $\D^R a_n$ is at
+distance at least $w/10$ from $b$ for large $w$. Thus
+\eqref{eq:far} bounds the remaining error by
+$2^R(2b+1)\exp(-w e^{-Ah})$.
+
+After division using \eqref{eq:nonzero}, choose $\epsilon>0$
+sufficiently small that every factor $e^{AR}$ in the resulting
+bounds is at most $w^{1/10}$. Then the three errors together are
+at most $w^{-1/4}$ for sufficiently large $w$, proving
+\eqref{eq:error}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Form the $b$ by $b$ matrix
+\[
+         H_{ij}=(\D^R a)_{b-1+i-j}/B_*(b),\qquad 0\le i,j<b .
+\]
+Its rank is at most $L_k$. Indeed, geometric normalization preserves
+the recurrence order and forward differences are linear combinations
+of forward shifts. Reversing the columns gives a Hankel matrix.
+
+Let $N$ have ones on the first superdiagonal and zeros elsewhere.
+By \eqref{eq:error} the maximum absolute row sum of
+$H-(I-N)^D$ is at most $w^{-1/4}$. Keep successive groups of $D$
+indices on both axes, skipping $D$ indices between groups.
+The resulting principal submatrix of $(I-N)^D$ is block diagonal.
+The maximum absolute row sum of its inverse is at most
+$\binom{2D-1}{D}\le4^D$ by expansion of $(1-x)^{-D}$.
+Decrease $\epsilon$ if necessary so $4^D\le w^{1/5}$.
+The corresponding submatrix of $H$ is invertible, since after
+multiplying by this inverse the perturbation has norm less than one.
+Its size is at least $b/2-O(D)$. Taking
+$h=\lfloor\epsilon\log w\rfloor$ proves the theorem.
+\end{proof}
+
+\section{Zeros inside the disk of convergence}
+
+The same boundary contribution locates many zeros of
+$F_k(z)=\sum_{n\ge0}T_n z^n$. Write $\rho_h=1/q_{hk}$ for $h\ge1$
+and put $\rho_0=0$.
+
+\begin{theorem}\label{thm:zeros}
+For some absolute $C,\epsilon>0$ and all large $w$, the radii
+$\rho_h$ for $1\le h\le\epsilon\log w$ are strictly increasing
+and lie strictly inside the disk of convergence. The number of
+zeros of $F_k$ in $|z|<\rho_h$, counted with multiplicity, is
+\[
+                    hk+h+O(e^{Ch}(\log w)^C).
+\]
+The same estimate holds for the closed disk. In particular each
+open annulus $\rho_{h-1}<|z|<\rho_h$ contains $k+o(k)$ zeros,
+uniformly in this range. Moreover,
+\[
+                      \operatorname{sgn} F_k(-\rho_h)=(-1)^{hk}.
+\]
+For odd $k$ there is a negative real zero in each annulus.
+\end{theorem}
+
+All these zeros belong to the reduced numerator. Thus their
+number also gives a lower bound for $L_k$.
+
+\begin{proof}
+We may shrink $\epsilon$ at each step. Fix $h$ in the stated range
+and use the normalization $b=hk$, $\lambda=q_b$ as before. Put
+\[
+       G(t)=K F_k(t/\lambda)=\sum_{n\ge0}a_n t^n,\qquad
+       \eta=e^{Bh}(\log w)^B/\sqrt w
+\]
+for a sufficiently large absolute constant $B$. By
+\eqref{eq:curv} and monotonicity, $q_n/\lambda\le1-e^{-Ah}$
+for $n\ge b+w/8$. This proves the assertions on the radii and
+ensures convergence on $|t|\le e^{5\eta}$ if $\epsilon$ is small.
+
+First we claim that for $t=e^{i\theta}$ with $|1-t|\ge\eta$,
+uniformly in $h$ and $\theta$,
+\begin{equation}\label{eq:phase}
+ t^{-b-h}G(t)=
+ \frac{(-1)^h |B_*(b)|}{|1-t|^{2h+2}}(1+o(1)).
+\end{equation}
+Extend $a_n$ by zero for negative indices. On the whole integer
+line, a forward difference multiplies the series by $U=t^{-1}-1$.
+Repeat the expansion in Proposition~\ref{prop:error} with
+\[
+ R'=2\lceil (h+1)\log w\rceil,\qquad D'=R'-2h-2
+\]
+in place of $R,D$. The rules and Lemmas~\ref{lem:size}--\ref{lem:count}
+apply unchanged, since $R'=O((\log w)^2)$, so the offsets still
+separate the depths, $R'\ll\sqrt w$, and the marked pairs and
+omissions in Lemma~\ref{lem:path} are unchanged.
+The leading term in $U^{R'}G(t)$ is
+$B_*(b)t^{b-1}U^{D'}$. We estimate all other terms relative to it.
+
+Outside the central range $|n-b|\le w/8$, \eqref{eq:far} and
+the geometric bound on the right tail give an absolute sum at
+most $2^{R'}(2b+2R'+e^{Ah})\exp(-we^{-Ah})$ before division.
+This is negligible even after multiplication by
+$e^{Ah}w^{2h}\eta^{-D'}$.
+For the ordinary terms left in the central range the relative error
+is at most
+\[
+ (AR')^{AR'}w^{1+2h-R'/2}\eta^{-D'}
+       \le (AR')^{AR'}w^h(\log w)^{-BD'}=o(1),
+\]
+where the last step holds for $B$ large enough because
+$\log(AR')\le 3\log\log w$ and $D'\ge R'/2$ for large $w$.
+
+A contribution of type \eqref{eq:onset} at cost $4h+m$ first
+appears at a step $j\le 2h+2+m$. Indeed the $2h-1$ distinguished
+steps in Lemma~\ref{lem:count} each cost at least two, every other
+step before the onset costs at least one, and the onset takes
+one more step. Its remaining differences give $U^{R'-j}$, so
+the loss from dividing by $U^{D'}$ is at most $2^{2h+2}\eta^{-m}$.
+At this step the estimates of Lemmas~\ref{lem:size} and
+\ref{lem:count} can use $j$ in place of $R'$ since
+the bounds on the marks and the counting argument involve only
+the steps taken so far. In particular the exponential factor in
+these estimates is at most $e^{A(h+m)}$. As $c\le m$, summing
+over steps and $m\ge1$ gives relative error at most
+\[
+ e^{Ah}\sum_{m=1}^{7R'}
+       \left(\frac{(AR')^A}{\sqrt w\,\eta}\right)^m=o(1)
+\]
+by increasing $B$. All the onset terms here, including their further
+differences, are supported within $O(R')$ of $b$, so the factors
+of $U$ apply to their complete sums. We have proved
+\[
+                   G(t)=B_*(b)t^{b-1}U^{-2h-2}(1+o(1)).
+\]
+Since $U^2=-t^{-1}|1-t|^2$ and $B_*(b)<0$, we obtain
+\eqref{eq:phase}. In particular $t=-1$ gives the stated sign.
+
+It remains to bound the argument change on a short arc about $1$.
+By \eqref{eq:curv}, as in the proof of \eqref{eq:far},
+\[
+ a_n\le 2\exp\big(-e^{-Ah}(n-b)^2/w\big)
+                   \qquad (|n-b|\le w/8).
+\]
+Hence, for $\big|\log |t|\big|\le 5\eta$, completing a square gives
+\begin{equation}\label{eq:complexbound}
+ \log |t^{-b-h}G(t)|\le A\log w+e^{Ah}w\eta^2.
+\end{equation}
+Indeed there are $O(w)$ central terms. The left tail up to $b-w/8$
+is bounded by \eqref{eq:far} times $b\exp(5(b+h)\eta)$,
+and on the right the terms beyond $b+w/8$ are bounded by a
+geometric progression of ratio at most $1-e^{-Ah}$ after
+adjusting $A$. Both tails are negligible for small $\epsilon$.
+
+Take a positive $r$ arbitrarily close to $1$ with no zeros on
+$|t|=r$. Write $W(t)=t^{-b-h}G(t)$. On
+$2\eta\le\theta\le 2\pi-2\eta$ the real part of
+$W(r e^{i\theta})$ has constant strict sign by \eqref{eq:phase}
+and continuity for each fixed $w,h$. The argument change there
+is bounded by $\pi$. For the remaining arc use the analytic function
+\[
+                 V(s)=\tfrac12(W(r e^{is})+W(r e^{-is})).
+\]
+For real $s$ it is the real part of $W(r e^{is})$.
+Also $V(0)\ge r^{-h}\ge1/2$ by $a_b=1$. Apply Jensen's formula
+on $|s|\le4\eta$ using \eqref{eq:complexbound}, taking
+$|\log r|<\eta$. The number of zeros of $V$ in $|s|\le2\eta$
+is at most $A\log w+e^{Ah}w\eta^2$ after adjusting the constants.
+Between successive real zeros the argument changes by at most $\pi$.
+Thus the winding number of $W$ about zero is
+$O(e^{Ch}(\log w)^C)$. By the argument principle this is the
+number of zeros of $G$ inside $|t|=r$ minus $b+h$. Letting $r$
+tend to $1$ from either side proves the two counts.
+Finally reduce $\epsilon$ so that the error is $o(k)$.
+The annular assertion follows by subtraction, and the assertion
+about negative zeros follows by continuity and $F_k(0)=1$.
+\end{proof}
+
+\section{Individual zeros away from the positive axis}
+
+In a positive fraction of the annuli of Theorem~\ref{thm:zeros}
+one can locate almost all zeros individually. For this purpose
+write
+\[
+ b_i=ik,\quad \lambda_i=q_{b_i},\quad
+ \beta_i=-B_*(b_i),\quad r_h=(T_{b_{h-1}}/T_{b_h})^{1/k}.
+\]
+The definition of $B_*$ here uses $h=i$ with its own normalization.
+By Lemmas~\ref{lem:size} and \ref{lem:path},
+\begin{equation}\label{eq:beta}
+                e^{-Ai}w^{-2i}\le\beta_i\le e^{Ai}w^{-2i}.
+\end{equation}
+For the upper bound, expand the $i$ factors $\Psi$ and use the size
+estimate with $c=0$.
+Angles below are measured modulo $2\pi$, with $|\theta|$ denoting
+distance to zero modulo $2\pi$.
+
+\begin{theorem}\label{thm:ring}
+There are absolute constants $\epsilon,\gamma>0$ for which the
+following holds for all sufficiently large $w$ and all
+$\tfrac12\epsilon\log w\le h\le\epsilon\log w$.
+Let $\theta_j=2\pi j/w$, $0\le j<w$. For each $j$ with
+$|\theta_j|\ge 3w^{-\gamma}$, put
+\begin{equation}\label{eq:centers}
+ \zeta_{h,j}=r_h e^{i\theta_j}
+       \left(4\sin^2(\theta_j/2)\frac{\beta_{h-1}}{\beta_h}\right)^{1/w}.
+\end{equation}
+The sets $\{\zeta_{h,j}e^{s/w}:|s|<1\}$ are disjoint and contained
+in $\rho_{h-1}<|z|<\rho_h$. Each contains just one zero of $F_k$.
+It is simple and equals $\zeta_{h,j}\exp(o(1)/w)$ uniformly.
+Every zero in this annulus with $|\arg z|\ge4w^{-\gamma}$ is
+accounted for in this way.
+\end{theorem}
+
+In particular $k-o(k)$ distinct simple zeros per annulus have
+asymptotically uniform angles. For odd $k$ each of these annuli
+contains exactly one negative real zero. For even $k$ it contains
+none. We prove the theorem in several steps.
+
+\subsection{Decay of the effect of the left boundary}
+
+\begin{lemma}\label{lem:decay}
+There is an absolute $a>0$ such that for $n,m\ge1$,
+\[
+                 0\le 1-q_{n+m}/q_n\le
+                     A\exp(-a\min(n/w,w)).
+\]
+\end{lemma}
+\begin{proof}
+Take the common rows $1,\ldots,n$, the extra red row $n+1$,
+and the extra blue rows $1-m,\ldots,0$. The proof of
+Lemma~\ref{lem:switch}, switching the path from the extra red row,
+identifies the left side with the probability that this path ends at
+one of the extra blue rows. In the switched product all extra rows
+are blue, so a path between any two of them is impossible.
+
+Explore the path, revealing at a visited column all incident
+edges and their pairings. After a set of columns has been revealed,
+the remaining assignments of each colour are uniform on the remaining
+rows avoiding those columns, independently between the two colours.
+Indeed the revealed incidences determine which rows are left, and
+all choices of pairings already made depend only on revealed edges.
+When an edge first enters a new column, the choice of that edge
+reveals nothing further about the opposite colour. Provided at most
+$w/8$ columns including the new one have been visited, the
+conditional probability that the opposite colour avoids it is at
+least $1/13$, by the one-column release estimate in the proof of
+Lemma~\ref{lem:avail}. In that event the path stops at the column.
+
+A path to an extra blue row must traverse at least $n/k$ distinct
+columns. Indeed, erasing loops in the underlying bipartite walk
+leaves a path in which each column bridges a row distance at most
+$k$. Thus at least $\min(\lceil n/k\rceil,\lfloor w/8\rfloor)$
+first visits must all permit continuation, giving the result.
+\end{proof}
+
+\subsection{A bound for many differences}
+
+We need a sharper estimate than separate bounds on the number and
+size of terms. Fix any $\lambda\in[w/2,w]$, set $K=1$ and
+$a_n=T_n\lambda^{-n}$ in the expansion rules. Call a term ordinary
+if it has yet to produce an indicator \eqref{eq:onset}.
+For $j\ge0$ let $B_j(n)$ be the sum of ordinary terms after $j$
+steps, so $B_0(n)=a_n$. Let $p_j(n)$ be the sum of their
+contributions of type \eqref{eq:onset} at step $j+1$. Thus
+\begin{equation}\label{eq:ordinary}
+       \D B_j(n)= B_{j+1}(n)+p_j(n).
+\end{equation}
+
+\begin{lemma}\label{lem:many}
+Suppose $1\le R_0=o(w)$ and
+\[
+    \sqrt{R_0/w}+|q_n-\lambda|/w\le\delta\le1 .
+\]
+For $0\le j\le R_0$, the sum of absolute values of the ordinary
+terms at $n$ is at most $a_n(A\delta)^j$.
+The analogous bound on $p_j(n)$ is $a_{n+1}(A\delta)^j$ when
+the hypothesis on $q_n$ holds at $n+1$.
+\end{lemma}
+\begin{proof}
+For an ordinary term with parameters $u,c$ assign weight
+\[
+                         W=(C/w)^u(C\delta)^c
+\]
+for a large fixed absolute constant $C$. Its absolute value is
+at most $a_n W$. Indeed $|H|\le u$ by the rules. In the proof
+of Lemma~\ref{lem:size}, a singleton now costs at most $A\delta$
+in $L^c$ since $R_0/w\le\delta$. The sum over set partitions,
+after applying H\"older, is bounded by
+\[
+ c![x^c]\exp\left(A\delta x+
+             \sum_{l\ge2}\frac{2^{l+1}x^l}{l w^{l-1}}\right)
+                     \le(C\delta)^c .
+\]
+For $c>0$, evaluate the series with nonnegative coefficients at
+$x=c/(8\delta)$. Then $x/w\le1/8$ and $x^2/w\le c/64$, so the
+exponential is at most $e^{Ac}$. The case $c=0$ is immediate.
+The factors $2^{|H|}\lambda^{-u}$ are absorbed by $(C/w)^u$.
+
+The sum of weights of ordinary children divided by the weight
+of their parent is at most $A\delta$. In fact, rules 1, 2 and 3
+contribute at most $AR_0/w$, $A\delta$ and $AR_0/(w\delta)$
+respectively. In rule 4, for each distinct occupied column $s$ of
+$J$ let $a_s\le2$ and $c_s$ be the numbers of affected ordinary
+and centered factors. Then $\sum_s a_s\le 6R_0$ and
+$\sum_s c_s\le2c$, since each centered factor distinguishes
+at most two adjacent pairs. The contribution of rule 4 is at most
+\[
+ 2\sum_s\left((1+C/w)^{a_s}(1+1/(w\delta))^{c_s}-1\right)
+           \le A(R_0/w+R_0/(w\delta))\le A\delta .
+\]
+Here the exponents in the corresponding exponential bounds are
+bounded since $R_0/(w\delta)\le\delta$.
+Induction proves the first assertion. Each onset value at $n$
+is a parent value at $n+1$, proving the second.
+\end{proof}
+
+\subsection{Two terms on an annulus}
+
+Fix $\epsilon>0$ small enough for Theorem~\ref{thm:zeros} and its
+proof, also requiring $\eta\le w^{-1/4}$ there and
+$w e^{-Ah}\ge\sqrt w$ in \eqref{eq:far}. Take $h$ as in
+Theorem~\ref{thm:ring} and put
+\[
+       l=b_{h-1}-\lfloor w/8\rfloor,\qquad
+       u=b_h+\lfloor w/8\rfloor,\qquad \lambda=\lambda_h .
+\]
+By Lemma~\ref{lem:decay} we can fix $0<\gamma<1/40$ so that
+\begin{equation}\label{eq:flatness}
+        q_n/\lambda=1+O(w^{-8\gamma})\qquad(l\le n\le u+1).
+\end{equation}
+Write $\alpha=w^{-\gamma}$. For $i=h-1,h$ set
+\[
+ D_i(z)=-\beta_i T_{b_i}
+           \frac{\lambda_i^{2i+1} z^{b_i+2i+1}}{(1-\lambda_i z)^{2i+2}}.
+\]
+The approximation we need is
+\begin{equation}\label{eq:twoterms}
+ F_k(z)=D_{h-1}(z)+D_h(z)+o(|D_{h-1}(z)|+|D_h(z)|)
+\end{equation}
+uniformly on $\rho_{h-1}\le |z|\le\rho_h$,
+$|\arg z|\ge2\alpha$.
+
+To prove this, first work on the same annulus with
+$|\arg z|\ge\alpha$. Write $r=|z|$, $t=\lambda z$,
+$U=t^{-1}-1$, so $|U|\ge\alpha/2$ for large $w$. Define
+$M_i=T_{b_i}r^{b_i}$ and $M=\max(M_{h-1},M_h)$.
+Outside $[l,u]$ the sum of $T_n r^n$ is at most
+$M\exp(-w^{1/3})$ by \eqref{eq:far} and the geometric right tail
+used in Theorem~\ref{thm:zeros}. Indeed on the left we can
+compare to the peak at $b_{h-1}$ with $r$ decreased to
+$\rho_{h-1}$ after dividing by $M_{h-1}$. On the right use
+$b_h$ and increase $r$ to $\rho_h$. The same bound holds at
+$l$ and $u+1$.
+
+Take $R_0=\lfloor w^{1-4\gamma}\rfloor$ and
+$\delta=2w^{-2\gamma}$ in Lemma~\ref{lem:many}. The finite sums
+$G_j=\sum_{n=l}^u B_j(n)t^n$ satisfy
+\[
+ U G_j=G_{j+1}+\sum_{n=l}^u p_j(n)t^n
+                    +t^{l-1}B_j(l)-t^u B_j(u+1)
+\]
+by \eqref{eq:ordinary}. Iterate this identity $R_0$ times.
+Since $A\delta/|U|\le w^{-\gamma/2}$, the sum of all endpoint
+terms is bounded by $M\exp(-w^{1/4})$ for large $w$.
+Also $T_n r^n\le M\exp(Aw^{1-8\gamma})$ throughout $[l,u]$
+by \eqref{eq:flatness}. Thus $|U^{-R_0}G_{R_0}|$ is bounded by
+\[
+       2w M\exp(Aw^{1-8\gamma})w^{-\gamma R_0/2}
+                     \le M\exp(-w^{1/4}).
+\]
+
+In $[l,u]$ the support of $p_j$ is contained in
+$|n-b_i|\le2j+2$ for $i=h-1,h$ by the bounds on the offsets.
+These two ranges are disjoint for $j<R_0$ and large $w$.
+There $T_{n+1}r^{n+1}\le M_i e^{A(j+1)}$ since the single-step
+ratios are bounded above and below. Given any fixed $N>0$,
+choose $J=\lceil C_0\log w\rceil$ with $C_0$ sufficiently large
+in terms of $N$ and $\gamma$. Lemma~\ref{lem:many} bounds the
+total for $J\le j<R_0$ by
+\[
+ M\sum_{j\ge J}(4j+5)e^{A(j+1)}|U|^{-1}w^{-\gamma j/2}
+                       \le M e^{-2N(\log w)^2}.
+\]
+Consequently we have
+\begin{align}
+ F_k(z)&=H_{h-1}(z)+H_h(z)+O(M e^{-N(\log w)^2}), \label{eq:local}\\
+ H_i(z)&=\sum_{j=0}^{J-1} U^{-j-1}
+             \sum_{|n-b_i|\le 2j+2}p_j(n)t^n . \notag
+\end{align}
+We take $N$ so large that the error here is $o(|D_{h-1}|+|D_h|)$,
+which is possible by \eqref{eq:beta}. The sums $H_i$ have only
+$O(\log w)$ powers of $t$ on either side of their respective
+centers, apart from the displayed powers of $U$.
+
+To identify each $H_i$, first restrict to its own circle
+$r=\rho_i$. There the opposite $M_{i'}$ is exponentially small
+relative to $M_i$ by \eqref{eq:far}. Also $|H_{i'}|\le A M_{i'}/\alpha$
+by the same estimates used to truncate the sum.
+Hence \eqref{eq:phase} and \eqref{eq:local} give
+\[
+                    H_i(z)/D_i(z)=1+o(1)
+        \qquad (|z|=\rho_i,\ |\arg z|\ge\alpha).
+\]
+Here each $D_i$ uses its own $\lambda_i$, even though both $H_i$
+use the same $\lambda$.
+
+We extend this last relative estimate across the thin annulus.
+Fix $|\theta|\ge2\alpha$ and consider
+\[
+           Y(s)=(H_i/D_i)(\rho_i e^{i(\theta+s)})-1 .
+\]
+This is analytic on $|s|\le\alpha$ and there
+$\log |Y(s)|\le A(\log w)^2$, where $A$ may depend on the fixed
+choice of $N,\gamma,C_0$. Indeed the large power $z^{b_i}$ cancels.
+The remaining powers of $t$ have exponents $O(J)$,
+$|U|\ge\alpha/3$, and the coefficient bound follows from
+Lemma~\ref{lem:many}, $q_n\in[w/2,w]$ and \eqref{eq:beta}.
+On the real diameter $|Y|\le\nu_w$ for some
+$\nu_w=o(1)$, which we may increase to at least $1/w$.
+By the two-constants theorem, for $|v|\le\alpha/2$,
+\[
+               \log|Y(iv)|\le\log\nu_w+
+                            A(|v|/\alpha)(\log w)^2 .
+\]
+For example, on the upper half disk use the harmonic majorant
+$\operatorname{Im}(2\alpha s/(\alpha^2-s^2))$ for the harmonic
+measure of the semicircle. It is zero on the diameter and at least
+one on the semicircle. Reflect for the lower half disk.
+By \eqref{eq:flatness} the required $|v|$ is $O(w^{-8\gamma})$.
+This proves \eqref{eq:twoterms}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ring}]
+In the region of \eqref{eq:twoterms}, with $\theta=\arg z$, put
+\[
+             X(z)=\frac{\beta_h}{\beta_{h-1}}\,
+                      \frac{(z/r_h)^w}{4\sin^2(\theta/2)} .
+\]
+The definitions give
+\[
+ \frac{D_h}{D_{h-1}}=
+ \frac{\beta_h}{\beta_{h-1}}\left(\frac{z}{r_h}\right)^k
+ \left(\frac{\lambda_h}{\lambda_{h-1}}\right)^{2h-1}
+ \frac{(\lambda_h z)^2}{(1-\lambda_h z)^2}
+ \left(\frac{1-\lambda_{h-1}z}{1-\lambda_h z}\right)^{2h}.
+\]
+Here $\lambda_i z=e^{i\theta}(1+O(w^{-8\gamma}))$ and
+$h w^{-8\gamma}/\alpha=o(1)$, so the ratio is
+$-X(z)(1+o(1))$. In replacing the extra $e^{i\theta}$ by $z/r_h$
+we used $\rho_{h-1}\le r_h\le\rho_h$, which follows by monotonicity.
+Thus
+\begin{equation}\label{eq:rouche}
+              F_k(z)/D_{h-1}(z)=1-X(z)+o(1+|X(z)|).
+\end{equation}
+
+In fact both $k\log(r_h/\rho_{h-1})$ and $k\log(\rho_h/r_h)$
+are at least $w e^{-Ah}$ by applying \eqref{eq:far} at the
+opposite center. This leaves room for the shifts in
+\eqref{eq:centers}, since $w|\log(|\zeta_{h,j}|/r_h)|=O(\log w)$
+by \eqref{eq:beta}. The stated sets lie inside the annulus and are
+disjoint by their angular separation. In each, write
+$z=\zeta_{h,j}e^{s/w}$. For $|s|\le1$ the sine factor changes by
+a relative $O(1/(w\alpha))$, so \eqref{eq:rouche} gives
+$F_k(z)/D_{h-1}(z)=1-e^s+o(1)$. Rouch\'e's theorem on any fixed
+circle $|s|=\delta_0$ with $0<\delta_0\le1$ gives exactly one zero,
+counted with multiplicity, and $s=o(1)$.
+
+Conversely a zero with $|\theta|\ge4\alpha$ must satisfy $X(z)=1+o(1)$.
+Its angle therefore differs from some $\theta_j$ by $o(1/w)$ and the
+sine factor again changes by a relative $o(1)$. Its radius must then
+differ from $|\zeta_{h,j}|$ by a relative $o(1/w)$ as well.
+This proves the assertion. For a negative zero one needs
+$\theta_j=\pi$, which occurs precisely for even $w$. In this case
+the unique zero near the real center is real by conjugation.
+\end{proof}
+
+\section{An explicit radial correction}
+
+The marked counts in Theorem~\ref{thm:ring} can be removed from
+the locations, leaving only the geometric mean of the ordinary
+ratios over the interval between two successive centers.
+
+\begin{theorem}\label{thm:explicit}
+In the range of Theorem~\ref{thm:ring}, after decreasing its
+$\epsilon$ if necessary,
+\[
+       \frac{w^2\beta_h}{\beta_{h-1}}=\sqrt2-1+o(1).
+\]
+Consequently each of the simple zeros located there has the form
+\[
+   r_h e^{2\pi i j/w}
+      \left(4(1+\sqrt2)w^2\sin^2(\pi j/w)\right)^{1/w}
+                                  \exp(o(1)/w)
+\]
+uniformly for $|\theta_j|\ge3w^{-\gamma}$, and
+$w r_h\to e/(1+\sqrt2)$.
+\end{theorem}
+
+\subsection{Local occupancies}
+
+Write $I=[1,n]$, $W_i=[i,i+k]$ and $D_i=Z(I)/Z(I-i)$.
+Here $I-i$ denotes removal of the row $i$. Set
+\[
+ f(t)=1+t+t^2/2,\quad g(t)=\frac{1+t}{f(t)},\quad
+ p(t)=-g'(t)=\frac{t+t^2/2}{f(t)^2},\qquad
+ \sigma_c=\sum_{i:\,c\in W_i}D_i^{-1}.
+\]
+All $D_i$ are in $[w/2,w]$. For $d=O(\log w)$ distinct columns
+the joint distribution of their occupancies differs in total
+variation by $O(d^2/w)$ from that of independent variables with
+probabilities
+\begin{equation}\label{eq:occup}
+        \frac{\sigma_c^a}{a! f(\sigma_c)}\qquad (0\le a\le2).
+\end{equation}
+Indeed, compare any specification of sets of rows assigned to these
+columns with avoidance of all of them. Deleting the specified rows
+one by one with the columns forbidden gives a ratio
+$(1+O(d^2/w))\prod D_i^{-1}$, the product over the deleted rows.
+This follows from the change of at most one per deleted row and
+at most two per forbidden column in the insertion factors.
+If one allows repeated rows, using ordered choices divided by $a!$,
+the product weights normalize to \eqref{eq:occup}.
+Under those weights the total probability of a repeated row is
+$O(d^2/w)$, by summing over pairs of choices using
+$D_i^{-1}\le2/w$ and $\sigma_c\le2$. This reasoning also works if
+$O(d)$ rows have already been deleted, with the original
+$\sigma_c$, since their deletion changes each parameter by $O(d/w)$.
+
+Consider the system on $I$
+\begin{equation}\label{eq:profile}
+  d_i=\frac1w\sum_{c\in W_i}g(t_c),\qquad
+  t_c=\frac1w\sum_{i:\,c\in W_i}d_i^{-1}.
+\end{equation}
+It has a unique solution in $[1/2,1]^I$ and
+\begin{equation}\label{eq:close}
+                  D_i/w=d_i+O(1/w),\qquad
+                  \sigma_c=t_c+O(1/w)
+\end{equation}
+uniformly in $n$. To see this, insert row $i$ after deleting it.
+By \eqref{eq:occup} its expected fraction of available columns
+satisfies the first equation to $O(1/w)$ with $\sigma_c$ in place
+of $t_c$. The map on the $d_i$ given by the system preserves the box
+and contracts maximum logarithmic distance with factor
+\[
+             \max_{0\le t\le2} t p(t)/g(t)<1.
+\]
+Indeed inversion and taking sums do not increase that distance
+and the displayed bound is the absolute logarithmic derivative
+of $g$. This proves \eqref{eq:close}.
+
+The same contraction gives solutions for all integer rows and for
+a half-line. They are translation covariant. Two solutions with
+row sets agreeing within distance $Lw$ of a site have values
+$d_i,t_c$ at the site differing by $O(e^{-aL})$ for some absolute
+$a>0$ where both are defined. This follows by iterating from
+the constant one, since each iteration propagates data by at
+most $w$ sites, with one extra iteration allowed for $t_c$.
+On the entire line the constants are
+\[
+                      d_*=1/\sqrt2,\qquad t_*=\sqrt2 .
+\]
+Between adjacent sites the change of either profile is $O(1/w)$,
+by subtracting the sliding sums.
+
+\subsection{The marked product}
+
+At $n=b_h$, the omissions and the left endpoints of the column
+pairs in \eqref{eq:leading} simplify to
+\[
+ H_*=\{1\}\cup\{rw,rw+1:1\le r<h\},\qquad
+                  c_r=rw+r-1\quad(1\le r\le h).
+\]
+The product of the $\Psi$ factors in that formula tests at each
+pair the indicator that both columns have space minus the indicator
+that the left column is empty. Under \eqref{eq:occup} with
+parameter $t$ common to both columns the mean is
+$g(t)^2-1/f(t)=p(t)$. The adjacent parameters differ by $O(1/w)$
+and \eqref{eq:close} holds. Thus after removing the rows of $H_*$
+the mean of the product is
+\[
+                   \prod_{r=1}^h p(t_{c_r})+O(h^2/w).
+\]
+Every $c_r$ lies in at least $w-O(h)$ windows, so the product is
+at least $e^{-Ah}$ and the error is relatively $o(1)$ in our range.
+
+The remaining factor in $\beta_h$ is
+$\lambda_h^{-1}Z(I\setminus H_*)/Z(I)$ by $|H_*|=2h-1$.
+Deleting these rows gives $\prod_{i\in H_*} D_i^{-1}$ with
+relative error $O(h^2/w)$. Also
+$\lambda_h=D_{b_h}+O(1)$ by \eqref{eq:q}.
+With $v_r=rw$ for $r<h$ and $v_h=b_h$, we obtain
+\begin{equation}\label{eq:betaproduct}
+ w^{2h}\beta_h=(1+o(1))
+            \prod_{r=1}^h\frac{p(t_{c_r})}{d_{(r-1)w+1}d_{v_r}} .
+\end{equation}
+
+Compare this product to the one for $h-1$. Omit the middle factor
+$r_0=\lfloor h/2\rfloor$ in the longer product. For $r<r_0$
+the corresponding sites coincide, so the relative errors are
+$O(e^{-ah/3})$ by distance from the right boundary.
+For $r>r_0$ compare with $r-1$ in the shorter product, translating
+it by $k$ to align the right boundaries. Corresponding sites then
+differ by at most two, and the relative errors are
+$O(e^{-ah/3}+1/w)$ by distance from the left boundary and the
+adjacent-site estimate. Their product tends to one. The single
+omitted factor tends to
+$p(t_*)/d_*^2=\sqrt2-1$.
+This proves the ratio in Theorem~\ref{thm:explicit} and the
+resulting formula for the individual zeros.
+
+\subsection{Scale of the radii}
+
+For completeness we compute the boundary value of \eqref{eq:profile}
+on the half-line $i\ge1$. Use $a_i=1/d_i$ for $i\ge1$ and
+$a_i=0$ for $i\le0$. We have
+\[
+ w(d_{i+1}-d_i)=g(t_{i+w})-g(t_i),\qquad
+ w(t_j-t_{j-1})=a_j-a_{j-w}.
+\]
+The right sides are bounded by $A e^{-a i/w}$ and $A e^{-a j/w}$
+respectively after adjusting the constants, by comparison with
+the full line. Therefore the sum of the squares of the increments
+for the two profiles is $O(1/w)$.
+For $m\ge w$, Taylor expansion and reindexing give
+\begin{align*}
+ \log d_{m+1}-\log d_1
+ &=\frac1w\sum_{i=1}^m a_i(g(t_{i+w})-g(t_i))+O(1/w)\\
+ &=-\sum_{j=1}^m g(t_j)(t_j-t_{j-1})
+        +\frac1w\sum_{i=m-w+1}^m a_i g(t_{i+w})+O(1/w).
+\end{align*}
+Since $g=(\log f)'$ and $t_0=0$, letting $m\to\infty$ gives
+$\log d_*-\log d_1=-\log f(t_*)+1+O(1/w)$.
+Consequently $d_1=(1+\sqrt2)/e+O(1/w)$.
+By reflection, locality and \eqref{eq:close} applied to $n+1$ rows,
+\[
+       q_n/w=(1+\sqrt2)/e+O(1/w+e^{-an/w}).
+\]
+This proves the assertion about $r_h$ and completes
+Theorem~\ref{thm:explicit}.
+
+\begin{thebibliography}{9}
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/ccaecab4ce29719d9fb21f724b074acde968dea5/results/oeis-a250351/A250351.pdf}{paper and supporting calculations}.
+\bibitem{urns}
+J. Kahn and M. Neiman, \emph{Conditional negative association for
+competing urns}, \href{https://arxiv.org/abs/1001.0610}{arXiv:1001.0610}.
+\bibitem{wind}
+C. McQuillan, \emph{Approximating Holant problems by winding},
+\href{https://arxiv.org/abs/1301.2880}{arXiv:1301.2880}.
+\end{thebibliography}
+\end{document}

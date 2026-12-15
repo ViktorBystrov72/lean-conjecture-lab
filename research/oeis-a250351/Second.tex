@@ -1,0 +1,732 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Visibility of the second eigenvalue for OEIS A250351}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ind}{\mathbb I}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\e}{\mathrm e}
+\title{Visibility of the second eigenvalue for OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider arrays with $i\le x_i\le i+k$ and no value used more
+than twice. For every $k\ge2$ we show that the transfer matrix has
+a positive simple eigenvalue of strictly second largest modulus.
+Its reciprocal is a pole of the generating function for the array
+counts. The proof represents a spanning family of two-by-two minors
+by a single primitive nonnegative transfer for a marked path in two
+assignments. We also show that the two largest eigenvalues differ
+by $(1+\sqrt2)\kappa/e+O(1/k)$, where
+$(\sqrt2-1)(\sinh(\kappa/2)/(\kappa/2))^2=1$ and $\kappa>0$.
+\end{abstract}
+
+\section{The two largest eigenvalues}
+
+Let $w=k+1$ and write $T_n=T(n,k)$ for the number of arrays of
+length $n$ in the abstract, with $T_0=1$.
+Equivalently each row $r$ chooses a column in $[r-k,r]$, and each
+column has capacity two. The equivalence follows by replacing
+$x_r$ by $x_r-k$. Intervals of indices are integral.
+The transfer $M$ uses subsets of $[1,k]$ as states. Immediately
+before processing column $c$ the state records which of rows
+$c,\ldots,c+k-1$ have already been assigned. Introduce row $c+k$,
+choose at most two unassigned rows for column $c$, require row $c$
+to be assigned by now, and drop it. The new state indexes the row
+of the matrix and the old state its column.
+With $e$ the full state and $f$ the empty coordinate,
+\[
+              T_n=fM^{n+k}e,\qquad F_k(z)=\sum_{n\ge0} T_n z^n .
+\]
+This is the transfer of \cite{columns}. Its nonzero spectrum with
+algebraic multiplicities has size $3\cdot2^{k-2}$ for $k\ge2$.
+The minimal order of the scalar recurrence is the degree of the
+reduced denominator of $F_k$. In particular cancellation matters.
+
+\begin{theorem}\label{thm:second}
+For every $k\ge2$ there are simple eigenvalues $\Lambda>\lambda>0$
+of $M$ such that every other eigenvalue has modulus strictly less
+than $\lambda$. Both $1/\Lambda$ and $1/\lambda$ are poles of $F_k$.
+More precisely, for some $a,b>0$ and $0<\lambda'<\lambda$,
+\[
+                        T_n=a\Lambda^n-b\lambda^n+O((\lambda')^n).
+\]
+\end{theorem}
+The theorem also excludes cancellation of any algebraic conjugate
+of these two eigenvalues. It leaves open the visibility of all
+remaining factors.
+
+\section{Boundary counts and paths}
+
+For $n\ge k$ and $A,B\subseteq[1,k]$ let $Z_n(A,B)$ count assignments
+into columns $1,\ldots,n$ of the rows
+\[
+                   A\ \cup\ [k+1,n]\ \cup\ (n+B).
+\]
+Their windows are intersected with the available columns. Then
+\[
+                   (M^n)_{B,[1,k]\setminus A}=Z_n(A,B).
+\]
+All entries are positive for $n\ge2k$. Assign the rows up to $n$
+to their own columns and the remaining rows $r$ to $r-k$.
+Thus $M$ is primitive and its Perron eigenvalue $\Lambda$ gives
+positive vectors $u,v$ such that
+\begin{equation}\label{eq:pf}
+               Z_n(A,B)/\Lambda^n\longrightarrow u(A)v(B).
+\end{equation}
+
+For $x\notin A$, $y\notin B$, write $A+x=A\cup\{x\}$ and similarly
+for $B$. Define
+\begin{equation}\label{eq:minor}
+ m_n(A,x;B,y)=Z_n(A+x,B)Z_n(A,B+y)
+                         -Z_n(A,B)Z_n(A+x,B+y).
+\end{equation}
+We use two assignments, red and blue. In the first product the extra
+row $x$ is red and $n+y$ is blue. In the second take both extra rows
+red. Draw red edges from their row to their column and blue edges
+from their column to their row. Join the two edges at each common
+row. At a column of total degree at most two make no pair.
+At degree three make one red-blue pair, and at degree four make
+two. In either case choose uniformly between the two possibilities.
+Weights multiply over columns.
+
+The difference \eqref{eq:minor} is exactly the total weight in
+the first product for which a directed path joins $x$ to $n+y$.
+Indeed when the path incident with $n+y$ does not reach $x$,
+switch its colours to exchange the products. This is an
+admissibility-preserving involution with the same pairing weights.
+Two red extra rows cannot be joined. Coincident edges of a common
+row can be distinguished by labels in both ways, giving each
+labelling weight $1/2$. This is a special case of the alternating
+path method related to \cite{urns,wind}.
+
+\section{A finite transfer for the marked path}
+
+Process the columns from left to right. For each of the $k$ pending
+rows record which of its red and blue edges have been used.
+A row with just a red edge is a possible source in the processed
+part, and a row with just a blue edge is a possible sink. Record the
+partial matching from these sources to these sinks given by directed
+paths in the processed part. If a path ends at an unpaired end at a
+column, no match is recorded. In addition mark the sink reached from
+$x$. Denote it by $p$. It is a blue-only row and is not matched to a
+pending source.
+
+At an ordinary step the new row has neither edge yet. Choose the
+two colours' assignments in the column, with at most two edges per
+colour and both deadlines satisfied. Choose the column pairing with
+the weights above. Concatenate the new directed connections with
+those recorded in the state, joining edges at the common rows.
+A component wholly in the processed part needs no further record.
+Discard the transition if the path from $x$ terminates at an
+unpaired end. Otherwise record the new matching and marked sink
+and drop the row whose deadline was reached. This defines a finite
+nonnegative matrix $K$, using old states as row indices.
+The update uses only the recorded connections, since all internal
+vertices of a paired path have a unique continuation.
+
+For the left boundary $(A,x)$ start at the state $s(A,x)$ in which
+the rows of $A$ are unused, $x$ is blue-only and marked, and all
+other rows are used in both colours. There are no other matches.
+The blue flag at $x$ supplies the initial source of the path while
+preventing any blue assignment there. For the first $n-k$ columns
+all new rows are common. For the last $k$ columns insert exactly
+the prescribed right boundary rows, using $n+y$ as a terminal
+blue row. Unused rows outside the prescription have both flags set.
+One can retain $n+y$ as a distinguished terminal when joining paths,
+and accept exactly when it is connected to the mark, with every
+required assignment completed. Thus for a fixed nonnegative column
+vector $v_{B,y}$ depending only on the right boundary,
+\begin{equation}\label{eq:pathop}
+              m_n(A,x;B,y)=(K^{n-k}v_{B,y})_{s(A,x)}.
+\end{equation}
+
+\begin{lemma}\label{lem:primitive}
+Let $D=s(\varnothing,k)$. Among states reachable from $D$,
+those with an outgoing ordinary transition form one primitive
+class. Every $s(A,x)$ with $x<k$ is reachable from $D$.
+\end{lemma}
+\begin{proof}
+Label the current cut by zero, so the pending rows are $1,\ldots,k$.
+Let $C$ be the state with $k$ blue-only and marked, $k-1$ red-only
+with its path ending unpaired, and all other rows unused.
+
+First we show that a state with an outgoing transition can reach
+$C$. Up to column $p-1$, fill just the missing edges of the row
+at its deadline, in both colours as necessary. These steps cannot
+disturb the marked sink. At column $p$ send the missing red edge
+from $p$ and the blue edge from the fresh row $p+k$ there.
+For a third edge take any available edge of another row, pair the
+two designated edges and leave the third unpaired.
+If $p>1$ the row $p+k-1$ is available. If $p=1$ and no other row
+has an available edge, the original state has no outgoing
+transition. Indeed both edges of the fresh row would have to be
+used to obtain a pair with the red edge from $p$, and the path
+would then end at the remaining unpaired edge of the fresh row.
+This proves that the third edge can be chosen.
+
+The new mark is at $p+k$. Again fill only missing edges at their
+deadlines up to column $p+k-1$. At column $p+k$ make the same move,
+now with the red edge from $p+2k-1$ as the third edge. The result
+is $C$. In particular the construction from $D$ can reach $C$
+in just $k$ steps by choosing this type of third edge immediately.
+It also gives a return from $C$ to $C$ in $k$ steps.
+
+From $C$ reach $D$ in $k$ steps as follows. At columns
+$1,\ldots,k-1$ fill the missing edges of each current row and
+both edges of the fresh row, except that the red edge of $2k-1$
+is left for later. Each colour uses at most two edges per column.
+At column $k$ pair the red edge from $k$ with the blue edge from
+$2k$, using the reserved red edge as the third edge.
+All other pending rows are now complete, giving $D$.
+
+There is also a path from $D$ to $C$ in $3k-1$ steps.
+At column $k$, having done nothing up to then, pair the red edge
+of $k$ with the blue edge of $2k-1$, using the red edge of $2k$
+as the third edge. At intervening columns fill missing edges only
+at their deadlines. At column $2k-1$ pair the red edge of $2k-1$
+with the blue edge of $3k-1$, taking the blue edge of $2k$ as
+the third edge. This works also for $k=2$. At column $3k-1$
+use the usual move to $C$, again filling intervening deadlines.
+The return lengths at $C$ include $k$ and $4k-1$, so their
+greatest common divisor is one.
+
+Finally fix $x<k$ and start at a cut labelled $-k-1$ in state $D$,
+whose mark is therefore at row $-1$. We describe the assignments
+through column zero. Put the blue edge of row zero in column $-k$.
+In column $-1$ put the red edges of rows $-1,0$ and the blue edge
+of $x$, pairing the edge from $-1$ with that of $x$.
+For $r$ outside $A+x$ put both edges of row $r\in[1,k]$ in column
+$r-k$ if $r\le k-2$, and in column zero otherwise.
+These are allowed choices, and at most two such rows use column
+zero. No other edges are needed, and the resulting state is
+$s(A,x)$. This proves the reachability assertion and the lemma.
+\end{proof}
+
+\section{Passing from the marked path to the full spectrum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}]
+For the left boundaries choose the edges $(A,x)$ with $x<k$ and
+also $(\varnothing,k)$. These connect the Boolean cube, since the
+two faces in the last bit are each connected and the additional
+edge joins them. Use all edges $(B,y)$ on the right.
+Lemma~\ref{lem:primitive} and \eqref{eq:pathop} give a number
+$\mu>0$ and nonnegative vectors $a,b$ on these two sets of edges
+such that
+\begin{equation}\label{eq:rankone}
+          \mu^{-n}m_n(A,x;B,y)\longrightarrow a(A,x)b(B,y).
+\end{equation}
+Indeed on the states reachable from $D$ the only remaining rows
+of $K$ are zero. The primitive class has a simple dominant
+eigenvalue and the corresponding limit of matrix powers has rank
+one.
+
+For the left edge $(\varnothing,k)$ and right edge $(\varnothing,1)$
+the limit is strictly positive. There is a positive completion from
+$D$ when $n=2k-1$. Use column $k$ for the red extra row $k$,
+the blue extra row $2k$ and the red edge of row $k+1$.
+Pair the extra rows and assign all other required edges to their
+own columns. Since $n-k\ge1$ this assures a positive coefficient
+from the primitive class, even if the last ordinary step enters
+a state with zero row. For these edges the minor equals
+\begin{equation}\label{eq:connected}
+          T_{n-k+1}^2-T_{n-k}T_{n-k+2}.
+\end{equation}
+In fact, restoring the private columns zero and $n+1$ of the extra
+rows changes neither the difference of products nor the connecting
+paths. The four counts then involve consecutive full windows.
+
+By \eqref{eq:pf} we have $\mu<\Lambda^2$, since the normalized
+two-by-two minors tend to zero. Put $\omega=\mu/\Lambda^2$.
+Consider the logarithmic differences
+\[
+ \log Z_n(A+x,B)+\log Z_n(A,B+y)
+       -\log Z_n(A,B)-\log Z_n(A+x,B+y).
+\]
+After division by $\omega^n$, their limits factor as
+\[
+       \frac{a(A,x)}{u(A+x)u(A)}
+                       \frac{b(B,y)}{v(B)v(B+y)}
+\]
+by \eqref{eq:minor} and $\log(1+t)=t+O(t^2)$.
+For arbitrary pairs of left vertices and arbitrary pairs of right
+vertices, telescope along paths in the two connected graphs.
+The resulting limits again factor as a function of the left
+pair times a function of the right pair. Exponentiating and
+multiplying by the corresponding products in \eqref{eq:pf}
+proves that
+\[
+                      \mu^{-n}\bigwedge\nolimits^2(M^n)
+\]
+converges to a nonzero rank-one matrix. The signs caused by
+ordering the two vertices of a pair depend only on that pair.
+
+It follows that $\bigwedge^2 M$ has unique eigenvalue of largest
+modulus $\mu$, of algebraic multiplicity one. Indeed convergence
+excludes larger eigenvalues, other eigenvalues of that modulus
+and nontrivial Jordan blocks there, and the limit has rank one.
+The eigenvalues of the exterior square are the pairwise products,
+with algebraic multiplicities. By primitivity of $M$ this proves
+that $\lambda=\mu/\Lambda$ has exactly the asserted properties.
+The expansion of $T_n$ now has the form in the theorem with
+$a>0$ and some real $b$. The coefficient of
+$(\Lambda\lambda)^j$ in $T_{j+1}^2-T_j T_{j+2}$ is
+$ab(\Lambda-\lambda)^2$, so \eqref{eq:rankone}--\eqref{eq:connected}
+give $b>0$. Both poles are therefore present.
+\end{proof}
+
+\section{The gap for large widths}
+
+Write $\xi=\sqrt2-1$ and let $\kappa$ be the positive solution of
+\begin{equation}\label{eq:kappa}
+           \xi\left(\frac{\sinh(\kappa/2)}{\kappa/2}\right)^2=1 .
+\end{equation}
+The function on the left increases from $\xi$ to infinity on
+the positive real axis. Numerically $\kappa=3.39336116\ldots$.
+
+\begin{theorem}\label{thm:gap}
+As $k\to\infty$,
+\[
+               w\log(\Lambda/\lambda)=\kappa+O(w^{-1}).
+\]
+In particular, with the constant $C$ of \cite{cap},
+\[
+  \Lambda-\lambda=\frac{1+\sqrt2}{e}\kappa+O(w^{-1}),\qquad
+  \lambda=\frac{1+\sqrt2}{e}\big(w+C-\kappa+O(w^{-1})\big).
+\]
+\end{theorem}
+
+Use untruncated windows $W_i=[i-k,i]$ for red rows $0,\ldots,n-1$
+and blue rows $1,\ldots,n$. Choose the two assignments uniformly
+and independently, and apply the column pairings of Section 2.
+The probability $P_n$ of the path from $0$ to $n$ satisfies
+\begin{equation}\label{eq:pn}
+ P_n=1-\frac{T_{n-1}T_{n+1}}{T_n^2},\qquad
+       \lim_{n\to\infty}\frac1n\log P_n=\log(\lambda/\Lambda).
+\end{equation}
+The first equality follows by switching. The second uses
+Theorem~\ref{thm:second}, in particular its strict sign for $b$.
+
+We estimate the exponential rate of $P_n$ by comparing a path with a
+walk. A step $i\to j$ uses a column $c\in W_i\cap W_j$ at which the
+red edge from $i$ is paired to the blue edge to $j$. Far from the
+ends the leading weight of a specified step, including the choice
+of column, is $\xi/w^2$. We need multiplicative errors uniform in
+the length of a path, even when $n$ tends to infinity with $w$ fixed.
+First we give the local count. Then we control the number of visits
+to each interval of $w$ rows.
+
+\section{The cost of specifying steps}
+
+Put $s(i)=\lfloor i/w\rfloor$. The integers with the same $s(i)$
+form a strip. For a list of $m$ specified steps $(i,c,j)$ let $r_s$
+count their origins $i$ in strip $s$. Assume the origins are
+distinct, the targets are distinct, and each column occurs at most
+twice. Origins and targets can overlap. Let $a$ be the number of
+columns occurring twice. All prescribed edges must be allowed.
+In the estimates below $A$ denotes absolute constants which may
+increase, and we take $w$ large and $n\ge 4w$.
+
+\begin{lemma}\label{lem:local}
+There are absolute constants $\epsilon_0>0$ and $A>1$ for which
+both estimates below hold whenever $\max_s r_s\le\epsilon_0 w$.
+The probability of the specified paired steps is at most
+\[
+      A^a(\xi/w^2)^m
+                \exp\left(Aw+\frac A w\sum_s r_s^2\right).
+\]
+If in addition $a=0$ and each chosen column is offered to at least
+$w/4$ rows of each colour, the probability is at least
+\[
+          (\xi/w^2)^m
+                \exp\left(-Aw-\frac A w\sum_s r_s^2\right).
+\]
+\end{lemma}
+
+\begin{proof}
+We give the details for one colour before imposing the pairings.
+Allow some rows to have been deleted and some columns forbidden.
+The changes will always be confined to the specified columns and
+their possible users, with at most two deletions per specified
+column in each colour. In particular the number of changed rows
+and columns in strip $s$ is at most
+$A\sum_{|t-s|\le 2}r_t$. At least $7w/8$ choices remain at each
+row for sufficiently small $\epsilon_0$. All remaining row sets
+admit assignments by Hall's theorem with capacity two, even after
+forbidding one further column. Indeed each column is offered to at
+most $w$ rows.
+
+Let $D_i$ be the ratio of the count with row $i$ present to the
+count without it. This is the expected number of its available
+columns with occupancy at most one before insertion. Inserting
+another row increases the occupancy of each column in stochastic
+order. For this, the probability of occupancy at most one is the
+ratio for inserting a test row forced to the column. This ratio
+can only decrease by switching as in Section 2. For occupancy
+zero use two forced rows and multiply the two successive ratios.
+If the intermediate count is zero the assertion follows from the
+first comparison. The total of the occupancy means increases by
+one, so any insertion factor changes by at most one. Forbidding
+one further column costs at most two, by inserting two forced rows.
+
+Uniformly in these systems,
+\begin{equation}\label{eq:D}
+                           w/16\le D_i\le w .
+\end{equation}
+For the lower bound induct on the number of rows. In the system
+before insertion of $i$, the relative weights of occupancies
+$0,1,2$ at an allowed column $c$ are $1,S_1,S_2$. Each term of
+$S_l$ is the ratio obtained by deleting a prescribed set of $l$
+users of $c$ with $c$ forbidden in both counts. By induction and
+the cost of one further forbidden column,
+\[
+                   S_2\le \frac{w S_1}{2(w/16-2)} .
+\]
+This counts the two possible orders for a pair. The argument by
+induction allows arbitrary subsets of the rows with the original
+forbidden columns held fixed. Thus the chance of availability is
+at least $(1+w/(2(w/16-2)))^{-1}$. Summing over at least $7w/8$
+choices proves \eqref{eq:D}, including the empty starting system.
+
+Put $f_0(t)=1+t+t^2/2$, $g(t)=(1+t)/f_0(t)$ and
+$\sigma_c=\sum_{j:\,c\in W_j}D_j^{-1}$ over the remaining rows.
+Applying the same calculation in a current system gives
+$S_1=\sigma_c+O(1/w)$ and $S_2=\sigma_c^2/2+O(1/w)$.
+In fact one further forbidden column and the deletion of at most
+one other row change the corresponding factors by at most three,
+and the diagonal terms omitted in $S_2$ sum to $O(1/w)$.
+Thus at an allowed column the probability of no user is
+$f_0(\sigma_c)^{-1}+O(1/w)$ and that of availability is
+$g(\sigma_c)+O(1/w)$. Deleting one row changes $\sigma_c$ by
+$O(1/w)$ by \eqref{eq:D}. Consequently $d_i=D_i/w$ satisfies
+\begin{equation}\label{eq:approx}
+          d_i=\frac1w\sum_{c\in W_i\ {\rm allowed}}g(\sigma_c)
+                          +O(1/w).
+\end{equation}
+
+On the full integer line the corresponding equation has constant
+solution $d_*=1/\sqrt2$. Write $J=\lfloor n/w\rfloor$. For some
+fixed $0<\rho<1$ put
+\[
+ E_s=\rho^{|s|}+\rho^{|s-J|}
+       +\frac1w\left(1+\sum_t \rho^{|s-t|}r_t\right).
+\]
+Then $\left|\log(d_i/d_*)\right|\le A E_{s(i)}$. To see this,
+complete the average in \eqref{eq:approx} with all columns and
+replace missing rows by the value $d_*$. The change is at most
+\[
+ e_s=A\left(\ind_{\min(|s|,|s-J|)\le2}
+             +w^{-1}\left(1+\sum_{|t-s|\le4}r_t\right)\right)
+\]
+at strip $s$, also in logarithmic distance by the uniform lower
+bounds. The completed map sends the inputs $d_j$ to the average
+of $g(w^{-1}\sum_{j:\,c\in W_j}d_j^{-1})$. It contracts logarithmic
+distance with constant
+$\theta=\max_{0\le t\le16}(-t g'(t)/g(t))<1$, as follows directly
+from the formula for $g$. It uses only strips within one of $s$.
+Iterating the bound gives
+$\sum_{l\ge0}\theta^l\max_{|t-s|\le l}e_t\le A E_s$ for
+$\theta<\rho<1$. Outside the original rows the input error can
+be set to zero. In particular, for columns that occur in the list,
+$\sigma_c=\sqrt2+O(E_{s(c)})$ before forbidding $c$.
+The same bound covers the missing rows at the two ends.
+
+For one colour prescribe the exact sets of users at all indicated
+columns. To obtain the probability, first forbid those columns
+one at a time, multiplying the probabilities of no user.
+Next delete all their prescribed users one at a time, multiplying
+the inverse insertion factors. This gives the desired count ratio
+exactly, since the users deleted in the second operation have
+fixed destinations. Thus we can use $1/f_0(\sqrt2)$ per column
+and $\sqrt2/w$ per prescribed user, at total logarithmic error
+at most
+\begin{equation}\label{eq:cost}
+          A\sum_s r_s E_s\le Aw+\frac A w\sum_s r_s^2 .
+\end{equation}
+Here indices differing by a bounded number of strips have comparable
+$E_s$. We used $r_s\le w$, $r_s\le r_s^2$ for integer counts,
+$2r_s r_t\le r_s^2+r_t^2$ and the geometric series.
+
+Apply this to both colours. At a once-used column, the two
+designated edges give the factor $2/w^2$. At least one extra
+edge is needed for the pair. With one extra edge of either
+colour or one of each colour, the required pairing has probability
+$1/2$. The available sums of user weights $\sqrt2/w$ in the two
+colours, denoted by $t_R,t_B$, are each $\sqrt2+O(E_{s(c)})$.
+Indeed we may reserve all prescribed edges and choose extra users
+successively without repetition in each colour. Previously chosen
+users and reservations in the eligible range account for at most
+$A\sum_{|t-s(c)|\le 3}r_t$ exclusions. Thus the remaining factor is
+bounded by using the corresponding upper and lower bounds in
+\[
+        \frac{t_R+t_B+t_R t_B}{2 f_0(\sqrt2)^2}.
+\]
+This bounds the whole sum by products, by recursion over the
+remaining columns. At $t_R=t_B=\sqrt2$ the expression equals
+$\xi/2$. For the lower bound the hypothesis on the number of
+eligible rows keeps both sums bounded below by a positive constant
+when $\epsilon_0$ is small. Hence the upper and lower logarithmic
+costs are bounded as in \eqref{eq:cost}. For the upper bound alone
+we need no assumption at the ends. A twice-used column has all four
+edges prescribed and the two required pairs have probability $1/2$.
+Relative to $(\xi/w^2)^2$ this costs only an absolute factor.
+This proves the lemma.
+\end{proof}
+
+\section{An estimate for visits to a strip}
+
+For a real $z$ define
+\[
+ M_w(z)=\frac{\xi}{w^2}\sum_{|\delta|<w}(w-|\delta|)e^{z\delta/w}
+        =\xi\left(\frac{\sinh(z/2)}{w\sinh(z/(2w))}\right)^2 .
+\]
+At zero take the continuous value. A walk on the full line,
+starting at $i$, chooses $(c,j)$ with $c\in W_i\cap W_j$
+with probability
+\begin{equation}\label{eq:tilt}
+               \frac{\xi e^{z(j-i)/w}}{w^2 M_w(z)} .
+\end{equation}
+The scaled mean increment is $M'_w(z)/M_w(z)$, which near
+$\kappa$ is bounded below by a fixed positive number for large $w$.
+Also $M_w(\kappa)=1+O(w^{-2})$.
+
+We need a bound valid when these probabilities undergo small changes
+depending on the previous steps, and when a few steps are omitted
+and replaced by short jumps. In the following lemma the jump times
+are fixed in advance. Let $\mathcal F_t$ contain the data up to
+and including the current position $X_t$.
+
+\begin{lemma}\label{lem:visits}
+For a process $X_0,\ldots,X_N$ on the integers assume, for fixed
+$\alpha>0$ and $q<1$, that
+\[
+ \mathbb E\big[\exp(-\alpha(X_{t+1}-X_t)/w)\mid\mathcal F_t\big]\le q
+\]
+except at $b$ jump times, where $|X_{t+1}-X_t|\le 2w$.
+Write $r_s$ for the numbers of non-jump origins in strip $s$ and
+$T(j)=\sum_{s:r_s\ge j}r_s$. There are constants $\tau,c,A>0$
+depending only on $\alpha,q$ such that
+\[
+             \mathbb E\exp(\tau T(j))
+                      \le \exp\big(Ab+AN e^{-cj}\big)
+                  \qquad (j\ge1).
+\]
+\end{lemma}
+\begin{proof}
+For $j\ge2$ and every strip counted in $T(j)$ take the half-open
+time interval from the first to the last of the counted visits.
+Its length is at least $j-1$ and the displacement between its
+ends is at most $w$ in absolute value. The union has length at
+least $T(j)/2$, since only the last visit in each strip can be lost.
+Choose disjoint intervals greedily in order of decreasing length.
+Every discarded interval lies in the threefold enlargement of
+one chosen interval, so the total length chosen is at least $T(j)/6$.
+
+For fixed disjoint intervals of lengths $l_1,\ldots,l_h$ the
+probability that their displacements are all at most $w$ is
+at most
+\[
+                 (e^{2\alpha}/q)^b\prod_{i=1}^h e^\alpha q^{l_i}.
+\]
+This follows by successive conditional expectation on their
+steps, using Markov's inequality. Bound $\exp(\tau T(j))$ by the
+sum of $\exp(6\tau\sum_i l_i)$ over all such successful families,
+including the empty family. Taking expectations and then allowing
+an independent choice of length or no interval at each start
+gives the upper bound
+\[
+      (e^{2\alpha}/q)^b
+        \left(1+\sum_{l\ge j-1}e^\alpha(qe^{6\tau})^l\right)^N .
+\]
+Choose $\tau$ so that $qe^{6\tau}<1$. The case $j=1$ follows
+from $T(1)\le N$ by increasing $A$.
+\end{proof}
+
+\section{An upper bound on the connection probability}
+
+A connecting path never repeats a row. Follow it starting at $0$
+and keep its steps, with this exception. Put
+$H=\lfloor\epsilon w\rfloor$, with $\epsilon>0$ sufficiently
+small. If the strip of the current row has already supplied
+$H$ kept origins, jump to the row just after the last visit of
+the path to this strip, or to $n$ if that visit is terminal.
+No step of the skipped portion is kept. Such a jump has length
+at most $2w$, and no strip gives two jumps. In the resulting list
+with $N$ moves, $b$ of which are jumps, the counts of kept origins
+satisfy
+\begin{equation}\label{eq:cuts}
+                    \max_s r_s\le H,\qquad T(H)\ge bH .
+\end{equation}
+
+Sum over all such lists from $0$ to $n$. Each event of connection
+is covered, and a list requires at least its kept paired steps.
+For fixed $N$ and fixed jump times, apply Lemma~\ref{lem:local}
+to these steps. To bound the sum of the resulting weights use
+the walk \eqref{eq:tilt} with
+$z=\kappa-D/w$, where $D>0$ is a fixed constant chosen below.
+At a jump use a uniform integer displacement in $[-2w,2w]$.
+At a kept step multiply the chances in \eqref{eq:tilt} by the
+constant $A$ from Lemma~\ref{lem:local} for any column previously
+used by a kept step, then normalize. This supplies the factor $A^a$
+for columns used twice.
+
+The normalizer of this modification at strip $s$ is at most
+$1+(A_1/w)\sum_{|t-s|\le 2}r_t$, using the counts so far.
+Indeed any particular column has probability at most $A_2/w$.
+On lists satisfying \eqref{eq:cuts} the product of these
+normalizers is bounded by $\exp((A_3/w)\sum_s r_s^2)$.
+For the unrestricted stochastic process turn off the modification
+if a count ever exceeds $H$. At every non-jump time the hypothesis
+of Lemma~\ref{lem:visits} holds with $\alpha=\kappa$ and a fixed
+$q<1$. Before modification the conditional expectation equals
+$M_w(z-\kappa)/M_w(z)=\xi+O(|z-\kappa|+w^{-2})$
+by \eqref{eq:tilt}. The modification costs $O(\epsilon)$ uniformly.
+Since $\xi<1$, we can use the same $q$ throughout a sufficiently
+small fixed neighbourhood of $\kappa$ for small $\epsilon$ and large $w$.
+
+The kept displacements sum to $n$ up to $2bw$. Changing measure
+therefore bounds our sum for these jump times by
+\begin{align}
+ &e^{Aw-zn/w}(Aw)^b M_w(z)^{N-b}
+ \mathbb E\left[\ind_{\mathcal R}
+             \exp\left(\frac{A_4}w\sum_s r_s^2\right)\right].
+                                                        \label{eq:sm}
+\end{align}
+Here $\mathcal R$ denotes the two restrictions in
+\eqref{eq:cuts}. We have dropped other restrictions after bounding
+the weights, so the expectation is over the full process just
+defined.
+
+On the indicated event $\sum_s r_s^2=\sum_{j=1}^H T(j)$.
+Bound the indicator for the second restriction by
+$\exp(\tau(T(H)-bH)/2)$. Apply H\"older's inequality with
+weight $1/2$ for this exponential and weight $A_4/(\tau w)$
+for each $j\le H$, assigning any unused weight to the constant
+one. Choose $\epsilon$ small enough that the weights sum to at most
+one and all earlier restrictions on $\epsilon$ hold.
+Lemma~\ref{lem:visits} bounds the expectation in \eqref{eq:sm} by
+\[
+        \exp\left(-\tau bH/2 + A_5 b+A_6N/w\right),
+\]
+using $\sum_{j\ge1}e^{-cj}<\infty$ and $e^{-cH}=O(1/w)$.
+Summing over the choices of jump times gives
+\[
+ P_n\le e^{Aw-zn/w}\sum_{N\ge1}
+        \left(e^{A_6/w}
+                 (M_w(z)+A_7 w e^{-\tau H/2})\right)^N.
+\]
+The constants are independent of $D$. Since $M'_w$ is bounded
+below near $\kappa$ and $M_w(\kappa)=1+O(w^{-2})$, we can now
+choose $D$ large enough that the series converges for large $w$.
+This proves
+\begin{equation}\label{eq:upper}
+             \limsup_{n\to\infty}\frac{w}{n}\log P_n
+                          \le-\kappa+O(w^{-1}).
+\end{equation}
+
+\section{A lower bound by paths without repetitions}
+
+Take the unmodified walk \eqref{eq:tilt} with $z=\kappa$.
+We use independent increments in blocks of
+$B=\lfloor\eta w\rfloor$ moves, for a sufficiently small fixed
+$\eta>0$. Fix $v>0$ less than half the limiting scaled mean
+increment. Call a block successful if it advances at least $vBw$,
+has $\sum_s r_s^2\le A_8 B$ for its own origin counts, and repeats
+no row or column, including any used before the block. The initial
+row of a block is of course the endpoint of the preceding part.
+
+We start with a fixed path from $0$, taking increments
+$\lfloor w/2\rfloor$ and column $c=i$ at each origin $i$ until
+first reaching $3Bw$ or more. Given any sequence of successful
+blocks after this start, the conditional probability of success
+of the next block is at least $1/2$, for fixed large $A_8$ and
+small $\eta$. We verify the estimate for a walk on the full line.
+The chance of too little advance is $O(1/B)$ by the variance
+bound. For two times $l$ steps apart, the probability of occupying
+the same strip is at most $e^\kappa q^l$ for some fixed $q<1$,
+by the conditional exponential bound of Lemma~\ref{lem:visits}.
+Thus the expectation of $\sum_s r_s^2$ is $O(B)$.
+
+From any starting point the expected number of visits to any
+given strip is bounded by a constant, by conditioning on the first
+visit and summing the same return bound. A specified row as target
+or a specified column has probability $O(1/w)$ per step, and is
+possible only from a bounded number of strips. Hence the chance
+of using either given object during an entire future block is
+$O(1/w)$. Applied after each step, including the initial position,
+this bounds the probability of an internal repetition by $O(B/w)$.
+Each complete previous block advanced at least $vBw$ and stayed
+within $Bw$ of its start. Only a bounded number of preceding blocks
+can have rows or columns within reach of the new block. Those
+blocks and the fixed start contain $O(B)$ objects, so the cost of
+avoiding them is also $O(B/w)$. Taking $A_8$ large and then $\eta$
+small proves the stated conditional bound.
+
+For fixed $w$ take $n$ sufficiently large. Run successful blocks
+until first reaching or crossing $n-3Bw$. Require success of the
+whole last block, but retain only the prefix up to the crossing.
+This needs at most $1+n/(vBw)$ blocks and their successive success
+has probability at least $2^{-1-n/(vBw)}$. All their rows and
+columns are in the interior, by the margins at both ends.
+The crossing is a new maximum. Complete the path to $n$ by positive
+integer steps between $w/3$ and $2w/3$, again with column $c=i$.
+This is possible by dividing the remaining distance into nearly
+equal parts of length close to $w/2$. There are no repetitions,
+since each earlier column is at most its own origin. Both fixed
+parts use $O(B)$ steps in total, and every column in the resulting
+path has at least $w/4$ potential users in each colour.
+
+Each strip meets only a bounded number of these blocks, since
+their starts are separated by at least $vBw$. The two fixed
+parts have bounded counts per strip. Consequently for the full
+path the maximum count is $O(\sqrt B)$, and
+\[
+                 \sum_s r_s^2=O(n/w+B).
+\]
+Here we used the bounds within each successful block and
+Cauchy--Schwarz at each strip. The paths qualify for the lower
+bound of Lemma~\ref{lem:local}. Distinct complete paths give
+disjoint events, since at each visited row and column pairing
+the continuation is determined. The prefixes up to the crossing
+are recoverable from the complete paths. Their total walk
+probability is at least the probability of the successful blocks,
+as the unused continuations of a given prefix have conditional
+probability at most one.
+
+The product of $\xi/w^2$ over a walk prefix of $l$ random steps
+and displacement $d$ equals its probability times
+$M_w(\kappa)^l e^{-\kappa d/w}$. Here $l=O(n/w+B)$ and $d\le n$.
+The two fixed parts cost at most $O(w\log w)$ in the logarithm.
+Using $|\log M_w(\kappa)|=O(w^{-2})$ and the preceding probability
+bound, we obtain
+\[
+              P_n\ge\exp\big(-\kappa n/w-O(n/w^2)-O(w\log w)\big).
+\]
+Together with \eqref{eq:upper} and \eqref{eq:pn} this proves
+the first claim of Theorem~\ref{thm:gap}. Using
+$\Lambda=(1+\sqrt2)(w+C+O(w^{-1}))/e$ from \cite{cap} gives
+the remaining assertions.
+
+\begin{thebibliography}{9}
+\bibitem{cap}
+\emph{A determinant correction for assignments with
+capacity two}, companion manuscript, Corollary 1.
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/ccaecab4ce29719d9fb21f724b074acde968dea5/results/oeis-a250351/A250351.pdf}{paper and supporting calculations}.
+\bibitem{urns}
+J. Kahn and M. Neiman, \emph{Conditional negative association for
+competing urns}, \href{https://arxiv.org/abs/1001.0610}{arXiv:1001.0610}.
+\bibitem{wind}
+C. McQuillan, \emph{Approximating Holant problems by winding},
+\href{https://arxiv.org/abs/1301.2880}{arXiv:1301.2880}.
+\end{thebibliography}
+\end{document}
