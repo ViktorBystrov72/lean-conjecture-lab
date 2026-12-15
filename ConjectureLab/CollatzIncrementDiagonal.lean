@@ -28,18 +28,30 @@ def diagonal (z : ℕ) : ℝ := if 3 ∣ z then 0 else correction z z / z
 theorem diag_eq (u : ¬3 ∣ z) : diagonal z = correction z z / z := by
   rw [diagonal,ite_eq_right u]
 
+def portion (d z : ℕ) := if 3 ∣ z then (0:ℝ) else correction d z / z
+
+theorem portion_eq (d : ℕ) (u : ¬3 ∣ z) : portion d z = correction d z / z :=
+  ite_eq_right u
+
+theorem portion_le (d : ℕ) (u : ¬3 ∣ z) : portion d z ≤ InverseMass.ratio z := by
+  rw [portion_eq d u]
+  rcases Nat.eq_zero_or_pos d with rfl|l
+  · simp only [correction,↓reduceIte,zero_div,InverseMass.ratio]
+    exact div_nonneg (total_pos u).le (by positivity)
+  have a := finite_mass u l
+  have b := correction_bounds l u
+  rw [InverseMass.ratio,div_le_div_iff₀ (unit_pos u) (by positivity)]
+  linarith only [mul_le_mul_of_nonneg_right a (unit_pos u).le,
+    mul_nonneg b.1 (unit_pos u).le,b.2.le]
+
 theorem diag_nonneg (z : ℕ) : 0 ≤ diagonal z := by
   unfold diagonal
   split
   · exact le_rfl
   next u => exact div_nonneg (correction_bounds (by omega : 0 < z) u).1 (unit_pos u).le
 
-theorem diag_upper (u : ¬3 ∣ z) : diagonal z ≤ InverseMass.ratio z := by
-  have a := finite_mass u (by omega : 0 < z)
-  have b := correction_bounds (by omega : 0 < z) u
-  rw [diag_eq u,InverseMass.ratio,div_le_div_iff₀ (unit_pos u) (by positivity)]
-  linarith only [mul_le_mul_of_nonneg_right a (unit_pos u).le,
-    mul_nonneg b.1 (unit_pos u).le,b.2.le]
+theorem diag_upper (u : ¬3 ∣ z) : diagonal z ≤ InverseMass.ratio z :=
+  portion_le z u
 
 theorem diag_cycle (e : 3/7 < diagonal z) : z ∈ periodicPoints := by
   by_cases u : 3 ∣ z
