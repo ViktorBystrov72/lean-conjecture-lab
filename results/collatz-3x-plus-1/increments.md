@@ -15,7 +15,10 @@ At depth zero $V_0=0$. At positive depths the maximizing path with odd
 source is unique, takes at most $4d$ shortcuts and has a clock
 $\tau_d(z)$ depending only on $z\bmod 3^d$. The same periodicity holds
 for $V_d$. See [dyadic minima](dyadic-minima.md#which-inverse-time-gives-the-minimum)
-and [the extension to even targets](../../ConjectureLab/CollatzIncrementCorrection.lean).
+and [`opt_at` and `correction_eq`](../../ConjectureLab/CollatzIncrementCorrection.lean).
+These lemmas allow both even and odd targets prime to three.
+[The increment bounds](../../ConjectureLab/CollatzIncrementTernary.lean)
+also cover both parities.
 
 We prove the following statements in Lean.
 
@@ -41,6 +44,8 @@ We prove the following statements in Lean.
 **The conjecture remains open.** Fixed-target convergence and
 full-period averages do not control the diagonal. The finite test
 below still needs a suitable bound $B$ for every requested range.
+The [moving-depth argument](moving-depths.md) gives one common
+sublinear depth for an entire window and a deadline for the first visit.
 
 ## A finite certificate for the first m starts
 
@@ -85,7 +90,9 @@ $$
 V_z(z)\ge z-gy+g/16\ge z/(16y)
 $$
 
-since $gy\le z$. This contradicts the second row of (1).
+since $gy\le z$. In particular $A(z)\ge1/(16y)\ge1/(32x)$,
+as proved in [`cross_high`](../../ConjectureLab/CollatzIncrementExits.lean).
+For $1\le x\le m$ this contradicts the second row of (1).
 The bounded orbit must repeat and the first row rules out every
 cycle except the known one.
 
@@ -358,6 +365,8 @@ infinitely often.
 ### The source 27
 
 Lean proves **$K_D=1/27$ if and only if $6\le D\le39$**.
+In `plateau27` the range is $5\le d\le38$ because $K_D$ is
+`maximum (D-1)`. The depths in `Drop D` and the table use $D$ directly.
 At depth 5 the rate at 9 is $1/9$. Every smaller odd source
 $1<x<27$ has dropped by depth 6. At depth 39 the source 27 survives,
 and the odd part of $F(27)=2\cdot41$ survives at depth 38.
@@ -372,7 +381,8 @@ and $y<2^{37}x$.
 | 41 | 39 | 65 | 5354753308337 |
 
 Consequently $K_D\le1/29$ for $D\ge40$. The previously verified
-first visits below 3145728 also give $K_D\le1/3145729$ for $D\ge9169$.
+first visits below 3145728 also give $K_D\le1/3145729$ for $D\ge9169$
+(the hypothesis of `range_bound` is $9168\le d$).
 
 [Reciprocal equality](../../ConjectureLab/CollatzIncrementFull.lean) ·
 [Boolean test](../../ConjectureLab/CollatzIncrementCheck.lean) ·
