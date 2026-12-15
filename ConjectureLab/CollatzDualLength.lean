@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 -/
 
 @[expose] public section
-namespace ConjectureLab.Collatz.Dual
+namespace ConjectureLab.Collatz.BinaryReadings
 
 open Filter Finset LeadTrit Partners Real Periods
 open Palindrome (rank residue ones ones_step ones_add ones_sum)
@@ -69,4 +69,4 @@ theorem rem_ordinary (c : Clock x s k) (e : orbit grow d x = 2^t+z)
   omega
 
 end
-end ConjectureLab.Collatz.Dual
+end ConjectureLab.Collatz.BinaryReadings
