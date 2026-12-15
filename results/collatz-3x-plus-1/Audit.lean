@@ -7436,6 +7436,7 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms BinaryReadings.shifted
 #print axioms BinaryReadings.height
 #print axioms BinaryReadings.reading_iff
+#print axioms BinaryReadings.reading_stride
 
 #print axioms BinaryReadings.signal_window
 #print axioms BinaryReadings.signal_exact
