@@ -60,7 +60,7 @@ import ConjectureLab.CollatzLinearSyncIntervals
 import ConjectureLab.CollatzLinearRouteTest
 import ConjectureLab.CollatzSpectrumDelay
 import ConjectureLab.CollatzDyadicMinCopies
-import ConjectureLab.CollatzIncrementSamples
+import ConjectureLab.CollatzIncrementConsecutive
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -9346,3 +9346,27 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Increments.five
 #print axioms Increments.eight
 #print axioms Increments.small_windows
+
+#print axioms Increments.two_images
+#print axioms Increments.two_drop
+#print axioms Increments.early_exclusions
+#print axioms Increments.triple_residue
+#print axioms Increments.four_impossible
+
+#print axioms Increments.equal_sources
+#print axioms Increments.extend_equal
+#print axioms Increments.first_change
+#print axioms Increments.second_change
+
+#print axioms Increments.min_retain
+#print axioms Increments.small_second
+#print axioms Increments.third_odd
+#print axioms Increments.diff_shift
+#print axioms Increments.third_change
+#print axioms Increments.no_three_odd
+#print axioms Increments.no_three
+
+#print axioms Increments.from_check
+#print axioms Increments.double_at_211
+#print axioms Increments.double_family
+#print axioms Increments.double_residue
