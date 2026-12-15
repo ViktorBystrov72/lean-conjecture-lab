@@ -50,6 +50,7 @@ import ConjectureLab.CollatzCoalescenceOrdinary
 import ConjectureLab.CollatzGapFixed
 import ConjectureLab.CollatzRoundDecoder
 import ConjectureLab.CollatzTritReduction
+import ConjectureLab.CollatzPalindromeSharp
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -7086,3 +7087,112 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms LeadTrit.counterexample_intervals
 #print axioms LeadTrit.reduction
 #print axioms LeadTrit.word_iff_late
+
+#print axioms Palindrome.ones_sum
+#print axioms Palindrome.ones_step
+#print axioms Palindrome.ones_add
+#print axioms Palindrome.by_ones
+#print axioms Palindrome.rank_iff
+#print axioms Palindrome.residue_bounds
+#print axioms Palindrome.rank_add_one
+
+#print axioms Palindrome.Minimal.long
+#print axioms Palindrome.Minimal.split
+#print axioms Palindrome.Minimal.total
+#print axioms Palindrome.Minimal.prefix
+#print axioms Palindrome.Minimal.drift
+#print axioms Palindrome.Minimal.record
+#print axioms Palindrome.Minimal.suffix
+#print axioms Palindrome.Minimal.mirror
+
+#print axioms Palindrome.minimal_iff
+#print axioms Palindrome.same_signature
+#print axioms Palindrome.extraction
+#print axioms Palindrome.every_repeat
+
+#print axioms Palindrome.low_phase
+#print axioms Palindrome.high_phase
+#print axioms Palindrome.power_gap
+
+#print axioms Palindrome.positive_error
+#print axioms Palindrome.late_head
+#print axioms Palindrome.crossing
+#print axioms Palindrome.extension
+
+#print axioms Palindrome.Minimal.bottom
+#print axioms Palindrome.Bottom.pos
+#print axioms Palindrome.Minimal.narrow
+#print axioms Palindrome.Minimal.reach
+#print axioms Palindrome.misses_suffix
+#print axioms Palindrome.counterexample
+#print axioms Palindrome.reduction
+
+#print axioms Palindrome.linear_log
+#print axioms Palindrome.Minimal.cost
+#print axioms Palindrome.Minimal.cap
+#print axioms Palindrome.Minimal.polynomial
+
+#print axioms Palindrome.center_pos
+#print axioms Palindrome.Minimal.offset
+#print axioms Palindrome.Minimal.cone
+
+#print axioms Palindrome.center_le
+#print axioms Palindrome.Minimal.window
+#print axioms Palindrome.Minimal.slot
+#print axioms Palindrome.Minimal.locate
+
+#print axioms Palindrome.options_card
+#print axioms Palindrome.exits_card
+#print axioms Palindrome.scales_bound
+#print axioms Palindrome.Minimal.option
+#print axioms Palindrome.Minimal.exit_mem
+#print axioms Palindrome.escape_large
+
+#print axioms Palindrome.Minimal.target_eq
+#print axioms Palindrome.Minimal.digit
+#print axioms Palindrome.Minimal.envelope
+#print axioms Palindrome.Minimal.possible
+
+#print axioms Palindrome.Minimal.not_absent
+#print axioms Palindrome.Minimal.follow
+
+#print axioms Palindrome.all_true
+#print axioms Palindrome.sound
+
+#print axioms Palindrome.checkAll_iff
+#print axioms Palindrome.compare_residue
+#print axioms Palindrome.newLow_iff
+#print axioms Palindrome.counts_iff
+#print axioms Palindrome.recognize
+
+#print axioms Palindrome.check8
+#print axioms Palindrome.check27
+#print axioms Palindrome.check46
+#print axioms Palindrome.at8
+#print axioms Palindrome.at27
+#print axioms Palindrome.at46
+
+#print axioms Palindrome.Minimal.five_le
+#print axioms Palindrome.short_records
+#print axioms Palindrome.Minimal.below65
+#print axioms Palindrome.at5
+#print axioms Palindrome.sources8
+#print axioms Palindrome.eight_iff
+#print axioms Palindrome.exit27
+#print axioms Palindrome.exit46
+
+#print axioms Palindrome.forecast
+#print axioms Palindrome.forecast27
+#print axioms Palindrome.forecast46
+
+#print axioms Palindrome.forecast8
+#print axioms Palindrome.forecast5
+
+#print axioms Palindrome.example27
+#print axioms Palindrome.examples46
+#print axioms Palindrome.neighbors
+
+#print axioms Palindrome.equal_count
+#print axioms Palindrome.transfer
+#print axioms Palindrome.sufficient
+#print axioms Palindrome.predict_iff
