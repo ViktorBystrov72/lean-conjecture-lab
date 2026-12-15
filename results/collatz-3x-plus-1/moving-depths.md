@@ -258,6 +258,7 @@ certificate passes with both tests empty. For $m=B=3$ it fails
 at depth 4. Failure leaves the visit question open for that test.
 The [tests](test_increments.py) compare small positive depths with
 exact tables of corrections, test returns against forward iterates
-and check rounding near perfect twentieth powers. The
-[Lean audit](Audit.lean) includes both examples and rejection
-of an insufficient budget at $(m,B,D)=(1,8,7)$.
+and check rounding near perfect twentieth powers. Lean checks both
+[barrier examples](../../ConjectureLab/CollatzIncrementBarrierCheck.lean)
+and the rejection of an insufficient budget at $(m,B,D)=(1,8,7)$.
+The [audit](Audit.lean) lists the axioms of `barrier_examples`.
