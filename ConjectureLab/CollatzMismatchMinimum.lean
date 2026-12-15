@@ -38,14 +38,15 @@ theorem on_orbit (a : 0 < x) (l : w < t) (g : k ≤ t)
   rwa [shortcut_orbit_add,(Partners.halves _ _).1] at e
 
 theorem Frame.minimum (f : Frame n p x w j k) :
-    ∃ i m, (i,m) ∈ Palindrome.options k ∧
-      k ≤ j+1+i ∧ i < k ∧ orbit shortcut (j+1+i-k) x = m := by
+    ∃ i m, Palindrome.Bottom k (orbit shortcut (w+j+1-k) (2^w*x)) i m ∧
+      (i,m) ∈ Palindrome.options k ∧ k ≤ j+1+i ∧ i < k ∧
+      orbit shortcut (j+1+i-k) x = m := by
   have h := f.stop.picked f.suffix
   obtain ⟨i,m,b⟩ := h.bottom
   have a := f.positive
   have c := f.suffix.length
   obtain ⟨l,_,e⟩ := on_orbit a (by omega : w < w+j+1) c b
-  exact ⟨i,m,h.option (shortcut_positive (by positivity) _) b,by omega,b.index,
+  exact ⟨i,m,b,h.option (shortcut_positive (by positivity) _) b,by omega,b.index,
     by rwa [show j+1+i-k=w+j+1-k+i-w by omega]⟩
 
 end
