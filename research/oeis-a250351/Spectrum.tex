@@ -1,0 +1,1118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Limiting spectrum of the column transfer for OEIS A250351}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\capval}{\operatorname{cap}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Spec}{\mathcal S}
+\newcommand{\Add}{\mathcal A}
+\newcommand{\one}{\mathbb I}
+\title{Limiting spectrum of the column transfer for OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine all eigenvalues of the column transfer whose moduli are
+within a bounded distance of its spectral radius in the limit of large
+width. After rescaling logarithms, the limiting multiset consists
+of all finite sums, with repetitions, of the right half-plane
+roots of $(\sqrt2-1)(\sinh(s/2)/(s/2))^2=1$. We obtain the
+spectrum from cyclic counts and a dimension-independent bound on the
+Hilbert--Schmidt norm of a conjugated block transfer.
+For all sufficiently large widths, the seven eigenvalues of
+largest modulus are simple and give poles of the scalar generating
+function. We also prove visibility near five infinite families of
+limiting exponents.
+\end{abstract}
+
+\section{The spectrum on a bounded scale}
+
+For $k\ge2$ write $w=k+1$. Let $M=M_k$ be the transfer of
+\cite{arrays} for arrays with $i\le x_i\le i+k$ in which each
+value occurs at most twice. Equivalently each row $i$ chooses one
+column from the interval $[i-k,i]$, and columns have capacity two.
+Before processing column $c$, the state is the subset of
+$c,\ldots,c+k-1$ already assigned, numbered from $1$ to $k$.
+Include the fresh row $c+k$, choose at most two unused rows and
+require row $c$ to be assigned by now. Drop row $c$.
+Inputs index columns of $M$. With $e$ the full state and $\ell$
+the empty coordinate, the number of arrays is
+$T_n=\ell M^{n+k}e$. The matrix is primitive and its spectral
+radius is denoted by $\Lambda$. See also \cite{second}.
+
+Put $\xi=\sqrt2-1$. Let $\Spec$ be the set of solutions in
+$\Re s>0$ of
+\begin{equation}\label{eq:disp}
+                \xi\left(\frac{\sinh(s/2)}{s/2}\right)^2=1 .
+\end{equation}
+Write $\Add$ for the multiset of sums
+\[
+                \sum_{s\in\Spec} m_s s,\qquad
+ m_s\in\Z_{\ge0},\quad \#\{s:m_s\ne0\}<\infty ,
+\]
+one copy for each choice of the multiplicities. The empty sum is zero.
+For each nonzero eigenvalue $\lambda$ of $M$ put
+\[
+                z_k(\lambda)=-w\log(\lambda/\Lambda)
+\]
+using the principal argument and counting algebraic multiplicities.
+
+\begin{theorem}\label{thm:spec}
+For every fixed $R>0$ which is not the real part of an element
+of $\Add$, the multiset of all $z_k(\lambda)$ with $\Re z_k(\lambda)<R$
+converges with multiplicities to the finite multiset
+$\{a\in\Add:\Re a<R\}$. In particular the cardinalities agree for all
+sufficiently large $k$ and the points can be matched with errors
+tending to zero.
+\end{theorem}
+
+Thus the eigenvalues described by the theorem have
+$\Lambda-\lambda\to (1+\sqrt2)a/\ee$. This follows from
+$\Lambda/w\to(1+\sqrt2)/\ee$ by \cite{cap}.
+The statement concerns eigenvalues of $M$. To identify a pole of
+$\sum_{n\ge0}T_n z^n$ one must also prove that the boundary
+vectors detect it. In \cite{second} this is done for the first
+two eigenvalues at every width.
+
+Transfer operators and determinants also occur in the Kac--Baker
+model \cite{kb}. Here we start with a finite combinatorial
+transfer of growing dimension. We will use the uniform capacity
+estimate of \cite{cap} and give the spectral argument explicitly.
+
+\section{The roots}
+
+\begin{lemma}\label{lem:roots}
+The elements of $\Spec$ are simple. They are the positive real
+root $\kappa$ and the conjugate pairs $s_m=x_m+i y_m,\bar s_m$,
+$m\ge1$, with
+\[
+  2\pi m<y_m<(2m+1)\pi,\qquad
+  \kappa<x_1<x_2<\cdots,\qquad
+  x_m=2\log(2\pi m/\sqrt\xi)+o(1).
+\]
+In particular $\sum_{a\in\Add}e^{-u\Re a}<\infty$ for $u>1/2$.
+\end{lemma}
+\begin{proof}
+Take $s=x+iy$ with $x>0$ and $y\ge0$. Equating the real and
+imaginary parts of $2\sqrt\xi\sinh(s/2)=\pm s$ gives $x\ge\kappa$
+and, for some $m\ge0$,
+\[
+ \phi(x)=\arccos\frac{x}{2\sqrt\xi\sinh(x/2)},\quad
+ y=2\pi m+2\phi(x),\quad
+       2\sqrt\xi\cosh(x/2)\sin\phi(x)-2\phi(x)=2\pi m .
+\]
+For $y>0$ the cosine and sine of $y/2$ must have the same sign.
+Conversely these equations give a root. The last left side increases
+from zero to infinity. Indeed $\phi$ increases and the coefficient
+of $\phi'$ in the derivative is $x\coth(x/2)-2>0$ for $x>\kappa$.
+This gives the enumeration and the asymptotic since
+$\phi(x)\to\pi/2$. A multiple root would have
+$\sqrt\xi\cosh(s/2)=\pm1$ with the same sign, which by
+subtraction of the squared equations forces $s^2=4(1-\xi)$.
+The real root is simple by strict positivity of the derivative
+of $\sinh(x/2)/(x/2)$ for $x>0$. The convergence claim follows by
+multiplying the convergent geometric series for the roots.
+\end{proof}
+
+\section{The traces of long powers}
+
+We use two results of \cite{cap}. For $n$ rows of width $w$ with
+at most $w$ choices incident to each column, put
+$f(t)=1+t+t^2/2$, $g=f'/f$ and $p=-g'$.
+Let $u_i^{-1}=\sum_{c\in W_i}g(t_c)$ and
+$t_c=\sum_{i:c\in W_i}u_i$, where $W_i$ is the set of choices of
+row $i$. Write $P(u)=\prod_c f(t_c)$ and
+$B_{ij}=u_i u_j\sum_{c\in W_i\cap W_j}p(t_c)$. The count $Z$
+satisfies
+\begin{equation}\label{eq:cap}
+    \log Z=\log P(u)-\sum_i\log u_i-n
+                        -\tfrac12\log\det(I-B)+O(n/w^2).
+\end{equation}
+Also, writing $L_0=w(1+\sqrt2)/\ee$,
+\begin{equation}\label{eq:Lambda}
+ \log(\Lambda/L_0)=C/w+O(w^{-2}),\quad
+ C=\frac1{4\pi}\int_\R h(t)\,dt,\quad
+ h(t)=-\log\big(1-\xi\,\sinc^2(t/2)\big),
+\end{equation}
+where $\sinc t=\sin(t)/t$ extended at zero.
+
+\begin{lemma}\label{lem:traces}
+For $n\ge w$ and $u=n/w$,
+\begin{equation}\label{eq:traces}
+ \log\tr((M/\Lambda)^n)=
+        \frac12\sum_{j\in\Z}h(2\pi j/u)-C u+O(u/w)
+      =\log\Theta(u)+O(u/w).
+\end{equation}
+Here
+\[
+ \Theta(u)=\prod_{s\in\Spec}(1-e^{-us})^{-1}
+          =\sum_{a\in\Add}e^{-ua}.
+\]
+\end{lemma}
+\begin{proof}
+The trace counts assignments of $n$ rows on a circle of $n$ columns,
+each row having a cyclic interval of $w$ choices. A periodic walk
+of the transfer specifies one assignment per row per period and
+conversely an assignment fixes every state, since $n\ge w$.
+For this array $u_i=\sqrt2/w$, $t_c=\sqrt2$ and
+$B=\xi DD^\top$ with $D$ the incidence matrix divided by $w$.
+The eigenvalues of $DD^\top$ are
+\[
+             \left(\frac{\sin(\pi wj/n)}{w\sin(\pi j/n)}\right)^2
+ \qquad (-n/2<j\le n/2).
+\]
+Take the continuous value at zero. Replacing these by
+$\sinc^2(\pi j/u)$ costs $O(w^{-2})$ per term since
+$\sinc^{-2}(v)-1=O(v^2)$ on $[-\pi/2,\pi/2]$. The logarithm is
+Lipschitz on the range in question. The omitted tail of the sum
+of $h$ costs $O(u^2/n)$, giving the first equality by
+\eqref{eq:cap} and \eqref{eq:Lambda}.
+
+For the second equality use the Fourier transform
+$\widehat h(r)=(2\pi)^{-1}\int h(t)e^{-irt}\,dt$. We claim
+\begin{equation}\label{eq:ft}
+           \widehat h(r)=\frac1{|r|}\sum_{s\in\Spec}e^{-s|r|}
+                                  \qquad(|r|>1/2).
+\end{equation}
+Indeed the entire even function $1-\xi(\sinh(s/2)/(s/2))^2$ has
+order one and no zeros on the imaginary axis. Hadamard factorization
+with opposite zeros paired gives
+\[
+             h(t)=-\log(1-\xi)-\sum_{s\in\Spec}\log(1+t^2/s^2).
+\]
+Use logarithms continuous from $t=0$. In tempered distributions each
+negative logarithm has transform $e^{-s|r|}/|r|$ off zero.
+This follows by differentiating in $t$ and using the transform
+$e^{-s|r|}/(2s)$ of $1/(t^2+s^2)$ for $\Re s>0$.
+To justify summation, for $|s|>2|t|$ the summand is
+$O(t^2/|s|^2)$. For $|s|\le 2|t|$ it is $O(\log(2+|t|))$, since
+$|s\pm it|\ge\kappa$ and the arguments stay bounded.
+Thus the sum of absolute values has polynomial growth.
+On compact subintervals of $|r|>1/2$ the transforms converge
+absolutely and uniformly by Lemma~\ref{lem:roots}. This proves
+\eqref{eq:ft}. Both $h$ and its first two derivatives are integrable
+with quadratic decay, so Poisson summation yields
+\[
+  \tfrac12\sum_{j\in\Z}h(2\pi j/u)-Cu
+        =u\sum_{l\ge1}\widehat h(lu)
+        =\sum_{s\in\Spec}\sum_{l\ge1}\frac{e^{-slu}}l .
+\]
+This is the real logarithm of the positive product in
+\eqref{eq:traces}.
+\end{proof}
+
+\section{An estimate at a cut}
+
+The traces alone do not control the sum of the absolute powers.
+For this we estimate a whole block of the transfer after a diagonal
+change of basis. First we need a bound when the row lengths are
+unequal.
+
+\begin{lemma}\label{lem:upper}
+For any assignable system of row choices $W_i$ of sizes $l_i>0$ and
+any positive $v_i$, the count $Z$ satisfies
+\[
+ Z\le \frac{\prod_c f(\sum_{i:\,c\in W_i}v_i)}{\prod_i(\ee v_i)}
+                                \exp\left(\tfrac12\sum_i l_i v_i^2\right).
+\]
+\end{lemma}
+\begin{proof}
+Differentiate one variable at a time at zero, holding the others
+at $v_j$. Write $H(y)$ for the current polynomial in the selected
+variable, and $d(y)=(\log H)'(y)$. Its value $H(y)$ counts
+assignments of the previous rows with weight
+$f^{(m)}(s_c)$ for occupancy $m$ in column $c$. Here $s_c$ sums
+the variables as yet undifferentiated, including $y$ if allowed.
+The derivatives $H'(y)$ and $H''(y)$ insert one and two labelled
+copies of the selected row. The switching estimate
+of \cite[Section 3]{cap} says that inserting another row decreases
+the insertion factor by at most one. It applies since
+$(f')^2\ge f$ for nonnegative arguments. Hence $d'(y)\ge-d(y)$.
+Also $d(y)\le l_i$, since each weight ratio for an insertion is
+at most one. Integrating twice gives
+\[
+ \log\frac{\ee v_i H'(0)}{H(v_i)}
+        \le 1+\log(v_i d(0))-v_i d(0)+l_i v_i^2/2\le l_i v_i^2/2 .
+\]
+Multiplying the inequalities yields the claim.
+\end{proof}
+
+Let $A,D$ denote the subsets of unassigned rows at two successive
+cuts $k$ columns apart. Use the complements $\bar A,\bar D$ as
+state indices. Put $p_j=j/w$, $q_j=1-p_j$, $u_*=\sqrt2/w$,
+\[
+     \mu(A)=\prod_{j\in A}p_j\prod_{j\notin A}q_j,\qquad
+     r(A)=\prod_{j\in A}\frac{p_j}{u_*}.
+\]
+All subsets here and below are subsets of $[1,k]$.
+Define $K$ and the operator $\mathcal T$ on $L^2(\mu)$ by
+\begin{equation}\label{eq:kernel}
+ \frac{(M^k)_{\bar D,\bar A}}{L_0^k}
+        =\frac{r(A)}{r(D)}\,\mu(D)K(A,D),\qquad
+ (\mathcal T v)(A)=\sum_D\mu(D)K(A,D)v(D).
+\end{equation}
+
+\begin{lemma}\label{lem:hs}
+The Hilbert--Schmidt norm of $\mathcal T$ is bounded by an absolute
+constant. In particular, over the full list of eigenvalues,
+\begin{equation}\label{eq:power}
+             \sum_\lambda |\lambda/\Lambda|^{2k}=O(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The count in \eqref{eq:kernel} assigns rows of $A$ to prefixes of
+length $j$ and rows of $\bar D$ to suffixes of length $w-j$
+in $[1,k]$. Use Lemma~\ref{lem:upper} with
+$v_i=\sqrt2/l_i$ for these $N=|A|+|\bar D|$ rows.
+By concavity of $\log f$ and $g(\sqrt2)=1/\sqrt2$,
+\[
+ \sum_c\log f\left(\sum_{i:\, c\in W_i}v_i\right)
+ \le k\log f(\sqrt2)+ N-k .
+\]
+Since $L_0=f(\sqrt2)/(\ee u_*)$, substitution gives
+\[
+             K(A,D)\le
+       \exp\left(\sum_{j\in A}\frac1j+\sum_{j\notin D}\frac1{w-j}\right).
+\]
+Under independent $A,D$ of law $\mu$ the second moment of this
+upper bound is
+\[
+      \prod_{j=1}^k(1+p_j(e^{2/j}-1))^2=O(1),
+\]
+as $p_j(e^{2/j}-1)=O(1/w)$. This gives the norm bound.
+By \eqref{eq:kernel} the matrix of $\mathcal T$ is similar to
+the transpose of $(M/L_0)^k$. The sum of squared absolute
+eigenvalues is bounded by the squared Hilbert--Schmidt norm.
+Now use \eqref{eq:Lambda}.
+\end{proof}
+
+\section{Identifying the limiting exponents}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spec}]
+Order the exponents by nondecreasing real part, writing $z_{k,j}$
+for the list at width $k$. For $u=n/w$,
+\[
+ \tr((M/\Lambda)^n)=\sum_j e^{-u z_{k,j}},\qquad
+          \sum_j e^{-2\Re z_{k,j}}\le C_1
+\]
+by Lemma~\ref{lem:hs}, since $w>k$ and $|\lambda|\le\Lambda$.
+In particular $e^{-\Re z_{k,j}}\le\sqrt{C_1/j}$, so for every
+$\delta>0$ the tails are uniformly absolutely summable for
+$u\ge2+\delta$.
+
+From any subsequence of widths tending to infinity take a further
+one so that for every fixed $j$, $e^{-z_{k,j}}\to b_j$, and
+$z_{k,j}$ either converges to a finite number $a_j$ or escapes
+to infinity in modulus. For integer $m\ge3$ the trace at
+$n=mw$ gives
+\[
+                    \sum_j b_j^m=\sum_{a\in\Add}e^{-ma}.
+\]
+The nonzero $b_j$ thus agree with $e^{-a}$, $a\in\Add$, as
+multisets. Indeed the power sums starting at three determine
+the meromorphic function $\sum_j b_j^3/(1-t b_j)$ near zero.
+The sums are normally convergent off the poles, whose positions
+and residues determine the multiset.
+
+To recover the imaginary parts, take any smooth function $\psi$
+of compact support in $(2,\infty)$. Multiply the traces at
+integer $n$ by $\psi(n/w)/w$ and sum. By Lemma~\ref{lem:traces}
+the result tends to $\int\psi(u)\Theta(u)\,du$. A finite limit
+$a_j$ contributes $\int\psi(u)e^{-u a_j}\,du$.
+An exponent with real part tending to infinity contributes zero.
+For one of bounded real part whose imaginary part tends to infinity
+in modulus, summation by parts gives the bound
+\[
+                 \frac{O_\psi(1)}{w|1-e^{-i\Im z_{k,j}/w}|}
+                   =O_\psi(1/|\Im z_{k,j}|).
+\]
+Here $|\Im z_{k,j}|\le\pi w$ and the weights without the
+oscillatory exponential have uniformly bounded variation before
+division by $w$. The uniform tail estimate allows passage to the
+limit. Hence by continuity
+\[
+              \sum_{j:\,a_j\ {\rm finite}} e^{-u a_j}
+                        =\sum_{a\in\Add}e^{-ua}\qquad (u>2).
+\]
+The multisets of exponents agree. For a proof take the least real
+part with a discrepancy, multiply by the exponential of that
+real part times $u$ and let $u\to\infty$. By absolute convergence
+the remaining finite trigonometric sum tends to zero. Averaging
+against each of its frequencies makes each coefficient zero.
+There are only finitely many exponents in each strip of bounded
+real part by the estimates above.
+
+This already accounts for every nonzero $b_j$ with multiplicity,
+so no exponent can escape vertically with bounded real part.
+The subsequence argument proves the theorem.
+\end{proof}
+
+\section{Which eigenvalues appear in the scalar sequence?}
+
+Call an eigenvalue $\lambda\ne0$ visible if $1/\lambda$ is a pole of
+$F_k(z)=\sum_{n\ge0}T_nz^n$. Convergence with multiplicities in Theorem~\ref{thm:spec} does not by itself give visibility.
+We next prove the following statement for the actual unweighted
+arrays. Write
+\[
+                  \Spec_0=\{\kappa,s_1,\bar s_1,s_2,\bar s_2\}.
+\]
+\begin{theorem}\label{thm:visible}
+For every fixed $m\ge0$, each of the five points in
+$m\kappa+\Spec_0$ is approached by $z_k(\lambda)$ for a visible
+eigenvalue as $k\to\infty$. In particular the seven eigenvalues of
+largest modulus are simple and visible for all sufficiently large
+$k$. The limiting exponents of these seven are
+\[
+              0,\quad \kappa,\quad s_1,\bar s_1,\quad
+                  s_2,\bar s_2,\quad 2\kappa .
+\]
+\end{theorem}
+When a limiting exponent has more than one representation in
+$\Add$, the assertion for that point requires only one visible
+eigenvalue. There is no claim here about all $3\cdot 2^{k-2}$
+nonzero eigenvalues at a given width.
+
+Here is the argument. At lengths $n$ a little larger than
+$w\log(w)/\kappa$, the logarithm of the normalized count has five
+explicit decaying terms above the error in \eqref{eq:cap}.
+Their coefficients are squares of boundary integrals divided
+by derivatives of the function in \eqref{eq:disp}. Exponentiating
+gives further terms. A polynomial in the shift by $k$ kills the
+unwanted terms, both in this expansion and in the exact finite
+transfer. To control the remainder we bound the boundary vectors
+after long enough initial segments. All limits below are over
+large widths. The parameter $m$ in the theorem stays fixed.
+
+\section{The boundary equation}
+
+We use the averaging operator
+$\mathcal B v(x)=\int_{-1/2}^{1/2}v(x+y)\,dy$ on the real line.
+For an interval $I$ which is either $[0,u]$ or $[0,\infty)$, let
+$v=1$ off $I$ and impose, on $I$,
+\begin{align}\label{eq:fixed}
+    \frac{v}{1-v}&=\mathcal B G(\mathcal B v),\qquad
+    G(t)=\sqrt2\,g(\sqrt2(1-t))-1=\xi t+R(t),\\
+    R(t)&=\frac{\xi t^2(1-t)}{f_* (1-t)+t^2},\qquad f_*=2+\sqrt2 .
+    \nonumber
+\end{align}
+Here $g=f'/f$ as in Section 3. This is the continuum equation for
+the deficit $1-wu_i/\sqrt2$ of a row variable in \eqref{eq:cap}.
+Since $0\le G'\le1/2$ on $[0,1]$ and $G(1)=\xi$, the map
+$v\mapsto b/(1+b)$ with $b=\mathcal B G(\mathcal B v)$, setting
+the exterior values to one, is an increasing contraction on
+functions taking values in $[0,1]$. Its fixed point is at most
+$\xi/(1+\xi)<3/10$ on $I$. Denote the half-line solution by $l$
+and the finite-interval solution by $v_u$.
+
+\begin{lemma}\label{lem:decay}
+The function $l$ is nonincreasing and, for $\nu_0=84/25$,
+\[
+     0\le l(x)\le e^{-\nu_0 x}\quad(x\ge0).
+\]
+For every fixed $0<\nu<\kappa$ it satisfies
+$l(x)=O_\nu(e^{-\nu x})$ on this half-line. Write $r(x)=l(u-x)$.
+For $u$ large, uniformly on $[0,u]$,
+\[
+            v_u(x)=l(x)+r(x)+O_\nu(e^{-\nu u}).
+\]
+\end{lemma}
+\begin{proof}
+Monotonicity follows by iteration starting with exterior values
+one and interior values zero. Put $B(z)=2\sinh(z/2)/z$.
+The function $\min(1,e^{-\nu_0 x})$ is a supersolution. In fact
+$R(t)\le \xi t^2/f_*$, so with $q=e^{-\nu_0 x}$ the right side
+of \eqref{eq:fixed} for this candidate is bounded by
+$a q+bq^2$ with
+\[
+        a=\xi B(\nu_0)^2,\qquad b=a B(2\nu_0)/f_* .
+\]
+We have $b>1$ and $a<2\sqrt b-b$ (the difference exceeds $0.003$,
+also verified in the calculation below). Hence
+$1/(1-q)\ge a+bq$ for $0\le q<1$ by minimizing the difference.
+This proves the first bound.
+
+For $\nu_0<\nu<\kappa$, fix $\delta>0$ such that
+$(\xi+\delta)B(\nu)^2<1$. At all sufficiently large $x$ the
+equation gives $l(x)\le(\xi+\delta)\mathcal B^2 l(x)$, by the
+first bound. A sufficiently large multiple of $e^{-\nu x}$
+dominates $l$ up to that threshold and is a supersolution beyond
+it. Comparison follows by taking the supremum of the positive
+difference, using $\xi+\delta<1$.
+
+On $[0,u]$ insert $l+r$ into the fixed point equation, restoring
+exterior values one. The error is $O_\nu(e^{-\nu u})$. Indeed the
+two functions have product of that order even with bounded shifts,
+the nonlinearities have bounded second derivatives on the required
+ranges, and each discarded exterior tail is $O_\nu(e^{-\nu u})$.
+Contraction proves the last assertion.
+\end{proof}
+
+Define two potentials on the indicated ranges by
+\[
+ U(t)=-\log(1-t)-t=\tfrac12 t^2+H(t)\quad(t<1),
+ \qquad
+ W(t)=\log f_*-\log f(\sqrt2(1-t))-t
+               =\tfrac12\xi t^2+J(t).
+\]
+Thus $U'(t)=t/(1-t)$, $H'(t)=t^2/(1-t)$, $W'=G$ and $J'=R$.
+The finite-interval correction to the logarithm of the capacity
+per unit $w$ is
+\begin{equation}\label{eq:energy}
+ E(u)=\log f_*-1+\int_0^u U(v_u(x))\,dx
+              -\int_{-1/2}^{u+1/2}W(\mathcal B v_u(y))\,dy.
+\end{equation}
+The constant accounts for one extra unit of column length.
+In particular $W(1)=\log f_*-1$. This expression is stationary
+under interior changes of $v_u$ by \eqref{eq:fixed}.
+Let
+\[
+ E_\infty=\log f_*-1+2\int_0^\infty U(l(x))\,dx
+                        -2\int_{-1/2}^\infty W(\mathcal B l(y))\,dy .
+\]
+The integrals converge by Lemma~\ref{lem:decay}.
+
+\section{Interaction of the two ends}
+
+Put
+\[
+  \mathcal D=I-\xi\mathcal B^2,\quad
+  D(z)=1-\xi B(z)^2,\quad
+  h_0=\mathcal D l,\quad
+  V(z)=\int_\R e^{zx} h_0(x)\,dx .
+\]
+On $x<0$ the source $h_0$ is nondecreasing and lies in $[1-\xi,1]$.
+For $x\ge0$,
+\begin{equation}\label{eq:source}
+           h_0=\mathcal B R(\mathcal B l)-H'(l).
+\end{equation}
+Thus $h_0(x)=O_\nu(e^{-2\nu x})$ for every $\nu<\kappa$, $\nu>0$,
+as $x\to+\infty$. In particular $V$ is analytic in
+$0<\Re z<2\kappa$.
+
+\begin{proposition}\label{prop:energy}
+For every fixed $x_2/2<\nu<\kappa$,
+\[
+ E(u)=E_\infty+\sum_{s\in\Spec_0}\frac{V(s)^2}{D'(s)}e^{-su}
+                      +O_\nu\big((1+u)e^{-2\nu u}\big).
+\]
+Here $x_2=\Re s_2$. Each displayed coefficient is nonzero.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:energy} substitute $l+r$ on $[0,u]$ and one
+elsewhere. This costs $O_\nu((1+u)e^{-2\nu u})$ by stationarity,
+bounded second derivatives and Lemma~\ref{lem:decay}. Below we
+work up to this error. In comparing with the two half-line
+expressions we obtain the interior cross terms
+\[
+             \int_0^u \big(lr+H'(l)r+H'(r)l\big).
+\]
+Indeed $H$ starts in degree three, and after these terms the
+error is $O(l^2 r^2)$ by a bounded fourth derivative. The two
+omitted tails of $U$ beyond distance $u$ are also within the error.
+
+Write $L=\mathcal B l$ and $P=\mathcal B r$ in this proof only.
+First allowing the uncorrected sum $l+r$ on the full line gives
+the column cross terms
+\[
+              -\int_\R\big(\xi LP+R(L)P+R(P)L\big).
+\]
+The same fourth derivative argument applies to $J$. To see why
+the full line can be used, extend the actual finite sum by its
+exterior values. To the left of $-1/2$ the finite potential
+$W(1)$ cancels the left half-line integrand, leaving just the
+tail of the right integrand. Its integral is $O_\nu(e^{-2\nu u})$.
+The same applies to the right of $u+1/2$. Replacing $l+r$ by one
+on the two exterior intervals therefore contributes, to first order,
+\[
+               \int_{x<0}r\,\mathcal B G(L)
+                    +\int_{x>u} l\,\mathcal B G(P).
+\]
+The quadratic errors and the effect of the opposite tail on these
+derivatives are $O_\nu(e^{-2\nu u})$.
+
+Combining the quadratic terms on the full line gives
+$\int r\,\mathcal D l$ minus $\int_{x<0}r+\int_{x>u}l$.
+Using \eqref{eq:source}, the terms
+\[
+     \int_0^u H'(l)r-\int_\R R(L)P
+                   +\int_{x<0}r\big(\mathcal B G(L)-1\big)
+\]
+give $-\int_\R r\,\mathcal D l$ up to the allowed error from
+$x>u$. The reflected terms give the same result. We have proved
+\begin{equation}\label{eq:convolve}
+   E(u)-E_\infty=-(h_0*l)(u)+O_\nu((1+u)e^{-2\nu u}).
+\end{equation}
+
+The bilateral Laplace transform of $h_0*l$ on the strip
+$0<\Re z<\kappa$ is $V(z)^2/D(z)$. In closed vertical substrips
+of $0<\Re z<2\kappa$ we have $V(z)=O((1+|\Im z|)^{-1})$.
+For this bound, $l$ has a single jump at zero and on the positive
+half-line is locally absolutely continuous with derivative
+$O_{\nu'}(e^{-\nu' x})$ for every $\nu'<\kappa$, by differentiating
+the moving averages. Equation \eqref{eq:source} gives the doubled
+decay for the derivative of $h_0$ there. Integration by parts now
+suffices. Invert the transform and move the line to $\Re z=2\nu$.
+The only crossed roots are those in $\Spec_0$, since
+$x_2<2\nu<2\kappa<x_3$ as checked below. The inverse uses
+$e^{-zu}$, so the residues enter with negative signs for $h_0*l$.
+This proves the expansion. Nonvanishing follows from the next lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:nonzero}
+For $s=\kappa,s_1,s_2$ one has $V(s)\ne0$.
+\end{lemma}
+\begin{proof}
+We give a finite enclosure, with code in
+\texttt{verify/surface\_cert.py}. The contribution of $x<0$
+to $V(s)$ has modulus at least $(1-\xi)/|s|$ by integration
+by parts. Indeed $h_0$ is nondecreasing there, with limit $1-\xi$
+at $-\infty$, so subtracting its total variation from $h_0(0-)$
+gives $1-\xi$. By \eqref{eq:source} and the supersolution in
+Lemma~\ref{lem:decay},
+$|h_0(x)|\le3 e^{-2\nu_0 x}$ for $x\ge0$, since
+$b+1+\xi<3$. At $a=\Re s<2\nu_0$ the part beyond $T=32$ is at
+most $3e^{-(2\nu_0-a)T}/(2\nu_0-a)$ in modulus.
+
+For clarity we describe the entire remaining interval calculation.
+Use $d=2048$ cells per unit and $Q=2^{384}$ as a fixed denominator,
+rounding outwards in every operation below. On $[0,T)$ initialize
+lower and upper bounds on each cell by $0,3/10$. To the left
+use one and to the right use $[0,2^{-154}]$ by the supersolution.
+At $y_i=i/d-1/2$, the bounds $b_i^-,b_i^+$ on $\mathcal B l(y_i)$
+are averages over the preceding $d$ cells up to $i/d$.
+For $x$ in cell $j$, the $d$ pieces of its moving average,
+each of length $1/d$, lie successively in $[y_i,y_{i+2}]$,
+$j\le i<j+d$. On that interval $\mathcal B l$ is between
+$b_{i+2}^-$ and $b_i^+$ by monotonicity. Average $G$ of those
+bounds and apply $z\mapsto z/(1+z)$ to update the cell bounds
+on $l$. Perform 192 updates. Every update preserves enclosures,
+so no convergence tolerance is used.
+
+For the first term of \eqref{eq:source} use the same averaging
+with the bounds on $\mathcal B l$ just described. To bound $R(t)$
+use that
+\[
+           \frac{(c-1)XY}{(2+c)Y+X}
+        \quad\text{at }c=\sqrt2,\ X=t^2,\ Y=1-t
+\]
+increases in all three inputs, with the continuous value at zero
+denominator. Use monotonicity for $H'(l)$ and subtract to obtain
+an interval per cell for $h_0$. The square root is bracketed by
+$\lfloor\sqrt{2Q^2}\rfloor/Q$ and the next grid point. The
+formula $G(t)=(\sqrt2\,t-t^2)/(f_*(1-t)+t^2)$ is increasing in
+the square root when it is viewed as a parameter in both places.
+
+Let $c_j,\delta_j$ be the midpoint and radius of the resulting
+source interval in cell $j$. The midpoint integral and error bound are
+\[
+       I_s=\frac{e^{s/d}-1}{s}\sum_j c_j e^{sj/d},
+ \qquad E_s=\frac{e^{a/d}-1}{a}\sum_j\delta_j e^{aj/d}.
+\]
+The final sums and elementary functions use 160-bit Arb ball
+arithmetic. The real parts of the first four roots are enclosed
+within $10^{-13}$ of $3.39336116350949$, $5.46146257315521$,
+$6.45243370983681$, $7.10703767542514$, respectively, by endpoint
+comparisons in Lemma~\ref{lem:roots}. The following upper and lower
+bounds are rounded outwards.
+\[
+\begin{array}{c|rrr|r}
+s& |I_s|\ \text{upper}& E_s\ \text{upper}&
+ \text{tail upper}&(1-\xi)/|s|\ \text{lower}\\ \hline
+\kappa&0.004640&0.000234&10^{-45}&0.17262\\
+s_1&0.009262&0.001565&10^{-16}&0.05922\\
+s_2&0.004464&0.024281&0.002144&0.03610
+\end{array}
+\]
+In all cases the three upper bounds sum to less than the last
+entry. This proves the claim.
+\end{proof}
+
+\section{The open count at logarithmic distances}
+
+We now return to the discrete sequence. In this section $u=n/w$.
+Fix $\nu$ with $x_2/2<\nu<\kappa$.
+
+\begin{proposition}\label{prop:open}
+There is a real number $J_w=O(1)$ depending only on $w$ such that,
+as $w,u\to\infty$,
+\begin{align}
+ \log T_n-n\log\Lambda
+      &=w E_\infty+J_w+
+           w\sum_{s\in\Spec_0}\frac{V(s)^2}{D'(s)}e^{-su}
+                                                       \label{eq:open}\\
+      &\quad +O_\nu\left((1+u)
+                \big(w^{-1}+e^{-\nu u}+w e^{-2\nu u}\big)\right).
+                                                      \nonumber
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Use row points $x_i=(i-1/2)/w$ for $1\le i\le n$.
+Column points $y_j=j/w-1/2$, $1\le j<n+w$, belong to the
+window of $x_i$ when $|y_j-x_i|<1/2$. These are exactly the
+assignments in $T_n$ up to a translation of the columns.
+Write $\mathcal B_w$ for the average of the $w$ points on the
+opposite grid at distance less than $1/2$, extending the grids
+to the full line. In \eqref{eq:cap} set
+$v_i=1-wu_i/\sqrt2$ on the rows, $v_i=1$ outside them.
+Then $t_j=\sqrt2(1-\mathcal B_w v(y_j))$ and the discrete equation
+is \eqref{eq:fixed} with $\mathcal B_w$. Its unique solution
+in the box gives the capacity optimum by \cite{cap}. We have
+\begin{equation}\label{eq:discrete}
+                v_i=v_u(x_i)+O(w^{-2}).
+\end{equation}
+Indeed both averages are composite midpoint rules. The inner one
+on each constant exterior portion is exact and the discontinuities
+at $0,u$ are cell boundaries. On the interior $v_u$ has Lipschitz
+first derivative with a uniform Lipschitz constant, since the inner
+average is Lipschitz and differentiating the outer average takes
+a difference of translates. The first derivative of
+$G(\mathcal B v_u)$ is piecewise Lipschitz with uniform bounds
+and only a bounded number of possible jumps, at translates of the
+two endpoints by $1/2$ or $-1/2$. A cell containing such a jump
+still gives error $O(w^{-2})$ by the Lipschitz bound on the function.
+Contraction now gives \eqref{eq:discrete}.
+
+Using the midpoint rule on rows and the trapezoid rule on columns,
+whose two extra endpoints have $\log f(0)=0$, yields
+\[
+       \log P(u_1,\ldots,u_n)-\sum_i\log u_i-n-n\log L_0
+                         = w E(u)+O((1+u)/w).
+\]
+To verify the constants, the column integral gives
+$\int \log f(\sqrt2(1-\mathcal B v_u))$ over $[-1/2,u+1/2]$.
+Subtract $u\log f_*$ and add the row integral of $-\log(1-v_u)$.
+The linear terms cancel except for $-1$, since the column integral
+of $\mathcal B v_u$ exceeds the row integral of $v_u$ by one.
+
+It remains to show
+\begin{equation}\label{eq:logs}
+       -\tfrac12\log\det(I-B)
+           =C u+J_w+O_\nu((1+u)(w^{-1}+e^{-\nu u})).
+\end{equation}
+We include details to control the overlap of the two ends. For
+an arbitrary profile $v$ in $[0,1]$ on the whole row grid put
+\[
+ K(v)_{ij}=\frac{2}{w^2}(1-v_i)(1-v_j)
+     \sum_{c\in W_i\cap W_j}
+         p\big(\sqrt2(1-(\mathcal B_w v)_c)\big).
+\]
+For the discrete solution this is $B$ extended by zero rows and
+columns. Its entries for any profile satisfy
+\[
+     0\le K(v)_{ij}\le\tfrac12 P_{j-i},\qquad
+            P_d=(w-|d|)_+/w^2 ,
+\]
+since $p(t)=(f(t)-1)/f(t)^2\le1/4$. Here $(t)_+=\max(0,t)$.
+Write $\beta=K(0)$, with entries $\xi P_{j-i}$.
+Define the row profiles $l_i=l(x_i)$, $r_i=l(u-x_i)$ and
+$v_i^*=l_i+r_i-l_i r_i$. The last is one outside the rows and
+differs from $v$ by $O_\nu(w^{-2}+e^{-\nu u})$ inside by
+Lemma~\ref{lem:decay} and \eqref{eq:discrete}.
+Changing $B$ to $K(v^*)$ in the log determinant costs
+$O_\nu(u(w^{-2}+e^{-\nu u}))$. In fact entries change by at most
+a constant times this profile error times $P_{j-i}$.
+In a closed walk of length $h$ telescope the product at one
+of $h$ possible edges, use the row sum bound at all but one step
+and $\max P_d=1/w$ at the last step. Then sum over the $n$ starting
+rows and over $h$ with coefficient $1/(2h)$.
+
+For $h\ge1$ let
+\[
+ J_{w,h}=\sum_{i\in\Z}
+  \left((K(l)^h)_{ii}-\one_{\{i\ge1\}}(\beta^h)_{ii}\right).
+\]
+It is absolutely convergent with $|J_{w,h}|\le A_\nu h(1+h)2^{-h}$.
+Indeed starting sites $i\le0$ have zero difference. Sites within
+$h+2$ units of the boundary each cost $O(2^{-h}/w)$, and farther
+away the change in an entry of any contributing walk is
+$O_\nu(e^{-\nu(x_i-h-2)}P_{j-i'})$ for that edge $i'\to j$.
+Telescope as before and sum over starting sites. The right end
+gives the same correction by reflection.
+
+For the interaction consider the diagonal sum of
+\begin{equation}\label{eq:mixed}
+             K(v^*)^h-K(l)^h-K(r)^h+\beta^h .
+\end{equation}
+Each walk contribution is a mixed difference. Insert the profile
+$a l_i+b r_i-ab l_i r_i$ for $0\le a,b\le1$ and integrate its
+mixed derivative in these parameters. For a closed walk with
+minimum and maximum row coordinates $x_-,x_+$ this bounds the
+absolute contribution by
+\[
+ A_\nu h^2 2^{-h}
+     e^{-\nu (x_-)_+-\nu(u-x_+)_+}\prod_{j=1}^h P_{d_j},
+\]
+where $d_j$ are its signed integer increments. Indeed a first
+derivative in $a$ costs $O_\nu(e^{-\nu(x_-)_+})$ times the
+corresponding $P_d$, since each entry only uses profiles at
+distance at most one from that edge. A derivative in $b$ has
+the analogous bound from the other end. A mixed derivative of a
+single entry costs their product times $O_\nu(P_d)$ by bounded
+derivatives of $p$. The other edges retain their factors $1/2$.
+
+For fixed increments with span $H=x_+-x_-$, summing the
+exponential over all translates costs at most
+$A_\nu w(1+u+h)e^{-\nu u}e^{\nu H}$. To sum the remaining factor
+choose the indices of the minimum and maximum, in at most $h^2$
+ways. Multiply step weights on the cyclic arc from minimum to
+maximum by $e^{\nu d_j/(2w)}$ and on the complementary arc by
+$e^{-\nu d_j/(2w)}$. Their product supplies $e^{\nu H}$ exactly.
+Each tilted weight has sum
+$B_w(\nu/2)^2$, where
+$B_w(z)=\sinh(z/2)/(w\sinh(z/(2w)))$, and has entries $O_\nu(1/w)$.
+For the closing step use this entry bound. Thus the absolute
+diagonal sum of \eqref{eq:mixed} is at most
+\[
+ A_\nu h^4(1+u+h)e^{-\nu u}\left(B_w(\nu/2)^2/2\right)^h .
+\]
+The base is bounded away from one on the lower side since
+$B(\kappa/2)^2/2<1$. The estimates also apply to walks of zero
+span by taking an empty arc.
+
+Hence $\tr K(v^*)^h$ is $n(\beta^h)_{00}+2J_{w,h}$ up to this
+interaction error. Sum with weights $1/(2h)$, putting
+$J_w=\sum_{h\ge1}J_{w,h}/h=O(1)$. The bulk sum per site equals
+\[
+ -\frac1{4\pi}\int_{-\pi}^\pi
+ \log\left(1-\xi\left(\frac{\sin(wt/2)}{w\sin(t/2)}\right)^2\right)\,dt
+                 = C/w+O(w^{-2})
+\]
+by Fourier inversion and the estimate in \cite[Section 7]{cap}.
+This proves \eqref{eq:logs}. Applying \eqref{eq:cap},
+\eqref{eq:Lambda} and Proposition~\ref{prop:energy} gives
+\eqref{eq:open}.
+\end{proof}
+
+\section{Bounding the boundary vectors}
+
+For $h\ge k$ use the kernel
+\[
+       K_h(A,D)=
+       \frac{(M^h)_{\bar D,\bar A}}{\Lambda^h}\frac{r(D)}{r(A)\mu(D)} ,
+\]
+where $r(A)$ is the diagonal weight in Section 4. Write $\mathcal T_h$
+for its operator on $L^2(\mu)$. The operators satisfy the semigroup
+law $\mathcal T_{h+j}=\mathcal T_h\mathcal T_j$.
+For $k\le h\le2k$ the proof of Lemma~\ref{lem:hs} gives
+\begin{equation}\label{eq:hs2}
+                   \|\mathcal T_h\|_{\HS}=O(1).
+\end{equation}
+In fact the additional $h-k$ rows have length $w$, giving the
+additional factor $e^{(h-k)/w}$ in the upper bound for the kernel
+before replacing $L_0$ by $\Lambda$. This replacement costs a
+bounded factor by \eqref{eq:Lambda}.
+
+Fix $c>1/\kappa$ and take an integer $p$ such that
+\[
+   n_0=(2p-1)k,\qquad U_0=n_0/w=c\log w+O(1).
+\]
+Use a fixed $\nu<\kappa$ close enough to $\kappa$ that $\nu c>1$.
+Let $A_w=\exp(wE_\infty+J_w)$.
+
+\begin{lemma}\label{lem:sandwich}
+There are vectors $a_w,b_w$ in $L^2(\mu)$ such that
+\[
+ \frac{T_{n_0+jh}}{A_w\Lambda^{n_0+jh}}
+         =\langle a_w,\mathcal T_h^j b_w\rangle,\qquad
+       \|a_w\|\,\|b_w\|\le w^{C_2}
+\]
+for all $j\ge0$ and $k\le h\le2k$, with $C_2$ independent of $w$.
+\end{lemma}
+\begin{proof}
+By the definition of $\mathcal T_h$, take
+\[
+ a_w(A)=\gamma K_{pk}(\varnothing,A),\qquad
+ b_w(A)=\gamma K_{pk}(A,[1,k]),\qquad
+         \gamma^2=\frac{(\Lambda u_*)^k}{A_w}.
+\]
+Indeed the full state has no unassigned row and
+$\mu([1,k])/r([1,k])=u_*^k$. The two functions are interchanged
+by reflection and complementation of $A$, which preserves $\mu$.
+For the count this reflects the strip and exchanges its prefix
+and suffix rows. For the factors it uses $p_i=q_{w-i}$. It therefore
+suffices to estimate $\|a_w\|^2$.
+
+Take the open array of length $n_0$ in columns $1,\ldots,2pk$
+and cut between $pk$ and $pk+1$. Use its capacity solution
+$u_i,t_j$ in \eqref{eq:cap}. Number the crossing rows by
+$i=1,\ldots,k$ and denote their variables by $v_i'$.
+For such a row put
+\[
+    \alpha_i=v_i'\sum_{j\in W_i\ {\rm left}}g(t_j),\qquad
+    d_i=v_i'/u_*.
+\]
+Its left window has length $w-i$. Reflection and the equations give
+$\alpha_i+\alpha_{w-i}=1$ and $d_i=d_{w-i}$. By
+Lemma~\ref{lem:decay} and \eqref{eq:discrete} we have
+\[
+   d_i=1+O(\Delta),\qquad
+   \alpha_i=q_i(1+O(\Delta)),\qquad
+                \Delta=e^{-\nu U_0/2}+w^{-2}.
+\]
+Indeed all columns and rows used here are a bounded distance, in
+scaled units, from the central cut.
+
+For $Z_L(\bar A)=(M^{pk})_{\bar A,[1,k]}$, the crossing rows used
+on the left are precisely $\bar A$. Apply Lemma~\ref{lem:upper}
+with variables $u_i$ on rows fully on the left and
+$v_i'/\alpha_i$ on the crossing rows used. Write
+\[
+      E_L=\prod_{j\ {\rm left}} f(t_j)
+          \prod_{i\ {\rm fully\ left}}(\ee u_i)^{-1}
+                         \exp(-\textstyle\sum_{i=1}^k\alpha_i).
+\]
+The tangent bound for $\log f$ at the full values $t_j$ adds
+$|\bar A|-\sum_i\alpha_i$ to the sum of logarithms. Therefore
+\[
+      Z_L(\bar A)\le E_L\prod_{i\notin A}\frac{\alpha_i}{v_i'}
+        \exp\left(O\left(p+\sum_{i\notin A}(w-i)^{-1}\right)\right).
+\]
+For the cost here one can use $u_i\le\sqrt2/w$ on full rows
+and $v_i'/\alpha_i=O(1/(w-i))$ on partial rows.
+
+The kernel is $Z_L(\bar A)u_*^{-|A|}/(\Lambda^{pk}
+\prod_{i\notin A}q_i)$. Also by reflection,
+\[
+         E_L^2\prod_i(v_i')^{-1}
+                   =\ee^{-n_0}\capval P ,
+\quad
+ \capval P=\prod_j f(t_j)\bigg/\prod_{\rm all\ rows}u_i .
+\]
+Consequently, using $\sum_{i=1}^k 1/(w-i)=O(\log w)$,
+\[
+ \|a_w\|^2\le
+   w^{O(1)}\frac{\ee^{-n_0}\capval P}{A_w\Lambda^{n_0}}
+       \prod_{i=1}^k d_i
+             \left(p_i+q_i\left(\frac{\alpha_i}{q_i d_i}\right)^2\right).
+\]
+The ratio is bounded by \eqref{eq:cap} and \eqref{eq:open}, since
+$\det(I-B)\le1$, $n_0/w^2=o(1)$ and $c\kappa>1$.
+The logarithm of the product equals
+\[
+ \sum_i\big((1-2q_i)(d_i-1)+2(\alpha_i-q_i)\big)+O(w\Delta^2).
+\]
+The sum vanishes by reflection and $w\Delta^2=O(1)$.
+This proves the polynomial bound.
+\end{proof}
+
+\section{Separating the exponents}
+
+We use a uniform estimate for finite matrices, also when their
+dimensions tend to infinity. Suppose $\|T\|_{\HS}\le C_3$ and
+the circle $|z|=r>0$ has distance at least $\delta>0$ from all
+eigenvalues. Then the resolvent on that circle is bounded in
+operator norm in terms of $C_3,r,\delta$. To see this, put $X=T/z$.
+The product of all singular values of $I-X$ except the smallest
+is at most
+$\exp((1+\|X\|_{\HS}^2)/2-\Re\tr X)$ by $\log t\le(t^2-1)/2$.
+Divide by $|\det(I-X)|$. The product over eigenvalues $\lambda$
+of $X$ of $|(1-\lambda)e^\lambda|$ is bounded below. For
+$|\lambda|\le 1/2$ use the square-summable bound
+$\log|(1-\lambda)e^\lambda|\ge-2|\lambda|^2$ and for the bounded
+number of others use the distance assumption. This proves the
+resolvent estimate.
+
+\begin{proof}[Proof of Theorem~\ref{thm:visible}]
+Fix $a=m\kappa+s$ with $s\in\Spec_0$ and put $d=m+1$.
+Choose $c>1/\kappa$ and $\eta>0$ so that
+\begin{equation}\label{eq:margin}
+                    (c+2\eta)\Re a-d<1.
+\end{equation}
+This is possible since every $s\in\Spec_0$ has real part less
+than $2\kappa$. Fix a real $\theta\in(1,2)$ such that
+$a'\mapsto e^{-\theta a'}$ is injective on the distinct elements
+of $\Add$. Only countably many choices are excluded. Use
+$h=\lfloor\theta w\rfloor$, the parameters of
+Lemma~\ref{lem:sandwich} and $j=\lfloor\eta\log w\rfloor$.
+
+For every bounded nonnegative integer shift $t$, consider
+\[
+           Y_{j+t}=\frac{T_{n_0+(j+t)h}}
+                      {A_w\Lambda^{n_0+(j+t)h}} .
+\]
+Proposition~\ref{prop:open} gives
+\[
+    Y_{j+t}=\exp\left(\sum_{s'\in\Spec_0}
+         w c_{s'} e^{-s'(U_0+(j+t)h/w)}\right)
+            +O(\log(w)/w),\qquad c_{s'}=V(s')^2/D'(s').
+\]
+Here $\nu c>1$ and the exponent is $O(w^{1-c\kappa})=o(1)$.
+Expand this exponential through a fixed total degree $D_0\ge d$
+so large that $(D_0+1)(c\kappa-1)>1$. The remainder is
+$O(1/w)$. Each term of the expansion has, as a function of $t$,
+the form of a constant times $e^{-a'ht/w}$ for a sum $a'$ of
+at most $D_0$ roots in $\Spec_0$.
+
+Among terms with $a'=a$, the specified representation by $m$
+copies of $\kappa$ and one $s$ is the unique one of largest
+total degree. Indeed the excess
+$\Re a/\kappa-d=\Re s/\kappa-1$ is less than one and nonnegative.
+Any representation of degree at least $d$ has at most one
+nonreal summand, since $2(x_1/\kappa-1)>1$. The imaginary part
+then fixes that summand, if any, and the real part fixes the
+number of real summands. The coefficient for this representation
+is nonzero by Lemma~\ref{lem:nonzero}, including when $s=\kappa$.
+After combining terms at $a'=a$ the coefficient of $e^{-aht/w}$
+therefore has modulus comparable to
+\begin{equation}\label{eq:size}
+                       w^d e^{-(U_0+jh/w)\Re a}.
+\end{equation}
+By \eqref{eq:margin} this dominates $\log(w)/w$ by a positive power
+of $w$ up to a logarithm.
+
+Choose $R>\Re a$ large enough that $R\eta>C_2+2$, avoiding all
+real parts in $\Add$. The spectrum of $\mathcal T_h$ consists of
+$(\lambda/\Lambda)^h$ with multiplicities. By
+Theorem~\ref{thm:spec}, the circle of radius $r=e^{-\theta R}$
+has uniformly positive distance from this spectrum for large
+$k$, and the number of eigenvalues outside it is bounded.
+Choose a fixed small neighbourhood of $a$ containing no other
+distinct element of $\Add$. Suppose along a subsequence no
+eigenvalue with exponent in this neighbourhood is visible.
+Let $P_w$ be the monic polynomial with the following zeros,
+including repetitions.
+\begin{itemize}
+\item all eigenvalues of $\mathcal T_h$ outside that circle except
+those with exponent in the neighbourhood, counted with algebraic
+multiplicity,
+\item all the numbers $e^{-a'h/w}$ from the finite expansion with
+$a'\ne a$.
+\end{itemize}
+Its degree and coefficients are uniformly bounded as $k\to\infty$.
+By the choice of $\theta$ and the finite number of limiting points
+involved, $|P_w(e^{-ah/w})|$ stays bounded below.
+
+Apply $P_w$ in the forward shift of the index of $Y_j$.
+The expansion shows that the result has magnitude comparable to
+\eqref{eq:size}. On the other hand its exact expression is
+\[
+             \langle a_w,\mathcal T_h^j P_w(\mathcal T_h)b_w\rangle .
+\]
+Eigenvalues outside the circle are either annihilated with their
+Jordan blocks or contribute zero by the assumed invisibility.
+For the latter assertion, the terms of the spectral expansion of
+$T_n$ at each nonzero eigenvalue are a polynomial in $n$ times
+$\lambda^n$. Absence of a pole means that this polynomial vanishes
+identically, hence also on the indicated subsequence of indices.
+The remaining contribution is computed by the contour integral of
+$z^j P_w(z)(zI-\mathcal T_h)^{-1}$ on the circle. By
+\eqref{eq:hs2}, the resolvent estimate and
+Lemma~\ref{lem:sandwich}, it is $O_R(w^{C_2}r^j)=O(w^{-2})$,
+a contradiction. Shrinking the neighbourhood gives the required
+convergence.
+
+Finally the root bounds give
+$0<\kappa<x_1<x_2<2\kappa<x_3$.
+The first seven points listed in the theorem are simple in
+$\Add$. The two nonreal pairs have real parts less than twice
+the smallest positive real part, and the sum $2\kappa$ can
+only arise from two copies of $\kappa$. The result follows
+from Theorem~\ref{thm:spec} and primitivity for the eigenvalue
+$\Lambda$.
+\end{proof}
+
+\section{Locations and amplitudes}
+
+For a simple eigenvalue put
+\[
+               b_k(\lambda)=\lim_{z\to1/\lambda}
+                                    (1-\lambda z)F_k(z).
+\]
+This convention gives the coefficient of $\lambda^n$ in $T_n$,
+including zero if there is no pole. We record a quantitative
+consequence for individual limiting exponents.
+
+\begin{corollary}\label{cor:simple}
+Let $a$ be a simple element of $\Add$, and let $\lambda$ be the
+corresponding eigenvalue for large $k$. For every $\delta>0$,
+\[
+  z_k(\lambda)=a+O_{a,\delta}(w^{-1+\delta}),\qquad
+  \lambda=\frac{1+\sqrt2}{\ee}\big(w+C-a+O_{a,\delta}(w^{-1+\delta})\big).
+\]
+With $A_w$ as in Section 10 we have $b_k(\Lambda)\sim A_w$.
+Put $c_s=V(s)^2/D'(s)$. For $a=m\kappa+s$ with $m\ge0$ and
+$s\in\Spec_0$, still assuming simplicity,
+\[
+       \frac{b_k(\lambda)}{b_k(\Lambda)w^{m+1}}\longrightarrow
+         \begin{cases}
+           c_\kappa^{m+1}/(m+1)!,&s=\kappa,\\[2pt]
+           c_\kappa^m c_s/m!,&s\ne\kappa .
+         \end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+Use the same $h=\lfloor\theta w\rfloor$ as before, and write
+$\alpha=e^{-hz_k(\lambda)/w}$, $\beta=e^{-ha/w}$.
+Choose $j=\lfloor\eta\log w\rfloor$ with $\eta$ so small that
+$|\beta|^j\ge w^{-\delta/2}$ for large $w$, and then fix
+$R>\Re a$ with $R\eta>3$, avoiding real parts in $\Add$.
+Apply the polynomial filter to the traces at powers $(j+t)h$,
+using all the zeros outside the circle from the preceding proof
+except $\alpha$, and all $e^{-ha'/w}$ with $\Re a'<R$ except
+$\beta$. Denote the polynomial by $P_w$. Its coefficients are
+bounded and $P_w(\beta)$ is bounded away from zero. The contributions
+from $\Re a'\ge R$ and $\Re z_k(\lambda')\ge R$ are $O(w^{-2})$ by
+the absolute bounds at scaled time two. By
+Lemma~\ref{lem:traces} at $t=0$ and $t=1$ after filtering we get
+\[
+              P_w(\alpha)\alpha^{j+t}
+                 =P_w(\beta)\beta^{j+t}+O(\log(w)/w).
+\]
+Dividing the two identities gives
+$\alpha-\beta=O_\delta(w^{-1+\delta})$ (it suffices to take
+$0<\delta<1$). The local logarithm and Theorem~\ref{thm:spec}
+give the first formula. The second uses \eqref{eq:Lambda}.
+
+For the amplitudes repeat the last filtering step of the proof
+of Theorem~\ref{thm:visible}, now retaining the simple target.
+The exact contribution of that target is
+\[
+       \frac{b_k(\lambda)}{A_w}P_w(\alpha)
+                       \exp(-z_k(\lambda)(U_0+jh/w)).
+\]
+We use $P_w$ here for the filter of that proof. The expansion
+gives the same expression with $\alpha$ replaced by $\beta$,
+$z_k(\lambda)$ by $a$, and $b_k(\lambda)/A_w$ by $w^{m+1}$
+times the indicated constant, with a relative error tending to
+zero. Indeed the error bound and the contour term are both little-oh
+of \eqref{eq:size}. Since $U_0+jh/w=O(\log w)$, the location estimate
+permits these replacements in the exponential and the filter.
+For $a=0$ the same argument uses just the constant term of the
+expansion as its target, proving $b_k(\Lambda)\sim A_w$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{arrays}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/ccaecab4ce29719d9fb21f724b074acde968dea5/results/oeis-a250351/A250351.pdf}{paper and supporting calculations}.
+\bibitem{cap}
+\emph{A determinant correction for assignments with capacity
+two}, companion manuscript.
+\bibitem{second}
+\emph{Visibility of the second eigenvalue for OEIS A250351},
+companion manuscript.
+\bibitem{kb}
+J. Hilgert and D. Mayer, \emph{The dynamical zeta function and
+transfer operators for the Kac--Baker model},
+\href{https://arxiv.org/abs/math/0111063}{arXiv:math/0111063}.
+\end{thebibliography}
+\end{document}
