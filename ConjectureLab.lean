@@ -56,6 +56,7 @@ public import ConjectureLab.CollatzTritReduction
 public import ConjectureLab.CollatzPalindromeSharp
 public import ConjectureLab.CollatzMismatchModular
 public import ConjectureLab.CollatzDualPair
+public import ConjectureLab.CollatzSyncCylinder
 public import ConjectureLab.CollatzDelayExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
