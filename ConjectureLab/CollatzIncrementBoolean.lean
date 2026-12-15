@@ -21,31 +21,39 @@ noncomputable section
 variable {n m b B D N h k i j x y z p q a t u v d r s w l : ℕ}
 
 theorem score_bound (u : ¬3 ∣ z) (l : a ≤ b) (h : 0 < b) :
-    score z t x z / z ≤ (a:ℝ)/b ↔ 2^t * ((b-a)*z) ≤ b*3^z*x := by
-  have e : (2:ℝ)^t * (((b-a:ℕ):ℝ)*z) ≤ b*3^z*x ↔
-      2^t * ((b-a)*z) ≤ b*3^z*x := by exact_mod_cast Iff.rfl
+    score d t x z / z ≤ (a:ℝ)/b ↔ 2^t * ((b-a)*z) ≤ b*3^d*x := by
+  have e : (2:ℝ)^t * (((b-a:ℕ):ℝ)*z) ≤ b*3^d*x ↔
+      2^t * ((b-a)*z) ≤ b*3^d*x := by exact_mod_cast Iff.rfl
   rw [← e,Nat.cast_sub l,score]
   have p := unit_pos u
   field_simp
   constructor <;> intro q <;> linarith only [q]
 
-def passes (z a b : ℕ) : Bool :=
-  if z%3=0 then true else scan (4*z) z z ((b-a)*z) (b*3^z)
+def passesAt (d z a b : ℕ) : Bool :=
+  if z%3=0 then true else scan (4*d) d z ((b-a)*z) (b*3^d)
 
-theorem passes_iff (l : a ≤ b) (h : 0 < b) : passes z a b = true ↔ diagonal z ≤ (a:ℝ)/b := by
+theorem passesAt_iff (g : 0 < d) (l : a ≤ b) (h : 0 < b) :
+    passesAt d z a b = true ↔ portion d z ≤ (a:ℝ)/b := by
   by_cases u : 3 ∣ z
-  · rw [passes,ite_eq_left (Nat.mod_eq_zero_of_dvd u),diagonal,ite_eq_left u]
+  · rw [passesAt,ite_eq_left (Nat.mod_eq_zero_of_dvd u),portion,ite_eq_left u]
     exact iff_of_true rfl (by positivity)
-  have g : 0 < z := by omega
-  rw [passes,ite_eq_right (by omega : ¬z%3=0),scan_iff,diag_eq u]
+  rw [passesAt,ite_eq_right (by omega : ¬z%3=0),scan_iff,portion_eq d u]
   constructor
   · intro e
     obtain ⟨x,p⟩ := opt_at g u
-    have k : time z z ≤ 4*z := (code_bounds g (unit_residue g u)).2.1
+    have k : time d z ≤ 4*d := (code_bounds g (unit_residue g u)).2.1
     rw [correction_eq p,score_bound u l h]
     exact e k p.path
   intro e t x _ q
   exact (score_bound u l h).mp ((div_le_div_of_nonneg_right (largest g q) (unit_pos u).le).trans e)
+
+def passes (z a b : ℕ) := passesAt z z a b
+
+theorem passes_iff (l : a ≤ b) (h : 0 < b) : passes z a b = true ↔ diagonal z ≤ (a:ℝ)/b := by
+  rcases Nat.eq_zero_or_pos z with rfl|g
+  · rw [diagonal,ite_eq_left (by decide : 3 ∣ 0)]
+    exact iff_of_true rfl (by positivity)
+  exact passesAt_iff g l h
 
 def windowCheck (m B : ℕ) : Bool :=
   decide (m ≤ B) &&
