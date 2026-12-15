@@ -23,8 +23,10 @@ open Routing Real
 
 variable {d r s z u D B T : ℕ}
 
+def quick (n : ℕ) := 199523*n/100000
+
 def selected (n x : ℕ) :=
-  univ.filter (fun w : Word n => n ≤ 2050*rare w ∧ Routing.price w x < clock n)
+  univ.filter (fun w : Word n => n ≤ 2050*rare w ∧ Routing.price w x < quick n)
 
 theorem atypical (w : Word n) (h : ¬n ≤ 2050*rare w) :
     159363*(n:ℝ)^2 ≤ 200000000000*excess w^2 := by
@@ -42,10 +44,11 @@ theorem costs (x : ℕ) (w : Word n) :
   next m =>
     rw [selected,mem_filter] at m
     by_cases a : n ≤ 2050*rare w
-    · have f : clock n ≤ Routing.price w x :=
+    · have f : quick n ≤ Routing.price w x :=
         le_of_not_gt (fun h => m ⟨mem_univ _,a,h⟩)
-      have u : (419:ℝ)*n ≤ 210*(Routing.price w x:ℝ)+210 := by
-        exact_mod_cast (show 419*n ≤ 210*Routing.price w x+210 by unfold clock at f; omega)
+      have u : (199523:ℝ)*n ≤ 100000*(Routing.price w x:ℝ)+100000 := by
+        exact_mod_cast (show 199523*n ≤ 100000*Routing.price w x+100000 by
+          unfold quick at f; omega)
       linarith only [mul_le_mul_of_nonneg_left u p,sq_nonneg (n:ℝ),p,sq_nonneg (excess w)]
     linarith only [g,atypical w a]
 
