@@ -18,8 +18,10 @@ $$
  \qquad L(x)=1-xs(x).
 $$
 
-The weight is positive exactly on escaping orbits. We prove three
-results in Lean.
+The [height limit](../../ConjectureLab/CollatzHarmonicLimits.lean)
+identifies this formula with the balance weight defined using the
+adjusted height. It is positive exactly on escaping orbits. We prove
+three results in Lean.
 
 1. On every escape there is an integer-indexed function $p_n$
    such that
@@ -28,8 +30,8 @@ results in Lean.
     \tag{1}
    $$
    The supremum includes depths chosen after seeing the target.
-   The profile has finite total variation and limits $0$ and
-   $S(n)>0$ at the two ends.
+   The limits at the two ends are $0$ and $S(n)>0$. For $3\nmid n$
+   we also bound the total variation.
 2. Consider **all** limits of $P_{d_j}(z_j)$ with nonperiodic
    $z_j\to\infty$, without restrictions on $d_j\ge0$. The set is
    countable. It consists of zero, the values $S(n)$ on escapes
@@ -175,7 +177,10 @@ escape exists, by the left limit and positivity.
 
 Take $3\nmid n$ on an escape. Write $q_c=s(x_c)$ and
 $\delta_c=p_n(c+1)-p_n(c)$. Let $M(n)$ be the limit of the
-normalized [inverse mass](inverse-mass.md) on the orbit. Then
+normalized [inverse mass](inverse-mass.md) on the orbit. Explicitly,
+with $H(y)$ the sum of the largest slopes over the odd depths,
+the [two mass limits](../../ConjectureLab/CollatzInverseLimit.lean) give
+$M(n)=\sup_i H(y_i)s(y_i)=\lim_i H(y_i)/(y_i+1)$. Then
 
 $$
  \sum_{c\in\mathbb Z}\delta_c=S(n),\qquad
