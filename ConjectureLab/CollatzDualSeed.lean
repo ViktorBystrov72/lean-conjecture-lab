@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 -/
 
 @[expose] public section
-namespace ConjectureLab.Collatz.Dual
+namespace ConjectureLab.Collatz.BinaryReadings
 
 open Filter Finset LeadTrit Partners Real Periods
 open Palindrome (rank residue ones ones_step ones_add ones_sum)
@@ -80,4 +80,4 @@ theorem seed (l : 2 ≤ b) (g : 3^d ∣ 2^b+1) : ∃ x, Seed x (d+b) d := by
   exact ⟨x,⟨p,k,fun _ => earlier_impossible p k h⟩,w⟩
 
 end
-end ConjectureLab.Collatz.Dual
+end ConjectureLab.Collatz.BinaryReadings
