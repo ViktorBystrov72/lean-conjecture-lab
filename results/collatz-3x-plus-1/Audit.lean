@@ -60,7 +60,7 @@ import ConjectureLab.CollatzLinearSyncIntervals
 import ConjectureLab.CollatzLinearRouteTest
 import ConjectureLab.CollatzSpectrumDelay
 import ConjectureLab.CollatzDyadicMinCopies
-import ConjectureLab.CollatzIncrementBarrierCheck
+import ConjectureLab.CollatzProfileEquality
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -9486,3 +9486,113 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Increments.barrierCheck_iff
 #print axioms Increments.barrier_criterion
 #print axioms Increments.barrier_examples
+
+#print axioms Profiles.mark_pos
+#print axioms Profiles.mark_lt
+#print axioms Profiles.forward
+#print axioms Profiles.score_height
+#print axioms Profiles.score_limit
+#print axioms Profiles.forward_limit
+#print axioms Profiles.mark_eq
+
+#print axioms Profiles.aligned_shift
+#print axioms Profiles.Aligned.late
+#print axioms Profiles.Aligned.injective
+#print axioms Profiles.Aligned.unique
+#print axioms Profiles.Aligned.summit
+
+#print axioms Profiles.Source.pos
+#print axioms Profiles.Source.unique
+#print axioms Profiles.source_exists
+#print axioms Profiles.source_spec
+#print axioms Profiles.source_injective
+#print axioms Profiles.source_self
+#print axioms Profiles.source_all
+
+#print axioms Profiles.Aligned.trans
+#print axioms Profiles.Aligned.symm
+#print axioms Profiles.Aligned.shift
+#print axioms Profiles.source_tail
+#print axioms Profiles.profile_pos
+#print axioms Profiles.profile_lt
+#print axioms Profiles.profile_repeat
+
+#print axioms Profiles.mark_path
+#print axioms Profiles.Source.maximal
+#print axioms Profiles.mark_ge
+#print axioms Profiles.portion_le_profile
+
+#print axioms Profiles.Source.late
+#print axioms Profiles.fixed_limit
+#print axioms Profiles.odd_tends
+#print axioms Profiles.fixed_portion
+
+#print axioms Profiles.left_limit
+#print axioms Profiles.right_limit
+#print axioms Profiles.profile_exact
+#print axioms Profiles.summit_exact
+
+#print axioms Profiles.mark_tail
+#print axioms Profiles.portion_nonneg
+#print axioms Profiles.gap_bound
+#print axioms Profiles.row_bound
+
+#print axioms Profiles.uniform
+#print axioms Profiles.translated
+#print axioms Profiles.shifted_limit
+
+#print axioms Profiles.separate
+#print axioms Profiles.isolate
+#print axioms Profiles.isolated_limit
+
+#print axioms Profiles.zero_value
+#print axioms Profiles.LimitValue.nonneg
+#print axioms Profiles.of_orbit
+#print axioms Profiles.of_profile
+#print axioms Profiles.of_summit
+#print axioms Profiles.sample_times
+
+#print axioms Profiles.LimitValue.locate
+#print axioms Profiles.classification
+#print axioms Profiles.marks
+
+#print axioms Profiles.profile_changes
+#print axioms Profiles.summit_accumulates
+#print axioms Profiles.zero_accumulates
+#print axioms Profiles.Accumulated.locate
+#print axioms Profiles.accumulated_iff
+
+#print axioms Profiles.limit_countable
+#print axioms Profiles.finite_above
+#print axioms Profiles.portion_gap
+#print axioms Profiles.LimitValue.bound
+#print axioms Profiles.no_escape
+
+#print axioms Profiles.price_nonneg
+#print axioms Profiles.price_path
+#print axioms Profiles.price_sum
+#print axioms Profiles.price_summable
+#print axioms Profiles.price_bound
+
+#print axioms Profiles.two_marks
+#print axioms Profiles.adjacent
+#print axioms Profiles.change_bounds
+#print axioms Profiles.change_lower
+#print axioms Profiles.change_abs
+
+#print axioms Profiles.shifted_price
+#print axioms Profiles.next_price
+#print axioms Profiles.variation
+#print axioms Profiles.variation_bound
+#print axioms Profiles.profile_sum
+#print axioms Profiles.summit_bound
+
+#print axioms Profiles.at_odd
+#print axioms Profiles.price_ratio
+#print axioms Profiles.pair_change
+#print axioms Profiles.linked_price
+
+#print axioms Profiles.price_pos
+#print axioms Profiles.full_link
+#print axioms Profiles.link_iff
+#print axioms Profiles.mass_equality
