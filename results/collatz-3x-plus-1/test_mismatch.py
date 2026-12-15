@@ -113,10 +113,18 @@ class MismatchTests(unittest.TestCase):
         self.assertEqual(row, Jump(75235, 75195, 39, 75235, 251, 23))
         self.assertEqual(row.w+row.j+1, row.k)
         self.assertIsNone(scan(2838, 39))
+        self.assertEqual(scan(1, 2), Jump(27, 19, 1, 5, 1, 1))
+        self.assertEqual(scan(7, 6), Jump(149, 59, 5, 65, 10, 4))
+        self.assertEqual(scan(1455, 47), Jump(23673, 969, 46, 46, 251, 28))
+        self.assertEqual(scan(1456, 47), Jump(23673, 17833, 46, 46, 244, 28))
         self.assertEqual(scan(27, 27), Jump(401, 84, 26, 46, 251, 19))
         self.assertEqual(scan(27, 27, schedule(4096)), Jump(75235, 50508, 26, 46, 251, 19))
         self.assertEqual(scan(993, 48), Jump(22619, 13486, 47, 401, 28, 27))
         self.assertEqual(scan(1723519, 333), Jump(17087915, 1705139, 332, 46, 244, 202))
+
+    def test_range_changes_exit(self):
+        self.assertEqual(scan(71, 49), Jump(1539, 1032, 48, 46, 244, 32))
+        self.assertEqual(scan(71, 22, schedule(10000)), Jump(125743, 39946, 21, 15241, 251, 15))
 
     def test_traces(self):
         for x in list(range(1, 4097)) + [6171, 1723519, 2**71-1, 3**128+2]:
