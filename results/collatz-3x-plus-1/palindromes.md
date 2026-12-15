@@ -24,7 +24,7 @@ A realized word is minimal if and only if
 
 Indeed, splitting a minimal word at any interior position gives two pieces each with drift in $(0,\log3)$. The number of ones in either piece is therefore $r_j$ for its length $j$. In particular, equally long proper prefixes and suffixes have equal counts. Taking differences proves the palindrome property. The full drift is below $2\log3$, hence equals $\log3+g_q$. Subtracting a proper prefix leaves a suffix of drift below $\log3$, giving the strict record inequality. Length one cannot cross the threshold.
 
-Conversely, for an internal segment ending before $q$ the drift is a difference of two numbers in $[0,\log3)$. For a proper nonempty suffix it is $\log3+g_q-g_i<\log3$. The full word crosses. Successive counts specify the digits uniquely. The first records are $1,2,5,8,27,46,65,149,233,317$. A record alone need not be realizable. For instance, the candidate at length two is `22`, impossible on positive orbits.
+Conversely, for an internal segment ending before $q$ the drift is a difference of two numbers in $[0,\log3)$. For a proper nonempty suffix it is $\log3+g_q-g_i<\log3$. The full word crosses. Successive counts specify the digits uniquely. The first records are $1,2,5,8,27,46,65,149,233,317$. A record alone need not be realizable. For instance, the candidate at length two is `22`. A [leading two forces a one next](../../ConjectureLab/CollatzTritTwo.lean) on every positive orbit.
 
 [Rank](../../ConjectureLab/CollatzPalindromeRank.lean) · [Symmetry](../../ConjectureLab/CollatzPalindromeMinimal.lean) · [Equivalence and extraction](../../ConjectureLab/CollatzPalindromeSignature.lean) · [Integer tests](../../ConjectureLab/CollatzPalindromeRecognize.lean)
 
@@ -93,7 +93,7 @@ $$
 
 The first follows from $2^j(y+1)\le3^{u_j}x+3^j$, $x<3^{1+h(x)}$ and $h(y)+r_j=h(x)+u_j$. The second uses the prefix argument of (2) with $v_j=y$ and the same lower bound $m$. Failure prunes that branch. Reaching position zero with all checks satisfied retains the source.
 
-The Lean checker covers every $1\le m\le B$ from (1), with $B=52,237,620$ respectively for lengths $8,27,46$. It needs a reverse search only for rows that would violate the claimed result. The Python program also uses (2) and expands the surviving trees to count distinct starts.
+The Lean checker covers every $1\le m\le B$ from (1), with $B=52$ at length 8, $B=237$ at length 27 and $B=620$ at length 46. It needs a reverse search only for rows that would violate the claimed result. The Python program also uses (2) and expands the surviving trees to count distinct starts.
 
 | $q$ | Position $i$ | Minimum $m$ | Exit | Distinct starts in this row, computed |
 | ---: | ---: | ---: | ---: | ---: |
@@ -137,7 +137,7 @@ Given $h(x)$, $s$ and an occurrence at $s$, the prefix through $s+61$ is suffici
 
 ## Reproduction
 
-Run in `results/collatz-3x-plus-1` with Python 3.10 or later. The budget is the last index observed. A pending answer leaves the outcome open.
+Run in `results/collatz-3x-plus-1` with Python 3.9 or later. The budget is the last index observed. A pending answer leaves the outcome open.
 
 ```sh
 python3 -B verify_palindromes.py --records 400 --enumerate 46
