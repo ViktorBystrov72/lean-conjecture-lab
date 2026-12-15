@@ -33,6 +33,9 @@ It would suffice to find a successful bound $B$ for each $m$.
 The sublinear estimate concerns depth. The inverse search can take
 exponential time in that depth.
 
+The [integer profile](profiles.md) treats the intermediate offsets
+and gives one uniform estimate over all depths on an escape.
+
 ## Why one threshold works
 
 A path of slope $g=3^d/2^t$ from $x$ to $z$ has correction $z-gx$.
