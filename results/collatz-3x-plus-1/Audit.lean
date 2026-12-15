@@ -55,6 +55,7 @@ import ConjectureLab.CollatzMismatchModular
 import ConjectureLab.CollatzDualPair
 import ConjectureLab.CollatzSyncCylinder
 import ConjectureLab.CollatzTiltMinimum
+import ConjectureLab.CollatzRouteTest
 import ConjectureLab.CollatzDelayExamples
 import ConjectureLab.CollatzProductMoments
 import ConjectureLab.CollatzHeadCounts
@@ -8046,3 +8047,377 @@ example : Occupancy.scan 2 2 = {1} := by decide +kernel
 #print axioms Tilt.minimum_lower
 #print axioms Tilt.minimum_upper
 #print axioms Tilt.minimum_order
+
+#print axioms Route.span_lo
+#print axioms Route.span_hi
+#print axioms Route.mem_active
+#print axioms Route.rep_eq
+#print axioms Route.rep_bounds
+#print axioms Route.rep_inj
+#print axioms Route.rep_ne
+#print axioms Route.cop
+#print axioms Route.inverse_exists
+#print axioms Route.parent_lt
+#print axioms Route.parent_eq
+#print axioms Route.parent_active
+#print axioms Route.carry_eq
+
+#print axioms Route.alphabet_size
+#print axioms Route.zero_letter
+#print axioms Route.carry_small
+#print axioms Route.carry_mem
+#print axioms Route.cancel_odd
+#print axioms Route.zero_iff
+#print axioms Route.zero_step
+#print axioms Route.height_dvd
+#print axioms Route.height_max
+#print axioms Route.height_le
+
+#print axioms Route.width_bounds
+#print axioms Route.width_append
+#print axioms Route.ancestor_append
+#print axioms Route.digits_append
+#print axioms Route.digits_length
+#print axioms Route.digits_mem
+#print axioms Route.ancestor_active
+#print axioms Route.congruent
+#print axioms Route.recover
+
+#print axioms Route.readout_mono
+#print axioms Route.readout_min
+#print axioms Route.readout_pow
+#print axioms Route.zero_run
+#print axioms Route.no_wrap
+#print axioms Route.zeros_dvd
+#print axioms Route.marks_add
+#print axioms Route.marks_zero
+#print axioms Route.unmarked
+#print axioms Route.mark_present
+
+#print axioms Route.delay_bound
+#print axioms Route.cancel_unit
+#print axioms Route.separate
+#print axioms Route.distinguish
+
+#print axioms Route.mem_words
+#print axioms Route.cons_inj
+#print axioms Route.card_words
+#print axioms Route.sum_cons
+#print axioms Route.mem_flips
+#print axioms Route.card_flips
+#print axioms Route.has_flips
+#print axioms Route.average_cons
+#print axioms Route.average_append
+#print axioms Route.cut_average
+
+#print axioms Route.central
+#print axioms Route.atom
+#print axioms Route.width_eq
+#print axioms Route.count_heads
+
+#print axioms Route.readout_upper
+#print axioms Route.atom_scale
+#print axioms Route.width_atom
+
+#print axioms Route.skipped
+#print axioms Route.skip_le
+#print axioms Route.skip_append
+#print axioms Route.skip_prefix
+#print axioms Route.chunk_pos
+#print axioms Route.chunk_prefix
+
+#print axioms Route.log_estimate
+#print axioms Route.short_chunk
+#print axioms Route.room
+#print axioms Route.chunk_width
+#print axioms Route.hits_append
+#print axioms Route.first_marked
+#print axioms Route.chunk_marked
+
+#print axioms Route.mem_starts
+#print axioms Route.split_at
+#print axioms Route.split_first
+#print axioms Route.at_stop
+
+#print axioms Route.witness
+#print axioms Route.unique_index
+#print axioms Route.ticket_nonneg
+#print axioms Route.ticket_sum
+
+#print axioms Route.stopped_width
+#print axioms Route.ticket_bound
+#print axioms Route.collect
+
+#print axioms Route.marks_cons
+#print axioms Route.one_letter
+#print axioms Route.weighted_words
+#print axioms Route.initial_moment
+
+#print axioms Route.gain_gt
+#print axioms Route.gain_pos
+#print axioms Route.large_decay
+#print axioms Route.first_decay
+
+#print axioms Route.full_slice
+#print axioms Route.Slice.length
+#print axioms Route.Slice.fits
+#print axioms Route.Slice.rest
+#print axioms Route.no_charge
+#print axioms Route.charge_add
+#print axioms Route.positive_charge
+#print axioms Route.split_word
+
+#print axioms Route.payment_add
+#print axioms Route.reverse
+#print axioms Route.charge_bound
+
+#print axioms Route.extend_size
+#print axioms Route.prepend
+#print axioms Route.binary_sum
+#print axioms Route.code_bound
+
+#print axioms Route.prepend_valid
+#print axioms Route.encode_one
+#print axioms Route.encode
+#print axioms Route.take_digits
+#print axioms Route.recover_slice
+
+#print axioms Route.price_pos
+#print axioms Route.price_lt
+#print axioms Route.fee_pos
+#print axioms Route.fiber_bound
+#print axioms Route.half_sum
+#print axioms Route.code_weight
+
+#print axioms Route.logarithm
+#print axioms Route.rates
+#print axioms Route.Rates.pos
+#print axioms Route.Rates.gt
+
+#print axioms Route.normalized
+#print axioms Route.interpolation
+
+#print axioms Route.commute_power
+#print axioms Route.Rates.cancel
+#print axioms Route.Rates.intermediate
+#print axioms Route.Rates.terminal
+#print axioms Route.Rates.final_bound
+
+#print axioms Route.Kernel.bounds
+#print axioms Route.Kernel.path_append
+#print axioms Route.Kernel.forward
+#print axioms Route.Kernel.transfer_sum
+#print axioms Route.Kernel.transfer_pos
+
+#print axioms Route.compressed_pos
+#print axioms Route.compressed_mass
+#print axioms Route.Mass.forward
+#print axioms Route.sum_combined
+#print axioms Route.blend_mass
+#print axioms Route.blend_positive
+#print axioms Route.blend_eq
+
+#print axioms Route.ancestor_slice
+#print axioms Route.Kernel.improve
+
+#print axioms Route.Kernel.finish
+#print axioms Route.Kernel.compose
+#print axioms Route.Kernel.evolve_nonneg
+#print axioms Route.Kernel.contract
+
+#print axioms Route.scale_ge
+#print axioms Route.Kernel.profile_low
+#print axioms Route.Kernel.profile_step
+#print axioms Route.Kernel.profile_major
+#print axioms Route.Kernel.profile_sum
+
+#print axioms Route.readout_depth
+#print axioms Route.square_bound
+#print axioms Route.depth_bound
+#print axioms Route.Rates.sufficient
+#print axioms Route.overhead
+
+#print axioms Route.Kernel.select
+#print axioms Route.Kernel.selection
+
+#print axioms Route.point_norm
+#print axioms Route.tone_pos
+#print axioms Route.tone_le
+#print axioms Route.amp_low
+#print axioms Route.amp_high
+#print axioms Route.tone_pair
+#print axioms Route.strict_pair
+
+#print axioms Route.turn_norm
+#print axioms Route.turn_ne
+#print axioms Route.arc_compact
+#print axioms Route.away
+
+#print axioms Route.location_range
+#print axioms Route.point_cube
+#print axioms Route.location_step
+#print axioms Route.carry_arc
+
+#print axioms Route.penalty
+#print axioms Route.product_low
+#print axioms Route.Penalty.edge
+#print axioms Route.hits_cons
+#print axioms Route.Penalty.square
+
+#print axioms Route.orthogonal_pair
+#print axioms Route.orthogonal_lifts
+#print axioms Route.lift_sum
+
+#print axioms Route.parent_iff
+#print axioms Route.residues
+#print axioms Route.parent_fiber
+#print axioms Route.conserve
+
+#print axioms Route.path_square
+#print axioms Route.cube_le
+#print axioms Route.cube_nonneg
+#print axioms Route.small_cubes
+
+#print axioms Route.point_order
+#print axioms Route.amplitude_zero
+#print axioms Route.vanish
+#print axioms Route.cube_eq
+
+#print axioms Route.point_mul
+#print axioms Route.point_lower
+#print axioms Route.tone_reduced
+#print axioms Route.periodic
+#print axioms Route.rise_balance
+#print axioms Route.rise_min
+#print axioms Route.rise_step
+#print axioms Route.rise_even
+#print axioms Route.at_parent
+#print axioms Route.component_step
+
+#print axioms Route.triple_choices
+#print axioms Route.triple_first
+#print axioms Route.triple_norm
+#print axioms Route.ensemble_first
+
+#print axioms Route.rotated_tone
+#print axioms Route.spectrum
+#print axioms Route.at_dvd
+#print axioms Route.unit_component
+#print axioms Route.live
+
+#print axioms Route.permute_sum
+#print axioms Route.repeated
+#print axioms Route.stretch
+#print axioms Route.portion_sum
+
+#print axioms Route.three_cubes
+#print axioms Route.at_point
+#print axioms Route.cost_sum
+#print axioms Route.full
+
+#print axioms Route.Spaced.pattern
+#print axioms Route.Spaced.start
+#print axioms Route.Spaced.packet
+#print axioms Route.offset_step
+#print axioms Route.arrival_time
+
+#print axioms Route.ordered
+#print axioms Route.fixed_clock
+#print axioms Route.Covers.ordinary
+
+#print axioms Route.offset_residue
+#print axioms Route.Full.covers
+#print axioms Route.covered
+
+#print axioms Route.increase
+#print axioms Route.Spaced.realize
+#print axioms Route.Covers.inverse
+
+#print axioms Route.Higher.first
+#print axioms Route.Higher.start
+#print axioms Route.Higher.prepend
+#print axioms Route.Higher.join
+#print axioms Route.one_edge
+#print axioms Route.Inverse.higher
+#print axioms Route.Inverse.first
+#print axioms Route.Inverse.odd
+
+#print axioms Route.Inverse.growth
+#print axioms Route.Inverse.room
+#print axioms Route.Budget.arrival
+#print axioms Route.Budget.relax
+#print axioms Route.budgets
+
+#print axioms Route.higher_of_first
+#print axioms Route.cut_to_unit
+#print axioms Route.unit_tail
+#print axioms Route.tails
+
+#print axioms Route.prefix_large
+#print axioms Route.prepare
+#print axioms Route.merge_to
+
+#print axioms Route.ready
+#print axioms Route.Ready.append
+#print axioms Route.threshold
+
+#print axioms Route.log_power
+#print axioms Route.polylog
+#print axioms Route.absorb
+
+#print axioms Route.scaled_cost
+#print axioms Route.simultaneous
+#print axioms Route.triple_time
+
+#print axioms Route.variance
+#print axioms Route.mass_pos
+#print axioms Route.log_mass
+
+#print axioms Route.rate
+#print axioms Route.typical_log
+#print axioms Route.typical_mass
+
+#print axioms Route.atypical
+#print axioms Route.costs
+#print axioms Route.selected_mass
+
+#print axioms Route.fast_words
+#print axioms Route.odd_shift_lt
+#print axioms Route.odd_unpad
+#print axioms Route.padded_injective
+#print axioms Route.padded_path
+
+#print axioms Route.block_exists
+#print axioms Route.high_block
+#print axioms Route.Block.above
+
+#print axioms Route.Block.tree
+
+#print axioms Route.Block.allocate
+#print axioms Route.Block.room
+
+#print axioms Route.pack
+#print axioms Route.intervals
+
+#print axioms Route.Higher.error
+#print axioms Route.Higher.halve
+#print axioms Route.Higher.localize
+
+#print axioms Route.margin
+#print axioms Route.locate
+#print axioms Route.windows
+
+#print axioms Route.Fails.next
+#print axioms Route.Fails.later
+#print axioms Route.floor_exists
+#print axioms Route.Floor.extend
+#print axioms Route.floor_iff
+
+#print axioms Route.scan_iff
+#print axioms Route.remaining_lower
+#print axioms Route.remaining_empty
+
+#print axioms Route.test_iff
+#print axioms Route.pass
+#print axioms Route.fail
+#print axioms Route.criterion
