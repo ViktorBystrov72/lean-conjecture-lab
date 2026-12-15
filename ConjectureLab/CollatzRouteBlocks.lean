@@ -27,7 +27,7 @@ variable {d r s z u D B T : ℕ}
 digit of branching and saves one shortcut relative to the clock. -/
 structure Block (B k : ℕ) : Prop where
   positive : 0 < B
-  saving : 210*(k+1) ≤ 419*B
+  saving : 100000*(k+1) ≤ 199523*B
   expands : 3^B < 2^k
   many : ∀ x, ¬3 ∣ x → ∃ S : Finset ℕ, 2^(B/165+2) ≤ S.card ∧
     ∀ y ∈ S, ¬3 ∣ y ∧ Partners.Path k B y x
@@ -35,10 +35,10 @@ structure Block (B k : ℕ) : Prop where
 theorem block_exists : ∃ B k, Block B k := by
   obtain ⟨N,h⟩ := Filter.eventually_atTop.1 fast_words
   let B := 3*(N+3)
-  let k := Routing.clock B-1
+  let k := quick B-1
   have p : 0 < B := by unfold B; omega
-  have s : 210*(k+1) ≤ 419*B := by unfold k Routing.clock; omega
-  have l : 5*(N+3) ≤ k := by unfold k Routing.clock B; omega
+  have s : 100000*(k+1) ≤ 199523*B := by unfold k quick; omega
+  have l : 5*(N+3) ≤ k := by unfold k quick B; omega
   refine ⟨B,k,p,s,?_,?_⟩
   · apply lt_of_lt_of_le _ (Nat.pow_le_pow_right (by decide) l)
     unfold B
