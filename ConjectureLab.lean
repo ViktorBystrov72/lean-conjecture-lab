@@ -63,6 +63,7 @@ public import ConjectureLab.CollatzLinearSyncIntervals
 public import ConjectureLab.CollatzLinearRouteTest
 public import ConjectureLab.CollatzSpectrumDelay
 public import ConjectureLab.CollatzDyadicMinCopies
+public import ConjectureLab.CollatzHistoryThreshold
 public import ConjectureLab.CollatzDelayExamples
 public import ConjectureLab.CollatzProductMoments
 public import ConjectureLab.CollatzHeadCounts
