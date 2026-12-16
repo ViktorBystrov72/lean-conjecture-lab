@@ -1,5 +1,7 @@
 # The classical Collatz conjecture
 
+[Research guide, 16 December 2026](research-guide.md) · First visits, restrictions on counterexamples, proof status and reproducible examples.
+
 **Open as of 27 November 2026.** The Collatz conjecture asserts that iterating the ordinary Collatz map from any positive integer eventually reaches 1. [Terence Tao, Conjecture 1.1](https://doi.org/10.1017/fmp.2022.8) · [Open status, Elsenhans, §1](https://link.springer.com/article/10.1007/s40993-026-00811-5)
 
 ## The exact question
@@ -120,7 +122,9 @@ For [moving inverse depths](moving-depths.md), write $y_i=T^i n$ and let $u_i$ c
 
 On any escape, [a profile indexed by all integer offsets](profiles.md) approximates the complete row of inverse corrections uniformly in depth after translation by the odd count. For $3\nmid n$, Lean also bounds its total variation. At nonperiodic targets tending to infinity, the set of limits over all depth choices is countable, with only finitely many accumulation points above each positive threshold. Ruling out all positive limits would exclude escape.
 
-For odd-to-odd paths with one or two halvings per odd input, [the first possible loss of optimality](histories.md) occurs at 20 odd inputs. Lean proves the lower bound for arbitrary starts and checks an explicit smaller partner at 20. At every target prime to three, a single infinite inverse path attains the limiting correction.
+For odd-to-odd paths with one or two halvings per odd input, [the first possible loss of optimality](histories.md) occurs at 20 odd inputs. The [complete list](short-classes.md) consists of four progressions. Each start first meets its predecessor at ordinary step 51 or 52. Convergence on any tail of just one progression is equivalent to Collatz. At every target prime to three, a single infinite inverse path attains the limiting correction.
+
+A [return above $2^{71}$](near-returns.md) in at most a trillion ordinary steps has only eleven possible pairs of operation counts. A least counterexample in $[2^{71},2^{75})$ would rise above twelve times its start by step 120, using [two finite searches](four-window-search.md) as external input. [Long initial rises](long-runs.md) can delay visits from smaller starts by arbitrarily many steps even on paths reaching 1. All 125,829,120 starts congruent to $-1$ modulo $2^{48}$ in that interval reached 1.
 
 Each [shortcut block](queries.md) from $x>0$ to $y=T^{\lceil\log_2 x\rceil}x$ has exactly $\lfloor\log_3(2y)\rfloor$ odd inputs. This gives a finite first-visit test for any ordinary deadline. The [inverse formula](census.md) counts starts with prescribed shortcut time and odd count from a single period of recurrence data. For any fixed integer $q\ge1$ the counts for $k$ shortcuts, $1\le d\le k^{1-1/q}$ odd inputs and targets prime to three are [uniformly asymptotic](sparse-counts.md) to $\binom{k}{d}/(2\cdot3^{d-1})$ as $k$ grows.
 
@@ -311,6 +315,8 @@ A meeting $T^k(n)=T^\ell(m)$ gives $T^{k+a}(n)=T^{\ell+a}(m)$ by advancing both 
 ### Independent verification of lane 71
 
 The independent run starts at $2^{71}$ and targets the exclusive endpoint $2^{72}$. It resumes from the saved checkpoint within lane 71.
+
+The [four short-gap progressions](short-classes.md#what-a-verified-interval-buys) illustrate what can be proved above this target. On these progressions a verified prefix below $H$ implies convergence through $8H$. Lean separately proves that $2^{72}+8979021817$ and its immediate predecessor both first reach 1 at ordinary step 566.
 
 In the first block below, the GPU submitted candidate residues from sampled trajectories that descended within 32 shortcut steps. The CPU confirmed 49,411 distinct samples and enumerated the entire next level. The 32-bit table excludes an additional 2,567,607 subclasses of previously retained classes. The worker saved that table and applied it before the second block. Both blocks used Metal with 18 host threads and finished with zero unresolved starts.
 
