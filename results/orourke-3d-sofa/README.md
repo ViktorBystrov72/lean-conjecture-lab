@@ -130,6 +130,7 @@ The [combined verifier](upper/verify_exposure.py) checks the sections, length ch
 
 ## Further reading
 
+- [Original gap-four construction and certificates](GAP_FOUR.md) and [its follow-up on tied contacts](upper/REMOTE_TIED_ENDPOINT.md)
 - [An arithmetic formula and signed binary digits](upper/REMOTE_DIGITS.md) and [a smaller search using 26 directions](upper/REMOTE_HEIGHTS.md)
 - [A finite-witness criterion for ordinary attainment](upper/REMOTE_ATTAINMENT.md) and [contact conditions at the two turns](upper/REMOTE_CONTACTS.md)
 - [Original question, related bounds and data attribution](SOURCES.md)
