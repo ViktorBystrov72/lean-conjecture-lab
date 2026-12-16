@@ -8,6 +8,28 @@ nonarrival for every start. This guide separates finite theorems checked
 in Lean, executable examples, and research manuscripts. The manuscripts
 have not undergone independent external review.
 
+## Prior work on local minima
+
+As of 16 December 2026, the strongest exclusion found in our search
+was **through 168 local minima**. For a nontrivial positive cycle of
+the shortcut map, a local minimum corresponds to an even-to-odd edge.
+
+| Source | What it covers |
+|---|---|
+| [Hercher (2023)](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf) and [corrigendum](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/corrigendum.pdf) | Published exclusion through 91. |
+| [rStation 206, v1](https://rstation.ai/problems/collatz/papers/206/v1) | Reports exclusion through 166. |
+| [rStation 247, v1, Theorem 1 and §9](https://rstation.ai/problems/collatz/papers/247/v1) | Reports exclusion of 167 and 168. Section 9 describes the remaining cases at 169. |
+
+We have not independently verified the two computational manuscripts.
+Their reported coverage still matters when choosing a research target.
+Our [Lean certificates](sparse-window-masks.md) cover part of that range.
+They exclude up to 30 directly and bound the minimum below $2^{71}$ for
+up to 101. Exclusion through 101 also uses [Bařina's computation](https://doi.org/10.1007/s11227-025-07337-0).
+
+Before pursuing a higher count, check for work since those versions.
+If the reported bound still stands, start with the unresolved cases
+at 169 in §9. Repeating the search through 101 cannot raise that bound.
+
 ## What can be calculated from the start?
 
 Let $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$.
@@ -46,10 +68,9 @@ bound for arbitrary inputs.
   of optimality for paths with one or two halvings between odd
   inputs. The loss occurs at depth 20. It concerns comparison with
   another path. It does not contradict convergence to 1.
-* [Valley certificates](sparse-window-masks.md) exclude nontrivial
-  closed walks with at most 30 even-to-odd edges in Lean. With at
-  most 101 such edges Lean proves that the minimum lies below $2^{71}$.
-  Exclusion at 101 additionally uses the [published finite verification](https://doi.org/10.1007/s11227-025-07337-0).
+* [Prior work on local minima](#prior-work-on-local-minima) compares
+  the [Lean certificates](sparse-window-masks.md) with the larger
+  exclusions reported in the literature.
 * [Near returns](near-returns.md) restrict possible operation counts.
   At ordinary period $355504839929$ with minimum at least $2^{71}$,
   suppose the cyclic list of halving counts between odd inputs differs
