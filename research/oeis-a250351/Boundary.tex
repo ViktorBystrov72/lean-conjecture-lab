@@ -1,0 +1,2867 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Boundary equations for the unweighted columns of OEIS A250351}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\pr}{\operatorname{pr}}
+\title{Boundary equations for the unweighted columns of OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The minimal order problem asks whether every eigenvector of the
+column transfer at a nonzero eigenvalue has nonzero constant
+coefficient. We eliminate three positions and give a recursion for
+the lowest homogeneous part of the remaining equations. This
+reduces the exact test at each nonzero spectral parameter to a
+square system of size $2^{k-3}/3+O(2^{k/3})$. The next degree
+reduces this bound to $(1507/7680)2^{k-3}+O(2^{k/3})$ while retaining
+the constant coefficient as a coordinate. The lowest homogeneous
+equations alone have a large kernel even at a generic parameter.
+In complementary variables let $d$ be the degree of the eigenvector
+polynomial and $p$ its degree under common translation. We prove
+$k+6\le4d$ for $k\ge7$ and $p\ge5$ for $k\ge12$. We also identify
+linear relations at opposite ends of the window. Full order would
+require $p=d=k$ for every nonzero eigenvector at a nonzero
+eigenvalue. This remains open.
+\end{abstract}
+
+\section{Elimination at both ends}
+
+Let $T(n,k)$ count arrays of length $n$ with $i\le a_i\le i+k$
+in which no value occurs more than twice. Write $L_k$ for the least
+order of a constant coefficient linear recurrence over $\mathbb Q$
+for $T(n,k)$ as $n$ varies. We use the commutative algebra
+\[
+ H_k=\C[x_1,\ldots,x_k]/(x_1^2,\ldots,x_k^2)
+\]
+and write $\ct$ for the constant coefficient. For a subset $I$
+write $p_I$ for the coefficient of $\prod_{i\in I}x_i$ in $p$.
+For $f(s)=1+s+s^2/2$ the transfer is
+\[
+ M p=[x_1] f(x_1+\cdots+x_k+y)p(x_1,\ldots,x_k)
+\]
+on the new list $x_2,\ldots,x_k,y$, relabelled in order.
+By \cite[Sections 5--8]{columns}, $L_k\le 3\cdot 2^{k-2}$ for $k\ge2$.
+Equality fails precisely when
+\begin{equation}\label{eq:hidden}
+ Mv=\lambda v,\qquad \lambda\ne0,\qquad v\ne0,\qquad \ct v=0 .
+\end{equation}
+Indeed the invertible part of $M$ has dimension $3\cdot 2^{k-2}$.
+The full monomial is cyclic there exactly in the equality case.
+Its orthogonal complement for the reflected coefficient pairing
+is the kernel of $\ct$, and $M$ is self-adjoint for that pairing.
+
+Take $k\ge5$, fix $\lambda\ne0$ and put $n=k-3$.
+Let $\rho:H_k\to H_n$ set $x_1,x_{k-1},x_k$ to zero and relabel
+$x_2,\ldots,x_{k-2}$ as $t_1,\ldots,t_n$.
+We use the degree filtration in which $H_{\ge r}$ consists of
+terms of total degree at least $r$.
+If $u\in H_n$, write
+\[
+ u=A+t_1B+t_2C+t_1t_2D
+\]
+with $A,B,C,D$ on the remaining $n-2$ variables. Define an operator
+$K_n(c)$ on $H_n$ by
+\begin{align}
+ (K_n(c)u)(z_1,\ldots,z_n)
+ &= (B+C)(z_1,\ldots,z_{n-2})
+    +(z_1+\cdots+z_n)D(z_1,\ldots,z_{n-2})\notag\\
+ &\quad+c\,[t_n]u(z_2,\ldots,z_n,t_n).
+ \label{eq:K}
+\end{align}
+Here and below coefficient extraction removes the indicated variable.
+
+\begin{theorem}\label{thm:lift}
+There is a square matrix $R_\lambda$ on $H_n$, with Laurent
+polynomial entries in $\lambda$, such that $\rho$ identifies
+$\ker(\lambda I-M)$ with $\ker R_\lambda$ and preserves the lowest
+homogeneous part under the natural inclusion of $H_n$ into $H_k$.
+For $u$ homogeneous of degree $r$,
+\[
+ R_\lambda u=K_n(\lambda^3)u+\text{terms of degree at least }r.
+\]
+In particular the lowest homogeneous part of an eigenvector at
+$\lambda$ satisfies \eqref{eq:K} with right hand side zero.
+\end{theorem}
+
+\begin{proof}
+First change basis by multiplication by
+$\mathcal A=\prod_{j=1}^k f(s_j)$ where $s_j=x_1+\cdots+x_j$.
+This unit has constant coefficient one. Put $g=f'/f$.
+On writing $p=a+x_1 b$ and shifting the variables of $a,b$ one
+place to the left, the new transfer is
+\[
+ \mathcal A^{-1}M\mathcal A p=b_L+V a_L,\qquad
+ V=1+\sum_{j=1}^k g(s_j).
+\]
+This follows by extracting $x_1$ in the product of $k+1$ prefix
+factors, as in \cite[Section 5]{tests}. In particular
+\[
+ V_\varnothing=k+1,\quad V_{\{i\}}=0,\quad
+ V_{\{i,j\}}=-(k+1-j)\quad(i<j).
+\]
+For $I+1=\{i+1:i\in I\}$ the equations in this basis are
+\begin{equation}\label{eq:bit}
+ \lambda p_I =
+ \mathbf 1_{k\notin I}p_{\{1\}\cup(I+1)}
+ +\sum_{\substack{J\subseteq I\\ k\notin J}} V_{I\setminus J}p_{J+1},
+\end{equation}
+where we omit the first term if $k\in I$.
+
+Prescribe $\rho p=u$. Compute the other coefficients in increasing
+order of their degree $s$. The following three rules also give
+their dependence on the degrees of $u$.
+\begin{enumerate}
+\item For $k\in I$ take \eqref{eq:bit} directly. Its right hand
+side uses degrees at most $s-2$.
+\item For $k-1\in I$, $k\notin I$, take \eqref{eq:bit} again.
+The first term has degree $s+1$ and contains $k$, so the preceding
+rule gives it from degrees at most $s-1$. The summand for $J=I$
+contains $k$ and also follows from that rule. The other nonzero
+summands use degrees at most $s-2$.
+\item For $1\in I$ with $k-1,k\notin I$, solve
+\eqref{eq:bit} at $(I\setminus\{1\})-1$ for $p_I$. All the
+other terms have degree at most $s-1$.
+\end{enumerate}
+In the second rule one can substitute the first rule immediately
+whenever it is needed. Thus the construction uses only divisions
+by $\lambda$ and determines the lift uniquely. Its lowest terms
+are precisely those of $u$.
+
+The unused equations have $I=J\cup\{k-2\}$ with $J\subseteq[1,n]$.
+Use their left sides minus their right sides, multiplied by
+$\lambda^2$, as the coefficients indexed by $J$ of a residual
+matrix $\widetilde R_\lambda u$. For the original basis set
+$R_\lambda u=\widetilde R_\lambda((\rho\mathcal A)^{-1}u)$,
+identifying the prescribed coordinates in that basis.
+This proves the asserted kernel correspondence.
+
+For the term of degree $r-1$, take $|J|=r-1$ and let $u$ be
+homogeneous of degree $r$. The sum in \eqref{eq:bit} makes no
+contribution, since even $J=I$ in that sum would use a coefficient
+containing $k-1$. The term $\lambda^3 p_I$ gives the last term
+of \eqref{eq:K}. Write $P=\{1\}\cup(J+1)$. The first and second
+rules give
+\[
+ \lambda^2 p_{P\cup\{k-1\}}
+  =\lambda p_{\{1\}\cup(P+1)\cup\{k\}}
+  =-\sum_{i\in E} p_{(E\setminus\{i\})+1},
+       \qquad E=\{1,2\}\cup(J+2).
+\]
+Only degree $r$ terms on the interior can survive. Deleting $1$
+or $2$ gives $C$ or $B$. Deleting an element of $J+2$ gives
+the coefficient of $z_J$ in $(\sum z_i)D$. The residual subtracts
+this sum with its minus sign. Lower degrees vanish by the same
+rules. The final change by $(\rho\mathcal A)^{-1}$ leaves the
+degree $r-1$ answer unchanged.
+\end{proof}
+
+\section{A recursion for the homogeneous equations}
+
+We use $h$ positions $x_1,\ldots,x_h$ and $j$ auxiliary variables
+$y_1,\ldots,y_j$, all commuting and of square zero. Write
+$H_{h,j}$ for this algebra as a graded vector space. Let $y_0=0$.
+Define an injection $J_j$ from $H_{h,j}$ to $H_{h+2,j}$.
+For $\sigma=x_{h+1}+x_{h+2}$ its formula is
+\[
+       J_j u=u(x_1,\ldots,x_h,\sigma,\sigma+y_1,\ldots,\sigma+y_{j-1}).
+\]
+When $j=0$ this just appends two unused positions.
+Substitutions throughout are applied to the unique multiaffine
+representative, then squares of individual variables are set to
+zero. In particular $J_j$ is a linear map. To see injectivity for
+$j=1$ use the independence of $1,\sigma$. For $j\ge2$,
+\begin{equation}\label{eq:J}
+       J_j(a+y_j b)=J_{j-1}a+(\sigma+y_{j-1})J_{j-1}b .
+\end{equation}
+The coefficient of $y_{j-1}$ first recovers $J_{j-1}b$.
+This proves injectivity by induction.
+
+Write $P,Q$ for contractions that discard the first two positions,
+\[
+ P(A+x_1 B+x_2 C+x_1 x_2 D)=B+C,\qquad
+ Q(A+x_1 B+x_2 C+x_1 x_2 D)=D.
+\]
+Relabel the remaining positions in order. On $H_{h,j}$ let
+$D_y=\sum_{i=1}^j\partial_{y_i}$ act on multiaffine representatives.
+For $h\ge1$ define
+\[
+  B_j(a+x_h b)=b-D_y a
+\]
+where $a,b$ omit $x_h$, and let $L$ insert an unused position at
+the front. Thus $LB_j$ acts on $H_{h,j}$. For $h=0$ interpret
+$LB_j$ as $-D_y$. Put
+\begin{equation}\label{eq:Kext}
+ K_{h,j}(c)=\big(P+(x_1+\cdots+x_h+y_j)Q\big)J_j+c LB_j .
+\end{equation}
+The multiplier acts on the output after relabelling.
+This map has degree $-1$, and $K_{n,0}(c)=K_n(c)$.
+
+\begin{theorem}\label{thm:peel}
+For $c\ne0$ and $h\ge3$ there is a surjection
+\[
+  \ker K_{h,j}(c)\longrightarrow \ker K_{h-3,j+1}(c)
+\]
+of degree $-1$. Its kernel is $\ker P\cap\ker Q\cap\ker B_j$
+on $H_{h,j}$. In particular
+\begin{equation}\label{eq:null}
+ \Hilb(\ker K_{h,j}(c),t)=
+ (1+t)^{h+j-2}+t\,\Hilb(\ker K_{h-3,j+1}(c),t),
+\end{equation}
+where $\Hilb(W,t)=\sum_r(\dim W_r)t^r$.
+\end{theorem}
+
+\begin{proof}
+Write $s=x_1+\cdots+x_{h-2}$ and $z=y_{j+1}$. By \eqref{eq:J}
+the first term of \eqref{eq:Kext} applied to $u$ is
+\[
+              J_{j+1}\big(Pu+(s+z)Qu\big).
+\]
+Here the target of $J_{j+1}$ omits $z$, so we can drop this
+auxiliary variable in its output. The other term $c LB_j u$
+omits the first position. The image of $J_{j+1}$ is the tensor
+product of all polynomials on the first $h-2$ positions with a
+space on the last two positions and the auxiliary variables.
+Its intersection with the image of $L$ is therefore exactly the
+image of $LJ_{j+1}$ on $H_{h-3,j+1}$. Both maps are injective
+and $L$ commutes with $J_{j+1}$. Thus $K_{h,j}(c)u=0$ if and
+only if there is a $v\in H_{h-3,j+1}$ such that
+\begin{align}
+          B_j u &= J_{j+1}v,\label{eq:Bu}\\
+          Pu+(s+z)Qu&=-c L v.\label{eq:Pu}
+\end{align}
+Writing $v=v_0+zv_1$, the second equation prescribes
+$Qu=-c L v_1$ and $Pu=-c L v_0+c s L v_1$.
+
+The pair $(P,Q)$ is onto and acts only on the first two
+positions. The map $B_j$ is onto and acts on the last position
+and the $y$'s. The factors are disjoint, so the only compatibility
+conditions on these three prescribed values are
+\[
+                  P B_j u=B_j Pu,\qquad Q B_j u=B_j Qu.
+\]
+Indeed, split each of the two factor spaces into the kernel of its
+map and a complementary space. On the tensor product of the
+complements the prescriptions must agree. They independently
+specify the two other summands with just one kernel factor.
+The product of the kernels is free.
+
+For clarity apply $B_j$ to \eqref{eq:Pu}, leaving $z$ untouched.
+Since $B_j(x_{h-2}w)=w|_{x_{h-2}=0}$ on this shorter list, we get
+\[
+ B_j\big(Pu+(s+z)Qu\big)
+   =\big(P+(x_1+\cdots+x_{h-3}+z)Q\big)J_{j+1}v
+                         -c (L v_1)|_{x_{h-2}=0}.
+\]
+This computation uses both compatibility conditions. Conversely
+the two coefficients of $1,z$ in the resulting identity recover
+both conditions. Moving the right side of \eqref{eq:Pu} over
+now gives
+\[
+       \big(P+(x_1+\cdots+x_{h-3}+z)Q\big)J_{j+1}v
+                +c\big(B_j L v-(L v_1)|_{x_{h-2}=0}\big)=0 .
+\]
+The parentheses in the last term equal $LB_{j+1}v$. When $h=3$
+they equal $-D_y v-v_1$ as required by the convention at length
+zero. This proves that $v$ ranges over the whole next kernel.
+
+The map $u\mapsto v$ lowers degree by one by \eqref{eq:Bu}.
+The free first factor is spanned by $1,x_1-x_2$.
+The free last factor consists of $a+x_h D_y a$ with arbitrary
+$a$ on the $j$ auxiliary variables. The remaining $h-3$ positions
+are unrestricted. Their joint dimension polynomial is
+$(1+t)^{h+j-2}$, as claimed.
+\end{proof}
+
+\begin{corollary}\label{cor:rank}
+Let $n=3b+a$, $0\le a\le2$. For every $\lambda\ne0$,
+\[
+ m_n(\lambda):=\dim\ker K_n(\lambda^3)
+ =\frac{2^n-2^{a+b}}{3}+\dim\ker K_{a,b}(\lambda^3).
+\]
+In particular $m_n(\lambda)=2^n/3+O(2^{n/3})$ uniformly in
+$\lambda$. The system \eqref{eq:hidden} at $\lambda$ reduces
+to finding a nonzero kernel vector of a square matrix of size
+$m_n(\lambda)$ whose constant coordinate vanishes.
+\end{corollary}
+\begin{proof}
+Sum \eqref{eq:null} at $t=1$ until the length is $a$.
+The last nullity lies between zero and $2^{a+b}$.
+
+For the exact reduction split the source of $K=K_n(\lambda^3)$
+as $\ker K\oplus E$ and the target as $\im K\oplus F$ using
+homogeneous complements. Let $p$ project to $\im K$ along $F$.
+Then $pR_\lambda|_E$ is invertible. In fact, after multiplication
+on the left by $(K|_E)^{-1}$ it is the identity plus a strictly
+degree-raising map, by Theorem~\ref{thm:lift}. Hence for each
+$u\in\ker K$ the unique lift with $pR_\lambda\widehat u=0$ is
+\[
+ \widehat u=u-(pR_\lambda|_E)^{-1}pR_\lambda u .
+\]
+The correction raises the minimum degree by at least one. The
+remaining equations are $(1-p)R_\lambda\widehat u=0$ on $F$,
+which has dimension $m_n(\lambda)$. The constant polynomial
+belongs to $\ker K$ and its coefficient is unchanged in lifting.
+\end{proof}
+
+\section{A projection independent of the spectral parameter}
+
+The complements used in Corollary~\ref{cor:rank} can depend on
+$\lambda$. The following smaller reduction uses the same monomial
+coordinates for all $\lambda\ne0$.
+
+\begin{proposition}\label{prop:fixed}
+Choose $i\in\{1,2\}$ with $i\not\equiv n\pmod{3}$. On each
+nonzero eigenspace of $M$, the map setting
+$x_1,x_{i+1},x_{k-1},x_k$ to zero is injective and preserves
+the minimum degree. At every $\lambda\ne0$ one can use these
+$2^{k-4}$ coefficients as the unknowns in a square system with
+Laurent polynomial entries.
+\end{proposition}
+\begin{proof}
+Write $K_n(c)=G+cH$ in the order of \eqref{eq:K}.
+For $w=t_i(a+t_{3-i}b)$ with $a,b$ on the last $n-2$
+positions, $G w=a+(\sum z_l)b$ after shifting $a,b$ two places
+left. Let $m$ be the last term of $i,i+3,\ldots$ in $[1,n]$.
+Then $m=n-2$ or $n-1$. Of the two last output positions discard
+$z_{m+1}$ by setting it to zero, and denote this projection by $p$.
+On $E=t_i H_n$ the map $pG$ is an isomorphism. The coefficient of
+the retained last position gives $b$, then subtraction gives $a$.
+
+Set $J=(pG|_E)^{-1}pH|_E$. If $w$ is divisible by $t_l$ with
+$l+3\le n$, then $Hw$ is divisible by $z_{l+1}$. Both recovered
+coefficients are divisible by the corresponding $t_{l+3}$.
+If $w$ is divisible by $t_m$ then $pHw=0$. It follows that
+$J$ is nilpotent, since every input in $E$ starts with the
+factor $t_i$. Therefore $pK_n(c)|_E$ has an inverse polynomial
+in $c$. This rules out nonzero leading terms supported on $E$.
+
+Finally $pR_\lambda|_E$ is invertible over the Laurent polynomial
+ring by the same strictly degree-raising correction as in
+Corollary~\ref{cor:rank}. Eliminate $E$ and retain the rows
+discarded by $p$. The coefficient of the constant monomial is
+among the prescribed coordinates.
+\end{proof}
+
+
+\section{The next degree}
+
+Write $K=K_n(\lambda^3)=G+\lambda^3 H$ as in the preceding
+proof. Equip $H_n$ with
+\[
+       (v,u)=[t_1\cdots t_n]v(t_n,\ldots,t_1)u(t_1,\ldots,t_n).
+\]
+Write $\dagger$ for the adjoint. Both $H$ and $G$ are self-adjoint.
+For $H$ this is the adjunction between extracting a last variable
+and inserting an unused first position. For $G$, take the
+coefficient on the two first and the two last positions in $(v,Gu)$.
+With the notation of \eqref{eq:K} the remaining pairing on $n-2$
+positions reads
+\[
+       (D_v,B_u+C_u)+(B_v+C_v,D_u)
+             +(D_v,(t_1+\cdots+t_{n-2})D_u),
+\]
+which is symmetric. Thus the cokernel of $K$ pairs perfectly
+with $\ker K$.
+
+Let $R^{(0)}$ be the degree-preserving part of
+$\widetilde R_\lambda$ from the proof of Theorem~\ref{thm:lift}.
+The form
+\[
+            \Psi(v,u)=(v,R^{(0)}u),\qquad v,u\in\ker K ,
+\]
+is the first obstruction after $Ku=0$. Indeed if $u$ is the
+lowest part of an eigenvector, the next equation reads
+$K u'+R^{(0)}u=0$ for some $u'$ of the next degree. The same
+form results from $R_\lambda$, since the difference at this
+degree takes values in $\im K$.
+
+We compute this obstruction on the subspace
+\[
+     W=\ker G\cap\ker H
+       =\{A+(t_1-t_2)B:\ A,B\in H(t_3,\ldots,t_{n-1})\}.
+\]
+Put $E=H t_n$ and $F=G t_2$, where a variable used as an
+operator denotes multiplication. On $W$ these maps are
+\begin{align}
+ Eu&=A(z_4,\ldots,z_n)+(z_2-z_3)B(z_4,\ldots,z_n),\notag\\
+ Fu&=A(z_1,\ldots,z_{n-3})+(z_1+\cdots+z_n)B(z_1,\ldots,z_{n-3}).
+ \label{eq:EF}
+\end{align}
+
+\begin{theorem}\label{thm:second}
+For $n\ge9$ and $\lambda\ne0$ one has
+\begin{equation}\label{eq:second}
+       \Psi(v,u)=\lambda^4(Ev,Eu)-\lambda^{-2}(Fv,Fu)
+                    \qquad (v,u\in W).
+\end{equation}
+This restriction has rank at least $3\cdot2^{n-5}$.
+Consequently the exact test of Corollary~\ref{cor:rank}
+can be reduced further to size at most
+\[
+      m_n(\lambda)-3\cdot2^{n-5}
+             =\frac{23}{96}\,2^n+O(2^{n/3}).
+\]
+\end{theorem}
+\begin{proof}
+We first compute the degree-preserving part. Use $x=x_1$,
+$t=(x_2,\ldots,x_{k-2})$, $Y=x_{k-1}$, $Z=x_k$.
+As in the proof of Theorem~\ref{thm:lift} write
+$p=a(t,Y,Z)+xb(t,Y,Z)$ in the conjugated basis. Set
+$p_Z=[Z]p$, $p_Y=[Y]p|_{Z=0}$, $p_0=p|_{Y=Z=0}$ and
+$\gamma=g'$. For each list $w$ write $s(w)$ for its sum.
+Let $V_i$ be $V$ with its last $i$ variables set to zero.
+
+The first two rules for the lift give, on lists of lengths $n+2$
+and $n+1$ respectively,
+\begin{align}
+ \lambda p_Z(q)&=\gamma(s(q))a(q),\notag\\
+ \lambda^2 p_Y(w)&=
+  \big(\gamma'(s(w))+V_2(w)\gamma(s(w))\big)a(0,w)
+       +\gamma(s(w))[x]a(x,w)
+       +2\lambda\gamma(s(w))a(w,0).
+ \label{eq:secondlift}
+\end{align}
+For the second identity extract $Y$ at $Z=0$ in the transfer
+equation. The term from $b_L$ is $[x]p_Z(x,w)$, and the other
+two terms before multiplication by $\lambda$ are $V_2(w)p_Z(0,w)$
+and $2\gamma(s(w))a(w,0)$. Likewise the unused rows give, on
+the list $z$ of length $n$,
+\begin{equation}\label{eq:res}
+ \widetilde R_\lambda u=
+ \lambda^3 [y]p_0(z,y)-[x]\lambda^2 p_Y(x,z)
+ -V_3(z)\lambda^2 p_Y(0,z)-3\lambda^2\gamma(s(z))a(z,0,0).
+\end{equation}
+
+For a homogeneous $u=A+(t_1-t_2)B\in W$ of degree $r$,
+prescribe $\rho p=u$. Write $\sigma u=u(t_2,\ldots,t_n,0)$
+and $d_0=k+1$. The parts of $p$ of degrees $r,r+1$ are
+\[
+           u,\qquad x(\lambda\sigma u-d_0u)-\lambda^{-2}YFu .
+\]
+Indeed $\gamma$ has zero constant term, so $p_Z$ starts in degree
+at least $r+1$. In the degree $r$ part of $\lambda^2p_Y(x,z)$
+the two occurrences of $xB$ cancel, giving $-Fu$. The remaining
+term with $x$ follows from the third rule of the lift.
+
+In \eqref{eq:res} the first term of degree $r$ is
+$\lambda^4 t_1 HEu$ in relabelled variables, since $u$ omits
+$t_n$. The correction $-\lambda^{-2}YFu$ in $a$ contributes
+$-\lambda^{-2}t_{n-1}GFu$ through the extraction of $x$.
+These two expressions are $\lambda^4 E^\dagger Eu$ and
+$-\lambda^{-2} F^\dagger Fu$. To see the remaining terms
+explicitly, use
+$\gamma(s)=-s+3s^2/2+O(s^3)$ in \eqref{eq:secondlift}.
+With $s=s(z)$ and $A_*=A(z_1,\ldots,z_{n-3})$,
+$B_*=B(z_1,\ldots,z_{n-3})$, the first two terms of
+\eqref{eq:secondlift} applied to $a=u$ contribute
+\[
+     (d_0-3)(A_*-sB_*)-3sB_*
+\]
+after extracting $x$ with the minus sign in \eqref{eq:res}.
+Adding $d_0 Fu$ from the third term of \eqref{eq:res} leaves
+$(2d_0-3)A_*$. The term from $2\lambda\gamma(s(w))a(w,0)$
+contributes
+\[
+       2\lambda\big(A(z_2,\ldots,z_{n-2})
+                    +(s-z_1)B(z_2,\ldots,z_{n-2})\big).
+\]
+The last term of \eqref{eq:res} has degree greater than $r$.
+Now $A_*$ omits both last positions, and the expression with
+$2\lambda$ omits the first position. Both pair to zero against
+$W$. This proves \eqref{eq:second}.
+
+To compute ranks, put $l=n-3$. In a space on three positions
+write $b_I$ for the coordinate functional indexed by a binary
+word $I$. The image of $E$ is
+$\operatorname{span}(1,z_2-z_3)\otimes H_l$.
+Its pairing reads the last triple in each of $A,B$ by
+\[
+              b_{111},\quad b_{101}-b_{011}.
+\]
+More precisely its radical consists of the vectors where these
+two contractions vanish for each channel. This follows by pairing
+with arbitrary coefficients on the first $n-3$ positions of the
+reflected test vector. Hence the form $(Ev,Eu)$ has rank
+$2^{n-4}$. Its row space allows arbitrary functionals on the
+channel and on all positions before the last triple.
+
+For $F$ use the coordinates $A'=A+(z_1+\cdots+z_l)B$ and $B$,
+after relabelling. Its image is
+$H_l\otimes\operatorname{span}(1,z_{l+1}+z_{l+2}+z_{l+3})$.
+The corresponding contractions on the first triple are
+\[
+              b_{111},\quad b_{110}+b_{101}+b_{011}.
+\]
+The rank is again $2^{n-4}$. Its row space in the original
+coordinates is a four-dimensional space on the channel and
+first triple tensored with the whole dual space on the remaining
+positions. Indeed the part $(z_4+\cdots+z_l)B$ in $A'$ only adds
+linear combinations of the contractions already taken on $B$.
+
+The two triples are disjoint for $n\ge9$. The intersection of the
+two row spaces therefore has dimension $4\cdot2\cdot2^{l-6}=2^{n-6}$.
+For two symmetric matrices of ranks $r_1,r_2$ and row space
+intersection of dimension $b$, their stacked map has rank
+$r_1+r_2-b$. Taking a linear combination with both scalars
+nonzero loses at most $b$ more dimensions, because the two
+outputs must cancel in the common image. This gives the
+asserted bound.
+
+In the reduced map of Corollary~\ref{cor:rank} the degree-preserving
+part pairs with $\ker K$ by $\Psi$, since the correction followed
+by $K$ dies in the quotient. Choose homogeneous pivots of this
+part in $W$ in each positive source degree. The degree-zero
+source has zero pairing with $W$ since $W$ has no degree $n$.
+The combined pivot matrix stays invertible by triangularity
+in degree. Eliminating those coordinates preserves the constant
+coordinate and gives the claimed size.
+\end{proof}
+
+\begin{corollary}\label{cor:degree}
+For $k\ge12$ every nonzero eigenvector of $M$ at a nonzero
+eigenvalue has minimum degree at most $k-6$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:null} the first summand for $h=n,j=0$ has degree
+$n-2$. Each subsequent summand after $i\ge1$ steps has degree
+$n-i-2$, and the terminal polynomial, including its shift, has
+degree at most $n-\lfloor n/3\rfloor$. Thus for $n\ge9$ the
+only candidate in degree $n-2$ is a multiple of
+\[
+              u=(t_1-t_2)t_3\cdots t_{n-1}.
+\]
+Take $v=t_{n-1}t_{n-3}\in W$. In \eqref{eq:EF},
+$Eu=(z_2-z_3)z_4\cdots z_n$ and
+$Ev=z_n z_{n-2}$, so $(Ev,Eu)=1$.
+In $Fu$ every term contains $z_1\cdots z_{n-3}$, whereas the
+reflected $Fv$ contains $z_4$. Thus $(Fv,Fu)=0$.
+The nonzero value of \eqref{eq:second} excludes this last case.
+\end{proof}
+
+For $n\ge3$ the linear part of $K_n(\lambda^3)u=0$ in the
+coefficients of a degree-one input $u=\sum a_i t_i$ is just
+\[
+                     a_1+a_2+\lambda^3 a_n=0.
+\]
+More generally $(A+(t_1-t_2)B)$ for arbitrary $A,B$ on
+$t_3,\ldots,t_{n-1}$ always lies in the homogeneous kernel.
+Full minimality requires the remaining equations in
+Corollary~\ref{cor:rank} to exclude all nonzero inputs with
+zero constant coefficient.
+
+\section{The rank of the second form on the common kernel}
+
+In fact the leading constant in the rank on $W$ can be determined.
+The calculation below only involves symmetric forms. It works at
+every nonzero spectral parameter.
+
+\begin{theorem}\label{thm:triples}
+For $n\ge9$, write $n-3=6q+l_*$ with $3\le l_*\le8$.
+On $W$ the form in \eqref{eq:second} has rank
+\[
+     \frac25(1-16^{-q})\dim W + r_*,
+                 \qquad 0\le r_*\le16^{-q}\dim W .
+\]
+In particular the rank is $2^n/10+O(2^{n/3})$. The square test
+for \eqref{eq:hidden} can be taken of size at most
+\[
+             \frac{7}{30}\,2^n+O(2^{n/3}).
+\]
+\end{theorem}
+
+We first record a reduction for a pair of symmetric forms.
+All transposes in this section refer to fixed nondegenerate
+symmetric pairings. Equivalently, one may use dual spaces in
+place of these identifications.
+
+\begin{lemma}\label{lem:common}
+Let $A:U\to X$ and $B:U\to Y$ be onto. Suppose that
+$C:X\to Z$ and $D:Y\to Z$ are onto with $CA=DB$, and
+that the pairs $(Au,Bu)$ fill the kernel of $(x,y)\mapsto Cx-Dy$.
+Let $J,K$ be invertible symmetric matrices on $X,Y$, and let
+$a,b$ be nonzero. Put
+\[
+  F=aA^tJA+bB^tKB,\qquad
+  F'=a^{-1}CJ^{-1}C^t+b^{-1}DK^{-1}D^t .
+\]
+Then $\rank F=\dim X+\dim Y-2\dim Z+\rank F'$.
+\end{lemma}
+\begin{proof}
+The kernel equation gives $aJAu=C^t z$, $bKBu=-D^t z$
+for a unique $z$, since $(aJAu,bKBu)$ annihilates the space
+of allowed pairs. Conversely such a pair of prescriptions for
+$Au,Bu$ is consistent exactly when $F'z=0$. The space of choices
+with $z=0$ has dimension $\dim U-\dim X-\dim Y+\dim Z$.
+\end{proof}
+
+\paragraph{Coordinates for the recursion.}
+Use $l$ ordinary variables and auxiliary factors $\C^2$ indexed
+by the integers in $I=[-p,p]$, $p\ge0$. The input space is
+\[
+              U_{p,l}=(\C^2)^{\otimes I}\otimes H_l .
+\]
+For $H_l$ the reference pairing reads the full coefficient of
+a product \emph{without} reversing the positions. On the auxiliary
+factors use the ordinary dot product with coordinates numbered
+$0,1$. We write $\mathcal R$ for reversal of the ordinary
+variables. Write $S$ for their sum, on the list in use.
+
+Let $R$ act on the last three ordinary positions and the
+auxiliary factors. It removes these positions and adds a factor
+at index $p+1$. Write $x=(x_1,x_2,x_3)$ for the removed triple,
+$s=x_1+x_2+x_3$, and let $g$ be a nonzero linear form on it.
+The two new coordinates are
+\[
+             (Ru)_j=[x_1x_2x_3]\,g(x)^j e^{sA_+}u,
+                                  \qquad j=0,1 .
+\]
+Here $A_+$ acts only on the auxiliary factors of positive index.
+Likewise $L$ removes the first triple, adds a factor at $-p-1$,
+and uses a nonzero linear form $h$ and a matrix $A_-$ acting
+only at nonpositive indices. Exponentials are finite sums because
+the ordinary variables have square zero. Both maps are onto by
+invertibility of the exponential and independence of the two
+coefficient functionals.
+
+Write $P_\pm$ for the permutation of the auxiliary factors
+given by the reflection $i\mapsto\pm1-i$ on the respective
+output interval. For a matrix $A$ on a subset of this interval
+write $\sigma_\pm(A)=P_\pm A P_\pm$, using identity factors
+on the other sites. Let $D_0$ act only on the factors $-1,0$
+and satisfy $\sigma_-(D_0)=D_0^t$. On the outputs of $R,L$
+respectively set
+\[
+                J_+=\mathcal R P_+,\qquad
+                J_-=\mathcal R P_- e^{S D_0}.
+\]
+These matrices are symmetric and invertible. For $a,b\ne0$ set
+\[
+       F_{p,l}=aR^tJ_+R+bL^tJ_-L.
+\]
+
+\paragraph{Starting point.}
+Take $p=0$, $l=n-3$ and use auxiliary coordinates $(A,B)$
+for $u=A+(t_1-t_2)B\in W$. Write $N_i$ for the matrix taking
+coordinate $1$ to $0$ and killing coordinate $0$ at site $i$.
+Use
+\begin{align*}
+ g(x)&=x_2-x_1,& h(x)&=x_1+x_2+x_3,\\
+ A_+&=0,& A_-&=N_0,& D_0&=N_0+N_{-1}^t,\\
+ a&=\lambda^4,& b&=-\lambda^{-2}.
+\end{align*}
+Then $F_{0,l}$ is exactly the form in \eqref{eq:second}.
+Indeed the reflected initial triple $1,z_2-z_3$ in $E$
+reads the final triple by $1,g$. Thus $P_+$ exchanges the
+input coordinate and the contraction index between the two
+arguments. For $F$ in \eqref{eq:EF} first change $A$ to
+$A+SB$ on the $l$ positions. The terminal triple then reads
+the first triple by $1,h$ and again the indices are exchanged.
+The part of this change on the first triple is $e^{sN_0}$
+in $L$. On the remaining positions the two changes in the
+pairing give
+\[
+         e^{S N_0^t} P_- e^{S N_0}
+             =P_- e^{S(N_{-1}^t+N_0)} ,
+\]
+which explains the second matrix $J_-$.
+
+\paragraph{One step.}
+For $l\ge9$ the following replacements define $F_{p+1,l-6}$
+from $F_{p,l}$. On a triple let $\check g(x)=g(x_3,x_2,x_1)$
+and similarly for $h$. Use
+\begin{align}
+ a'&=a^{-1},& b'&=b^{-1},&
+ g'&=\check h,& h'&=\check g,\notag\\
+ A_+'&=\sigma_+(A_-),&
+ A_-'&=\sigma_-(A_+)-D_0^t,&
+ D_0'&=-D_0^t. \label{eq:refl}
+\end{align}
+The matrices have the required supports. In particular
+$\sigma_-(A_+)$ acts at indices at most $-2$.
+We claim that
+\begin{equation}\label{eq:recrank}
+       \rank F_{p,l}=\tfrac38\dim U_{p,l}+\rank F_{p+1,l-6}.
+\end{equation}
+
+To prove this, apply Lemma~\ref{lem:common} to $R,L$.
+The two further maps from their outputs to $U_{p+1,l-6}$
+are the same $L,R$ on the remaining positions, with the new
+factor of the other map left unchanged. Denote these extensions
+by $\widetilde L,\widetilde R$. The two triples and the two
+sets of auxiliary factors used by $R,L$ are disjoint.
+Consequently $\widetilde L R=\widetilde R L$ and this is the
+only compatibility condition. This follows by splitting each of
+the two tensor factors on which a contraction acts into its
+kernel and a complement. The output dimensions in the lemma are
+$\dim U_{p,l}/4$ for each single contraction and $\dim U_{p,l}/16$
+for the double contraction.
+
+It remains to identify the two inverse forms on the common space.
+For the first one,
+\[
+                 \widetilde L J_+^{-1}\widetilde L^t,
+\]
+the transpose inserts the initial triple by
+$(u_0,u_1)\mapsto e^{s A_-^t}(u_0+h u_1)$. It is paired against
+the final triple by $\mathcal R P_+$. Thus the two inserted
+triples give contractions on the right by $1,\check h$.
+The two new indices $-p-1,p+2$ are exchanged, extending $P_+$.
+The exponential from each inserted triple acts on the opposite
+argument as $e^{s\sigma_+(A_-)}$. The matrices on the two
+sides commute when moved past one another, since the reflected
+and original supports are disjoint. This is precisely the first
+form with the data in \eqref{eq:refl}.
+
+For the second form use
+\[
+       J_-^{-1}=\mathcal R P_- e^{-S D_0^t}.
+\]
+The same computation with the last triple inserted now gives
+$1,\check g$ on the left and the reflected matrix
+$\sigma_-(A_+)$. To check the extra factor, write $S=s_L+S_*+s_R$
+on the $l-3$ positions in the pairing, splitting off both triples.
+The three exponentials from this sum commute with the original
+and reflected matrices $A_+^t,\sigma_-(A_+)$ by their supports.
+The terms with $s_L,s_R$ each add $-D_0^t$ to the matrix on
+the contracted triple, since $P_-D_0^t$ is symmetric.
+The term with $S_*$ gives the new middle exponential with
+$D_0'=-D_0^t$. This proves the second identification and hence
+\eqref{eq:recrank}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:triples}]
+Each step divides the dimension by $16$. Sum \eqref{eq:recrank}
+for $q$ steps and let $r_*$ be the rank of $F_{q,l_*}$.
+This proves the formula. The terminal dimension is
+$2^{2q+1+l_*}=O(2^{n/3})$. The exact elimination of homogeneous
+pivots in the proof of Theorem~\ref{thm:second} now gives the
+bound on the remaining system.
+\end{proof}
+
+\section{Coupling to the next kernel}
+
+We now use both arguments of the form on different subspaces.
+This improves the bound to less than a fifth of the size in
+Theorem~\ref{thm:lift}, up to a term of smaller order. Put
+$l=n-3$, $m=l-3$, $c=\lambda^3$ and for any length $j\ge3$ write
+\[
+ W_j=\{A+(x_1-x_2)B:\ A,B\in H(x_3,\ldots,x_{j-1})\}.
+\]
+Thus $W=W_n$. Use $X=(x_1,\ldots,x_l)$ for the ordinary
+variables $t_3,\ldots,t_{n-1}$ on $W$, with $x_i=t_{i+2}$.
+For $v\in W$ write $v=A_v(X)+(t_1-t_2)B_v(X)$.
+
+\begin{lemma}\label{lem:couple}
+For $v\in W$, $u\in\ker K$,
+\[
+ \Psi(v,u)=\Psi(u,v)=\lambda^4(Ev,Eu)-\lambda^{-2}(Fv,Fu)
+                         +2\lambda(v,Nu),
+\]
+where
+\[
+ Nu=u(0,z_1,\ldots,z_{n-1})
+           +s\, [x]u(x,z_1,\ldots,z_{n-1}),\qquad s=\sum z_i .
+\]
+In particular the last pairing vanishes when $[t_n]u$, as a
+polynomial of the first two variables, lies in the span of
+$1,t_1-t_2$ with coefficients on the other positions.
+\end{lemma}
+\begin{proof}
+Here are the additional terms in the calculation of
+\eqref{eq:second}. Write $u=A+t_1B+t_2C+t_1t_2D$ as
+in \eqref{eq:K}. Define
+\[
+ \Phi u=A+s(B+C)+s^2D/2
+             =\tfrac12\big(sG+G(t_1+t_2)\big)u
+\]
+using $z_1,\ldots,z_{n-2}$ in $A,B,C,D$. The calculation
+for unrestricted $u$ gives
+\begin{align*}
+ R^{(0)}u={}&(\lambda^4 E^\dagger E-\lambda^{-2}F^\dagger F+2\lambda N)u\\
+    &+d_0\big(G(t_1+t_2)-c\,t_1H\big)u-3\Phi u.
+\end{align*}
+Indeed the degree $r+1$ correction for a degree $r$ input
+is still $x(\lambda Eu-d_0u)-\lambda^{-2}YFu$. The first
+term of \eqref{eq:res} retains $-d_0c\,t_1Hu$. The two
+terms with $p_Y$, besides $-\lambda^{-2}F^\dagger Fu$
+and $2\lambda Nu$, give
+\[
+       (d_0-3)(A+sC)-3sB-3s^2D/2+d_0(A+sB),
+\]
+as follows directly from \eqref{eq:secondlift}.
+
+For $v\in W$, $u\in\ker K$ one has
+$(v,t_i Hu)=0$ for every $i$. For $i>1$ use $t_iH=Ht_{i-1}$.
+For $i=1$ use $cHu=-Gu$ and $t_1G=Gt_3$. Thus the second
+line in the expression for $R^{(0)}$ pairs to zero in both
+orders, by self-adjointness of $G,H$. The operator $N$ is
+self-adjoint by expanding in the first slot. Now $Nv$ omits
+$z_1$ and on the remaining list it is $A_v+s' B_v$, with
+$s'=z_2+\cdots+z_n$ and the arguments $z_2,\ldots,z_{n-2}$
+in $A_v,B_v$. Thus $(Nv,u)$ uses $[t_n]u$ and pairs its
+first two positions against the span of $1,t_1+t_2$.
+This proves the last assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:cross}
+For $n\ge16$ one has
+\[
+ \rank\Psi\ \ge\ \rank\big(\Psi|_{W\times W}\big)+19\cdot 2^{n-9}.
+\]
+Consequently the size of the exact square test can be reduced to
+at most
+\[
+                \frac{1507}{7680}\,2^{k-3}+O(2^{k/3}).
+\]
+\end{theorem}
+
+\paragraph{Inputs.}
+Let $A,B,C,D$ now denote arbitrary polynomials on $m$ positions.
+On $l-1$ positions define
+\begin{align*}
+ h(x)&=A(x_3,\ldots,x_{l-1})+(x_1-x_2)B(x_3,\ldots,x_{l-1}),\\
+ j(x)&=C(x_3,\ldots,x_{l-1})+(x_1-x_2)D(x_3,\ldots,x_{l-1}).
+\end{align*}
+For $t'=(t_1,\ldots,t_{l-1})$, $t''=(t_4,\ldots,t_{n-1})$ use
+\begin{align*}
+ u={}&t_n\big(h(t')+(t_{n-3}+t_{n-2}+t_{n-1})j(t')\big)\\
+    &-c t_2\big(h(t'')+(t_1-t_3-\cdots-t_{n-1})j(t'')\big).
+\end{align*}
+This belongs to $\ker K$. In \eqref{eq:Bu} and \eqref{eq:Pu}
+its image is $h+(x_l+y_1)j$ in the free part of
+$\ker K_{l,1}(c)$. Also $(v,Nu)=0$ for every $v\in W$ by
+Lemma~\ref{lem:couple}. Write $S_{i:j}=z_i+\cdots+z_j$,
+$Z=(z_1,\ldots,z_m)$ and $\tau=S_{l-2:l}$. We have
+\begin{align}
+ Eu&=-c z_3\big(\tilde h+(z_2-S_{4:n})\tilde j\big),\notag\\
+ Fu&=z_{n-2}\big(A(Z)+\tau C(Z)+s(B(Z)+\tau D(Z))\big),
+ \label{eq:crossinput}
+\end{align}
+where $\tilde h=h(z_5,\ldots,z_n)$ and similarly for $\tilde j$.
+
+\paragraph{Tests.}
+Use $v\in W$ given by $B_v=b$, $A_v=a-(x_1+x_2+x_3)b$.
+For $a,b$ we will prescribe subspaces on the first three and
+last four positions, with their middle positions free.
+In the reversed copies of $Ev,Fv$ the two expressions are
+\begin{align}
+ \widehat a_E+(z_{n-1}-z_{n-2}-\tau)\widehat b_E,
+ \qquad
+ \widehat a_F+ S_{1:l}\widehat b_F,
+ \label{eq:revtests}
+\end{align}
+where the hats replace $x_i$ by $z_{l+1-i}$ and $z_{n+1-i}$,
+respectively. On the first triple let $J$ be the six-dimensional
+space killed by the full coefficient pairings with $1$ and with
+$x_1+x_2+x_3$. We always take this triple in $J$, so the $F$
+pairing against $W$ is zero by the first-triple contractions
+in the proof of Theorem~\ref{thm:second}. Both choices of last
+four positions below also kill the $E$ pairing against $W$
+by the last-triple contractions there. Hence all the tests
+belong to the radical of $\Psi|_{W\times W}$.
+
+\paragraph{First family.}
+For both $a,b$ take the first triple in
+$\operatorname{span}(x_1x_2-x_1x_3,x_1)$ and the last four in
+\[
+ H(x_{l-3},x_{l-2},x_{l-1})\ \oplus\
+       x_l\operatorname{span}(1,x_{l-3}+x_{l-2}+x_{l-1}).
+\]
+In the $E$ pairing we must supply $z_1$ from the last four
+positions. Their other factor is then $1$ or $z_2+z_3+z_4$.
+Both give zero against $z_3$ and $z_3(z_2-z_4)$ on these
+three positions. Thus only $F$ contributes on our inputs.
+
+Extract $z_{n-2}z_{n-1}z_n$ in the $F$ pairing of
+\eqref{eq:crossinput} and \eqref{eq:revtests}. The choice
+$x_1$ reads $B+\tau D$ using $z_{n-1}$ from $s$.
+The choice $x_1x_2-x_1x_3$ reads $A+\tau C$ plus terms in
+$B,D$. On each diagonal block the first seven positions
+are tested by
+\[
+ H(z_5,z_6,z_7)\ \oplus\ z_4\operatorname{span}(1,S_{5:7})
+\]
+and this same space times $S_{1:7}$. Indeed the factor
+$S_{8:l}$ in the second test of \eqref{eq:revtests} can
+be absorbed by the arbitrary remaining multipliers in
+the first test. The two ten-dimensional spaces are independent
+by taking the coefficient of $z_1$. The positions $8,\ldots,m$
+are free and the three positions of $\tau$ separate its two
+coefficients. Thus the rank is at least
+\[
+                    4\cdot20\cdot 2^{m-7}=10\cdot2^{l-7}.
+\]
+
+\paragraph{Second family.}
+Restrict the four independent arrays
+\[
+      A+S_{1:m} B,\quad B,\quad C+S_{1:m}D,\quad D
+\]
+on $Z$ to the kernel of the full coefficient tests by
+$1,S_{1:4},z_4,z_4 S_{1:4}$ on their first four positions.
+These are twelve free coordinates on that block. On this
+restriction the $F$ pairing vanishes for \emph{all} tests
+in \eqref{eq:revtests}. Indeed, after absorbing $S_{1:m}$
+in the input arrays, the only factors using the first four
+positions on the test side are $1,z_4$ and the additional
+multiplier $S_{1:l}$.
+
+Now allow all of $J$ on the first triple of $a,b$ and take
+their last four in
+\[
+                  x_l x_{l-3}\operatorname{span}(1,x_{l-1}+x_{l-2}).
+\]
+In the reflected $E$ pairing the two choices supply $z_1z_4$
+and $z_1z_4(z_2+z_3)$. With the factor $z_3$ of $Eu$ they read
+$\tilde j$ and $\tilde h-S_{5:n}\tilde j$, respectively,
+up to the common scalar $-c$. The middle variables of $a,b$
+read $z_5,\ldots,z_{l-3}$ by arbitrary functionals.
+In particular $z_5,z_6$ separate the two arrays in each
+of $\tilde h,\tilde j$. On the final six positions the
+multipliers are the reflected $J$ on $z_{l-2},z_{l-1},z_l$
+and this same space times $z_{n-1}-z_{n-2}-\tau$.
+These twelve multipliers are independent by the coefficient
+of $z_{n-1}$.
+
+The tests are triangular, reading $D,C,B,A$ in that order,
+with possible contributions from earlier arrays. Changing to
+the four restricted arrays preserves this triangular structure.
+Since $m\ge10$, their first four and last six positions are
+disjoint. The rank on the restricted inputs is at least
+\[
+              4\cdot12\cdot12\cdot2^{m-10}=9\cdot2^{l-7}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:cross}]
+The first family vanishes on the restricted inputs of the second.
+Thus the pairing from the radical on $W$ to the larger kernel
+has rank at least $r=19\cdot2^{l-7}$. Take a nonsingular part
+of the form on $W$, then $r$ vectors in its radical and $r$
+vectors pairing invertibly with them. The block on the radical
+is zero and the two off-diagonal blocks there are transposes
+by Lemma~\ref{lem:couple}. This increases the rank by at least
+$2r=19\cdot2^{n-9}$. All pivots can be taken in homogeneous
+degrees, since only degrees adding to $n$ pair in $\Psi$.
+There is no degree $n$ in $\ker K$ by \eqref{eq:null}, so
+the constant coordinate is retained. Now use the same exact
+elimination as for Theorem~\ref{thm:second}, with
+Theorem~\ref{thm:triples} and Corollary~\ref{cor:rank}.
+\end{proof}
+
+\section{Two more single-position projections}
+
+The next degree also resolves the exceptional congruences in
+Proposition~\ref{prop:fixed}. The two choices in the following
+result are separate.
+
+\begin{theorem}\label{thm:slots}
+For $k\ge7$, the lowest part of every nonzero eigenvector at
+a nonzero eigenvalue survives setting $x_2=0$, and also survives
+setting $x_3=0$. In either case one may set $x_1,x_{k-1},x_k$
+to zero at the same time.
+\end{theorem}
+\begin{proof}
+Write $u$ for this lowest part on $t_1,\ldots,t_n$, so
+$K_n(c)u=0$, $c=\lambda^3$. Suppose $t_i$ divides $u$,
+where $i=1$ or $2$. By Proposition~\ref{prop:fixed} we need only
+consider $n=3q+i$, $q\ge1$. If $t_j$ divides $u$ with $j+3\le n$,
+then $Hu$ and hence $Gu$ are divisible by $z_{j+1}$.
+Inverting $G$ on $t_i H_n$ as in that proposition shows
+$t_{j+3}\mid u$. Thus
+\[
+        u=t_i t_{i+3}\cdots t_n\,g
+\]
+where $g$ uses the $b=2q+i-1$ remaining positions in order.
+
+Divide $Gu+cHu=0$ by the common monomial
+$z_{i+1}z_{i+4}\cdots z_{n-2}$ and omit its positions.
+Write $y_1,\ldots,y_{b+1}$ for the remaining variables.
+In the first argument of $g$ write $g=g_0+x_1g_1$.
+The equation becomes
+\[
+   g_0(y_1,\ldots,y_{b-1})+(y_1+\cdots+y_{b+1})g_1(y_1,\ldots,y_{b-1})
+             =-c\,g(y_2,\ldots,y_{b+1}).
+\]
+The coefficient of $y_1 y_{b+1}$ forces $g_1$ to omit
+the second argument of $g$. The coefficient of $y_1$ and the
+part independent of $y_1$ now give
+\begin{align*}
+ g(x)&=A(x_3,\ldots,x_b)+(x_1-x_2)B(x_3,\ldots,x_b),\\
+ -c g(x)&=A(x_1,\ldots,x_{b-2})+\Big(\sum x_j\Big) B(x_1,\ldots,x_{b-2}).
+\end{align*}
+In particular $g$ is symmetric on its last pair. If $g$ is
+symmetric on a pair with both indices greater than two,
+so are $A,B$ on the corresponding arguments. The second
+identity gives symmetry on the pair two places earlier.
+For even $b$ the first pair is therefore symmetric and $B=0$.
+For odd $b$ we get symmetry in $x_2,x_3$. The first identity
+then gives
+\[
+   g=A_*(x_4,\ldots,x_b)+(x_1-x_2-x_3)B_*(x_4,\ldots,x_b).
+\]
+In the second identity the two terms involving $x_1 B_*$
+on the right cancel. Thus $B_*=0$ as well.
+In either case $g$ omits its first two variables and equals
+a multiple of its translate by two, so it is constant.
+Consequently $c=-1$ and we may take $g=1$.
+
+Use Lemma~\ref{lem:couple} with $v=(t_1-t_2)b_*$ for arbitrary
+$b_*$ on $t_3,\ldots,t_{n-1}$. We have $Eu=0$ since $u$
+contains $t_n$. Since $-\lambda^{-2}=\lambda$, we must have
+\[
+              (v,2Nu+F^\dagger F u)=0,\qquad
+              F^\dagger F u=z_{n-1}G F u.
+\]
+Indeed the next equation in degree forces $\Psi(v,u)=0$.
+As $b_*$ varies this tests all coefficients containing
+$z_1 z_{n-1}$ but not $z_n$ minus their counterparts with
+$z_n$ in place of $z_{n-1}$.
+
+For $i=2$, $Fu=0$ and $Nu=z_1z_4\cdots z_{n-1}$,
+contradicting these tests. For $i=1$, write
+$J=z_3 z_6\cdots z_{n-4}$, with the empty product one.
+By the formulas for $N,F,G$,
+\[
+ Nu=s z_{n-1}J,\qquad Fu=s z_2 z_5\cdots z_{n-2},\qquad
+ GF u=(s+S_{1:n-2})J .
+\]
+The indicated coefficient difference is $4$ on $J$,
+again a contradiction.
+\end{proof}
+
+\section{How many positions can a lowest monomial occupy?}
+
+The bound $k-6$ leaves six unused positions. The number of unused
+positions in fact grows with $k$. This follows from a restriction
+on every suffix, using integer paths. The trigonometric coordinates
+in the proof also occur in the word and grid models of \cite{tests}.
+
+\begin{lemma}\label{lem:hit}
+Let $b\ge0$ and $s\ge (b+1)(b+2)/2$. There is a multiaffine
+polynomial in $u_1,\ldots,u_s$ with top coefficient one which
+vanishes at all integer points with
+\[
+         |u_s|+\sum_{i=1}^{s-1}|u_{i+1}-u_i|\le b .
+\]
+We may require that all its monomials have degree congruent to
+$s$ modulo two. Conversely, no such polynomial with top
+coefficient one exists when $s<(b+1)(b+2)/2$, even if we drop
+the parity condition.
+\end{lemma}
+\begin{proof}
+Read the positions from right to left, starting at height zero.
+In round $j=0,\ldots,b$ put the $j+1$ heights
+$-j,-j+2,\ldots,j$ on the next $j+1$ positions, one per position.
+Any integer path avoiding the specified heights through round $j$
+has used at least $j+1$ units of variation. Indeed, by induction a
+path using at most $j$ units must have spent all $j$ by the start
+of this round. It has to stay at a fixed height, between $-j$ and
+$j$ and of the same parity as $j$. The list includes this height.
+
+For each labelled position take the factor $u_i$ minus its label.
+Multiply these factors and also $u_i$ for any unused position.
+The resulting polynomial has the required zeros. Averaging it
+with its value at $-u$ multiplied by $(-1)^s$ gives the parity
+condition.
+
+For the converse let $P$ be such a polynomial. At the constant
+path of height $j$ with $|j|\le b$, change any $a$ entries by
+adding one. The variation is at most $|j|+2a$. Thus all mixed
+differences of order $a\le\lfloor(b-|j|)/2\rfloor$ at this
+point vanish. By multiaffinity these are the mixed derivatives,
+and derivatives with repeated indices are zero. The monic
+polynomial $P(t,\ldots,t)$ of degree $s$ consequently has a zero
+at $j$ of multiplicity at least $1+\lfloor(b-|j|)/2\rfloor$.
+Summing the multiplicities gives
+\[
+ \sum_{a=0}^{\lfloor b/2\rfloor}\big(2(b-2a)+1\big)
+       = (b+1)(b+2)/2 .
+\]
+This proves the converse.
+\end{proof}
+
+\begin{theorem}\label{thm:path}
+For $k\ge5$ let $I$ index any monomial in the lowest homogeneous part of a
+nonzero eigenvector of $M$ at a nonzero eigenvalue.
+In a suffix of length $N$ let $s$ be the number of positions of
+$I$ and let $q=N-s$. If $s>0$, then
+\[
+ s<\binom{q+2}{2}.
+\]
+If the first position of that suffix is absent from $I$ the
+stronger bound $s<\binom{q+1}{2}$ holds. In either bound the
+upper argument of the binomial coefficient can be decreased by
+one more when $s$ is odd.
+
+In particular if the minimum degree is $r>0$ and $d=k-r$, then
+\[
+ k < \begin{cases}
+       d(d+3)/2,& r\ \text{even},\\
+       d(d+1)/2,& r\ \text{odd}.
+      \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Apply the original transfer $N$ times. Denote the $N$ positions
+that leave the window by $x_1,\ldots,x_N$, the passive positions
+by $w$ and the new positions by $y_1,\ldots,y_N$. Set
+\[
+       T=\sum w_i,\quad p_i=x_i+\cdots+x_N,\quad
+       q_i=y_1+\cdots+y_i,\quad q_0=0.
+\]
+Extracting the $N$ old variables at the end gives the identity
+\begin{equation}\label{eq:mixed}
+ \frac{\lambda^N v(w,y)}{\prod_{i=1}^N f(T+q_i)}
+ =[x_1\cdots x_N]\,v(x,w)
+ \prod_{i=1}^N\left(1+p_i g(T+q_i)
+                         +\frac{p_i^2}{2 f(T+q_i)}\right).
+\end{equation}
+Use $\phi(t)=\int_0^t f(a)^{-1}\,da$, so that
+$g(t)=\cos\phi(t)$ and $1/f(t)=1-\sin\phi(t)$, by direct
+differentiation. Introduce new square-zero variables
+\[
+             \theta_i=\phi(T+q_i)-\phi(T+q_{i-1})
+                      =y_i/f(T+q_{i-1}).
+\]
+This triangular substitution has identity linear part. It and
+the division on the left of \eqref{eq:mixed} preserve the entire
+lowest homogeneous part.
+
+Let $A$ be the passive part of $I$, and $B$ its part in the new
+positions, numbered from $1$ through $N$. Then $|A|=r-s$,
+$|B|=s$. Take the coefficient of $w_A$ on both sides, setting
+$\theta_i=0$ for $i\notin B$. The left side becomes precisely
+$\lambda^N v_I\prod_{i\in B}\theta_i$, because lower degrees
+vanish.
+
+On the right, an input monomial $x_J w_{A'}$ must have
+$A'\subseteq A$ and $|J|+|A'|\ge r$. Therefore the product
+supplies at most $N-|J|\le q$ degrees in the old variables.
+Each contributing nonconstant factor supplies one or two such
+degrees. By the angle addition formulas its dependence on the
+new variables is a linear combination of the exponentials
+\[
+ \exp\left(\mathrm i\sum_{l\in B}u_l\theta_l\right),\qquad
+ u_l=\sum_{i=l}^N\epsilon_i,\quad \epsilon_i\in\{0,1,-1\}.
+\]
+An index with $\epsilon_i\ne0$ costs at least one old variable.
+The heights $u_l$ read at the selected positions thus have total
+variation from the right at most $q$. If $1\notin B$ the bound
+improves to $q-1$. Indeed, to use all $q$ old variables one needs
+$A'=A$ and a lowest monomial of the input. Such a monomial omits
+$x_1$ by Theorem~\ref{thm:lift}. Only $p_1$ can supply $x_1$,
+and its angle is independent of the selected positions.
+
+For the parity improvement suppose we use every available unit
+of variation. In the case $1\in B$ all $q$ factors supplying old
+variables must be single factors $p_i g(T+q_i)$, and $A'=A$.
+In the case $1\notin B$ there are two possibilities. If $q$ old
+variables are supplied, one is spent at index $1$ and the other
+$q-1$ are single factors. If $q-1$ are supplied, the presence
+of $x_1$ in the input forces $A'=A$ as well, since all lowest
+monomials omit $x_1$. In all these cases no passive degree is
+left to extract from the multipliers. With $T=0$ each single
+factor contributes a cosine. The sum of the terms at maximal
+variation is even in the selected variables, since changing all
+frequency signs preserves variation. It contributes nothing in
+odd degrees.
+
+Finally a square-free coefficient on a subset $C\subseteq B$
+of each exponential, divided by $\mathrm i^{|C|}$, is
+$\prod_{l\in C}u_l$. Apply the resulting coefficient functional
+with the weights of the polynomial in Lemma~\ref{lem:hit},
+using the relevant bound on variation. If there are enough
+positions, the right side vanishes and the left side is nonzero.
+If only paths of variation zero are available, all odd
+coefficients vanish outright.
+This proves the suffix assertions. The full list starts with an
+unused position, so taking $N=k$ gives the last two inequalities.
+\end{proof}
+
+
+\section{A common translation of the variables}
+
+There is a different degree test in an ordinary polynomial ring,
+without square-zero relations. To $v\in H_k$ associate the
+multiaffine polynomial
+\[
+          P(u)=\sum_{I\subseteq[1,k]} v_I \prod_{j\notin I} u_j .
+\]
+Let $D$ be the sum of the ordinary partial derivatives on the
+current list. Write $p$ for the degree in $t$ of $P(u+t)$, where
+$t$ is added to every coordinate. For $v\ne0$ we have
+\[
+    p=\max\{a:D^a P\ne0\}
+     =\max\{a:(x_1+\cdots+x_k)^a v\ne0\}.
+\]
+Indeed multiplication by $x_i$ in $H_k$ becomes differentiation
+with respect to $u_i$. In particular $p=k$ is equivalent to
+$\ct v\ne0$. Throughout this section $Mv=\lambda v$, $\lambda\ne0$.
+
+Define $\mathcal L_y$ on ordinary polynomials in $y$ by taking
+the sum of the coefficients of $1,y,y^2$. The exact eigenvector
+equation is
+\begin{equation}\label{eq:clock}
+ \lambda P(u_1,\ldots,u_k)=
+  \mathcal L_y\big[(u_k+y)P(y,u_1+y,\ldots,u_{k-1}+y)\big].
+\end{equation}
+In fact each free position either remains free or contributes one
+$y$ when filled. The expiring position must be filled, and the
+extra position contributes $u_k+y$. The functional imposes the
+capacity two condition.
+
+We first analyze the ordinary homogeneous part of highest degree.
+If $d=\deg P$, Theorem~\ref{thm:lift} gives
+\[
+        P_d=u_1 u_{k-1}u_k\, h(u_2,\ldots,u_{k-2}).
+\]
+On the $n=k-3$ arguments of $h$ put
+\[
+ h_L(z)=h(0,0,z),\quad h_R(z)=h(z,0),\quad
+ h_L^{[1]}(z)=(D h)(0,0,z).
+\]
+Here $h_L,h_L^{[1]}$ have $n-2$ arguments, and $h_R$ has $n-1$.
+Taking complements of monomials in \eqref{eq:K} gives
+\begin{equation}\label{eq:dualK}
+ (z_{n-1}+z_n)h_L
+ +z_{n-1}z_n h_L^{[1]}+c z_1 h_R(z_2,\ldots,z_n)=0,
+             \qquad c=\lambda^3 ,
+\end{equation}
+with $h_L,h_L^{[1]}$ evaluated on $z_1,\ldots,z_{n-2}$.
+For the first two terms, $B+C$ in \eqref{eq:K} accounts for
+the two derivatives at the discarded positions and the sum
+multiplying the old $D$ coefficient gives the other derivatives,
+including differentiation of the two new factors $z_{n-1}z_n$.
+
+\begin{proposition}\label{prop:harm}
+For $n\ge2$, $c\ne0$, the only nonzero multiaffine solutions of
+\eqref{eq:dualK} with $D h=0$ occur when $3\mid n$ and $c=2$.
+They are the nonzero scalar multiples of
+\[
+          \prod_{j=0}^{n/3-1}
+                (z_{3j+1}+z_{3j+2}-2z_{3j+3}).
+\]
+In particular $D h\ne0$ for the top part of every eigenvector
+above. Consequently $p\ge4$ for $k\ge5$.
+\end{proposition}
+\begin{proof}
+If $Dh=0$, $h$ is determined by $h_R$ since
+$h=h_R-z_n D h_R$. In particular $D^2h_R=0$.
+At $n=2$ compare the term with $z_2$ alone and then the
+remaining terms in \eqref{eq:dualK} to see that $h_R=0$.
+
+Let $n\ge3$. Since $h_L^{[1]}=0$, comparison of the two last
+positions gives, for a nonzero solution,
+\[
+ h_R=(z_{n-2}+z_{n-1})A(z_1,\ldots,z_{n-3}),\qquad
+ h(0,0,z_3,\ldots,z_n)=-c z_3 A(z_4,\ldots,z_n).
+\]
+The coefficient independent of $z_{n-2},z_{n-1}$ in $D^2h_R$
+is $4DA$. Thus $DA=0$ and
+\[
+       h=(z_{n-2}+z_{n-1}-2z_n)A .
+\]
+For $n=3$ this requires $c=2$. For $n=4,5$ set also $z_3=0$
+in the second identity. The last linear factor on the left
+survives, forcing $A(0,\ldots,0)=0$. Hence that left side
+already vanishes at $z_1=z_2=0$, a contradiction.
+
+For $n\ge6$ the last linear factor divides $A(z_4,\ldots,z_n)$,
+since it is relatively prime to $z_3$. The quotient omits the
+last three variables by multiaffinity. Cancelling this factor shows
+that $A$ itself satisfies the same two identities with the length
+decreased by three and with that quotient in place of $A$.
+Induction proves the necessity and substitution gives sufficiency.
+
+Every nonzero eigenvalue is an algebraic unit, since
+$\det(I-zM)$ has constant coefficient one and leading coefficient
+$\pm1$ by \cite[Section 5]{columns}. Thus $\lambda^3=2$ is
+impossible. The degree in $t$ of $P_d(u+t)$ is exactly three
+plus that of $h(u+t)$, so it is at least four. Contributions
+from different total degrees of $P$ cannot cancel at any fixed
+power of $t$, since their remaining degrees are different.
+\end{proof}
+
+The coefficient of the largest power of $t$ in the \emph{whole}
+polynomial satisfies further constraints. These do not assume
+that this power is attained by $P_d$.
+
+\begin{proposition}\label{prop:shift}
+Write $P(u+t)=t^p H(u)+t^{p-1}J(u)+\cdots$. Then
+\[
+ DH=0,\qquad
+ \partial_1 H=\partial_{k-1}H=\partial_k H=0,\qquad
+ \partial_2\partial_3 H=0.
+\]
+Moreover $\partial_1 J=\partial_k J=H$, and
+\begin{equation}\label{eq:shiftdef}
+ H(u)-\partial_{k-1}J(u)
+   =(p-1)\lambda^{-2}(\partial_2 H)(0,0,u_1,\ldots,u_{k-2}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $P_j=[t^{p-j}]P(u+t)$, so that $P_0=H$, $P_1=J$
+and $D P_j=(p-j+1)P_{j-1}$ with $P_{-1}=0$.
+Let $w=(0,u_1,\ldots,u_{k-1})$. The shifted input in
+\eqref{eq:clock} is
+\[
+ W(t,y)=P(y,u_1+t+y,\ldots,u_{k-1}+t+y)
+       =\sum_{j=0}^p t^{p-j}
+                 (P_j(w+y)-t\partial_1 P_j(w+y)).
+\]
+The coefficient of $t^{p+2}$ on the right of the shifted
+\eqref{eq:clock} gives $\partial_1 H=0$, since $DH=0$.
+Then $H-\partial_1 J$ is translation invariant and independent
+of its first argument. The coefficient of $t^{p+1}$ gives
+$H=\partial_1 J$. In particular $\deg_t W\le p-1$.
+
+Set $W_i=[t^{p-i}]W$. We have
+\[
+ W_1=J(w)-\partial_1 P_2(w)+yH(w),\qquad
+ W_2=P_2(w+y)-\partial_1 P_3(w+y).
+\]
+Indeed $D(J-\partial_1P_2)=H$ and
+$D(P_2-\partial_1P_3)=J+(p-2)(J-\partial_1P_2)$.
+In particular $W_2$ has degree at most two in $y$, with
+$[y^2]W_2=(p-1)H(w)$. From
+$\lambda P_j=\mathcal L_y(W_{j+1}+(u_k+y)W_j)$ we get
+\begin{align*}
+ \lambda H &= J(w)-\partial_1 P_2(w)+H(w),\\
+ \partial_k H&=0,\qquad \partial_k J=H,\\
+ \partial_k P_2&=J-(u_k+1)H,\\
+ \partial_k P_3&=P_2-(u_k+1)\partial_k P_2
+                               +(p-1)\lambda^{-1}H(w).
+\end{align*}
+For the last two lines use $\mathcal L_y((1-y)W_i)=[y^2]W_i$
+for $i=1,2$. In particular $\partial_1\partial_k P_2=H$.
+Differentiating the first line with respect to $u_{k-1}$
+therefore gives $\partial_{k-1}H=0$.
+
+Finally $\lambda\partial_k P_2=\mathcal L_y W_2$.
+Differentiate in $u_{k-1}$ on both sides. On the right use
+the two formulas for $\partial_k P_2,\partial_k P_3$ to get
+\[
+ \lambda\partial_{k-1}J
+  =\mathcal L_y W_1
+     -(p-1)\lambda^{-1}(\partial_2H)(0,0,u_1,\ldots,u_{k-2}).
+\]
+Here the term involving $\partial_2H$ comes from differentiating
+$H(w)$ in the formula for $\partial_k P_3$ before substituting
+$w+y$ again. Its two initial arguments can be set to zero by
+translation invariance and independence of the first argument.
+This proves \eqref{eq:shiftdef}. Differentiate it in $u_1$ and
+use $\partial_1J=H$ and $\partial_{k-1}H=0$. As $p\ge4$ and
+$\partial_2\partial_3 H$ omits the first two variables, this
+gives the remaining assertion.
+\end{proof}
+
+
+\begin{corollary}\label{cor:translate}
+Put $R=\partial_1\partial_{k-1}\partial_k P$ and omit the three
+differentiated positions from its arguments. Then
+\[
+ \deg_t R(u+t)=p-3 .
+\]
+Equivalently, for $v$ as in Theorem~\ref{thm:lift},
+\[
+ \max\{i:(x_1+\cdots+x_k)^i v\ne0\}
+   =3+\max\{i:(t_1+\cdots+t_n)^i\rho v\ne0\}.
+\]
+Thus the projection that preserves the minimum degree also
+preserves the difference between the width and the degree under
+common translation.
+\end{corollary}
+\begin{proof}
+In the proof of Proposition~\ref{prop:shift}, applying the three
+derivatives kills $H,J,P_2$. On $P_3$ they give
+\[
+ \partial_1\partial_{k-1}\partial_k P_3
+   =\partial_1\partial_{k-1} P_2
+   =\partial_{k-1}J-\lambda(\partial_{k-2}H)(u_2,\ldots,u_k,0).
+\]
+For the second equality use the formula for $\lambda H$ to
+express $\partial_1 P_2$ at a point with first argument zero.
+The other two terms involving $J$ and $H$ can be differentiated
+there since $\partial_{k-1}J$ omits the first variable and
+$\partial_{k-1}H=0$. By \eqref{eq:shiftdef} the right side is
+$H$ plus terms of lower total degree. It cannot vanish.
+The restriction $\rho$ on $v$ corresponds exactly to taking
+the three derivatives on $P$.
+\end{proof}
+
+
+\section{A second boundary identity under common translation}
+
+Take $k\ge7$. The leading coefficient in Proposition~\ref{prop:shift}
+has the form
+\[
+                  H(u)=U(u_2,\ldots,u_{k-2}).
+\]
+Here $U\ne0$ may have mixed degree. On a list of variables, $L$
+differentiates in the first position and $A$ sets it to zero.
+Both omit that position. The maps $R,B$ do the same at the other
+end. Write $i$ for inserting an unused first position and $j$ for
+inserting an unused last one. Compositions act from right to left.
+
+\begin{proposition}\label{prop:jet}
+Put $q=p-1$. Then
+\begin{align}
+       L^2U&=R^2U=0,\label{eq:jetends}\\
+       q(q-1)j^2 L^2 A L U+\lambda^5 i R B R U&=0 .
+                         \label{eq:jetcross}
+\end{align}
+In particular $L^3 A L U=0$ for $n\ge5$, and $R B R$ kills
+the highest homogeneous part of $U$. These restrictions hold
+for every translation degree, independently of the ordinary
+degree of $P$.
+\end{proposition}
+\begin{proof}
+Here all four contractions act on the $u$ variables in
+$\mathcal P=P(u+t)$. Write $\partial=d/dt$,
+\[
+ f=1+\partial+\partial^2/2,\qquad
+ g=(1+\partial)/f,\qquad h=1-(1+\partial)^2/f,\qquad
+ \Delta=f-1 .
+\]
+Inverses are taken on polynomials. In particular $fh=-\Delta$.
+Equation~\eqref{eq:clock} gives
+\begin{equation}\label{eq:localjet}
+ A\mathcal P=(t-g)L\mathcal P+\lambda f^{-1}R\mathcal P,\qquad
+ B\mathcal P=(t+g)R\mathcal P+\lambda^{-1}h L\mathcal P .
+\end{equation}
+Indeed, before translation the two output coefficients on the
+last position, with and without its variable, are
+$f(D)AP+f'(D)LP$ and $f'(D)AP+LP$ after multiplication by
+$\lambda$. Solve for $AP,BP$ and then translate. The terms
+with $t$ account for setting a translated variable to $t$.
+
+Use the abbreviations
+\[
+ Q=L\mathcal P,\qquad V=R\mathcal P,\qquad
+ T=LR\mathcal P,\qquad W=R^2\mathcal P,\qquad F=LR^2\mathcal P.
+\]
+Comparing $AB\mathcal P$ with $BA\mathcal P$ gives
+\begin{equation}\label{eq:newjet}
+ B V=(t+2g)W+\lambda^{-2}
+           \big(t\Delta L Q-\Delta A Q+2\lambda h T\big).
+\end{equation}
+To verify this identity note that $AV=(t-g)T+\lambda f^{-1}W$
+and $BQ=(t+g)T+\lambda^{-1}h L Q$. On substitution use
+$f(t-g)=tf$, $(t+g)f^{-1}=f^{-1}(t+2g)$ and
+$[t+g,t-g]=2h/f$, by $[\partial,t]=1$.
+
+In this proof only, write subscripts for the \emph{actual} exponent
+of $t$. By Proposition~\ref{prop:shift} and its proof,
+\[
+        Q_q=j^2 U,\qquad V_q=i j U,\qquad T_{q-1}=j U,\qquad L^2U=0 .
+\]
+The three subscripts give their degrees. Also $W$ has degree at
+most $q-1$ and $F$ has degree $q-2$ by Corollary~\ref{cor:translate}.
+Taking degree $q$ in \eqref{eq:newjet} and then degree $q-1$
+in $AW=(t-g)F+\lambda f^{-1}RW$ gives
+\begin{align}
+ W_{q-1}&=iU-q\lambda^{-2} j^2 LU,\notag\\
+ F_{q-2}&=U-q\lambda^{-2}j^2 A L U-\lambda i R U.
+                                                \label{eq:jetF}
+\end{align}
+For the second line we used $R W_{q-1}=i R U$.
+
+Apply $L$ to \eqref{eq:newjet} and take degree $q-1$, using
+$L^2 Q_q=0$. This gives
+\[
+ U=F_{q-2}+\lambda^{-2}
+         \big((q-1)L^2 Q_{q-1}-q j^2 L A U\big).
+\]
+In $L^2 Q_{q-1}$ the last variable is absent since $RQ=T$
+and $L^2T_{q-1}=0$. The formula for $BQ$ above therefore gives
+$L^2 Q_{q-1}=j L^2 T_{q-2}$. Inserting \eqref{eq:jetF} yields
+\[
+ (q-1)j L^2 T_{q-2}
+       =q j^2 (A L+L A) U+\lambda^3 i R U .
+\]
+Differentiating in the last slot yields $R^2 U=0$.
+Applying $RB$ instead gives
+$(q-1)L^2 F_{q-2}=\lambda^3 i R B R U$. This time
+\eqref{eq:jetF} gives \eqref{eq:jetcross}.
+Applying $L$ gives the first consequence. For the second, the
+left contraction in \eqref{eq:jetcross} lowers ordinary degree
+by three and the right one by two.
+\end{proof}
+
+\section{Linear dependence on the translation parameter}
+
+For a nonzero algebraic unit $c$ let $\mathcal L_n(c)$ consist
+of the multiaffine solutions $h$ of \eqref{eq:dualK} with $D^2h=0$.
+Write $\mathcal L_n^0(c)$ for its subspace cut out by
+$\partial_1\partial_2 h=0$. These are spaces of candidates for
+the highest homogeneous part when $p=4$.
+In the original square-zero coordinates the extra condition requires
+that every monomial of the lowest part use at least one of $x_2,x_3$.
+
+\begin{theorem}\label{thm:linear}
+For $n\ge7$ and every algebraic unit $c$ we have
+$\mathcal L_n(c)=\mathcal L_n^0(c)$. There is an exact sequence
+\[
+ 0\longrightarrow \ker D|_{n-3}
+ \longrightarrow \mathcal L_n(c)
+ \longrightarrow \mathcal L^0_{n-3}(c)\longrightarrow 0 ,
+\]
+where $\ker D|_{n-3}$ denotes the translation-invariant multiaffine
+polynomials on $n-3$ variables. In particular
+\[
+ \dim\mathcal L_n(c)\sim
+     \frac17\binom{n}{\lfloor n/2\rfloor}.
+\]
+\end{theorem}
+
+We use a three-position restriction at each end, keeping track
+of the order of the variables. For a polynomial $U$ on $m$
+positions write $U_{ij}$ for its coefficient of $z_1^i z_2^j$
+in the first two positions, and $U_R$ for its restriction at
+$z_m=0$. When using the first three positions write $x=z_3$.
+For the last three write $a=z_{m-2}, b=z_{m-1}, z=z_m$. Lists not shown are in their original
+order. In particular a polynomial on $m-3$ positions uses the
+last $m-3$ positions in a formula for $U_{00}$, and the first
+$m-3$ positions in a formula for $U_R$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+Say that $U$ is admissible on the left if some $L_0U,L_1U$
+on $m-3$ positions satisfy
+\begin{equation}\label{eq:linL}
+ U_{00}=-c x L_0U,\qquad U_{11}=c L_1U,\qquad
+ U_{10}+U_{01}=c(L_0U-x L_1U).
+\end{equation}
+In other words, modulo terms $(z_1-z_2)R$ with $R$ on the
+remaining $m-2$ positions, it equals
+\[
+ c\alpha L_0U+c\beta L_1U,\qquad
+ \alpha=\frac{z_1+z_2}{2}-x,\qquad
+ \beta=z_1z_2-x\frac{z_1+z_2}{2}.
+\]
+Since $D\alpha=0$ and $D\beta=\alpha$, the space is stable
+under $D$, with
+\begin{equation}\label{eq:linD}
+       L_0 DU=D L_0 U+L_1 U,\qquad L_1 DU=D L_1 U.
+\end{equation}
+Say that $U$ is admissible on the right if
+\begin{equation}\label{eq:linR}
+                U_R=(a+b) R_0U+ab R_1U .
+\end{equation}
+For $DU=0$ this restriction determines $U$ and $D^2 U_R=0$.
+Taking the term independent of $a,b$ gives
+\begin{equation}\label{eq:linRder}
+          R_1 U=-2D R_0 U\qquad(DU=0).
+\end{equation}
+
+\paragraph{The initial step.}
+The equation \eqref{eq:dualK} gives \eqref{eq:linR} for $h$,
+with $A=R_0h$, $B=R_1h$, and gives $h_{00}=-cx A$,
+$(Dh)_{00}=-cx B$. In fact the last pair in \eqref{eq:dualK}
+first gives the indicated shape of $h_R$ by comparing
+coefficients, and the first position then gives both identities.
+As $D^2h=0$, we have $D^3 h_R=0$ by separating the omitted
+derivative. The part independent of $a,b$ gives $D^2A+DB=0$.
+
+On adjoining a variable $s$, the polynomial $h-sDh$ is invariant
+under translation of all variables including $s$. Its restriction
+at the first two zeros is $-c x(A-sB)$. The cube of the sum
+of the remaining derivatives kills this restriction, since the
+cube of the sum of the two omitted derivatives is zero.
+The part independent of $x,s$ gives $D^2A-2DB=0$.
+Thus $D^2A=DB=0$.
+For a translation-invariant polynomial the sum of its first two
+single coefficients is minus the derivative sum on the restriction
+at the two zeros. Its double coefficient is half the second
+derivative sum there. Applying both identities to $h-sDh$ and
+setting $s=0$ proves \eqref{eq:linL} for $h$ with
+$L_0h=A$, $L_1h=B-DA$. In particular
+\begin{equation}\label{eq:lininit}
+ R_0h=L_0h,\qquad R_1h=L_0Dh,\qquad L_1Dh=0.
+\end{equation}
+
+\paragraph{Removing triples.}
+Write $n=3q+r$, $0\le r\le2$. For binary words $w$ of length
+at most $q$ define
+\[
+ U_\varnothing=h,\quad V_\varnothing=Dh,\qquad
+ U_{wi}=L_i U_w,\quad V_{wi}=L_i V_w\qquad(i=0,1).
+\]
+These polynomials have $n-3|w|$ positions. Write $w^j$ for
+$w$ with a zero at position $j$ changed to a one. All sums
+below run over the zero positions of $w$. We claim
+\begin{align}
+ DU_w&=V_w-\sum_j U_{w^j},&
+ DV_w&=-\sum_j V_{w^j},\label{eq:linwords}\\
+ R_0 U_w&=U_{0w},&
+ R_1 U_w&=V_{0w},\qquad V_{1w}=0\quad (|w|<q).
+ \label{eq:linrotate}
+\end{align}
+The first line follows from \eqref{eq:linD}. For the second,
+start with \eqref{eq:lininit}. While at least two triples
+remain, the left and right restrictions act on disjoint
+positions. Each preserves admissibility at the opposite end,
+and the contractions commute. This follows by applying the
+linear coefficient conditions \eqref{eq:linL}, \eqref{eq:linR}
+in either order. Hence the $U_{wi}$ are admissible on the right
+and the second line propagates. For left admissibility at the
+next level we get $U_{0w},V_{0w}$ by the right contractions,
+and $V_{1w}=0$. The remaining polynomial
+\[
+              U_{1w}=V_{0w}-D U_{0w}-\sum_j U_{0w^j}
+\]
+is admissible on the left as well. This justifies all the maps
+up to and including the final contraction.
+
+\paragraph{The last triple.}
+We show that $U_w=0$ for $|w|=q$ whenever $w$ contains a one.
+In the next three cases $|w|=q-1$. We compare the two
+descriptions of $U_w$ on its $3+r$ positions.
+
+\emph{Case $r=0$.} Equations \eqref{eq:linL} and
+\eqref{eq:linR} give
+\[
+             c U_{w0}=2U_{0w},\qquad c U_{w1}=V_{0w}.
+\]
+At length $q$ all variables have been removed, so by
+\eqref{eq:linwords} we get
+\[
+ c V_{w0}=3V_{0w}-2U_{1w},\qquad
+ c V_{w1}=\sum_j V_{0w^j}=-V_{1w}=0.
+\]
+Fix $s\ge2$ and consider the $U$ with $s$ ones and the $V$
+with $s-1$ ones at length $q$. These relations, together with
+$V_w=\sum_j U_{w^j}$ at length $q$ and $V_{1w}=0$ for $|w|=q-1$,
+form a homogeneous system over $\mathbb Q(c)$. If there is a
+nonzero solution, there is one over this number field.
+Normalize at a prime above two so that all entries are integral
+there and at least one has nonzero residue.
+Modulo this prime, $c V_{w0}=V_{0w}$ and $V_{w1}=0$.
+Thus every $V$ vanishes by rotating terminal zeros to the front,
+since $c$ is a unit and the word contains a one.
+Both equations for $U$ then give zero residues as well,
+a contradiction.
+
+For $s=1$ write $u=U_{0^{q-1}1}$. The words with one
+one and $i$ trailing zeros give $(2/c)^i u$. Thus
+\[
+           c u=\left(\sum_{i=0}^{q-1}(2/c)^i\right)u.
+\]
+If $u\ne0$, this implies $c^q(3-c)=2^q$.
+An algebraic unit has a conjugate of modulus at most one.
+At this conjugate the left side has modulus at most four,
+which is impossible since $q\ge3$.
+
+\emph{Case $r=1$.} On the four positions $u,v,x,z$ write
+$A=U_{0w}$, $B=V_{0w}$, $C=U_{w0}$, $E=U_{w1}$.
+The restriction at $z=0$ is $(v+x)A(u)+vx B(u)$.
+Comparing $00$, $11$ and the sum of the two single
+coefficients in $u,v$ with \eqref{eq:linL} gives
+\[
+ A(0)=-c C(0)=c C(0)=0,\qquad A'=c E(0),\quad
+ B'=0,\qquad B(0)=-2 A'.
+\]
+Now $B(0)=A'+U_{1w}(0)$ by \eqref{eq:linwords}, so
+$-3c U_{w1}(0)=U_{1w}(0)$. Again rotate the last letter to
+the front. A zero anywhere forces a zero constant, and the
+all-ones word would require $c=-1/3$ to have a nonzero
+constant. Therefore all constants vanish, and so do the
+derivatives by $A'=c E(0)$ and $V_{1w}=0$.
+
+\emph{Case $r=2$.} With $A,B,C,E$ as before, the restriction
+on $u,v,x,y,z$ at $z=0$ is $(x+y)A(u,v)+xy B(u,v)$.
+Comparing the same three coefficients in $u,v$ gives
+\begin{align*}
+ A_{00}=C_{00}=0,&\qquad B_{00}=-c C_{10},\\
+ A_{11}=B_{11}=0,&\qquad E_{00}=E_{10}=0,\\
+ A_{10}+A_{01}&=c C_{10}.
+\end{align*}
+Thus all constants of the terminal $U$ vanish.
+By \eqref{eq:linwords}, $B_{00}=A_{10}+A_{01}$, forcing
+$C_{10}=0$. Every terminal $U$ therefore has first linear
+coefficient zero. Its second is zero by the equation for
+$A_{10}+A_{01}$ or by $V_{1w}=0$. Its double coefficient
+vanishes by $A_{11}=0$ or by taking the linear part in
+$V_{1w}=0$.
+
+\paragraph{Backward argument.}
+Suppose some nonzero $U_w$ at any level has a one in its word.
+Maximize the number of ones, say $s$. All $U_w$ with $s$ ones
+satisfy $DU_w=0$. Indeed this follows from $V_{1w}=0$ and
+\eqref{eq:linwords} for words starting with one. Induct on
+the number of leading zeros. If $DU_w=0$ and $w$ has $s$
+ones, then
+\[
+     -2 D U_{0w}=R_1 U_w=V_{0w}=D U_{0w}
+\]
+by \eqref{eq:linRder} and maximality. This proves the assertion.
+Choose a longest word with $s$ ones and $U_w\ne0$. It has
+length less than $q$ by the last-triple argument. Now
+$R_0 U_w=U_{0w}=0$ and $R_1 U_w=D U_{0w}=0$.
+This contradicts the fact that the restriction determines
+$U_w$ when $DU_w=0$. In particular $L_1h=0$.
+
+\paragraph{The exact sequence.}
+The map to length $n-3$ is $h\mapsto A=L_0h$.
+By \eqref{eq:linwords}--\eqref{eq:linrotate} and the vanishing
+just proved, $D^2A=0$, $L_1A=0$, $R_0A=L_0A$ and
+$R_1A=L_0DA$, giving $A\in\mathcal L^0_{n-3}(c)$.
+When $A=0$, both right contractions vanish and the left
+description gives exactly
+\[
+               h=z_n(z_1-z_2)g(z_3,\ldots,z_{n-1}),\qquad Dg=0.
+\]
+Here $Dg=0$ follows by taking the term independent of $z_n$
+in $D^2h=0$.
+
+Conversely let $A\in\mathcal L^0_{n-3}(c)$ and put
+$h^*=c\alpha A(z_4,\ldots,z_n)$. The difference
+\[
+       (a+b)A(z_1,\ldots,z_{n-3})+ab DA(z_1,\ldots,z_{n-3})
+                  -h^*_R
+\]
+has the form $(z_1-z_2)R^*$ with $R^*$ on $z_3,\ldots,z_{n-1}$.
+Indeed, modulo such terms, $A$ equals $c\alpha L_0A$
+and $DA$ equals $c\alpha D L_0A$ by \eqref{eq:linL}
+and $L_1 A=0$. These are the coefficients in $h^*_R$
+by \eqref{eq:lininit} for $A$. The third derivative sum
+kills the difference, hence $D^3 R^*=0$. Set
+\[
+ h=h^*+(z_1-z_2)\left(R^*-\tfrac12 z_n D R^*\right).
+\]
+It has $D^2h=0$ and the prescribed right restriction.
+The left contractions are $A,0$, so \eqref{eq:dualK} holds.
+
+Finally the kernel of $D$ on $m$ positions has dimension
+$\binom m{\lfloor m/2\rfloor}$. Indeed let $E$ be its transpose
+in the monomial basis. On degree $i$ the commutator $DE-ED$
+is $(m-2i)I$. Taking inner products shows that $E$ is injective
+below the middle and $D$ above the middle. The dimensions
+of the kernels of $D$ therefore telescope.
+The exact sequence sums these dimensions for $m=n-3,n-6,\ldots$
+down to a bounded remainder. The ratio of successive terms tends
+to $1/8$ as $m$ increases, and is bounded away from one for
+$m\ge4$. This gives the factor $\sum_{j\ge1}8^{-j}=1/7$.
+\end{proof}
+
+
+\section{A restriction from the next equation at translation degree four}
+
+We combine the ordinary-polynomial formulation with the next
+equation in the degree filtration. In the notation of
+Theorem~\ref{thm:linear} we can exclude the whole kernel of the
+first map to a shorter list.
+
+\begin{theorem}\label{thm:noW}
+Suppose $k\ge12$, $Mv=\lambda v$ with $v\ne0$, $\lambda\ne0$,
+and $p=4$. In the notation of \eqref{eq:dualK}, we have
+\[
+                   h\in\mathcal L^0_n(c),\qquad L_0 h\ne0.
+\]
+Equivalently the lowest homogeneous part of $v$ has at least
+one monomial containing $x_{k-2}$. The number of possible independent
+leading directions, summed over all degrees for fixed $\lambda$,
+is at most
+\[
+                 \dim\mathcal L_n(c)-
+                     \binom{n-3}{\lfloor(n-3)/2\rfloor}
+                 \sim \frac1{56}\binom n{\lfloor n/2\rfloor}.
+\]
+\end{theorem}
+
+For the proof use ordinary multiaffine polynomials throughout.
+A contraction at one end reads the coefficient of a specified
+binary pattern there and removes those positions. Write $[a]_\ell$
+for such a contraction on the left, indexing it by the word $a$.
+Order the positions in a word from left to right at either end.
+Write $P_R$ for the restriction of $P$ to zero in its last
+position, removing that position. Put
+\[
+    \eta(x,y,z)=x(y-z),\qquad
+    S(x,y,z)=x+y+z,\qquad E(x,y,z)=xy+xz+yz .
+\]
+When the argument of $\eta$ is omitted use the first triple of
+the list. Define
+\[
+ c=\lambda^3,\quad
+ J=-c^{-1}[001]_\ell,\qquad K_*=-c^{-2}[000110]_\ell .
+\]
+For a polynomial $P$ on $s\ge6$ positions with last three
+variables $u,v,z$, we will use expressions on the right of the form
+\begin{equation}\label{eq:threeout}
+ P_R=(u+v)A+uv B+(E+2v S)Z .
+\end{equation}
+Here $A,B$ have the first $s-3$ positions as arguments and
+$Z$ the first $s-6$. Both $E$ and $S$ use the three positions
+immediately before $u,v,z$. In particular $A,B,Z$ are recovered
+by contractions on the right. For $A,B$ read $100,110$ and for
+$Z$ read $110000$.
+
+\begin{lemma}\label{lem:shortpair}
+Let $w$ have length $n\ge9$ and let $G$ have length $n-3$.
+Suppose $D^2w=DG=0$. Assume
+\begin{equation}\label{eq:shortleft}
+     [000]_\ell P=-c^2\eta K_*P
+                   \quad\text{for }P=w,Dw,G ,
+\end{equation}
+with $K_*P$ on the positions after the displayed triple.
+Assume also that \eqref{eq:threeout} holds for $w,G$ with
+\begin{equation}\label{eq:shortright}
+\begin{array}{c|ccc}
+ P & A&B& Z\\ \hline
+ w & Jw+2G & JDw & JG\\
+ G & K_*w & K_*Dw & K_*G .
+\end{array}
+\end{equation}
+Then $G=0$.
+\end{lemma}
+
+\begin{proof}
+We call a polynomial harmonic here if its derivative sum is zero.
+
+\paragraph{Contractions at the two ends.}
+Let $\mathcal B_s$ be the span of all right contractions to
+length $s$ of $w,Dw,G$, allowing an empty contraction.
+This family is closed under $D$, since differentiating the
+unremoved positions uses the full derivative sum minus the
+derivatives in the removed positions. It is closed under $J,K_*$
+as maps to shorter lengths. Indeed each of the six images on the
+three generators is a linear combination of right contractions
+by \eqref{eq:shortright}. A further right contraction commutes
+with the left one when there is room to apply both.
+
+Write $\Sigma U=U(t,t,t,x_1,x_2,\ldots)$ for identifying the first
+three positions with a single variable, and $\pi_i U=[t^i]\Sigma U$
+for $0\le i\le3$. If $U\in\mathcal B_s$, $s\ge6$, then
+\begin{equation}\label{eq:divfirst}
+            (x_1-t)(x_2-x_3)\ \mid\ \Sigma U .
+\end{equation}
+In fact \eqref{eq:shortleft} gives divisibility by $\eta$ of
+$[000]_\ell D^j U$ for every $j$, since the first six positions
+are untouched by the right contractions. Taylor expansion gives
+\[
+       \Sigma U=\sum_{j\ge0}\frac{t^j}{j!}
+                         ([000]_\ell D^j U)(x-t),
+\]
+which proves the assertion.
+
+Consider contractions $C$ that are linear combinations of
+$\pi_i P$ of the same contraction length, where $P$ is a
+composition of $J,K_*$ and their iterated commutators with $D$,
+including the empty composition. A commutator of a contraction
+means $[P,D]=PD-DP$, with the derivative sums on the input and
+output lists as appropriate. This is again a left contraction.
+The family of $C$ is closed under appending $J,K_*$ on the
+right of the expression for $C$ and taking commutators with $D$,
+since $[\pi_i,D]=(i+1)\pi_{i+1}$ with $\pi_4=0$.
+By \eqref{eq:divfirst} every $Cw,CG$ of length at least three
+is divisible by $x_2-x_3$.
+
+\paragraph{The last three lengths.}
+If $F=Cw$ or $CG$ has length $m=3,4,5$, we claim that $F_R=0$.
+It suffices to use $C=\pi_i P$ and work with $\Sigma$
+before taking the coefficient. Apply $P$ to the appropriate
+row of \eqref{eq:shortright}. There are $m+3\ge6$ positions
+left, so the right expression still has form
+\eqref{eq:threeout}. After applying $\Sigma$ the left side is
+divisible by the factor in \eqref{eq:divfirst}. Denote the
+specialized $Z$ by $Z(t)$, since all its positions have
+been identified with $t$.
+For $m=3$ the left side is $(u-t)v\,a(t)$ and for $m=4$ it is
+$(x_1-t)(u-v)a(t)$. Setting $u=v=0$ gives
+$3t^2 Z(t)=0$ or $(t^2+2tx_1)Z(t)=0$, respectively. Symmetry
+in $u,v$ now gives zero in either case.
+For $m=5$ the left side is $(x_1-t)(x_2-u)a(t,v)$.
+Setting $u=v=0$ gives
+\[
+ (x_1-t)x_2 a(t,0)=\big(x_1x_2+t(x_1+x_2)\big) Z(t).
+\]
+The coefficient of $x_1$ alone gives $Z(t)=0$, then $a(t,0)=0$.
+Symmetry in $u,v$ again forces the entire expression to vanish.
+
+\paragraph{Descent.}
+Write $j^3$ for appending three unused positions.
+Suppose one of the following two types of nonzero polynomials
+exists, of length $m\ge3$. Choose one of smallest length.
+\begin{enumerate}
+ \item $F=CG$ with $DF=0$.
+ \item $F=Cw$ with $DF=-3j^3 CG$ and $D CG=0$.
+\end{enumerate}
+The last three lengths are impossible. Indeed $F_R=0$ implies
+$F=zH$ with $z$ the last variable, so $H$ is the restriction of
+$DF$ at $z=0$. In the first case this is zero. In the second case
+$H$ uses at most the first $m-3$ positions and $zH$ cannot
+be divisible by $x_2-x_3$ unless zero. This also covers $m=3$.
+
+Thus $m\ge6$. In the second case $CG=0$ by minimality, so
+in either case $F$ is harmonic. Applying $C$ to the relevant
+row of \eqref{eq:shortright} gives \eqref{eq:threeout} with
+\[
+    A=C' w,\quad B=C'Dw,\quad Z=C'G,\qquad
+    C'=\begin{cases} C K_* &\text{in case 1},\\
+                      C J &\text{in case 2} .
+         \end{cases}
+\]
+A harmonic $F$ is determined by $F_R$ and $D^2 F_R=0$.
+In this last identity the coefficient of $v$ minus that of $u$
+is $2S D^2 Z+12 D Z$. The coefficient of a variable of $S$
+and the constant in those three variables give $D^2 Z=D Z=0$.
+The constant and linear terms in $u,v$ now give
+\[
+          4 D A+2 B+18j^3 Z=0,\qquad D^2 A+2 D B=0.
+\]
+In particular $D^2 A=0$. The contraction $C''=[C',D]$ satisfies
+\[
+      C''G=0,\qquad C''w=B-D A=-3D A-9j^3 Z .
+\]
+The latter polynomial is harmonic of length $m-3$. It must be
+zero by minimality in case 2. Thus $D A=-3j^3 Z$, so $A$ itself
+vanishes by the same minimality. This forces $Z=B=0$, contradicting
+$F\ne0$.
+
+It follows first that $\Sigma G=0$. Otherwise its highest
+nonzero coefficient in $t$ is harmonic, since $DG=0$, giving
+case 1. Now $K_*G=0$ by \eqref{eq:shortleft}.
+If $G\ne0$, use \eqref{eq:shortright} for $G$ and the calculation
+with $D^2 G_R=0$ above. We obtain
+\[
+        A=K_*w\ne0,\qquad D^2 A=0,\qquad K_*Dw=-2 D A.
+\]
+The Taylor formula for $\Sigma w$, using $D^2w=0$, reads
+\[
+       \Sigma w=-c^2(x_1-t)(x_2-x_3)(A-3tD A)
+\]
+where $A$ starts at the fourth remaining position. If $DA\ne0$,
+the coefficient of $t^2$ is nonzero and harmonic. Otherwise
+the coefficient of $t$ has this property. Both alternatives
+give case 2 since $\Sigma G=0$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noW}]
+By Corollary~\ref{cor:translate} the restriction after three
+derivatives has translation degree one. This remains true if
+we multiply in the square-zero algebra by
+$(\rho\mathcal A)^{-1}$ as in Theorem~\ref{thm:lift}, since this
+amounts to an invertible constant-coefficient differential operator
+in the ordinary formulation. Thus each homogeneous part on the
+remaining $n$ positions is killed by $D^2$. In particular
+$h\in\mathcal L_n^0(c)$ by Theorem~\ref{thm:linear}.
+
+Suppose $L_0 h=0$. By the exact sequence of that theorem write
+\[
+             h=\lambda^2 z_n(z_1-z_2)G(z_3,\ldots,z_{n-1}),
+                   \qquad DG=0.
+\]
+Let $w$ be the next lower homogeneous part in the ordinary
+formulation after the change of basis, allowing $w=0$.
+Write $a=z_{n-1}$, $b=z_n$. The equation in the next degree is
+\begin{align}
+ 0={}&(a+b)w_{00}+ab(Dw)_{00}+c z_1 w_R(z_2,\ldots,z_n)
+                    \notag\\
+    &+c^2 z_2(z_3-z_4)G_R(z_5,\ldots,z_n)
+       +(E+2b S)G_{00}(z_1,\ldots,z_{n-5})\notag\\
+    &-2c z_1(a+b)G(z_2,\ldots,z_{n-2}),
+                                          \label{eq:shortres}
+\end{align}
+where $E,S$ use $z_{n-4},z_{n-3},z_{n-2}$ and the two
+coefficients of $w$ with subscript $00$ use $z_1,\ldots,z_{n-2}$.
+
+Here are details of the conversion. The first line is
+\eqref{eq:dualK} on $w$. Use the full formula for $R^{(0)}$
+in the proof of Lemma~\ref{lem:couple} for the other lines.
+The square-zero input corresponding to $h$ has the form
+$(t_1-t_2)B$ in $W$, so the terms with $d_0$ and $\Phi$
+are zero. In ordinary coordinates $H$ sends $h$ to $z_1 h_R$
+on the shifted list and multiplication by a variable becomes
+differentiation. Thus $E^\dagger E$ of that lemma gives
+$z_2(\partial_n h)(z_3,\ldots,z_n,0)$, with the differentiated
+variable omitted. For $F$ apply the first two terms of
+\eqref{eq:dualK} to $\partial_2 h$. This gives
+\[
+      -\lambda^2\big((a+b)z_{n-2}+ab\big)G(z_1,\ldots,z_{n-3}).
+\]
+Apply those same two terms once more and differentiate in
+position $n-1$, as required by $F^\dagger$. The result is
+$-\lambda^2(E+2b S)G_{00}$. Finally $N$ gives the restriction
+of $h+bDh$ at its first position zero, shifting the other
+arguments one place to the left. These contributions, with
+their respective factors $\lambda^4,-\lambda^{-2},2\lambda$,
+give \eqref{eq:shortres}.
+
+Set $z_1=a=b=0$ in \eqref{eq:shortres}. Since $E$ is nonzero
+and does not use $z_2,z_3,z_4$, the result gives the factorization
+\[
+          [000]_\ell G=z_2(z_3-z_4) Z_*(z_5,\ldots,z_{n-5})
+\]
+where the arguments of the left side start at $z_2$.
+This follows by comparing the coefficients in $z_2,z_3,z_4$,
+and $Z_*=[000110]_\ell G$. Next set just $z_1=0$ and
+subtract the terms with $w$. Comparing again on those three
+positions gives
+\[
+    G_R=(a+b)A_G+ab B_G+(E+2b S)K_*G
+\]
+on the list starting at $z_5$. Indeed the last summand accounts
+for $-c^{-2}(E+2b S)Z_*$, and the remaining coefficients of
+$a,b$ must agree.
+
+Write $G_{00}$ as its part independent of $z_1$ plus
+$z_1[001]_\ell G$. Substitute the two formulas just obtained
+in \eqref{eq:shortres}. First read the terms divisible by $z_1$
+and then compare the other terms. For some $A_w,B_w$ this gives
+\begin{align*}
+    w_R&=(a+b)A_w+ab B_w+(E+2b S)JG,\\
+    w_{00}&=-c^2 z_2(z_3-z_4)A_G+cz_1(2G-A_w),\\
+    (Dw)_{00}&=-c^2 z_2(z_3-z_4)B_G-cz_1 B_w .
+\end{align*}
+Here the arguments of $w_R$ start at $z_2$, those of $A_w,B_w,G$
+in the last two lines start at $z_2$ as well, and $A_G,B_G$
+use $z_5,\ldots,z_{n-2}$. These identities give exactly
+\eqref{eq:shortleft} and \eqref{eq:shortright}, by reading
+the coefficients $001$ and $000110$ on the left.
+Lemma~\ref{lem:shortpair} now gives $G=0$, contradicting $h\ne0$.
+
+The dimension bound follows by projecting the leading directions
+along the kernel of the exact sequence. They form a graded space
+by filtering the eigenspace of translation degree at most four
+by ordinary degree. The stated asymptotic uses
+$\binom{n-3}{\lfloor(n-3)/2\rfloor}/\binom n{\lfloor n/2\rfloor}
+\to 1/8$.
+\end{proof}
+
+
+\section{Descent through all the triples at translation degree four}
+
+We now rule out the remaining leading directions of
+Theorem~\ref{thm:noW}. The extra information we need comes from
+contracting the equation on the next degree at the two ends in
+different orders.
+
+\begin{theorem}\label{thm:five}
+For $k\ge12$, if $Mv=\lambda v$, $v\ne0$ and $\lambda\ne0$, then
+\[
+                 (x_1+\cdots+x_k)^5 v\ne0 .
+\]
+Equivalently the translation degree $p$ of $P$ is at least five.
+\end{theorem}
+
+Use the notation of the previous section and suppose $p=4$.
+Set
+\[
+ H=\lambda^{-2}h,\qquad H_i=J^i H,\qquad
+ \tau=-[01]_\ell,\qquad T_i=\tau H_i,\qquad T=T_0 .
+\]
+We use $[a]_r$ for right contractions, still reading the bits
+of $a$ in order from left to right. Let $r$ be the largest
+index with $H_r\ne0$, and set $s=n-3r$. By
+Theorem~\ref{thm:noW}, $r\ge1$. The proof of
+Theorem~\ref{thm:linear} shows that $s\ge3$. Indeed the
+terminal all-zero word gives zero also in the case of no
+remaining variables, by $c\ne2$. On every list of length at
+least three that occurs before the terminal word, we have
+\begin{align}
+ H_i&=c(x_1-x_3)H_{i+1}+(x_1-x_2)T_i,\notag\\
+ (H_i)_R&=(u+v)H_{i+1}+uv D H_{i+1},\qquad D^2 H_i=0 .
+                                                  \label{eq:Hchain}
+\end{align}
+The first two terms use the remaining arguments on the right,
+and $u,v,z$ denote the last three positions in the second line.
+These formulas follow from \eqref{eq:linL}, \eqref{eq:linrotate}
+and the vanishing of every word containing a one. In particular
+\begin{equation}\label{eq:lastH}
+             H_r=(x_1-x_2)z\,g,\qquad Dg=0 ,
+\end{equation}
+where $g$ has length $s-3$.
+
+Write $G_i=[1]_r T_i$ and let $j$ append one unused position.
+Since the two first variables of $H_i$ have no joint coefficient,
+$D T_i=\tau D H_i$ and $D^2T_i=0$. By \eqref{eq:Hchain},
+whenever $T_i$ has at least three positions,
+\begin{align}
+ T_i &=(u+v)T_{i+1}+uv D T_{i+1}+zG_i,\notag\\
+ D G_i &=-3j^2 D T_{i+1}.
+                                              \label{eq:Tchain}
+\end{align}
+Here $u,v,z$ are now the last three positions of $T_i$.
+The second line follows by taking $D^2$ of the first.
+Thus $T_i$ is obtained from $T$ by $i$ right contractions
+$[100]_r$, and likewise for $H_i$ from $H$.
+
+\subsection*{The next equation}
+
+Keep $w$ from the proof of Theorem~\ref{thm:noW}, so $D^2w=0$.
+For a list ending in $l,t,a,b$ define
+\[
+     \Xi(X,Z)=(l+t+2b)X+\big(lt+2b(l+t)\big)Z ,
+\]
+where $X,Z$ use the positions before these four.
+Write $P_0=[0001]_\ell$ and
+\[
+             U_i=([01]_r-2[10]_r)H_i,\qquad U=U_0 .
+\]
+In particular $U_i=J^i U$. On the list $z_1,\ldots,z_n$,
+with $a=z_{n-1}$ and $b=z_n$, the equation after
+\eqref{eq:dualK} is
+\begin{align}
+ 0={}&(a+b)w_{00}+ab(Dw)_{00}+c z_1 w_R
+           +c^2 z_2 U+\Xi(T_{00},(DT)_{00})\notag\\
+     &-2c z_1 (T+b DT)+\tfrac32 c z_1 D(h_R).
+                                                   \label{eq:longres}
+\end{align}
+Here $w_R,h_R$ start at $z_2$, the $U$ term starts at $z_3$,
+and $T+b DT$ uses $z_2,\ldots,z_{n-1}$ for $T,DT$.
+As before, a subscript $00$ reads the two first coefficients
+with exponent zero, using the initial positions of the new list.
+
+For clarity, apply the formula for $R^{(0)}$ in the proof of
+Lemma~\ref{lem:couple}. In ordinary variables, $G(t_1+t_2)h$
+in that formula gives $c h_R$ on the list starting at $z_2$,
+by the two lines of \eqref{eq:Hchain}. This cancels the other
+$d_0$ term. Since $Gh=-c z_1 h_R$, the contribution of $-3\Phi$
+is the last term of \eqref{eq:longres}. The $E^\dagger E$ term
+gives $c^2z_2[01]_rH$ with its prefactor included. For the
+$F^\dagger F$ term the first application of $F$ gives
+$-\lambda^2((a+b)T+ab DT)$. Its derivative sum is
+$-\lambda^2(2T+2(a+b)DT)$. Applying the first two terms of
+\eqref{eq:dualK} and differentiating in position $n-1$ gives
+$-\lambda^2\Xi(T_{00},(DT)_{00})$. Finally the $N$ term is
+obtained by setting the first argument to zero in $h+bDh$
+and shifting. By \eqref{eq:Hchain} it contributes both the term
+with $T+bDT$ and $-2c^2 z_2 [10]_r H$, since
+$[10]_r H=H_1+b D H_1$.
+
+Set $z_1=z_2=a=b=0$ in \eqref{eq:longres}. The coefficients
+of $l+t$ and $lt$ give $[0000]_\ell T=[0000]_\ell DT=0$.
+Restoring $a,b$ gives the same vanishing for $w,Dw$.
+Thus
+\begin{equation}\label{eq:P0}
+       [000]_\ell V=x_1 P_0 V\qquad(V=w,Dw,T,DT),
+\end{equation}
+where $x_1$ is the first remaining variable. Taking $z_1=0$
+and dividing by $z_2$ gives
+\begin{equation}\label{eq:Urule}
+ U=-c^{-2}\big((a+b)P_0w+abP_0 Dw+\Xi(P_0 T,P_0 DT)\big).
+\end{equation}
+The coefficient of $z_1$ in \eqref{eq:longres} gives the
+first of the following two rules. To get the other, apply
+$\tau J^i$ to \eqref{eq:Urule} and use \eqref{eq:Tchain}.
+Put $M_i=-c^{-2}\tau J^i P_0$. In either rule, for a polynomial
+with at least five positions ending in $u,v,z$, we have
+\begin{equation}\label{eq:longright}
+\begin{split}
+ w_R={}&(u+v)Jw+uv JDw+\Xi(JT,JDT)
+              +2(T+vDT)-\tfrac32 D(h_R),\\
+ (G_i)_R={}&(u+v)M_i w+uv M_i Dw+\Xi(M_iT,M_iDT)
+              +2(T_{i+1}+v D T_{i+1}).
+\end{split}
+\end{equation}
+In this display the last pair for $\Xi$ is $u,v$.
+In particular all the terms of \eqref{eq:longright} are
+defined before making any further left contractions.
+
+\subsection*{Families of contractions}
+
+Let $\mathcal H$ be the family of spaces spanned, at each length,
+by all right contractions of $H,DH$. Define $\mathcal B$ in
+the same way with generators $H,DH,w,Dw,T,DT$.
+Both families are closed under $D$. As in the proof of
+Lemma~\ref{lem:shortpair}, one can subtract derivatives in the
+removed positions from the full derivative sum. The first line of
+\eqref{eq:Hchain} gives, for $V\in\mathcal H$ of length at
+least three,
+\begin{equation}\label{eq:Honleft}
+      V(t,t,x,\ldots)=c(t-x)JV,\qquad JDV=DJV .
+\end{equation}
+Indeed the same left decomposition holds after differentiation,
+and all the right contractions in question leave the first three
+positions untouched. Also $J$ preserves $\mathcal H$ by the
+right rule for $H$.
+
+For $V\in\mathcal B$ of length at least four, \eqref{eq:P0}
+holds and $P_0 V\in\mathcal H$. To see this for the generators
+outside $\mathcal H$, read $10,11,1000,1100$ at the right of
+\eqref{eq:Urule}. On $\mathcal H$, $[000]_\ell$ vanishes.
+It follows that $\mathcal B$ is closed under $M_i$ since
+$\tau J^i$ on right contractions of $H,DH$ gives right
+contractions of $T_i,DT_i$. It is also closed under $J$.
+Indeed from the first line of \eqref{eq:longright} read the
+patterns $100,110,10000,11000$ on $w$. The last two summands
+contribute only right contractions of the generators.
+These closure properties extend to commutators with $D$.
+
+Use $\Sigma,\pi_i$ from Lemma~\ref{lem:shortpair}, and set
+$\beta_i=[1]_\ell\pi_i$ for $0\le i\le3$. For $V\in\mathcal B$
+of length at least four, Taylor expansion of \eqref{eq:P0} gives
+\begin{equation}\label{eq:beta}
+ \Sigma V=(x_1-t)\sum_{a\ge0}\frac{t^a}{a!}
+                  (P_0D^a V)(x_2-t,x_3-t,\ldots).
+\end{equation}
+Consequently $\beta_i V\in\mathcal H$, since this family
+is closed under $D$. Also $\beta_i$ kills $\mathcal H$.
+Consider all the contractions
+\begin{equation}\label{eq:Cfamily}
+        C=J^r\beta_i P,\qquad X=J^{r-1}\beta_i P,\qquad C=J X ,
+\end{equation}
+where $P$ ranges over compositions of $J,M_j$ and their
+iterated commutators with $D$, including the empty composition.
+Allow linear combinations at equal length.
+Each of the two families $C,X$ is closed on $\mathcal B$ under
+taking commutators with $D$. In fact $[\beta_i,D]=(i+1)\beta_{i+1}$
+with $\beta_4=0$, and \eqref{eq:Honleft} applies to every $J$
+after $\beta_i$. Every $X V$ belongs to $\mathcal H$. Every
+$C V$ is a linear combination of right contractions of $H_r,DH_r$.
+In particular
+\begin{equation}\label{eq:deltac}
+        (x_1-x_2)\mid C V
+       \quad\text{whenever }V\in\mathcal B
+            \text{ and at least two positions remain}.
+\end{equation}
+Both $X$ and $C$ kill $\mathcal H$ because $M_i$ vanishes there
+and $J$ preserves it.
+
+\subsection*{The last positions}
+
+We give the descent in detail since the overlap of the left and
+right contractions matters at short lengths. Use the following
+notation for either row of \eqref{eq:longright}:
+\[
+ (Z,L,h_0)=(w,J,0)\quad\text{or}\quad (G_i,M_i,i+1).
+\]
+Here $h_0$ is an index, unrelated to the polynomial $h$.
+Write $F=C Z$ and $m$ for its length. When $m\ge5$, its
+restriction to zero in the last position is
+\begin{equation}\label{eq:Crule}
+ F_R=(u+v)C Lw+uv C LDw+\Xi(C LT,C LDT)
+                   +2(C T_{h_0}+v C DT_{h_0}).
+\end{equation}
+The term with $D(h_R)$ is killed. The rule also holds with
+$X$ in place of $C$ when the length after $X$ is at least five.
+
+\paragraph{Length one.}
+We claim $F(0)=0$. First take the $X$ of \eqref{eq:Cfamily},
+leaving four positions. Then \eqref{eq:Crule} holds with $X$
+in place of $C$ and the $\Xi$ term omitted. To verify this when
+$r\ge2$, stop just before the last $J$ of $X$, with seven
+positions remaining, say $a,b,d,e,u,v,z$. The rule at this stage
+holds because the contraction includes $\beta_i$. Put $a=b=d=t$.
+The left side and the terms outside $\Xi$ vanish by
+\eqref{eq:Honleft}. The remaining term is
+\[
+ (t+e+2v)A(t,t)+\big(te+2v(t+e)\big)B(t,t).
+\]
+So $A(t,t)=B(t,t)=0$, and the last $J$ kills the $\Xi$ term.
+For $r=1$, stop just before $\beta_i$, leaving eight positions.
+Identify the first three with $t$ and set the fourth equal to $t$.
+This time \eqref{eq:beta} gives the vanishing, including that of
+the term with $D(h_R)$. The same expression with
+$A(t,t,t),B(t,t,t)$ shows that $\beta_i$ kills the $\Xi$ term.
+
+Now identify the first two of the four positions of $XZ$
+with $t$, the third being $v$ and the fourth zero. By
+\eqref{eq:Honleft} we obtain
+\[
+ c(t-v) F(0)
+      =(t+v)A(t)+tv B(t)+2\big(S(t,t)+v W(t,t)\big),
+\]
+where $S=X T_{h_0}$ and $W=X DT_{h_0}$.
+Thus $S(0,0)=0$ for all these $X$, and hence
+$W(0,0)=(DS)(0,0)$ by commutator closure.
+The coefficients of $t$ and $v$ on the right are equal, proving
+the claim.
+
+\paragraph{Length two.}
+Now $F=(x_1-x_2)b_0$ for a scalar $b_0$. Apply the rule for
+$X$ on five positions, identifying the first two with $t$.
+By \eqref{eq:Honleft} the result is
+\begin{align*}
+ c(t-u)v b_0={}&(u+v)A(t)+uv B(t)+(2t+2v)a_0+(t^2+4vt)a_1\\
+               &+2c(t-u)(b_1+v b_2),
+\end{align*}
+where $b_1=C T_{h_0}$ and $b_2=C DT_{h_0}$ are scalars.
+Set $u=v=0$ to get $a_0=-c b_1$ and $a_1=0$.
+The coefficients of $u$ and $v$ then give
+\begin{equation}\label{eq:twoCb}
+              A(t)=2c b_1,\qquad b_0=2b_2 .
+\end{equation}
+When $Z=G_i$, the left side of
+\[
+       D(C G_i)+[C,D]G_i=-3j^2 C DT_{i+1}
+\]
+is divisible by $x_1-x_2$ and the right side is constant.
+Thus $b_2=0$ and $C G_i=0$.
+
+We next prove $C Dw=0$ and $C w=0$ at length two when
+$P$ in \eqref{eq:Cfamily} is nonempty. We need the vanishing
+of $C DT$ at length zero. Write $C=C_* L$ first, where
+$C_*$ is a contraction of the same family and $L$ is $J$ or
+$M_i$. Then $C_* Z$ has length five for the corresponding row.
+For every $a\ge0$ with $C_*T_a$ of length three,
+\eqref{eq:Tchain} gives
+\[
+ C_*T_a=(x_1+x_2)C_* T_{a+1}+x_1x_2 C_* DT_{a+1}+z C_* G_a .
+\]
+The last term vanishes by the length-two result.
+The rest is symmetric in $x_1,x_2$, so \eqref{eq:deltac}
+forces $C_*T_a=0$, and also $C_* DT_a=0$ by commutator
+closure. In \eqref{eq:Crule} for $C_*Z$, put $u=v=0$.
+Again a symmetric expression in $x_1,x_2$ must be divisible
+by their difference. This gives
+\begin{equation}\label{eq:emptyCL}
+                    C_* LT=C_* LDT=0 .
+\end{equation}
+The same equalities hold with any iterated commutator of $L$
+with $D$ in place of $L$. Indeed commute $D$ past $C_*$,
+use closure of the $C_*$ family, and use $D^2 T=0$.
+This proves the assertion for nonempty $P$ by \eqref{eq:twoCb}
+and commutator closure. We return to the case of empty $P$ below.
+
+\paragraph{Lengths three and four.}
+At either length \eqref{eq:Crule} holds with $\Xi$ omitted.
+Indeed apply the rule for $X$ and set the first three positions
+to $t$. For $m=3$ only the $\Xi$ term survives, giving
+\[
+           (2t+2v)A(t)+(t^2+4vt)B(t)=0 .
+\]
+The constant and linear terms in $v$ force $A=B=0$.
+For $m=4$ the expression instead is
+$(t+e+2v)A(t,t)+(te+2v(t+e))B(t,t)$
+with $e$ a separate variable. As at length one the final $J$
+kills this term.
+
+For $m=3$ put $S=C T_{h_0}$, $W=C DT_{h_0}$ on one position.
+Then \eqref{eq:deltac} gives $S(0)=0$ by setting $u=v=0$,
+and $W(0)=S'$ by commutator closure. Hence $S(u)+v W(u)$
+is symmetric in $u,v$. The whole restriction $F_R$ is symmetric
+and divisible by $u-v$, so vanishes by multiaffinity.
+If $Z=G_i$, the expression
+$D(C G_i)+[C,D]G_i=-3j^2 C DT_{i+1}$ is divisible by $u-v$,
+while the right side omits $v$. Thus $C DT_{i+1}=0$.
+We also obtain $C T_{i+1}=0$ from $S'=W(0)$.
+Since $F_R=0$ for all $C$, the restriction of $DF$ at the
+last zero now vanishes as well, giving $F=0$.
+
+For $m=4$ the polynomial $C T_{h_0}$ on two positions is
+a scalar times their difference. Its last derivative is
+$C G_{h_0}$ on one position, with zero constant by the
+length-one result. So $C T_{h_0}=C DT_{h_0}=0$.
+The restriction $F_R$ is symmetric in $u,v$ and divisible
+by $x_1-u$, since $u$ is now the second position. This forces
+$F_R=0$ by multiaffinity. Again for $Z=G_i$ we get $F=0$
+using \eqref{eq:Tchain} and the commutators.
+
+\subsection*{The three shortest possible final lists}
+
+We use \eqref{eq:Urule} to dispose of $s=3,4,5$ and to complete
+the case $m=2$. By \eqref{eq:lastH}, $U_r$ is $x_1 g$ if
+$s=3$, and $(x_1-x_2)g_R$ for $s\ge4$. Here $g$ is a scalar
+at $s=3$. When $s=3,4,5$, apply $J^{r-1}$ to
+\eqref{eq:Urule}, leaving $s+1$ positions in $U_{r-1}$.
+At $s=3$ set the first two to $t$ to obtain, absorbing the
+common factor on the right,
+\[
+       c(t-a)b\,g=(a+b)A(t)+ab B(t)
+                  +(2t+2b)d_0+(t^2+4bt)d_1 .
+\]
+The constant in $a,b$ gives $d_0=d_1=0$. The two single
+coefficients must now agree, forcing $g=0$.
+At $s=4,5$ setting the first three positions to $t$ kills
+the left side and the coefficients of $a+b,ab$, by
+\eqref{eq:Honleft}. The $\Xi$ term is killed by a final $J$
+just as at lengths three and four above. Thus $U_r$ is symmetric
+in its last two positions and vanishes when both are zero.
+For $s=4$ this contradicts $U_r=(x_1-x_2)g_R$ with $g$
+a nonzero constant. For $s=5$ symmetry and divisibility by
+$x_1-x_2$ force $U_r=0$, again impossible since $Dg=0$.
+
+For $s=6$, $U_r$ has length four. Apply $J^r$ to
+\eqref{eq:Urule} and put $a=b=0$. The term $\Xi$ specializes
+to a symmetric expression divisible by $x_1-x_2$. Therefore
+\[
+                J^r P_0 T=J^r P_0 DT=0.
+\]
+Since $P_0 T,P_0 DT$ are in $\mathcal H$, $J$ commutes with
+their derivative sums. Formula \eqref{eq:beta} and $D^2 T=0$
+show that $J^r\beta_i DT=0$ for every $i$.
+This covers exactly the remaining $C$ with $Cw$ of length
+two and $P$ empty. Hence \eqref{eq:twoCb} and commutator
+closure give $Cw=C Dw=0$ at length two without exception.
+
+\subsection*{Finishing the descent}
+
+For all $m\ge2$ we claim that every $C G_i$ of length $m$
+is zero and that no $Cw$ of length $m$ can be nonzero and
+harmonic. At a given length we allow arbitrary linear combinations
+of the contractions with that length of output on the same input.
+For the short lengths we proved all the assertions by linear
+identities, using that commutators stay in the same family.
+At length five \eqref{eq:Crule} gives $F_R=0$ by the
+length-two result, \eqref{eq:emptyCL} and the vanishing for
+$C T_a,C DT_a$ of length three. This proves the assertion
+there as at length four.
+
+Suppose $m\ge6$ and use induction. First $C T_a=C DT_a=0$
+at lengths from two through $m-2$. Indeed at length two
+we used the constant of $C G_a$ at length one, and at length
+three the vanishing of $C G_a$ at length two. At length four
+use \eqref{eq:Tchain} and the already established vanishing
+of $C T_{a+1},C DT_{a+1}$ at length one and $C G_a$ at
+length three. At each further length use the same recursion,
+with the derivative identity following by commutator closure.
+This argument applies also with $C L$ in place of $C$.
+
+For $m\ge7$ it follows that the last two terms of
+\eqref{eq:Crule} vanish. At $m=6$ we still have to remove
+$\Xi(C LT,C LDT)$. On setting $u=v=0$ this gives
+\[
+         (x_2+x_3)A(x_1)+x_2x_3 B(x_1) .
+\]
+It is divisible by $x_1-x_2$. Putting $x_1=x_2$ and comparing
+the constant and linear terms in $x_3$ proves $A=B=0$.
+Thus in all cases
+\begin{equation}\label{eq:bare}
+        F_R=(u+v)A+uv B,\qquad A=C' w,\quad B=C'Dw,\qquad C'=C L .
+\end{equation}
+If $F$ is harmonic then $D^2 F_R=0$, so $B=-2D A$ and
+$D^2 A=0$ by comparing coefficients. Now
+\[
+                  [C',D]w=B-D A=-3D A
+\]
+is harmonic at length $m-3$ and vanishes by induction.
+Then $A$ is itself harmonic and vanishes too.
+A harmonic polynomial is determined by its restriction at
+the last zero, so $F=0$. For $F=C G_i$ we have
+$C D G_i=-3j^2 C DT_{i+1}=0$. Hence the space of such $F$
+is closed under $D$, and any nonzero element would yield a
+nonzero harmonic element by taking a last nonvanishing derivative.
+This proves both assertions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+By Proposition~\ref{prop:harm} it suffices to exclude $p=4$.
+In the notation above we have $s\ge6$. Apply $J^r$ to
+\eqref{eq:Urule}. Its $\Xi$ term vanishes. Indeed the two
+coefficients have length $s-6$, and $J^r P_0$ is the contraction
+$J^r\beta_0$ in the family \eqref{eq:Cfamily}. For $s\ge8$
+use the vanishing just proved for the contractions of $T,DT$.
+For $s=6$ we proved this separately. For $s=7$ set $a=b=0$
+and use the same three-variable comparison as for $m=6$.
+We conclude that the harmonic polynomial
+\[
+                 (x_1-x_2)g(x_3,\ldots,x_{s-1})
+\]
+has restriction at the last zero equal to
+\[
+ U_r=(a+b)A+abB,\qquad
+       A=-c^{-2}J^r P_0 w,\qquad B=-c^{-2}J^r P_0 Dw .
+\]
+The argument after \eqref{eq:bare} now applies at length
+$s-4\ge2$ to $A$ and the commutator, giving $A=B=0$.
+It follows that $g=0$, a contradiction to \eqref{eq:lastH}.
+\end{proof}
+
+For $5\le k<12$ the same conclusion follows from the finite
+certificates in \cite{columns}, since $p=k$ at every certified
+width. The descent for $k\ge12$ is independent of those certificates.
+It excludes the first possible translation degree left by the
+leading equation. To establish full order by translation one
+would need to prove $p=k$.
+
+\section{Gaps between free positions}
+
+We return to the ordinary degree $d=\deg P=k-r$, where $r$ is
+the minimum degree of the eigenvector in $H_k$. Here and in this
+section an eigenvector is nonzero and its eigenvalue is nonzero.
+A periodic sequence of words gives a stronger lower bound on $d$
+than Theorem~\ref{thm:path}. This argument does not require the
+periodic sequence to contain a monomial of minimum degree.
+
+\begin{theorem}\label{thm:gaps}
+For $k\ge5$ one has
+\[
+ k+1\le \left\lfloor\frac{(d+2)^2}{4}\right\rfloor .
+\]
+For $k\ge25$ the stronger bound
+\[
+ k+1\le \left\lfloor\frac{(d+1)^2}{4}\right\rfloor,
+ \qquad d\ge \lceil 2\sqrt{k+1}\rceil-1
+\]
+holds without using any finite order certificates.
+\end{theorem}
+
+Call a position occupied ($X$) in a monomial if its variable occurs,
+and free ($Y$) otherwise. Use the basis from \cite[Section 3]{tests},
+in which a monomial $x_I$ stands for
+\[
+                 x_I\prod_{j\notin I} f(x_1+\cdots+x_j).
+\]
+The change of basis preserves the whole part of minimum degree.
+For clarity, the two transition rules we need are as follows.
+\begin{itemize}
+\item A word starting with $X$ loses this letter and appends $Y$.
+\item A word starting with $Y$ loses this letter, appends $Y$,
+then changes an even number of free positions to $X$, possibly none.
+\end{itemize}
+Indeed extraction of the outgoing variable from the product of
+prefix factors gives the first rule directly. In the second rule,
+after factoring out the basis element for the shifted word,
+the multiplier is $1$ plus the sum of $g(s_j)$ over its free
+places, with $s_j=x_1+\cdots+x_j$. In the variables
+$\theta_j=x_j/f(s_{j-1})$ of Theorem~\ref{thm:path} with $T=0$,
+one has $g(s_j)=\cos(\theta_1+\cdots+\theta_j)$.
+Multiplication by a product of the $\theta_i$ at free positions
+changes those positions to $X$, since
+$\theta_i f(s_i)=x_i$. This gives the second rule.
+
+Draw a directed edge for each nonzero matrix entry, from the
+input word to the output word. Restrict the graph to the support
+of the eigenvector in this basis. Each vertex has an incoming edge
+in the restricted graph, by the eigenvector equation. Every word
+in the graph has at most $d$ free positions. In particular any word
+can be reached by a path in this graph of any prescribed length,
+and the graph contains a directed cycle.
+
+\begin{proposition}\label{prop:cost}
+In any word of this support, fix a suffix of length $h$.
+Let $a$ be the number of free positions before the suffix and
+put $q=d-a$. The number of occupied positions in the suffix
+is at most $\lfloor q^2/2\rfloor$.
+In particular for a minimum-degree monomial with $q$ free
+positions in the suffix, the number $s$ of occupied positions
+there satisfies $s\le\lfloor q^2/2\rfloor$.
+\end{proposition}
+\begin{proof}
+Follow a path of length $h$ to this word. The $a$ free positions
+in its prefix were present and free throughout. Suppose $b$ steps
+remove a $Y$ from the front. All these $b$ positions were already
+free at the start, so $b\le q$. At the $j$th such step counted
+from the end, $j-1$ further positions must stay free to be
+removed as $Y$. After removal and insertion and before the
+changes to $X$, the number of free positions is at most $d$.
+At most $q-j+1$ can change, and the number changing is even.
+Each occupied position in the final suffix has changed once.
+Their number is therefore bounded by
+\[
+   \sum_{j=1}^b 2\left\lfloor\frac{q-j+1}{2}\right\rfloor
+   \le\sum_{i=1}^q 2\left\lfloor\frac{i}{2}\right\rfloor
+   =\left\lfloor\frac{q^2}{2}\right\rfloor .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gaps}]
+Repeat a directed cycle in both directions. Call a step an event
+if it removes a $Y$. There must be events since every other step
+increases the number of free positions by one. Write $t_i$ for
+their times in increasing order, $g_i=t_{i+1}-t_i$ and $L=\max_i g_i$.
+Immediately after an event at least one position is free.
+Otherwise the word consists of $k$ letters $X$ and reaches the
+all-free word after $k$ steps. This forces $d=k$, in which case
+the theorem holds directly. We may thus suppose $L\le d<k$.
+
+Put $m=\lfloor k/L\rfloor$ and
+$N_i=\#\{j:t_i<t_j\le t_i+k\}$. Immediately after step $t_i$
+all $N_i$ positions scheduled to leave as $Y$ in the next $k$
+steps are already free. Indeed an occupied position cannot
+become free before it leaves. Over the next $g_i-1$ steps another
+$g_i-1$ free positions are appended. Consequently
+\begin{equation}\label{eq:reserve}
+           m+g_i-1\le N_i+g_i-1\le d .
+\end{equation}
+This gives $m+L-1\le d$ and
+\[
+          k+1\le (m+1)L\le (d+2-L)L\le (d+2)^2/4.
+\]
+
+For $k\ge25$ we now have $d\ge9$. If $m+L\le d$ we are done,
+so take $d=m+L-1$. We need one restriction on words with $d$
+free positions. Each begins with $Y$, and at least one of
+positions $2,3,4$ is free. In fact \eqref{eq:K} forces the
+coefficient of $t_1t_2t_3$ in the lowest part $u$ to vanish,
+as a polynomial in the other variables. Extract $z_1z_n$
+on its left side. Only the term $z_n D$ can contribute.
+The restriction thus follows from Theorem~\ref{thm:lift}.
+
+Suppose $g_i=L$. Then $N_i=m$, and immediately after $t_i$
+the only free positions are those scheduled for the next $m$
+events, by \eqref{eq:reserve}. Just before $t_{i+1}$ the word
+has $d$ free positions. If $k-L\ge3$, its first four positions
+were present immediately after $t_i$. Hence
+\begin{equation}\label{eq:slow}
+                  g_i=L\quad\Longrightarrow\quad g_{i+1}\le3 .
+\end{equation}
+If $k-L<3$, then $k\le d+2$, which suffices.
+
+For $L\le3$ one has $k+1\le3(d-1)\le(d+1)^2/4$.
+For $L\ge4$ start with a gap $g_i=L$. Since $N_i=m$,
+\[
+              k+1\le g_i+g_{i+1}+\cdots+g_{i+m}.
+\]
+For $L=4$ no two consecutive gaps equal four.
+The sum is at most $7(m+1)/2+1/2=(7d-13)/2$,
+at most $(d+1)^2/4$ for $d\ge9$.
+For $L\ge5$ bound the first two gaps by $L+3$ in total.
+In the rest each consecutive pair has sum at most $2(L-1)$
+by \eqref{eq:slow}, with a possible unpaired term at most $L$.
+This yields
+\[
+        k+1\le L+3+(m-1)(L-1)+1=m(L-1)+5
+                  \le d^2/4+5 .
+\]
+For $d\ge10$ this is at most $(d+1)^2/4$, and for $d=9$
+the integer part of the bound is $25$, as required.
+\end{proof}
+
+\section{A linear bound by removing the last free position}
+
+There is a more effective way to use the two degrees together.
+For nonzero $w\in H_h$ set
+\[
+  \nu(w)=\min\{|I|:w_I\ne0\},\qquad
+  \tau(w)=\max\{j:(x_1+\cdots+x_h)^j w\ne0\}.
+\]
+Thus $h-\nu(w)$ is the ordinary degree in the complementary
+polynomial model, $\tau(w)$ its degree under common translation.
+Always $\nu(w)+\tau(w)\le h$. Multiplication by any unit of
+$H_h$ preserves both quantities.
+
+\begin{theorem}\label{thm:linbound}
+Let $M_k v=\lambda v$ with $v\ne0$ and $\lambda\ne0$.
+Put $d=k-\nu(v)$ and $p=\tau(v)$. Then
+\[
+                   k\le 3d+p\le 4d.
+\]
+More precisely, suppose setting the first $s$ positions to zero
+leaves a nonzero vector $w$ on $k-s$ positions. Then
+\begin{equation}\label{eq:linbound}
+       k-s\le 3(d-s)+\tau(w),\qquad
+       k+3s\le4d,\qquad k+2s\le3d+p.
+\end{equation}
+One may always take $s=2$ for $k\ge7$.
+\end{theorem}
+
+The main estimate concerns arbitrary inputs to a full passage
+of the window. For $x=(x_1,\ldots,x_h)$ and $y=(y_1,\ldots,y_h)$
+write $s_i=x_i+\cdots+x_h$ and $q_i=y_1+\cdots+y_i$, with $q_0=0$.
+Use the normalized map
+\begin{align}
+ R_h u
+    &= \frac{M_h^h u}{\prod_{i=1}^h f(q_i)}
+     =[x_1\cdots x_h]\,u(x)
+          \prod_{i=1}^h\frac{f(s_i+q_i)}{f(q_i)} .
+ \label{eq:fullmap}
+\end{align}
+The equality follows by leaving all $h$ coefficient extractions
+to the end. At length zero use the identity map.
+
+\begin{lemma}\label{lem:passage}
+If $\nu(u)\ge h-b$ and $R_h u\ne0$, then
+\[
+             h-\tau(R_h u)\le 3b .
+\]
+In particular $\nu(R_h u)\le 3b$.
+\end{lemma}
+\begin{proof}
+For $h\ge2$ we may suppose $u$ supported on the monomials
+$\mathcal D_h$ which do not contain $x_2$ without $x_1$.
+Indeed the graph of $\ker M_h^h$ in \cite[Section 5]{columns}
+allows the forbidden coefficients to be prescribed arbitrarily.
+The vector in that kernel with the same forbidden coefficients
+as $u$ has minimum degree at least $h-b$ if nonzero. This follows
+also from its lowest part $(x_2-x_3-\cdots-x_h)w(x_3,\ldots,x_h)$,
+whose coefficients containing $x_2$ determine $w$.
+Subtract that vector. In particular $R_h$ is injective on the
+span of $\mathcal D_h$.
+
+Induct on the length. For $b=0$ the input is a multiple of the
+full monomial and the output is constant, so $\tau(R_hu)=h$.
+For $b\ge1$ lengths at most two need no argument.
+Suppose now $h\ge3$ and write $u=x_h u_1+u_0$.
+If $u_0=0$ then $R_hu=R_{h-1}u_1$ with an unused last position,
+by \eqref{eq:fullmap}. Both the length and the translation
+degree increase by one on adjoining that position. Apply induction
+with the same $b$.
+
+If $u_0\ne0$ then $u_0$ is supported on $\mathcal D_{h-1}$
+and $C=R_{h-1}u_0\ne0$. It has input budget $b-1$, since
+$\nu(u_0)\ge (h-1)-(b-1)$. Write $q=q_{h-1}$ and
+$R_hu=A+y_h B$. Only the final factor of \eqref{eq:fullmap}
+involves $y_h$, and that factor is
+$1+x_h g(q)+x_h y_h g'(q)$. Consequently
+\begin{equation}\label{eq:lastfree}
+                  B=g'(q)C,\qquad g'(q)=-q+O(q^2).
+\end{equation}
+For $a=\tau(R_hu)$ expand $(q+y_h)^{a+1}(A+y_h B)=0$.
+This gives
+\[
+        q^{a+1}A=0,\qquad q^{a+1}B=-(a+1)q^a A.
+\]
+In particular $q^{a+2}B=0$. By \eqref{eq:lastfree},
+$q^{a+3}C=0$ even if $B=0$. Thus $\tau(C)\le a+2$ and
+\[
+             h-a\le (h-1)-\tau(C)+3\le3b.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linbound}]
+Take $h=k-s$. During $h$ steps the last $s$ positions of the
+input are passive and become the first $s$ positions of the output.
+Setting these to zero and deleting them gives
+\[
+             \lambda^h w=M_h^h u,\qquad
+             u=v(x_1,\ldots,x_h,0,\ldots,0).
+\]
+Since $\nu(u)\ge k-d=h-(d-s)$, Lemma~\ref{lem:passage}
+gives the first inequality in \eqref{eq:linbound}.
+The other two follow from $\tau(w)\le h-\nu(w)\le d-s$
+and $\tau(w)\le p$. For the latter inequality setting the
+variables to zero takes the original sum of the variables to
+the sum on the shorter list. Use $s=0$ for the first assertion
+of the theorem. Theorem~\ref{thm:slots} permits $s=2$.
+\end{proof}
+
+\section{The same linear relations at opposite ends}
+
+Let $E_j=x_1+\cdots+x_j$ in $H_j$. Use the spaces
+\[
+   \mathcal A_j=\ker(E_j:H_j\to H_j),\quad
+   V_j=\im M_j^j,\quad \mathcal N_j=\ker M_j^j .
+\]
+Concatenate polynomials on disjoint consecutive lists of variables,
+writing $A B$ for this operation when the lengths are understood.
+Thus $\mathcal A_m\mathcal A_n\subseteq\mathcal A_{m+n}$.
+Let $D_j$ be the span of $\mathcal D_j$ of Lemma~\ref{lem:passage}
+and $\pi_j:H_j\to D_j$ the projection with kernel $\mathcal N_j$,
+for $j\ge2$. For $A\in H_m$, $k=m+h$, define the contractions
+\begin{align*}
+  L_A w &= [x_1\cdots x_m]\,A(x_1,\ldots,x_m)w,\\
+  R_A w &= [x_{h+1}\cdots x_k]\,A(x_{h+1},\ldots,x_k)w,
+\end{align*}
+relabelled on $h$ positions. In both contractions the arguments
+of $A$ are in their original order. The subscript on $R_A$ is
+a polynomial, as distinguished from the length in \eqref{eq:fullmap}.
+
+\begin{theorem}\label{thm:opposite}
+Let $h\ge2$. For $A\in\mathcal A_m$ we have
+\[
+        A V_h\subseteq V_k,\qquad
+        L_A V_k\subseteq V_h,\qquad R_A\pi_k=\pi_h R_A .
+\]
+Suppose $M_k v=\lambda v$ with $\lambda\ne0$ and put $u=\pi_k v$.
+Then
+\begin{equation}\label{eq:opposite}
+      \lambda^h L_A v=M_h^h R_A u,\qquad
+      L_A v=0\ \Longleftrightarrow\ R_A u=0 .
+\end{equation}
+Thus the two maps $A\mapsto L_A v$ and $A\mapsto R_A u$ have the
+same kernel on $\mathcal A_m$, including for inhomogeneous $A$.
+\end{theorem}
+\begin{proof}
+In $h$ steps all $m$ positions in the contraction stay in the
+window. Since $E_m A=0$, they make no contribution to any of the
+$h$ factors $f$. Consequently
+\[
+                        L_A M_k^h=M_h^h R_A .
+\]
+This gives $L_A V_k\subseteq V_h$ by invertibility on $V_k$.
+
+For the insertion assertion, we give details because the $m$
+positions need not fit in the passive part of a single passage
+of $\lfloor k/2\rfloor$ steps. A basis of $\mathcal A_m$ consists
+of products of $x_i-x_j$ for disjoint pairs $i<j$ and $x_l$ for
+all unpaired positions. Use only noncrossing pairings in which no
+unpaired position lies under a pair. To see this, at degree $m-b$
+use $b$ pairs. The sets of right endpoints are exactly the sets
+of size $b$ having at most half the positions in each prefix.
+Pair each such endpoint with the most recent unused position on
+its left. The leading monomials in lexicographic order are the
+complements of these sets. The number of choices for $b\le m/2$
+is $\binom mb-\binom m{b-1}$, by reflection at the first bad prefix.
+This is the kernel dimension. Indeed the sum of the derivatives
+on multiaffine representatives is the transpose of multiplication
+by $E_m$ in the monomial basis, and their commutator in that order
+on degree $a$ is $(m-2a)I$. Taking inner products proves injectivity
+of multiplication below the middle and surjectivity from the middle
+on. Below the middle the kernel is zero.
+
+An insertion of a singleton $x_i$ or of an adjacent pair
+$x_i-x_{i+1}$ into a stable vector stays stable whenever its last
+position is at most $\lceil j/2\rceil$ at the new length $j$.
+In fact take a preimage of the shorter vector under
+$\lfloor j/2\rfloor$ steps on its stable space, and insert the
+factor $\lfloor j/2\rfloor$ slots farther right in this preimage.
+The factor passes unchanged through all these steps since it is
+killed by the sum of its variables. The image after that many
+steps is already stable by \cite[Section 5]{columns}.
+
+Build a basis product in front of a vector of $V_h$.
+Insert the outermost components from right to left. For each pair
+insert its endpoints together and then build the part between
+them by the same rule. At depth $r$, exactly $r$ left endpoints
+precede the insertion. Its last position is at most $r+2$.
+For a pair the new length is at least $h+2r+2$ and for a singleton
+it is at least $h+2r+1$ with last position $r+1$. Thus $h\ge2$
+suffices for every insertion.
+
+For the reflected coefficient pairing, the adjoint of $R_A$
+inserts the reversal of $A$ at the front. Reversal preserves
+$\mathcal A_m$. Since $\mathcal N_j=V_j^\perp$, the insertion
+assertion gives $R_A\mathcal N_k\subseteq\mathcal N_h$.
+Also $R_A D_k\subseteq D_h$ because the first two slots remain
+untouched. This proves the projection identity.
+Now use $M_h^h\pi_h=M_h^h$ and the injectivity of $M_h^h$
+on $D_h$ to obtain \eqref{eq:opposite}.
+\end{proof}
+
+In particular the kernels in Theorem~\ref{thm:opposite} are closed
+under concatenation on either side, up to length $k-2$. If
+$L_A v=0$ and $B\in\mathcal A_j$ with $m+j\le k-2$, then
+$L_{A B}v=L_B L_A v=0$. Also $R_{B A}u=R_B R_A u=0$, so
+$L_{B A}v=0$. This gives linear relations at any position of
+a longer product from a relation at one end.
+
+\begin{corollary}\label{cor:harmdegree}
+Keep the notation $d,p$ of Theorem~\ref{thm:linbound}. If $A$ is
+homogeneous of degree $a$ in $\mathcal A_m$ and $L_A v\ne0$, then
+\[
+         k-m\le 3(d-a)+\tau(L_A v)
+                 \le 3(d-a)+\min\{p,d-a\}.
+\]
+In particular, for $4d-k<m\le k-2$ we have
+\[
+      v\in (x_1+\cdots+x_m)H_k,\qquad
+      u\in (x_{k-m+1}+\cdots+x_k)H_k .
+\]
+\end{corollary}
+\begin{proof}
+Each contraction uses $m-a$ occupied positions. Both $L_A v$ and
+$R_A v$ have no terms below degree $h-(d-a)$. Apply
+Lemma~\ref{lem:passage} to the latter, using
+$\lambda^h L_A v=M_h^h R_A v$. Also $L_A E_k v=E_h L_A v$,
+so $\tau(L_A v)\le p$. Since $2a\ge m$, nonvanishing requires
+$k-m\le 4d-2m$. If this fails, both contractions in
+\eqref{eq:opposite} vanish for every $A\in\mathcal A_m$.
+For the ordinary coefficient pairing $[x_1\cdots x_m]pq$
+the annihilator of $\ker E_m$ is the image of $E_m$, proving
+both divisibilities.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/results/oeis-a250351/A250351.pdf}{paper}.
+\bibitem{tests}
+\emph{Four tests for cancellation in the column transfer of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Transfer.pdf}{companion note}.
+\end{thebibliography}
+\end{document}
