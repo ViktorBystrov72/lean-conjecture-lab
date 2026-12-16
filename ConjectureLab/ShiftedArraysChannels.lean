@@ -9,6 +9,7 @@ At a fixed mask the j-th channel reads the coefficient of eⱼ p.
 The update uses only the two masks differing in the outgoing bit.
 In characteristic two the first four channels are closed. Reflection
 then gives two successive counts from a single forward orbit vector.
+At odd widths a witness on the positive even lengths suffices.
 -/
 
 @[expose] public section
@@ -331,22 +332,27 @@ theorem coeff_eq (r : ℕ) (s : State k) :
     coeff k r s = (vec k (step^[r] (back k 0)) s : ℤ) := by
   simp [coeff, orbit, packed, firstFour, vec]
 
+private theorem reflected (hk : 0 < k) {n r : ℕ} (h : n+k = r+r) :
+    (count n k : Bit) = Binary.form k (Binary.red (step^[r] (back k 0)))
+      (Binary.red (step^[r] (back k 0))) := by
+  let p := step^[r] (back k 0)
+  have he : bracket k p p = ↑(count n k) := by
+    rw [← count_bracket n hk, h, Function.iterate_add_apply]
+    exact adjoint_pow (back k 0) p hk r
+  change (count n k : Bit) = Binary.form k (Binary.red p) (Binary.red p)
+  rw [Binary.form_red, he, Int.cast_natCast]
+
 /-- The diagonal of reflection gives the first of the two readouts. -/
 theorem fixed (hk : 0 < k) {n r : ℕ} (h : n+k = r+r) :
     (count n k : Bit) =
       ∑ s : State k, if mirror s = s then coeff k r s else 0 := by
   let p := step^[r] (back k 0)
-  have he : bracket k p p = ↑(count n k) := by
-    rw [← count_bracket n hk, h, Function.iterate_add_apply]
-    exact adjoint_pow (back k 0) p hk r
-  have he' : (count n k : Bit) = Binary.form k (Binary.red p) (Binary.red p) := by
-    rw [Binary.form_red, he, Int.cast_natCast]
   let a (s t : State k) := if mirror s = t then coeff k r s * coeff k r t else 0
   have hs (s t : State k) : a s t = a t s := by
     have hd : mirror s = t ↔ mirror t = s := by
       constructor <;> rintro rfl <;> simp
     simp only [a, hd, mul_comm]
-  rw [he', show Binary.form k (Binary.red p) (Binary.red p) =
+  rw [reflected hk h, show Binary.form k (Binary.red p) (Binary.red p) =
       ∑ i, ∑ j, a i j by
         simp [a, Binary.form, Binary.view, Binary.red, coeff_eq, vec, p], diag a hs]
   simp [a, mod_square]
@@ -374,5 +380,48 @@ theorem edge (hk : 0 < k) {n r : ℕ} (h : n+k = r+r+1) :
   apply sum_congr rfl
   intro s _
   by_cases h : allowed s (mirror s) <;> simp [a, transfer, h, mod_square]
+
+/-- At odd widths reflection has no fixed mask, so odd lengths give even counts. -/
+theorem odd_count_even (hk : k % 2 = 1) (n : ℕ) : count (2*n+1) k % 2 = 0 := by
+  have he : (count (2*n+1) k : Bit) = 0 :=
+    (reflected (r := n+k/2+1) (by omega) (by omega)).trans (Binary.alternating hk _)
+  simpa [Bit, ZMod.natCast_eq_zero_iff, Nat.dvd_iff_mod_eq_zero] using he
+
+private def spread : List ℕ → List ℕ
+  | [] => []
+  | c :: cs => c :: 0 :: spread cs
+
+private theorem shifted_spread (a : ℕ → ℕ) (cs : List ℕ) (n t : ℕ) :
+    shifted a (spread cs) (2*n+t) = shifted (fun i => a (2*i+t)) cs n := by
+  induction cs generalizing n with
+  | nil => rfl
+  | cons c cs ih =>
+    simp only [spread, shifted, zero_mul, zero_add]
+    rw [show 2*n+t+1+1 = 2*(n+1)+t by omega, ih]
+
+/-- A binary witness for the sequence T(2,k), T(4,k), ... gives twice its
+order over the rationals. The initial zero shifts the nonzero residue
+to index 2*d-1. -/
+theorem order_of_half_witness {d : ℕ} (hk : 2 ≤ k) (ho : k % 2 = 1) (hd : 0 < d)
+    (cs : List ℕ)
+    (hz : ∀ i < d-1, shifted (fun n => count (2*n+2) k) cs i % 2 = 0)
+    (hn : shifted (fun n => count (2*n+2) k) cs (d-1) % 2 ≠ 0) :
+    OrderAtLeast k (2*d) := by
+  have he (cs : List ℕ) (i : ℕ) : shifted (fun n => count (2*n+1) k) cs i % 2 = 0 := by
+    induction cs generalizing i with
+    | nil => rfl
+    | cons c cs ih =>
+      rw [shifted, Nat.add_mod, Nat.mul_mod, odd_count_even ho, ih]
+      simp
+  apply order_of_witness (p := 2) hk (0 :: spread cs)
+  · intro i hi
+    rw [shifted, zero_mul, zero_add]
+    by_cases h : i % 2 = 0
+    · rw [show i+1 = 2*(i/2)+1 by omega, shifted_spread]
+      exact he cs _
+    · rw [show i+1 = 2*(i/2)+2 by omega, shifted_spread]
+      exact hz _ (by omega)
+  · rw [shifted, zero_mul, zero_add, show 2*d-1+1 = 2*(d-1)+2 by omega, shifted_spread]
+    exact hn
 
 end ConjectureLab.ShiftedArraysTable.Channels
