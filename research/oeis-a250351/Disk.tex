@@ -1,0 +1,1687 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zeros in the disk of convergence for OEIS A250351}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\Delta}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\Sph}{\mathcal B}
+\newcommand{\ct}{\operatorname{ct}}
+\title{Zeros in the disk of convergence for OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $k$ let $T_n$ count arrays with $i\le x_i\le i+k$ in
+which no integer occurs more than twice. Write $w=k+1$ and let
+$\kappa=3.393361\ldots$ be the positive solution of
+$2\sqrt{\sqrt2-1}\sinh(\kappa/2)=\kappa$.
+The generating function $\sum_{n\ge0}T_n z^n$ has
+\[
+                 \frac{w}{\kappa}(\log w-\log\log w)+O(w)
+\]
+zeros in its disk of convergence, counted with multiplicity.
+We give the oscillating term of order $w$ up to $o(w)$,
+also when the radius is multiplied by $\exp(u/w)$ for bounded
+real $u$. All but $O(w)$ zeros inside the disk are simple.
+We locate these zeros and give their joint radial and angular
+distribution.
+In particular the least recurrence order $L_k$ satisfies
+$\liminf L_k/(k\log k)\ge1/\kappa$.
+We use mixed differences of insertion probabilities to control
+high differences of the counts. This allows the count of zeros
+to reach the circle of convergence.
+\end{abstract}
+
+\section{The last group of zeros}
+
+Set $T_0=1$, $F_k(z)=\sum_{n\ge0}T_n z^n$ and
+$\Lambda=\lim_{n\to\infty}T_{n+1}/T_n$.
+The array counts form \href{https://oeis.org/A250351}{OEIS A250351}.
+For $k\ge2$ the reduced denominator of $F_k$ has degree $L_k$,
+and the reduced numerator has degree $L_k-3(k-1)$ \cite{columns}.
+Write $N_k(u)$ for the number of zeros of $F_k$ in
+$|z|<\ee^{u/w}/\Lambda$, counted with multiplicity.
+In particular $N_k(0)$ counts the zeros in the disk of convergence.
+All logarithms are natural.
+
+Put $\xi=\sqrt2-1$ and
+\[
+ D(s)=1-\xi(2\sinh(s/2)/s)^2,\qquad D(\kappa)=0,\quad\kappa>0 .
+\]
+We use the real constant $B=-V(\kappa)^2/D'(\kappa)>0$ from the
+interaction of the two ends in \cite{spectrum}. Section~\ref{sec:inputs}
+recalls its definition. Define
+\begin{equation}\label{eq:m}
+\begin{gathered}
+ y_w=\frac1\kappa\log\frac{B(1-\ee^{-\kappa})w}{2\log w},
+ \qquad m=\lfloor y_w+1/2\rfloor,\\
+ \Omega_h=B(1-\ee^{-\kappa})w\ee^{-\kappa h},\\
+ p_w(u)=\frac2\pi\arcsin\left(\min\left\{1,
+           \frac{\sqrt{\xi}}{2w}\exp((\Omega_m+u)/2)\right\}\right).
+\end{gathered}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For any fixed $U>0$, uniformly for $|u|\le U$,
+\[
+                  N_k(u)=w\big(m+p_w(u)\big)+o(w).
+\]
+The formula also holds for the closed disks, with poles excluded.
+\end{theorem}
+
+The correction has a geometric meaning. Away from a short arc at
+the positive real axis, there are two possible leading powers in the
+angular variable, $mw$ and $(m+1)w$. The second dominates on a
+fraction $p_w(u)$ of the circle, up to a vanishing error.
+Both powers matter when $\Omega_m=2\log w+O(1)$.
+
+\begin{corollary}\label{cor:order}
+We have
+\[
+ L_k\ \ge\ 3(k-1)+N_k(0),\qquad
+ N_k(0)=\frac w\kappa(\log w-\log\log w)+O(w).
+\]
+In particular $\liminf_{k\to\infty} L_k/(k\log k)\ge
+1/\kappa=0.294693\ldots$.
+The set of limit points of $N_k(0)/w-y_w$ is $[0,1]$.
+\end{corollary}
+\begin{proof}
+Every zero belongs to the reduced numerator. For the last assertion,
+if $y_w-m$ tends to a strictly negative or positive limit, then
+$p_w(0)$ tends to zero or one, respectively, by \eqref{eq:m}.
+If $y_w-m\to0$, the difference in question lies in $[0,1]+o(1)$.
+Every value in the open interval occurs as a limit by taking
+fractional parts of $y_w$ tending to a prescribed value in $(0,1)$.
+Indeed $y_w$ increases to infinity with increments tending to zero.
+The limit set is closed.
+\end{proof}
+
+The companion note \emph{Small eigenvalues and distant zeros}
+(\texttt{Reverse.tex}) also counts zeros outside the disk.
+Combining the two estimates raises the lower bound on the
+limit inferior to $8/(5\kappa)$.
+
+The earlier estimate $L_k\ge c k\log k$ in \cite{diff} uses
+lengths near $hk$ with $h$ at most a small multiple of $\log w$.
+Here we need $h$ near $y_w$. In this range the coefficients
+normalized by $\Lambda^n$ are already close to their limiting
+scale on a logarithmic plot. A single group isolated by a fixed
+geometric tilt no longer suffices. We retain the contributions
+of several groups in one expansion.
+
+We first describe the two estimates needed for this argument.
+The transfer gives a precise envelope for the counts at these
+lengths. The second estimate detects a much smaller oscillatory
+part. To prove it we distinguish the events caused by adding a
+row from those caused by moving its window by one column.
+Connected correlations between disjoint groups of modifications
+cost a factor of order $1/w$ per additional group. We prove this
+estimate before using it in a finite difference expansion.
+We count turns on a circle and bound the contribution of the
+omitted short arc. Section~\ref{sec:simple} then locates individual
+zeros over the range of depths responsible for the main term.
+
+\section{Estimates from the transfer}\label{sec:inputs}
+
+Write $b=\lim_{n\to\infty} T_n/\Lambda^n$ and put
+\[
+ a_n=T_n/(b\Lambda^n),\qquad u_n=a_{n+1}/a_n,\qquad
+ G(t)=(1-t)F_k(t/\Lambda)/b .
+\]
+The positive limit $b$ exists by primitivity of the transfer
+\cite{second}. Switching the two end rows gives $u_n\ge u_{n+1}\ge1$
+\cite{diff}. Hence $a_n$ increases weakly to one and
+$G(t)$ has nonnegative coefficients summing to one.
+
+For clarity we specify the normalization of $V$ used above.
+Let $\Sph$ be averaging on $[-1/2,1/2]$ by convolution and
+$f(x)=1+x+x^2/2$, $g=f'/f$. Let $l$ be one on $x<0$ and the
+solution with values in $[0,3/10]$ on $x\ge0$ of
+\[
+ \frac{l}{1-l}=\Sph\left(\sqrt2\,g\big(\sqrt2(1-\Sph l)\big)-1\right).
+\]
+Then $V(\kappa)=\int_{\mathbb R}\ee^{\kappa x}
+(l-\xi\Sph^2 l)(x)\,dx$. The estimates in \cite{spectrum}
+give existence, uniqueness, convergence of this integral and
+$V(\kappa)\ne0$. The derivative $D'(\kappa)$ is negative.
+
+\begin{lemma}\label{lem:envelope}
+Set $n_-=\lfloor 3w\log w/(4\kappa)\rfloor$.
+Uniformly for $n_- - 2w\le n\le w(\log w)^3+2w$,
+\begin{equation}\label{eq:envelope}
+                 \log a_n=-B w\ee^{-\kappa n/w}+o(1).
+\end{equation}
+In particular $u_n-1=O(w^{-3/4})$ for $n\ge n_- -w$.
+For every fixed $U>0$ there is a polynomial $E_w$ of bounded
+degree with $E_w(0)=1$ and all roots at distance $O(1/w)$ from
+one, outside the closed unit disk, such that $E_w G$ is analytic
+and bounded by $w^{O_U(1)}$ throughout $|t|\le\ee^{U/w}$.
+\end{lemma}
+\begin{proof}
+Use the logarithmic expansion for the open count and the asymptotic
+$b\sim \exp(w E_\infty+J_w)$ in \cite{spectrum}, with $v=n/w$.
+The two nonreal pairs contribute $O(w\ee^{-5.46v})=o(1)$ on
+this range. The remainder there is bounded, apart from $o(1)$,
+by a constant times
+$(1+v)(w^{-1}+\ee^{-\nu v}+w\ee^{-2\nu v})$ with $\nu=3.36$.
+This proves \eqref{eq:envelope}. Monotonicity gives
+$w\log u_n\le-\log a_{n-w}$, which proves the next assertion
+using $n=n_- -w$.
+
+To continue beyond the circle of convergence we must allow for
+poles. Use the conjugated transfers $\mathcal T_h$ and the
+two boundary vectors at length $n_0=O(w\log w)$ from the sections
+on bounding the boundary vectors and separating the exponents in
+\cite{spectrum}. They represent $a_{n_0+s}$ by a matrix element
+of $\mathcal T_s$ with product of vector norms at most $w^{O(1)}$.
+The bounded change from $\exp(wE_\infty+J_w)$ to $b$ is absorbed
+in this estimate. The representation for an arbitrary $s\ge k$
+follows by inserting $s$ steps between the same two ends.
+The operators obey the semigroup law and have bounded
+Hilbert--Schmidt norm for $k\le h\le 2k$.
+
+Choose $V>U$ avoiding the real parts of all limiting exponents
+in \cite{spectrum}. Put
+\[
+ E_w(t)=\prod_{\lambda\ne\Lambda,\ |\lambda/\Lambda|\ge\ee^{-V/w}}
+                       (1-t\lambda/\Lambda),
+\]
+over eigenvalues of the transfer with algebraic multiplicity.
+The limiting spectrum theorem gives the asserted degree and
+location bounds. Since $G(1)=1$ and all possible poles come
+from the transfer, $E_w G$ is analytic on $|t|\le\ee^{V/w}$.
+
+On $|t|=\ee^{V/w}$ the number $t^{-k}$ stays a positive
+distance from the spectrum of $\mathcal T_k$, by the same
+theorem applied with a slightly larger cutoff. Hence
+$(I-t^k\mathcal T_k)^{-1}$ is uniformly bounded by the
+resolvent estimate in \cite{spectrum}. For each $k\le h<2k$,
+the part of $\sum a_n t^n$ with $n=n_0+h+jk$, $j\ge0$, is
+the matrix element of
+\[
+                t^{n_0+h}(I-t^k\mathcal T_k)^{-1}\mathcal T_h
+\]
+between the two boundary vectors. The identity holds by summation
+near zero and then by rational continuation. These $k$ terms
+are bounded by powers of $w$, as is the initial sum by $a_n\le1$.
+The maximum principle applied to $E_w G$ proves the claim.
+\end{proof}
+
+\section{Mixed differences of local changes}\label{sec:mixed}
+
+A system consists of any finite subset $I$ of the integer rows
+with windows $W_i=[i,i+k]\cap\Z$. A column has capacity two,
+except that we may reduce it to one or zero at a specified set
+of columns. Write $Z$ for the number of assignments. An elementary
+change toggles a row between absent and present, or changes the
+capacity of one column between two specified values.
+In a mixed difference all such rows are distinct and all such
+columns are distinct. We allow both a row and a column of the
+same index. The operator $\partial_A$ takes the alternating
+difference in the changes indexed by $A$, using the value after
+a change minus the value before it.
+
+Unless specified otherwise, bounds on the number of changes and
+exceptional columns in this section are fixed multiples of
+$\log w$. We use $C$ for positive constants which may increase
+from line to line. They do not depend on $I$ or its size.
+
+\begin{lemma}\label{lem:changes}
+For $r=|A|\ge2$,
+\[
+               |\partial_A\log Z|\le r!\,C^r w^{1-r}.
+\]
+The bound for a single change is $O(1)$ if we replace $\log Z$
+by $\log(Z/\Lambda^{|I|})$.
+\end{lemma}
+
+\begin{proof}
+For a present row put $D_i=Z(I)/Z(I-i)$ at the specified capacities.
+With no exceptions $w/2\le D_i\le w$ by the cycle argument of
+\cite{diff}. Forbidding a column is equivalent to inserting two
+forced rows there, and reducing its capacity to one uses one
+forced row. Each such insertion changes the ordinary insertion
+factors by at most one \cite{diff,capacity}. Thus
+\[
+                 w/2-2d\le D_i\le w
+\]
+with $d$ exceptional columns. Existence also follows by inserting
+the forced rows first, then the ordinary rows one at a time as in
+\cite{diff}. We can use these bounds even for $d=O((\log w)^4)$,
+as will be needed inside the recursion. For a single column
+change the ratio is bounded above and below by positive constants
+by the one-column release estimate in \cite{diff}.
+
+We give the recursion and the estimates for high differences in
+detail. Set $Y_i=\log(D_i/w)$. Remove $i$ and forbid $c\in W_i$.
+In this smaller system put $x_j=w^{-1}\exp(-Y_j)$ for each remaining
+row $j$ using $c$ in its original window. Let $x_{l|j}$ be
+the corresponding number for $l$ after also removing $j$.
+Set
+\[
+ S_c=\sum_j x_j,\qquad T_c=\tfrac12\sum_{j\ne l}x_j x_{l|j}.
+\]
+Relative to forbidding $c$, the counts with one and two rows
+there are $S_c$ and $T_c$ times the restricted count. In particular
+\begin{equation}\label{eq:cavity}
+ Y_i=\log\left(\frac1w\sum_{c\in W_i} H_{d_c}(S_c,T_c)\right),
+ \quad
+ H_2(S,T)=\frac{1+S}{1+S+T},\quad H_1=\frac1{1+S},\quad H_0=0 ,
+\end{equation}
+where $d_c$ is the capacity. This identity for insertion at $i$
+uses the system without $i$ in every summand.
+
+We estimate the $r$-fold difference of $Y_i$ in changes excluding
+row $i$. Reverse switches if necessary so all row switches add
+a row. Interpolate each child $Y_j$ or $Y_{l|j}$ separately by its
+multiaffine interpolation on the switch cube $[0,1]^r$. For an
+optional row $j$ use the message with $j$ present when forming
+$x_j$. Insert a factor $z_j$ in that summand of $S_c$ and factors
+$z_j,z_l$ for optional indices in the summands of $T_c$.
+Here the $z$'s are the row switch coordinates. In $x_{l|j}$ row
+$j$ is always removed, and row $l$ is present. All children at
+$c$ ignore the switch of its capacity since it is forbidden there.
+For the capacity switch at $c$ interpolate linearly between the two
+functions $H_{d_c}$. This gives a smooth right side on the cube
+which agrees at its vertices with $Y_i$. The mixed difference is
+the integral of its full mixed derivative. A mixed partial of an
+interpolated child is a convex combination of its face differences.
+
+Two properties of this right side will be used. Count repeated
+occurrences of a message as separate arguments when taking absolute
+values, except that the \emph{same} $x_j$ in $S_c$ and in the first
+position in $T_c$ is one argument.
+
+\paragraph{Contraction in the child arguments.}
+The sum of the absolute first derivatives in the child $Y$'s is
+at most a fixed $\theta<1$ throughout the cube for large $w$.
+In fact $S=S_c\le 2+o(1)$ and
+$x_{l|j}=x_l(1+O(1/w))$ by the insertion bound, also after
+interpolating the logarithms. Thus $T_c=S^2/2+O(1/w)$ uniformly.
+For a regular column put $f=1+S+S^2/2$ in this calculation only.
+The derivative of $\log H_2$ in $\log x_j$, with any presence
+factor included in $x_j$, is
+\[
+        x_j\left(\frac1{1+S}-\frac{1+S/2}{f}\right)+O(x_j/w)
+                =-\frac{x_j S}{2(1+S)f}+O(x_j/w).
+\]
+A zero presence factor means the derivative in the underlying
+message is zero. The sum of the absolute derivatives from the
+second positions $x_{l|j}$ is $T_c/(1+S+T_c)$. Together these
+give
+\[
+            \frac{S^2(1+S/2)}{(1+S)(1+S+S^2/2)}+O(1/w).
+\]
+The maximum of the main term on $[0,2]$ is strictly below one.
+The outer logarithm in \eqref{eq:cavity} weights these bounds by
+the fractions of the total sum. The $o(w)$ exceptional or
+switchable columns together contribute $o(1)$ since each
+$H_{d_c}$ has bounded sum of absolute derivatives and the total
+sum in \eqref{eq:cavity} before division by $w$ is bounded below
+by a positive multiple of $w$.
+
+\paragraph{Higher derivatives.}
+At any such point, expand the right side of \eqref{eq:cavity} in
+increments of the child logarithms and of the explicit switches.
+For any prescribed $q$ distinct explicit switches, the sum of the
+absolute Taylor coefficients of degree $p$ in the child increments
+multiplying the square-free product of these $q$ switches is at most
+\begin{equation}\label{eq:taylor}
+                         q!\,C^{p+q+1}w^{-q}.
+\end{equation}
+To verify this, first consider $S_c,T_c$. Each specified row
+switch restricts a sum over at most $w$ choices to one choice,
+retaining the factor $O(1/w)$ for that position. Thus the bound
+holds for row switches, directly by expanding the exponentials.
+When multiplying series, distribute the specified switches over
+the factors. More explicitly, majorize the coefficient for any
+subset of $q$ switches by $q!$ times an ordinary coefficient
+in a variable $z$ of degree $q$, using another variable $x$ for
+total child degree. The binomial coefficients in the product
+rule are then accounted for. In $S_c,T_c$ there are at most two
+explicit row factors and two exponentials per summand, so the series of increments are bounded
+coefficientwise in this convention by
+\[
+                  C\big(\exp(2x)(1+z/w)^2-1\big).
+\]
+Geometric series for the local reciprocals preserve analyticity
+of the majorant near $(x,z/w)=(0,0)$ with uniform radii, since
+the denominators at the center are at least one.
+A prescribed capacity switch fixes $c$ in the outer average,
+paying $1/w$, and there is at most one per summand. The outer
+logarithm likewise has a convergent majorant because its argument
+at the center is bounded below.
+
+Taking coefficients of the resulting analytic majorant and
+restoring $q!$ proves \eqref{eq:taylor}.
+
+\paragraph{Iteration.}
+We spell out how to keep the constants uniform as $r$ grows.
+Let $M_j(d)$ bound the absolute mixed differences of order $j$
+of a child logarithm divided by $j!$, with up to $d$ exceptional
+columns including all switchable ones. It suffices to take a
+supremum over all finite row sets, with a fixed present test row.
+The child systems use at most $d+1$ exceptions. By the chain rule,
+the contraction estimate and the preceding Taylor bound, for
+$j\ge1$,
+\begin{equation}\label{eq:major}
+ M_j(d)\le \theta M_j(d+1)
+       +[z^j]\,C\left(\frac zw+
+                 \frac{(z/w+Y)^2}{1-C(z/w+Y)}\right),
+ \qquad Y=\sum_{i=1}^{j-1} M_i(d+1)z^i .
+\end{equation}
+Here and below one can increase $C$, for example to absorb the
+constant in front of the quadratic term. To see the factorials,
+choose $q$ explicit coordinates out of $j$ and assign the others
+to $p$ ordered nonempty sets of sizes $i_1,\ldots,i_p$. The
+number of choices is $j!/(q!\prod i_b!)$. The case $q=0,p=1$
+is exactly the term with $\theta$. The other terms are bounded
+by the displayed series, using the child face bounds for their
+mixed derivatives. This uses the Taylor coefficients in the child
+variables, so repeated child arguments require no extra factorial.
+
+Let $J$ be the maximum order needed, a fixed multiple of $\log w$,
+and $L=\lceil(\log w)^2 C_0\rceil$ with $C_0$ so large that
+$\theta^L O(1)\le w^{-J}$. Start with $d_0=O(\log w)$ exceptions.
+Induct on $j$ for $d\le d_0+(J-j)L$, iterating \eqref{eq:major}
+$L$ times. The last value of $M_j$ is bounded by
+$2^j O(1)/j!=O(1)$ since the logarithms are bounded at these
+depths. Thus $M_j(d)\le w^{-j}[x^j]A(x)$ where $A(0)=0$ satisfies
+\[
+ A(x)=\frac{x}{1-x}+
+       \frac C{1-\theta}
+       \left(x+\frac{(x+A(x))^2}{1-C(x+A(x))}\right).
+\]
+This series is analytic at zero by the implicit function theorem,
+so $M_j(d_0)\le (C/w)^j$.
+
+If one change is a row toggle, take it first. The resulting
+difference of $\log Z$ is a signed $\log D_i$, and the estimate
+follows. For a capacity toggle at $c$ the ratio uses the normalizers
+$1,1+S_c,1+S_c+T_c$ with $c$ forbidden in their children, this
+time without removing a test row. The same Taylor bound and
+composition with $A$ give the bound for the remaining $r-1$
+switches. This proves the lemma.
+\end{proof}
+
+\section{Correlations of groups of changes}\label{sec:groups}
+
+Use $A_i=\Lambda^{-1}\sum_{s\in W_i}t_s$ and let $\E$ equal
+one on monomials in the $t_s$ with every exponent at most two
+and zero on the other monomials. Put $P_n=\prod_{i=1}^n A_i$.
+A mark $X$ is either an additional row $A_i$ with $i>n$, or
+a set $H$ of rows to omit from $P_n$ together with a monomial
+$J$ in the column variables. In the latter case it specifies
+deleting $H$ and reducing capacities by the exponents of $J$.
+A list of marks is disjoint if no two use the same row or
+specify powers at the same column. Windows may overlap freely.
+We also allow linear combinations in the column polynomial,
+by multilinearity.
+
+For a sublist indexed by $S$ let $\mu_n(X_S)$ be the result
+of applying these marks inside $\E P_n$, divided by $\E P_n$.
+Thus a monomial list gives a ratio of counts normalized by
+$\Lambda$ per row. The empty moment is one. Use square-zero
+commuting variables $z_i$ to define the joint cumulant
+\[
+ \cK_n(X_1,\ldots,X_s)=[z_1\cdots z_s]\log
+     \left(\sum_{S\subseteq[1,s]} \mu_n(X_S)\prod_{i\in S} z_i\right).
+\]
+A singleton cumulant is the moment. Write $R$ for a sufficiently
+large fixed multiple of $\log w$. We will use lists of at most
+$O(R)$ elementary changes in total.
+
+\begin{lemma}\label{lem:connected}
+For disjoint monomial marks with $D_0$ elementary changes in all,
+\begin{equation}\label{eq:connected}
+ |\cK_n(X_1,\ldots,X_s)|
+         \le C^{D_0}\big((CR)^C/w\big)^{s-1}.
+\end{equation}
+The same estimate holds in systems with $O(R)$ previous changes,
+with each new mark on unused rows and columns.
+\end{lemma}
+\begin{proof}
+If a monomial contains a power above two, every moment containing
+that mark vanishes. Otherwise put
+$h_U=\sum_{S\subseteq U}(-1)^{|U|-|S|}\log\mu_n(X_S)$ for
+nonempty $U$. For $|U|\ge2$ telescope each group one elementary
+change at a time. Each term is a mixed difference with one
+change per group against a possibly modified background. Hence
+\[
+ |h_U|\le |U|!\,(CR)^{|U|}w^{1-|U|},\qquad
+            \prod_i \mu_n(X_i)\le C^{D_0}
+\]
+by Lemma~\ref{lem:changes}. Factor each moment into its singleton
+factors times $\prod_{U\subseteq S,\,|U|\ge2}(1+(\exp h_U-1))$.
+Expanding gives a sum over collections of subsets, viewed as
+edges on $S$. The logarithm retains precisely the connected
+collections, since each collection decomposes uniquely into
+connected components and the singleton weights multiply.
+A connected collection on $s$ vertices has total
+$\sum_U(|U|-1)\ge s-1$. For a given total $j$ the number
+of collections is at most $(CR)^{Cj}$ by ordering the edges,
+composing $j$ and listing at most $2j$ vertices with repetitions.
+Summing a geometric series gives \eqref{eq:connected}.
+\end{proof}
+
+\subsection{Adjacent pairs}
+
+The first contribution of a distant boundary contains a product
+of many differences
+\[
+                     \Psi_c=t_c(t_{c+1}-t_c).
+\]
+Taking absolute values before the subtraction would lose a
+factor exponential in the number of pairs. We will need a relative
+estimate even when this number is comparable to $\log w$.
+
+We recall the local estimates of \cite{diff}, in the section on
+the radial correction, and \cite{capacity}, in the small-set estimate.
+In the unmodified interval $I=[1,n]$ put $d_i=D_i/w$,
+$\sigma_c=\sum_{i\in I:\,c\in W_i}D_i^{-1}$, and
+\[
+        d_* =1/\sqrt2,\qquad t_*=\sqrt2,\qquad
+        p(t)=\frac{t+t^2/2}{f(t)^2},\qquad p_*=p(t_*)=\xi/2.
+\]
+Away from the two ends of $I$ the $d_i,\sigma_c$ equal
+$d_*,t_*$ up to $O(1/w+\exp(-aL))$ for some $a>0$ at distance
+at least $Lw$ from both ends. Changing a site by one changes the
+profile by $O(1/w)$. These facts follow by comparison within
+$O(1/w)$ to the contracting profile equations of \cite{diff}.
+In a set of $O(R)$ specified columns, the probability that
+precisely the prescribed disjoint sets of eligible rows use
+each column, at most two per column, is
+\begin{equation}\label{eq:local}
+       (1+O(R^2/w))\prod_c f(\sigma_c)^{-1}
+                            \prod_{\text{assigned }i} D_i^{-1}.
+\end{equation}
+For the empty sets this is the probability of avoiding the columns.
+The same formula with the original $D_i,\sigma_c$ holds after
+deleting $O(R)$ rows, since each deletion changes an insertion
+factor by at most one. These estimates hold uniformly in $n$.
+
+Conditional on the sets of ordinary rows using the disjoint pairs
+$\{c,c+1\}$ and on the choices outside them, the contribution of
+each $\Psi_c$ is nonnegative. For zero or more than two rows
+it is zero. For one or two rows its weight is either zero or one.
+Indeed $t_ct_{c+1}$ permits at most one entry in each column
+and $t_c^2$ requires all entries on the right. Only one row
+can use the right column alone, and only one can use the left
+alone. If all the rows in the set can use both columns, the
+weight is one for either size. We use this calculation also
+when extra rows have been inserted, since their indices are
+distinct.
+
+\begin{lemma}\label{lem:pairs}
+Suppose one mark $X$ specifies $H$ omitted rows, $l$ disjoint
+factors $\Psi_c$ and $D'$ other column powers away from the pairs.
+The other $s$ marks are disjoint monomial marks with $D''$
+elementary changes, disjoint also from $X$. Suppose that the
+sites in $H$ and the pair starts lie in $[1-O(R),n+O(R)]$,
+with at most a bounded number per interval of length $w$, and
+that the total size is $O(R)$. Then
+\begin{equation}\label{eq:pairs}
+ |\cK_n(X,X_1,\ldots,X_s)|
+    \le C^{1+D'+D''}
+       \left(\frac{\Lambda}{w d_*}\right)^{|H|}p_*^l
+                          \big((CR)^C/w\big)^s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $z_S=\prod_{i\in S}z_i$. In the square-zero algebra the
+cumulant is
+\[
+       [z_{[1,s]}]\frac{\sum_S\mu_n(X,X_S)z_S}{M(z)},\qquad
+                             M(z)=\sum_S\mu_n(X_S)z_S.
+\]
+Fix the sets of rows assigned to the pairs, from $I\setminus H$
+and all possible extra rows. Call their union $D$.
+Only choices with local weight one need be kept. A mark deleting
+a row of $D$ must be absent and an extra row in $D$ must be present.
+Let $F$ be the set of these forced indices and $F_+$ those
+required present. This choice contributes to the numerator
+\[
+ b_D z_{F_+} M_D(z_{[1,s]\setminus F}),\qquad
+ b_D=\Lambda^{|H|-|D\setminus I|}
+       \frac{Z(I\setminus(H\cup D)\,;\,\text{pairs forbidden, other powers of }X)}
+            {Z(I)} .
+\]
+Here $M_D$ is the moment polynomial for the remaining marks
+in the modified system in the numerator of $b_D$.
+The notation $b_D$ refers to the whole choice, including the
+allocation of its rows to pairs.
+
+In $\log(M_D/M)$ a coefficient indexed by $S$ meeting $F$
+is bounded by \eqref{eq:connected} for $S$. For nonempty
+$S$ avoiding $F$ the bound gains one more power of $1/w$,
+up to powers of $CR$. Indeed it is the change of a cumulant
+under $O(R)$ fixed edits. In its connected expansion the
+singleton factors change relatively by $O((CR)^C/w)$,
+and an edge factor changes by $O((CR)^{C|U|}w^{-|U|})$ by
+telescoping the additional edit in Lemma~\ref{lem:changes}.
+Telescope the product over the edges and sum as before.
+The same argument covers $|S|=1$. Exponentiating in square-zero
+variables now bounds the contribution to the cumulant by
+\[
+                 b_D C^{D''}(CR)^{Cs} w^{-|[1,s]\setminus F|}.
+\]
+Indeed in each block of a partition meeting $F$ at most one
+power of $1/w$ is lost, and the fixed factor $z_{F_+}$ involves
+only $F$.
+
+To sum $b_D$ at a fixed $F$, first drop the other column
+restrictions of $X$ for an upper bound. Deleting $H$ gives a
+factor at most $C(\Lambda/(w d_*))^{|H|}$ after normalization.
+This follows by multiplying the local estimates for $D_i$,
+as the exponential deviations have bounded sum by the spacing
+assumption. The factor from forbidding the pairs is at most
+$C f(t_*)^{-2l}$ by \eqref{eq:local}, again by spacing.
+For an ordinary row assigned to a pair multiply by $D_i^{-1}$
+up to a joint relative $1+O(R^2/w)$ error. For an extra row use
+$\Lambda^{-1}$. The total weight for a pair, allowing all eligible
+sets of one or two rows and dropping disjointness between pairs,
+is at most $S+S^2/2$, where $S=\sigma_c+O(R/w)$ includes
+the possible additional rows and the other endpoint of the pair.
+Thus the product is at most $C(t_*+t_*^2/2)^l$.
+For each member of $F$ prescribe one of its rows and the pair
+using it, in at most $(CR)^{C|F|}$ ways. Each such prescription
+costs a factor $O(1/w)$, because the row has weight $O(1/w)$
+and the other row, if any, has bounded total weight. The
+prescribed rows are distinct. This gives the missing
+$w^{-|F|}$. Summing over $F$ and using
+$p_*=(t_*+t_*^2/2)/f(t_*)^2$ proves the result.
+\end{proof}
+
+\section{Moving the marks}\label{sec:move}
+
+Let $\dd f(n)=f(n+1)-f(n)$. In this section we use
+$R=\lceil C_0'\log w\rceil$ differences for a sufficiently large
+fixed $C_0'$ and $n\ge n_--w$,
+with all asymptotic statements for sufficiently large $w$.
+For an index write
+\[
+                   n-dw+\rho,\qquad 1\le\rho\le R+3 .
+\]
+Call $d$ the depth and $\rho$ the residue. In an expression
+evaluated at $n+t$ the origin for that expression is $n+t$.
+All rows in an omission have depth at least one. A new row
+has depth zero. A column can have depth $-1$ as well.
+A mark carries an interval of residues containing all its
+specified indices (only the row index for a new row).
+Within each cumulant the intervals are disjoint. We give
+the rules preserving this condition below.
+
+\subsection{One difference of a cumulant}
+
+A superscript $+$ moves every specified index up by one.
+First assume all omissions are admissible, meaning that their
+indices are at least one. The difference of a cumulant on
+the nonempty list $X_S$ is the sum of the following two changes.
+
+\paragraph{Adding a base row.}
+Translate all the marks and compare the two bases at the same
+translated marks. With $A=A_{n+1}$ and $u_n=\mu_n(A)$ the change is
+\begin{equation}\label{eq:add}
+ \cK_{n+1}(X_S^+)-\cK_n(X_S^+)
+   =\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!\,u_n^{-|\pi|}
+                            \prod_{B\in\pi}\cK_n(A,X_B^+),
+\end{equation}
+over partitions of $S$. Adjoin this row after translating the
+marks. The new moment polynomial is $\sum_B\mu_n(A,X_B^+)z_B/u_n$.
+Dividing by the old $M$ gives a series with constant one and
+nonempty coefficients $\cK_n(A,X_B^+)/u_n$, by the same
+square-zero identity as in Lemma~\ref{lem:pairs}. Take the
+logarithm. The new mark has residue one and all old marks now
+have residues at least two.
+
+\paragraph{Moving within one base.}
+For $\cK_n(X_S^+)-\cK_n(X_S)$ telescope over marks in decreasing
+order of their intervals. If the moving interval is $[a,b']$,
+its new support is within $[a,b'+1]$. It is still disjoint
+from the other intervals, since those on the right have moved.
+Use multilinearity and apply the following rules to just this
+mark, as in the moving-mark expansion of \cite{diff}.
+
+\begin{enumerate}
+\item For a new row use
+$A_{i+1}-A_i=(t_{i+w}-t_i)/\Lambda$, replacing the mark by
+one column.
+\item For omissions and columns, compare the omissions first
+with all column powers translated. Move the omissions from right
+to left. In the summand for $i$, omit both $i,i+1$ and insert
+$(t_i-t_{i+w})/\Lambda$. In fact the change is $A_i-A_{i+1}$
+times the product with both omitted.
+\item Compare the column powers with the original omissions.
+Move the occupied columns from right to left, moving an entire
+power together. In the summand at $c$ keep the difference
+$t_{c+1}^v-t_c^v$ for the power $v$ there.
+Only rows $c-k,c+1$ distinguish the two columns.
+Select a nonempty subset of these rows that are present in the
+base and not omitted, omit the selected rows and insert $t_c/\Lambda$
+for $c-k$ and $t_{c+1}/\Lambda$ for $c+1$, as applicable.
+Use sign $(-1)^{l+1}$ for $l$ selected rows.
+\end{enumerate}
+
+For the last rule, subtract the product obtained by deleting the
+distinguishing summand in both affected row factors whenever present.
+This product is invariant under interchanging the two columns,
+so its contribution with the difference of powers vanishes under
+$\E$. Expansion gives the stated signs. The affected rows have
+residue $\rho+1$ for a column of residue $\rho$. No other mark
+in the cumulant can omit such a row, specify either column, or
+be a new row distinguishing the columns. Thus the replacement
+works in every moment in the cumulant, independently of which
+other marks occur in that moment. The interval condition also
+proves that no omissions collide across marks.
+Within a mark, the indicated decreasing order prevents collisions
+of the moving omissions and of the moving powers with their
+neighbours in each telescoping sum. A selected row can of
+course add a power to the column being tested.
+
+All rules increase the largest possible residue by at most one
+per difference. When $c+1$ or $c-k$ is above $n$, discard that
+selection. New omissions from the other selections have depth at
+least one. If a selected row is below one, the new term is set
+to zero until that row enters the base. This convention accounts
+for the left boundary.
+
+\subsection{Scalar factors and the first admissible index}
+
+Use $v_n=u_n-1$, $d_n'=\dd u_n$. We will keep these two scalar
+factors until differentiated. On our range,
+\begin{equation}\label{eq:vd}
+                  v_n=O(w^{-2/3}),\qquad d_n'=O(w^{-4/3}).
+\end{equation}
+Indeed Lemma~\ref{lem:envelope} gives the first estimate.
+Since $u_n=\cK_n(A_{n+1})$, two applications of the rules give
+$\dd^2u_n=O(w^{-2})$ here. For clarity, the first application gives
+\[
+ d'_n=\frac{\cK_n(A_{n+1},A_{n+2})}{u_n}
+             +\Lambda^{-1}\mu_n(t_{n+1+w}-t_{n+1}).
+\]
+It is $O(w^{-1})$ by Lemma~\ref{lem:connected} with a bounded
+list size (take $R$ constant in that estimate).
+In another difference, the movement pays $\Lambda^{-1}$, while
+\eqref{eq:add} increases $\sum(\text{list size}-1)$ by one.
+The reciprocal uses $\dd(u_n^{-1})=-d_n'/(u_n u_{n+1})$.
+This proves the second-difference bound without any cutoff in
+our range. Averaging $d'_{n+j}$ for $0\le j<\lceil w^{2/3}\rceil$
+and using the bound on $v$ proves the second estimate
+in \eqref{eq:vd}.
+
+Apply the product rule to a term $a_n$ times a product of
+cumulants, $v,d'$ and reciprocal $u$ factors, with nonnegative
+shifts allowed in all factors except $a_n$. Use
+$\dd(a_n Q_n)=a_n\dd Q_n+a_n v_n Q_{n+1}$, and telescope the
+other products in any fixed order. A difference of $v$ gives
+$d'$. A difference of $d'$ uses the two applications just
+described, keeping the resulting terms separately.
+Each reciprocal is differentiated by the displayed identity.
+This gives purely algebraic rules including the initial
+$\dd a_n=a_n v_n$.
+
+Attach a lower cutoff $b_0$ to each term as needed. Its value
+is zero for $n<b_0$, and above that cutoff all its omissions
+are admissible. In its difference separate out the spike
+\begin{equation}\label{eq:spike}
+                  \text{value at } b_0\ \cdot\ind_{\{n=b_0-1\}} .
+\end{equation}
+For $n\ge b_0$ use the rules above. Each child keeps the
+cutoff $b_0$, increased if necessary for any new omission.
+An initial term has no cutoff. This convention is valid even
+if some omissions have moved so that they would be admissible
+earlier. At $n=b_0-1$ the old value is zero, and no ordinary
+child is used. Let $B_j(n)$ be the sum of ordinary terms
+after $j$ differences, omitting all spikes as they appear.
+Let $p_j$ be the sum of \eqref{eq:spike} from these terms, so
+\begin{equation}\label{eq:ordinary}
+    B_0(n)=a_n,\qquad \dd B_j(n)=B_{j+1}(n)+p_j(n).
+\end{equation}
+
+\subsection{Estimates for the expansion}
+
+Write $b_h=hk$, $A_h=a_{b_h}$ and $\omega_h=(\xi/w^2)^h$.
+Every cutoff comes from an omission. A cutoff caused by the
+largest depth $h$ has $|b_0-b_h|\le 4R$, since all offsets
+and shifts are $O(R)$, with at most $R+2$ units of either.
+Different depths give disjoint ranges. Let $p_{j,h}$ denote
+the corresponding part of $p_j$.
+
+\begin{proposition}\label{prop:expand}
+On $n\ge n_- -w$ we have, for $1\le j\le R$,
+\begin{equation}\label{eq:ordinarysize}
+        |B_j(n)|\le a_n (CR)^{Cj} w^{-2j/3}.
+\end{equation}
+For spikes whose cutoffs lie in this range at distance at least
+$5R$ from its left endpoint, we have
+$p_{j,h}=0$ for $j<2h+1$ and
+\begin{align}
+ p_{2h+1,h}(n)&=-A_h\beta_h\ind_{\{n=b_h-1\}},\label{eq:leading}\\
+ \sum_n |p_{2h+1+q,h}(n)|&\le A_h\omega_h
+                (CR)^{C(q+1)} w^{-2q/3}
+       \qquad (q\ge1,\ 2h+1+q\le R).\label{eq:extra}
+\end{align}
+Here $\beta_h>0$, and uniformly for the relevant $h$,
+\begin{equation}\label{eq:beta}
+      C^{-1}\le\beta_h/\omega_h\le C,\qquad
+             \frac{\beta_{h+1}}{\beta_h}=\frac{\xi}{w^2}(1+o(1)).
+\end{equation}
+The ratio is asserted when both indices are in range.
+\end{proposition}
+
+\begin{proof}
+Assign to a product the number
+\[
+  P=\#\{\text{explicit factors }\Lambda^{-1}\}
+       +\sum_{\text{cumulants}}(\text{list size}-1)
+       +\tfrac23\#\{v\}+\tfrac43\#\{d'\}.
+\]
+An ordinary difference increases $P$ by at least $2/3$.
+Moving a mark increases it by one, or by two for a double
+selection. Equation \eqref{eq:add} increases it by one,
+because $\sum_{B\in\pi}|B|=|S|$. The difference of $d'$
+replaces $4/3$ by at least two as in the proof of \eqref{eq:vd}.
+Reciprocals cost nothing since $u_n\ge1$.
+A term with $j$ steps has $O(j)$ marks, specified indices,
+and scalar factors, counting multiplicities. For the partition
+rule, the number of lists increases by $|\pi|-1$ and is at most
+$O(j)$ because each new list in that rule has at least two
+members and the total excess of list sizes over one is at most
+$2j$. Singletons are introduced only a bounded number per step.
+Thus $\sum|\pi|=O(j)$ over the applications of \eqref{eq:add}.
+
+There are at most $(Cj)^{Cj}$ histories of $j$ steps, counting
+absolute scalar coefficients. Here is a way to count the
+successive partitions without paying for every member of a long
+list at each step. Record the factor chosen, the rule, and any
+selected positions at each step, ordering the children of a
+split. This takes $O(j)$ integers of size $O(j)$, including
+the list of child labels. Each member of a list persists in
+exactly one child when the list splits. A movement just changes
+that member. Record the final list of each member, including
+those born at a split. Its path in the tree of splits is then
+determined, so all the partitions can be recovered. The product
+of the factorials in \eqref{eq:add} is at most $(Cj)^{Cj}$ too.
+Using Lemma~\ref{lem:connected} and \eqref{eq:vd} now proves
+\eqref{eq:ordinarysize}.
+
+\paragraph{The shortest path.}
+Trace the mark giving the deepest omission back through the
+splits to its birth as a new row. Only moving this mark can
+introduce a new column or omission within it. Denote a column
+at depth $i$ by $J_i$ and an omission there by $H_i$ for this
+paragraph. Reaching depth $h$ requires, in order, the first
+occurrences in that mark of
+\[
+                    J_0,H_1,J_1,H_2,\ldots,J_{h-1},H_h .
+\]
+Indeed a new row can give a column at depth zero or $-1$,
+an omission can give a column at its depth or one less, and
+a column can give an omission at its depth or one greater.
+Every occurrence takes a separate movement. The first two
+ordinary steps create no marks: they give $v$ and then either
+$d'$ or a product of $v$ factors, apart from $a_n$.
+Only at the birth of the traced mark in $\dd d'$ can one
+step contain two movements of that mark. This holds whether
+$d'$ came from $v$ or from differentiating a reciprocal.
+Thus $2h\le (j-2)+1$. Equality requires the two movements
+at step three, followed exclusively by movements of that mark.
+In particular a birth by \eqref{eq:add} cannot give equality.
+
+At equality start with $v_n$, move the new row to get
+$-t_{n+1}/\Lambda$ and always choose the next depth.
+At a column $s$ the selection of row $s-k$ gives the factor
+$\Psi_s/\Lambda$ and the omission $s-k$. The other row $s+1$
+is above $n$ at the first such step and already omitted at every
+later one, by the preceding movement of an omission.
+At an omission $i$ its next movement produces $t_i/\Lambda$
+and omissions $i,i+1$. Earlier column pairs move one position
+right in each of these two steps. Earlier omitted pairs move
+one position right at each movement of an omission. Consequently
+the smallest omitted index is $n+1-hk$. At $n=b_h$ the final
+mark is
+\begin{equation}\label{eq:chain}
+ H_*=\{1\}\cup\{rw,rw+1:1\le r<h\},\qquad
+ J_*=\prod_{r=1}^h\Psi_{c_r},\qquad c_r=rw+r-1 .
+\end{equation}
+The first column supplied the only global minus sign. This proves
+\eqref{eq:leading} with
+$\beta_h=\Lambda^{-2h}\mu_{b_h}(H_*,J_*)$.
+
+\paragraph{The size of the first contribution.}
+Apply the nonnegative pair calculation and \eqref{eq:local}.
+All but at most two of the rows eligible for a pair can use both
+columns. The sum of the weights for one or two such rows is
+$\sigma_{c_r}+\sigma_{c_r}^2/2+O(R/w)$ and the possible endpoint
+exceptions add only $O(1/w)$. Here $\sigma_{c_r}$ is bounded
+below by a positive constant since $w-O(R)$ rows cover the
+pair. When multiplying over pairs, excluding rows already used
+costs a relative $O(R^2/w)$ in total, by sequential choice.
+The ratio from deleting $H_*$ is
+$(1+O(R^2/w))\prod_{i\in H_*}\Lambda/D_i$. Thus
+\begin{equation}\label{eq:product}
+ \beta_h=(1+O(R^2/w))\Lambda^{-1}
+       \prod_{i\in H_*}D_i^{-1}
+       \prod_{r=1}^h p(\sigma_{c_r}).
+\end{equation}
+This proves positivity and comparability in \eqref{eq:beta},
+since $p_*/d_*^2=\xi$ and deviations from the bulk values
+are summable over the spaced sites. For the ratio compare the
+products at $h+1$ and $h$, omitting one middle pair and two
+middle omitted rows in the longer product. On the left the
+sites agree and on the right they agree up to bounded shifts
+after translating by $k$. The contraction estimate in \cite{diff}
+for two intervals agreeing up to distance $Lw$ gives relative
+differences $O(1/w+\exp(-ah/3))$ at each matched site for
+some $a>0$. There are $O(\log w)$ such sites and $h$ is at
+least a positive multiple of $\log w$. The three unmatched sites
+supply $(1+o(1))p_*/(w d_*)^2$, as claimed.
+
+\paragraph{The other paths.}
+Fix $j=2h+1+q$. Distinguish the $2h$ first occurrences on
+the ancestral path just described, even when the cutoff has
+been inherited. In the expansion of $d'$ the first two of these
+movements may have been included in the scalar rules.
+At least $2h-2$ distinguished movements each increase $P$
+by at least one, in addition to the universal bound $2/3$ for
+the other steps. If $e$ distinguished column moves also select
+a second row, the extra cost is one per double selection. Hence
+\begin{equation}\label{eq:cost}
+                 P\ge 2h+\tfrac23 q+e .
+\end{equation}
+Here a double selection inside the first two movements cannot
+occur at a new row's first column of depth zero, which lies
+above $n$. All births, splits and movements outside the
+distinguished path use at most $q+O(1)$ steps, including the
+initial scalar rules.
+
+We give the grouping details because separate estimates for
+the $2^h$ signs would not suffice. The first occurrence of $H_i$
+comes from a column at depth $i-1$, and that of $J_i$ for $i>0$
+comes from an omission at depth $i$. In a run of consecutive
+distinguished steps the newly reached position is unique. If
+the first column there is a single power, its move at a single
+selection creates an intact factor $\Psi$ at that depth. A
+later move of an omission translates the two columns together.
+A column move at a different depth translates both or neither,
+since depths are separated by $w$ and all offsets are $O(R)$.
+Changing another member of the list also translates the whole
+mark or leaves it in place. These statements hold separately
+in each moment after a split.
+
+In particular one can group the two signs at every depth except
+$O(q+e+1)$ depths. More explicitly, set aside the depths touched
+by any nondistinguished movement in this mark, the depths of
+double selections, and the two immediate neighbours of each
+of these depths. Each movement selects a position at just one
+depth and creates positions only there or one depth away.
+At every remaining column depth the first column is unique with
+power one, and no other column at that depth is selected later.
+The two terms of its $\Psi$ therefore have the same subsequent
+choices, shifts of that pair and cutoff. The omission sets at
+these depths have the same sizes as on the shortest path.
+Expand signs separately at the set-aside depths. There are
+$O(q+e+1)$ powers and omissions there, since each depth has at
+most two distinguished movements and there are only $q+O(1)$
+other movements. For the spacing requirement of
+Lemma~\ref{lem:pairs}, excess omissions at such depths can be
+treated as additional unrestricted deletions. Each costs at
+most a constant in its proof, by the insertion bound.
+The retained pairs and the usual one or two omissions per
+depth meet the spacing requirement. All sites used for them
+at the cutoff are within $O(R)$ of $[1,n]$.
+
+There are at most $(CR)^{C(q+e+1)}$ grouped histories including
+scalar coefficients. Choose the exceptional step numbers, the
+double selections and the path of the distinguished member at
+splits. For the other steps use the earlier encoding with only
+$O(q+1)$ births and total split arity $O(q+1)$, since only
+nondistinguished steps can increase the list excess. At the
+start of each uninterrupted run there are at most $O(R)$ choices
+of the position to move. Within the run the next obligatory
+position is forced by the first occurrence, and the only signs
+still to count are those at the set-aside depths. This yields
+the claimed bound.
+
+Apply Lemma~\ref{lem:pairs} to the cumulant containing the
+distinguished mark, and Lemma~\ref{lem:connected} to the
+other lists. The factors from the $2h$ compulsory selections,
+the omitted rows and the intact pairs together give, up to
+$C^{q+e+1}$,
+\[
+      \Lambda^{-2h}
+          \left(\frac{\Lambda}{w d_*}\right)^{2h}p_*^h
+                     =\omega_h .
+\]
+The difference between the actual numbers of those rows and
+pairs and $2h,h$ is $O(q+e+1)$. All other factors use the
+remaining powers in \eqref{eq:cost}, with total list excess
+$O(q+1)$. At a cutoff $a_{b_0}/A_h=1+o(1)$ by
+\eqref{eq:vd}. The absolute sum is consequently at most
+\[
+       A_h\omega_h \sum_{e\ge0}
+          (CR)^{C(q+e+1)} w^{-2q/3-e}.
+\]
+This proves \eqref{eq:extra}.
+\end{proof}
+
+\section{Two angular powers near the convergence circle}\label{sec:two}
+
+Set $\delta=w^{-3/5}$. In this section $t=\exp(u/w+i\theta)$,
+$|u|\le U$, with angles reduced to $[-\pi,\pi]$.
+Define
+\[
+ L_h(t)=-\frac{t}{1-t}\, A_h\beta_h
+                     \left(\frac{t^{k+2}}{(1-t)^2}\right)^h .
+\]
+All error estimates here are uniform. They apply for any fixed
+$U>0$, so in local arguments we can enlarge $U$ slightly.
+
+\begin{proposition}\label{prop:two}
+For $|\theta|\ge\delta$,
+\begin{align}
+ G(t)&=L_m(t)+L_{m+1}(t)+o(|L_m(t)|+|L_{m+1}(t)|),\label{eq:two}\\
+ \frac{L_{m+1}(t)}{L_m(t)}
+     &=-\ee^{iw\theta}\,\frac{\xi\exp(\Omega_m+u)}
+                  {4w^2\sin^2(\theta/2)}(1+o(1)).
+                                                    \label{eq:ratio}
+\end{align}
+\end{proposition}
+\begin{proof}
+Write $U_t=t^{-1}-1$, so $|U_t|\ge c\delta$ for some $c>0$.
+Take $l=n_-$, and form the finite sum of all spike terms
+\[
+ W(t)=(1-t)\sum_{j=0}^{R-1} U_t^{-j-1}
+                         \sum_{n\ge l} p_j(n)t^n .
+\]
+For any fixed $K>0$, choose $C_0'$ large enough that
+\begin{equation}\label{eq:continue}
+            |G(t)-W(t)|\le\exp(-K(\log w)^2)
+\end{equation}
+on the region in question. We justify this choice in two steps.
+
+First choose $U_1>U$. On $|t|=\exp(-U_1/w)$, allow
+$|\theta|\ge\delta/2$. Put $S_j=\sum_{n\ge l} B_j(n)t^n$.
+Then
+\[
+ U_t S_j=S_{j+1}+\sum_{n\ge l}p_j(n)t^n+t^{l-1}B_j(l).
+\]
+The omitted left tail and the left endpoint terms in $R$
+iterations are negligible by \eqref{eq:envelope}, monotonicity
+and \eqref{eq:ordinarysize}, since $a_l\le\exp(-c_1 w^{1/4})$
+for a constant $c_1>0$. The remaining term satisfies
+\[
+        |U_t^{-R}S_R|
+       \le O(w)(CR)^{CR}w^{-(2/3-3/5)R}.
+\]
+Thus \eqref{eq:continue} holds on this inner arc with any
+prescribed constant in place of $K$.
+
+Second, throughout $|\log |t||\le U_1/w$, $|\theta|\ge\delta/2$,
+both $G$ and $W$ are analytic and polynomially bounded in $w$.
+For $G$ use Lemma~\ref{lem:envelope}, since each factor of $E_w$
+has modulus at least a constant times $\delta$ there. For $W$ use
+Proposition~\ref{prop:expand}. For each $h$ we have
+$\omega_h |U_t|^{-2h}\le (C w^{-4/5})^h$ and the additional
+powers at $j=2h+1+q$ are paid for by
+$w^{-2q/3}|U_t|^{-q}\le (Cw^{-1/15})^q$.
+All the $t^n$ involved have $n=O(Rw)$. Now put $t=\exp(s/w+i\theta)$
+with $|\theta|\ge\delta$ fixed and use the rectangle
+$|\Re s|\le U_1$, $|\Im s|\le1$. The harmonic measure of its
+left edge at any real $s\in[-U,U]$ is bounded below by a positive
+constant depending only on $U,U_1$. This follows by continuity
+and the strong maximum principle, or by using the harmonic
+minorant
+\[
+ \cos(\pi\Im s/2)
+ \frac{\sinh(\pi(U_1-\Re s)/2)}{\sinh(\pi U_1)}.
+\]
+Apply the two-constants theorem to $G-W$, choosing the constant
+on the inner arc sufficiently large. This proves
+\eqref{eq:continue} across the annulus.
+
+Take $K=5$, increasing $C_0'$ if needed. For each $h$ whose
+whole spike range lies above $l$, the first term in $W$
+is $L_h(t)$ and the later terms for that depth sum to
+$o(|L_h(t)|)$ by \eqref{eq:extra}, since
+$(CR)^C w^{-1/15}=o(1)$ and the offsets are $O(R)$.
+If a range meets $l$ only in part, its entire contribution
+is negligible by \eqref{eq:envelope} at $b_h=l+O(R)$.
+Depths with $2h+1\ge R$ do not enter.
+
+For consecutive retained terms, \eqref{eq:envelope} gives
+$A_{h+1}/A_h=(1+o(1))\exp(\Omega_h)$. Equations \eqref{eq:beta}
+and $|1-t|=2|\sin(\theta/2)|(1+o(1))$ give
+\[
+ \frac{L_{h+1}(t)}{L_h(t)}
+     =-(1+o(1))\ee^{iw\theta}\frac{\xi\exp(\Omega_h+u)}
+                                  {4w^2\sin^2(\theta/2)} .
+\]
+Here the angular power uses
+$(1-\ee^{i\theta})^2=-4\ee^{i\theta}\sin^2(\theta/2)$.
+The retained range contains $m-1$ through $m+2$.
+For $h\le m-1$, $\Omega_h\ge 2\ee^{\kappa/2}\log w$.
+For $h\ge m+1$, $\Omega_h\le2\ee^{-\kappa/2}\log w<0.37\log w$.
+Thus the ratios on the first range grow at least as a positive
+power of $w$, and on the second are bounded by a negative power,
+using $w^2\delta^2=w^{4/5}$. The two terms in \eqref{eq:two}
+therefore suffice. Finally $|L_m(t)|\ge\exp(-2(\log w)^2)$
+for large $w$, by $m\sim \log(w)/\kappa$, $\Omega_m=O(\log w)$,
+\eqref{eq:envelope} and \eqref{eq:beta}. The error in
+\eqref{eq:continue} is smaller. This proves both assertions.
+\end{proof}
+
+\section{Counting turns}
+
+We first control the short arc where the difference expansion
+gives no useful approximation.
+
+\begin{lemma}\label{lem:arc}
+Let $f$ be analytic in a neighbourhood of $|z|\le R_1$ with
+$R_1>r>0$, bounded there by $M$. Suppose there are no zeros
+on either of these two circles. Put $d=1-r/R_1$ and suppose
+$f(r_0)\ne0$ at a real $0<r_0<R_1$ with $1-r_0/R_1\asymp d$.
+The absolute variation of $\arg f(r\ee^{i\theta})$ on
+$|\theta|\le\delta$ is at most
+\[
+           C(1+\delta/d)^2\log(M/|f(r_0)|),
+\]
+where $C$ depends only on the comparison constants.
+\end{lemma}
+\begin{proof}
+Scale $R_1$ to one, so $r=1-d$. Divide $f/M$ by all its
+Blaschke factors $b_a(z)=(z-a)/(1-\bar a z)$ in the unit disk,
+including multiplicities. The quotient is $\exp(-H)$ with
+$\Re H\ge0$, and
+\[
+      \Re H(r_0)+\sum_a -\log |b_a(r_0)|=\log(M/|f(r_0)|).
+\]
+Here $r_0$ has also been scaled. We have
+$|1-\bar a r_0|\asymp |1-\bar a r|$ for all $|a|\le1$ by the
+triangle inequality, since both are bounded below by a constant
+times $d$ and $|r-r_0|=O(d)$.
+For the zero-free part use the Schwarz integral formula for $H$
+with boundary data $\Re H$. Up to a constant, the contribution
+of a point $\zeta$ on the unit circle to the integral of
+$|H'(r\ee^{i\theta})|$ over the arc is bounded by
+\[
+   \int_{-\delta}^{\delta}\frac{d\theta}{|\zeta-r\ee^{i\theta}|^2}
+      \le C(1+\delta/d)^2\,\frac{1-r^2}{|\zeta-r|^2}
+                        \qquad(0<\delta\le\pi).
+\]
+Indeed if $|\zeta-r|\ge 2\delta$ bound the denominator below
+by $|\zeta-r|^2/4$. Otherwise the integral on a full circle is
+$2\pi/(1-r^2)$ and $|\zeta-r|\le2\delta$. The Poisson kernels
+at $r,r_0$ are comparable by the preceding observation. Integration
+against $\Re H(\zeta)$ gives the required bound for this part.
+
+For a Blaschke factor the available weight is at least
+\[
+         -\log |b_a(r_0)|\ \ge\
+          \frac{(1-r_0^2)(1-|a|^2)}{2|1-\bar a r_0|^2}
+          \ \ge\ c\frac{(1-r^2)(1-|a|^2)}{|1-\bar a r|^2}.
+\]
+If $|a-r|>2(\delta+d)$, both $|z-a|$ and $|1-\bar a z|$
+on the arc are at least a constant times $|1-\bar a r|$,
+since $|1-\bar a r|\le |a-r|+2d$.
+Integrate $|b_a'/b_a|=(1-|a|^2)/(|z-a||1-\bar a z|)$.
+If $|a-r|\le2(\delta+d)$ and $1-|a|\ge d/2$, the
+available weight is at least $c(1+\delta/d)^{-2}$.
+The total argument variation on a full circle is at most $2\pi$,
+since a M\"obius map takes this circle to a circle.
+In the remaining case $|a|-r>d/2$. We have
+$|1-\bar a z|\ge|z-a|$ on $|z|=r$, and
+\[
+ \int_{-\pi}^\pi\frac{r(1-|a|^2)}{|r\ee^{i\theta}-a|^2}\,d\theta
+   =\frac{2\pi r(1-|a|^2)}{|a|^2-r^2}\le C(1-|a|)/d.
+\]
+Compare with the available weight using
+$|1-\bar a r|\le C(\delta+d)$. Summation proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $U<U_1<U_2$ and apply Lemma~\ref{lem:envelope} with $U_2$.
+Count the zeros of $f=E_w G$. They differ from the zeros of
+$F_k(t/\Lambda)$ by at most $O(1)$ zeros, since $G(1)=1$
+and $\deg E_w=O(1)$. First take $r=\exp(u/w)$ such that $f$
+has no zeros on that circle. Choose an outer radius $R_1$
+between $\exp(U_1/w)$ and $\exp(U_2/w)$ avoiding zeros, with
+$M\le w^C$. At $r_0=\exp(-U_1/w)$ we have $G(r_0)\ge w^{-C}$
+since the nonnegative coefficients through
+$n=\lceil 2w\log w/\kappa\rceil$ sum to $a_n=1-o(1)$.
+Also $|E_w(r_0)|\ge(1-r_0)^{\deg E_w}$. Lemma~\ref{lem:arc}
+therefore bounds the argument variation of $f$ for
+$|\theta|\le 2\delta$ by $O(w^{4/5}\log w)=o(w)$.
+On the remaining arc the factors of $E_w$ contribute only $O(1)$
+in total, since each traces part of a circle missing the origin
+on that arc. There it suffices to follow $G$.
+
+On the remaining arc put
+\[
+           X(\theta)=\frac{\xi\exp(\Omega_m+u)}
+                                {4w^2\sin^2(\theta/2)}.
+\]
+Choose $\varepsilon_w\downarrow0$ slowly enough to dominate
+the uniform relative errors in Proposition~\ref{prop:two},
+with their ratios to $\varepsilon_w$ tending to zero.
+Where $X<1-\varepsilon_w$, $G/L_m$ lies in the open right
+half-plane, and where $X>1+\varepsilon_w$ so does $G/L_{m+1}$.
+Each set consists of a bounded number of intervals. On each
+interval of length $b'$ for index $h=m$ or $m+1$ the signed
+change of argument is
+\[
+                    wh b'+O(\log w).
+\]
+Indeed the argument of $1-t$ varies by a bounded amount there,
+and $L_h$ has the factor $t^{1+(k+2)h}$.
+
+The exceptional set $|X-1|\le\varepsilon_w$ has length
+$O(\sqrt{\varepsilon_w})$ uniformly, by the formula for
+$\sin^2(\theta/2)$ on the two half-circles. We check that its
+argument change is $o(w)$ even if the circle passes very close
+to zeros. Take a small constant $\eta>0$ with $10\eta<U_1-U$,
+$\eta<1/20$. Cover the exceptional intervals outside the short
+arc by $O(1+w\sqrt{\varepsilon_w})$ intervals of radius $\eta/w$
+centered at exceptional points $\theta_0$.
+In the variable $s=w(\theta-\theta_0)$, divide $G$ by $L_m$.
+By Proposition~\ref{prop:two} the resulting function $Y(s)$
+is analytic for $|s|\le 8\eta$ and on this disk has the form
+\[
+                   Y(s)=1-\ee^{iw\theta_0}\ee^{is}+o(1).
+\]
+For complex $s$ this uses the real radial parameter $u-\Im s$
+and the angle $\theta_0+\Re s/w$. The relative change in the
+sine is $O(1/(w\delta))$.
+At one of $s_0=\pm 2\eta$ the modulus is at least
+$\tfrac12|\sin(2\eta)|$. Rotate $Y$ by a constant of modulus
+one so its value there is positive. For the rotated function
+$\widetilde Y$ use
+\[
+                 \frac{\widetilde Y(s)+
+                       \overline{\widetilde Y(\bar s)}}2 .
+\]
+It is analytic, uniformly bounded and bounded away from zero
+at $s_0$. Jensen's formula on the disk of radius $5\eta$ about
+$s_0$ bounds its number of real zeros on $[-\eta,\eta]$
+by a constant. Between successive zeros the argument change
+of $Y$ is at most $\pi$. This bounds the change for the quotient
+by $O(1)$ per interval, also on subintervals. For $G$ itself
+we must account for the large power in $L_m$.
+
+For that reason count turns of $t^{-mw}f(t)$ throughout the
+circle, and add $mw$ at the end. On the short arc subtracting
+this power costs $O(w\delta\log w)=o(w)$. On each exceptional
+interval $t^{-mw} L_m$ changes argument by $O(1)$ since its
+logarithmic derivative in $\theta$ is $O((1+m)/\delta)=o(w)$.
+We may partition the cover into disjoint subintervals and
+obtain $o(w)$ in total there. On the other intervals the
+remaining main term is $w$ times the length where $X>1$,
+up to $o(w)$ from the omitted arcs. The fraction of the full
+circle where $X>1$ is exactly $p_w(u)$ by \eqref{eq:m}.
+The argument principle now proves the formula.
+
+For a circle containing zeros, approach it by zero-free circles
+on each side. All estimates are uniform on a slightly larger
+compact range of $u$, and $p_w$ is continuous for each $w$.
+This proves both versions of the theorem.
+\end{proof}
+
+\section{How many of the zeros are simple?}\label{sec:simple}
+
+We now locate individual zeros. We give the argument because
+counting turns alone does not control multiplicities. In the
+following statement the angle of a nonzero complex number is
+taken modulo $2\pi$. For an arc $I$ let $|I|$ be its length
+in radians and put $l_w=\log w-\log\log w$.
+
+\begin{theorem}\label{thm:simple}
+All but $O(w)$ of the zeros in the disk of convergence are simple.
+Uniformly for real $x$ and arcs $I$, the number of simple zeros with
+\[
+        \arg z\in I,\qquad \Lambda|z|<\exp(-\ee^{-x})
+\]
+is
+\begin{equation}\label{eq:box}
+      \frac{w|I|}{2\pi\kappa}
+           \min\{l_w,\max(x,0)\}+O(w).
+\end{equation}
+The same estimate holds counting all zeros with multiplicity.
+At odd widths there are at least $l_w/\kappa-O(1)$ distinct
+simple negative real zeros inside the disk.
+\end{theorem}
+
+We use $t=\Lambda z$ as before. For $h\ge1$ let
+\[
+      s_h=\log(A_{h+1}/A_h),\qquad
+      \theta_j=2\pi j/w\quad(-w/2<j\le w/2,\ j\in\Z).
+\]
+The centers in the $t$ plane are
+\begin{equation}\label{eq:center}
+ t_{hj}=\exp\left(-\frac{s_h}{k}
+      +\frac1w\log\frac{4w^2\sin^2(\theta_j/2)}{\xi}
+      +i\theta_j\right)\qquad(j\ne0).
+\end{equation}
+For a sufficiently small absolute $\gamma>0$ put
+$\alpha_h=\ee^{-\gamma h}$.
+
+\begin{proposition}\label{prop:individual}
+As $h,w\to\infty$ with $h\le m-1$,
+for $|\theta_j|\ge 3\alpha_h$ the sets
+$\{t_{hj}\exp(s/w):|s|<1\}$ are disjoint, lie in $|t|<1$,
+and each contains exactly one zero of $F_k(t/\Lambda)$,
+counted with multiplicity. It satisfies $s=o(1)$ uniformly.
+\end{proposition}
+
+The earlier individual estimates in \cite{diff} cover a fixed
+fraction of the depths up to $m$. To reach the full range above,
+we use two expansions of finite differences. The one in \cite{diff}
+has a bound for very many steps, needed because between $b_h$
+and $b_{h+1}$ the terms of the series can be much larger than at
+either endpoint. The expansion in Section~\ref{sec:move} gives
+the relative size of a contribution near an endpoint.
+We compare the two by applying commuting difference operators
+in a short interval.
+
+\subsection{Sizes at the endpoints}
+
+In this section all limits are joint limits as in
+Proposition~\ref{prop:individual}. The logarithmic expansion
+from \cite{spectrum} used in Lemma~\ref{lem:envelope} gives
+\begin{equation}\label{eq:early}
+       \log A_i=-(1+o(1))B w\ee^{-\kappa i},
+       \qquad s_i=(1+o(1))\Omega_i
+\end{equation}
+for $\lfloor h/2\rfloor-1\le i\le h+1$.
+Indeed the leading scale $w\ee^{-\kappa i}$ tends to infinity
+even at $i=h+2$, since $\Omega_h\ge2\ee^{\kappa/2}\log w$.
+The other exponentials and the remainder displayed in the
+proof of that lemma are little-oh of the leading scale, and
+$b_i/w=i+O(i/w)$. This argument also applies at these lengths
+shifted by a bounded number of steps. For the single-step
+ratios the boundary decay in \cite{diff} with the second length
+tending to infinity gives
+\begin{equation}\label{eq:decay}
+        0\le u_n-1\le C\exp(-a\min(n/w,w))
+\end{equation}
+for an absolute $a>0$. Fix $0<\gamma<\min(a,\kappa)/100$.
+
+Take $t=t_{hj}\exp(s/w)$, $|s|\le1$, and abbreviate
+$r=|t|$, $\alpha=\alpha_h$, $U=t^{-1}-1$. Then
+$|U|\ge c\alpha$ and, for all large $h,w$,
+\begin{equation}\label{eq:tilt}
+     \log r=-s_h/k+(2\log w+2\log|\sin(\theta_j/2)|+O(1))/w,
+     \qquad -\log r\asymp\ee^{-\kappa h}.
+\end{equation}
+In particular $r<1$ and $1/(1-r)=O(w)$.
+Distinct depths have disjoint radial ranges: the gap
+$s_i-s_{i+1}$ for consecutive depths through $m-1$
+is at least $9\log w$ by \eqref{eq:early}, while the angular
+corrections to $w\log r$ lie between $0$ and $3\log w$.
+For the same depth use the angular separation $2\pi/w$.
+
+Put $M_i=A_i r^{b_i}$ and $M_*=M_{h+1}$. The sequence $s_i$
+is nonincreasing by monotonicity of $u_n$. Since
+$\log(M_{i+1}/M_i)=s_i+k\log r$, the maximum of $M_i$
+is $M_*$, using \eqref{eq:early} at $i=h,h+1$.
+Also $-\log M_*=O(h w\ee^{-\kappa h})$.
+Set $i_0=\lfloor h/2\rfloor$, $l=b_{i_0}+ \lfloor w/4\rfloor$.
+Then by \eqref{eq:early} and monotonicity of $a_n$,
+\begin{equation}\label{eq:earlytail}
+    a_l\le A_{i_0+1}\le M_*\exp(-c w\ee^{-\kappa h/2}).
+\end{equation}
+This bound absorbs any factor $\exp(C(\log w)^2)$.
+
+\subsection{The long expansion}
+
+Denote by $\widehat B_j,\widehat p_j$ the ordinary sums and
+spikes of the centered expansion in \cite{diff}, in the subsection
+on a bound for many differences, using $\lambda=\Lambda$ there and
+dividing the sums by $b$. Thus $\widehat B_0=a$ and
+$\dd\widehat B_j=\widehat B_{j+1}+\widehat p_j$.
+Set
+\[
+    R_0=\lfloor w\ee^{-12\gamma h}\rfloor,\qquad
+                 \delta_0=\ee^{-5\gamma h}.
+\]
+Then $R_0=o(w)$ and on $n\ge l-1$,
+$\sqrt{R_0/w}+|T_{n+1}/T_n-\Lambda|/w\le\delta_0$
+by \eqref{eq:decay}. The cited bound gives
+\begin{equation}\label{eq:long}
+ |\widehat B_j(n)|\le a_n(C\delta_0)^j,\qquad
+ |\widehat p_j(n)|\le a_{n+1}(C\delta_0)^j
+                    \qquad (j\le R_0).
+\end{equation}
+On $n\ge l$ the spikes are supported on $|n-b_i|\le 2j+2$
+for some $1\le i\le j+1$. Indeed the offsets in the
+representation $n-ik+e$ of \cite{diff} have $|e|\le 2j+2$.
+Only the move from a column to an omission at distance $k$
+can increase the maximum depth, and it increases it by at
+most one per step.
+
+For a fixed constant $K>0$ put
+\[
+       J=\lceil K\log w\rceil,\qquad
+       \mathcal L_i f=\sum_{|n-b_i|\le10J}f(n)t^n
+               \quad(i>i_0).
+\]
+For any fixed $N_0>0$ we can choose $K$ large enough that
+\begin{equation}\label{eq:longsum}
+ \frac{F_k(t/\Lambda)}b
+       =\sum_{i=i_0+1}^{J+1}\widehat H_i
+                         +O(M_* w^{-N_0 h}),\qquad
+ \widehat H_i=\sum_{j=0}^{J-1} U^{-j-1}\mathcal L_i\widehat p_j .
+\end{equation}
+To see this, sum the difference identities on $n\ge l$ and
+iterate $R_0$ times as in Section~\ref{sec:two}.
+The left tail and endpoint terms are negligible by
+\eqref{eq:earlytail} and $C\delta_0/|U|\le\ee^{-3\gamma h}$.
+The final ordinary term is bounded by
+\[
+          (1-r)^{-1}\ee^{-3\gamma hR_0}=o(M_* w^{-N_0 h})
+\]
+by the bound on $-\log M_*$ and $12\gamma<\kappa$.
+At a spike $a_{n+1}r^n\le M_i\exp(C(j+1))$, since individual
+ratios and $1/r$ are bounded. Thus the part with $J\le j<R_0$
+is bounded by
+\[
+       C M_*\alpha^{-1}\sum_{j\ge J}(j+1)^2\ee^{-3\gamma hj}
+\]
+after absorbing the fixed exponential into the ratio. The
+remaining spikes above $l$ occur precisely in the indicated
+windows, proving \eqref{eq:longsum}.
+
+\subsection{Changing the expansion in a short interval}
+
+Fix $i_0<i\le J+1$. Write $d=u_{b_i}$,
+$\dd_d f(n)=f(n+1)-d f(n)$ and $U_d=t^{-1}-d$.
+We use a local version of Proposition~\ref{prop:expand} to
+expand $\dd_d$ near $b_i$. For $|n-b_i|\le 20J$,
+\[
+          u_n-d=O(J/w),\qquad d'_n=O(1/w).
+\]
+This follows from the single-row switching bound
+$0\le T_n/T_{n-1}-T_{n+1}/T_n\le1$ in \cite{diff}.
+In the product rule replace $v_n$ by $u_n-d$ and use
+\[
+ \dd_d(a_n Q_n)=a_n\big(d\,\dd Q_n+(u_n-d)Q_{n+1}\big).
+\]
+The cutoff contribution is unchanged. Let $B_j^d,p_j^d$
+be the resulting ordinary sums and spikes, starting with
+$B_0^d=a$. On $|n-b_i|\le 12J$ and $j\le J$ the bounds become
+\begin{align}
+ |B_j^d(n)|&\le a_n(CJ)^{Cj} w^{-j/2},\label{eq:short}\\
+ p_{2i+1}^d(n)&=-d^{2i} A_i\beta_i\ind_{\{n=b_i-1\}},
+                                                    \label{eq:shortlead}\\
+ \sum_{|n-b_i|\le 12J}|p_{2i+1+q}^d(n)|
+     &\le d^{2i} A_i\omega_i(CJ)^{C(q+1)}w^{-q/2}\qquad(q\ge1).
+                                                    \label{eq:shortextra}
+\end{align}
+Here the spike formulas are used only through step $J$,
+with the earlier spikes zero. The coefficient $\beta_i$
+is defined by the same marked moment as in \eqref{eq:chain}.
+Its comparability and ratio estimates in \eqref{eq:beta} hold
+uniformly as $i\to\infty$, $i\le J+1$: in the product comparison
+there the accumulated error is $O(i/w+i\exp(-ai/3))=o(1)$,
+in addition to $O(J^2/w)$.
+
+For precision, the following are all changes in the proof of
+Proposition~\ref{prop:expand}. Give $u_n-d$ weight $1/2$
+and $d'_n$ weight one in $P$. A step gains at least $1/2$,
+and a difference of $d'$ gains at least one, since its replacement
+has weight at least two. The step numbers and the groupings
+are unchanged. In particular the first spike has $2i$ factors
+$d$ after the first step. For the other paths, if two distinguished
+movements are made in the expansion of one $d'$, that step
+gains at least one. Together with the other $2i-2$ ordinary
+distinguished movements this gives
+\[
+       P\ge (2i+1+q)/2+(2i-1)/2+e=2i+q/2+e .
+\]
+If only one or no distinguished movement is made in that
+expansion, at least $2i$ steps gain one each. As before, $e$
+counts the extra selections. Powers of $d$ cost at most
+$d^{2i} C^{q+1}$ at a spike, since $1\le d\le 2$.
+All arguments of shifted factors lie in the larger window,
+and $a_n/A_i=1+o(1)$ is not needed here: at a cutoff within
+$O(J)$ the ratio is at most $\exp(O(J|d-1|+J^2/w))$.
+For the relative bound \eqref{eq:shortextra} one uses the
+more precise offset $O(i+q+1)$ from the $2i+1+q$ steps.
+Since $i|d-1|=o(1)$ by \eqref{eq:decay}, this costs at most
+$C^{q+1}$. This proves the stated bounds.
+
+Define $H_i^d$ as in \eqref{eq:longsum} with $U_d,p_j^d$
+in place of $U,\widehat p_j$. The two expressions need not be
+identical. Their difference can be estimated by the identity
+\begin{equation}\label{eq:comparison}
+ (U U_d)^J(\widehat H_i-H_i^d)
+         =\mathcal L_i\big(\dd^J B_J^d-\dd_d^J\widehat B_J\big).
+\end{equation}
+Indeed, expand $\dd^J a=\widehat B_J+
+\sum_{j<J}\dd^{J-1-j}\widehat p_j$ and the corresponding
+identity for $\dd_d^J a$. Apply $\dd_d^J$ to the first
+and $\dd^J$ to the second and subtract. The left sides cancel.
+Each spike belonging to this window remains entirely inside
+it after any of the indicated differences, and no other
+spike can enter. Thus $\mathcal L_i$ replaces those differences
+on the spikes by their respective multipliers exactly.
+
+Both $|U|,|U_d|\ge c\alpha$. In the enlarged window
+$a_n r^n\le M_i\exp(CJ)$. By \eqref{eq:long} and
+\eqref{eq:short}, the difference in \eqref{eq:comparison}
+after division is bounded by
+\[
+    M_i(C/\alpha^2)^J\big((C\delta_0)^J+
+                              (CJ)^{CJ}w^{-J/2}\big)
+       \le M_* w^{-N_0 h}
+\]
+on increasing $K$. Here $\alpha^{-2}=\ee^{2\gamma h}$,
+$h\le (\log w)/\kappa$ for large $w$ and $K$ is fixed.
+Finally $i|d-1|/\alpha=o(1)$ uniformly by \eqref{eq:decay}
+and $i>i_0$. Equations \eqref{eq:shortlead}--\eqref{eq:shortextra}
+therefore give, for $2i+1<J$,
+\begin{equation}\label{eq:shortform}
+    H_i^d=-(1+o(1))d^{2i} A_i\beta_i t^{b_i-1} U_d^{-2i-2}
+                     =(1+o(1))\,\frac{L_i(t)}{1-t}.
+\end{equation}
+Indeed the shifts from $t^{b_i-1}$ are at most $O(J)$ powers,
+costing $\exp(O(J|\log r|))=w^{o(1)}$ by \eqref{eq:tilt}.
+For $q\ge1$ this is absorbed by the geometric decay with ratio
+$(CJ)^C w^{-1/2}/\alpha$ in \eqref{eq:shortextra} after
+division by the leading term.
+For $2i+1\ge J$, $H_i^d=0$.
+
+\subsection{Locating and counting the roots}
+
+\begin{proof}[Proof of Proposition~\ref{prop:individual}]
+For the terms $L_i$ of \eqref{eq:shortform}, the logarithm of
+the modulus of the ratio at $i+1$ and $i$ is
+\[
+              s_i-s_h+O(1).
+\]
+Indeed \eqref{eq:beta} applies, $|1-t|=2|\sin(\theta_j/2)|(1+o(1))$
+by \eqref{eq:tilt}, and the expression for $t_{hj}$ cancels
+the other large factors. For $i<h$ this logarithm is at least
+$8\log w$, and for $i>h$ at most $-8\log w$, by
+\eqref{eq:early} and monotonicity of $s_i$. Thus only $h,h+1$
+are needed.
+Both occur for $K$ sufficiently large. Their sizes after division
+by $1-t$ are at least $M_* w^{-4h}$ for large $h$ by
+\eqref{eq:beta} and $|1-t|\le2$, so we can take $N_0=10$.
+Using \eqref{eq:longsum} and \eqref{eq:comparison} we get
+\[
+   \frac{G(t)}{L_h(t)}
+       =1+\frac{\beta_{h+1}}{\beta_h}
+             \ee^{s_h}\frac{t^{k+2}}{(1-t)^2}+o(1)
+       =1-\ee^s+o(1).
+\]
+The last equality uses $w\theta_j=2\pi j$, \eqref{eq:center},
+and $(1-\ee^{i\theta_j})^2=-4\ee^{i\theta_j}\sin^2(\theta_j/2)$.
+The error is uniform for $|s|\le1$. Rouch\'e's theorem on
+$|s|=1$ and then on any smaller fixed circle about zero proves
+the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simple}]
+By the joint limit in Proposition~\ref{prop:individual}, a fixed
+$H$ suffices for the existence, uniqueness and disjointness
+statements for all $H\le h\le m-1$ and sufficiently large $w$.
+At each such depth we have $w-O(1+w\alpha_h)$ simple zeros.
+Since $\sum_h\alpha_h<\infty$, we have found $mw-O(w)$ of
+them. Theorem~\ref{thm:main} at $u=0$ leaves only $O(w)$ other
+zeros even when counting multiplicities. For odd $k$ every
+depth in this range has the center with $\theta_j=\pi$.
+Conjugation preserves its neighbourhood, so the unique zero
+there is real and negative.
+
+At a given depth the number of located zeros in $I$ is
+$w|I|/(2\pi)+O(1+w\alpha_h)$ by the grid and the angular
+error at most $1/w$. By \eqref{eq:tilt} each satisfies
+\[
+                  -\log(-\log|t|)=\kappa h+O(1).
+\]
+Thus the radial condition includes the depths $\kappa h<x$
+up to a bounded number of ambiguous depths. Summing and using
+$m=l_w/\kappa+O(1)$ proves \eqref{eq:box}.
+\end{proof}
+
+\section{A finite test using a short prefix}\label{sec:finite}
+
+The asymptotic count does not say when the first zero enters the
+disk. For a test at a single width we can work directly with the
+series, without computing the numerator or denominator.
+Let $M$ be the subset transfer, $e$ the full subset vector and
+$\ct$ the empty coordinate. Write $J$ for the permutation
+taking a subset to its reflected complement, and
+$\langle p,q\rangle=p^\top Jq$.
+The transfer is self-adjoint for this pairing
+\cite[Section 6]{columns}. Set
+\[
+      p_j=M^{j+k}e,\qquad T_j=\ct p_j,\qquad
+      f_j=(p_j)_{[1,k]} .
+\]
+
+\begin{lemma}\label{lem:mass}
+For every integer $s\ge0$ and $k\ge1$,
+\[
+      \frac{f_{s+1}}{f_s}\le\Lambda\le\frac{T_{s+1}}{T_s},
+      \qquad
+      \frac1b\ \ge\
+            \frac{2\Lambda^s}{T_s}
+                -\frac{T_{2s+k}}{\Lambda^k T_s^2}.
+\]
+\end{lemma}
+\begin{proof}
+The entry $(p_j)_B$ counts the placements of rows $1,\ldots,j$
+and the additional rows $j+i$, $i\in B$, in columns
+$1,\ldots,j+k$ with their windows intersected with that interval
+\cite{second}. It is positive by assigning each row its own column.
+The ratio $(p_{j+1})_B/(p_j)_B$ is the insertion factor at the
+left end: translate the longer system one place to the left,
+so the new row is row zero and only it can use column zero.
+By switching \cite{diff} this ratio is nonincreasing under
+inclusion of $B$. Thus its extremes are at the full and empty
+sets. The bounds on $\Lambda$ follow by pairing the componentwise
+inequalities with the positive left Perron vector.
+
+In particular $p_j/T_j$ decreases componentwise to the positive
+right Perron vector $v$ normalized by $\ct v=1$.
+By primitivity and self-adjointness the limiting projection is
+$x\mapsto v\langle v,x\rangle/\langle v,v\rangle$.
+Since $\langle v,e\rangle=1$, this gives
+$b=\Lambda^k/\langle v,v\rangle$.
+The pairing is nonnegative on nonnegative vectors. Therefore
+\[
+ 0\le \langle p_s/T_s-v,p_s/T_s-v\rangle
+      =\frac{T_{2s+k}}{T_s^2}
+        -\frac{2\Lambda^{s+k}}{T_s}+\frac{\Lambda^k}b .
+\]
+This proves the last inequality.
+\end{proof}
+
+Take rational bounds $0<\alpha\le\Lambda\le\beta$ and
+$b\le b_+$ from the lemma, using $\alpha$ on its right side
+and checking positivity before taking the reciprocal.
+For $g(t)=bG(t)$ we have $g(0)=1$ and $g(1)=b$. For $j\ge1$,
+\[
+   [t^j]g=\frac{T_j-\Lambda T_{j-1}}{\Lambda^j}
+                   \ge\max\left(0,\frac{T_j-\beta T_{j-1}}{\beta^j}\right).
+\]
+Take a polynomial $P$ of degree at most $s$ with $P(0)=1$ and
+each coefficient of degree $1$ through $s$ between zero and the
+indicated lower bound.
+Using the sum of absolute coefficients as norm we get
+$\|g-P\|_1\le b_+-P(1)$. Thus any polynomial $Q$ satisfying
+\begin{equation}\label{eq:finite}
+               \|1-PQ\|_1+(b_+-P(1))\|Q\|_1<1
+\end{equation}
+proves $g\ne0$ throughout $|t|\le1$, because $|1-gQ|<1$ there.
+This proves the absence of zeros of $F_k$ in the closed disk of
+convergence. The pole at $t=1$ is removed in $g$.
+
+\paragraph{Reproduction.}
+The program \texttt{verify/zerofree.py} uses $s=6(k+1)$.
+It rounds the coefficient lower bounds down to multiples of
+$2^{-48}$ and takes a degree-$s$ approximation to $1/P$ as $Q$.
+It checks \eqref{eq:finite} with exact rational arithmetic.
+The construction of $Q$ is irrelevant to the validity of this test.
+For $1\le k\le25$ the left side of \eqref{eq:finite} is at most
+$24047/10^6$. Thus $F_k$ has no zero in the closed disk of
+convergence throughout this range. The companion note
+\texttt{Threshold.tex} continues the calculation with compressed
+vectors and counts zeros on both sides of the first change.
+
+Here is how the program bounds the required integer counts.
+Put $a=\lceil(k+1)/2\rceil$ and scale entry $I$ of $M^j e$
+by $a^{j+k-|I|}$. Split the input by absence or presence of
+the outgoing bit as $u,v$, and the output by the incoming bit
+as $L,H$. If $S,E_2$ denote the single and unordered pair sums
+of the remaining square-zero variables, the scaled step is
+\[
+   H=u+av+Sv,\qquad L=a(u+av)+S(u+av)+E_2 v.
+\]
+Indeed each choice of $q=0,1,2$ rows for the current column
+carries $a^{2-q}$. Start with $H=u+av$, $L=aH$.
+At each remaining position $x$ add $xH$ to $L$ and then $xv$ to
+$H$, giving the displayed formulas after one pass.
+
+The lower and upper runs divide all entries by a common power
+of two after each step, recording the cumulative shift and
+rounding outwards. Nonnegativity preserves both bounds.
+Before a step entries are at most $2^{50}$ and the maximum
+row sum is bounded by
+$a^2+a+(k-1)(1+a)+\binom{k-1}2<2^{13}$ on the tested range.
+Thus even with the addition used for rounding up, unsigned
+64-bit operations are exact. Division by the scale and the
+remaining bounds use arbitrary precision integers.
+
+\begin{thebibliography}{9}
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/results/oeis-a250351/A250351.pdf}{paper and finite certificates}.
+\bibitem{diff}
+\emph{A superlinear lower bound for the column orders of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Superlinear.pdf}{companion note}.
+\bibitem{capacity}
+\emph{A determinant correction for assignments with capacity two},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Capacity.pdf}{companion note}.
+\bibitem{second}
+\emph{Visibility of the second eigenvalue for OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Second.pdf}{companion note}.
+\bibitem{spectrum}
+\emph{Limiting spectrum of the column transfer for OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Spectrum.pdf}{companion note}.
+\end{thebibliography}
+\end{document}
