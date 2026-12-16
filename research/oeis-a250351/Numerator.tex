@@ -1,0 +1,1829 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The weighted column numerators of OEIS A250351}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ini}{\operatorname{in}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\V}{\mathcal V}
+\title{The weighted column numerators of OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Give each allowed offset $j$ in the arrays of OEIS A250351
+a weight $w_j$. At width $k\ge4$ the numerator of the generating
+function by length is irreducible of degree $3(2^{k-2}-k+1)$
+over the rational function field in the weights.
+This holds in every characteristic and survives one linear
+relation with every coefficient nonzero. When an endpoint
+weight $t$ tends to zero, the reciprocal roots separate into
+the old roots and two groups of orders $t^{1/3}$ and $t^{2/3}$.
+The intermediate group is essential in the factorization argument.
+For complex parameters, either independent or subject to one
+such relation, the geometric Galois group
+is the full symmetric group for $k\ge5$. All numerator and
+denominator groups act independently across widths, even
+on a generic line through the all-ones point. We classify
+the groups on generic lines in any given direction or through
+any given point. We deduce joint
+algebraic independence of the full sets of shifts in the
+weighted columns and in the coefficients of their reciprocal
+series, with one exceptional cubic.
+\end{abstract}
+
+\section{The two polynomials}
+
+For $k\ge2$ let $F_k(z)$ count arrays of length $r\ge0$ with
+$i\le x_i\le i+k$ and no value used more than twice.
+Each array contributes $z^r\prod_{i=1}^r w_{x_i-i}$.
+In particular the constant term is one. The weights are
+independent parameters over a field $K$, or they satisfy
+just one relation
+\begin{equation}\label{eq:relation}
+              \sum_{j=0}^k h_j w_j=0,\qquad h_j\in K^\times .
+\end{equation}
+In the latter case eliminate one variable, leaving the others
+independent. We always factor over the resulting rational
+function field.
+
+Write $Q_k(z)=\det(I-zM_k)$ for the denominator given by
+the subset transfer and $U_k=Q_k F_k$. By
+\cite[Appendix E]{columns}, $Q_k$ is irreducible of degree
+$d_k=3\cdot2^{k-2}$, and this fraction is in lowest terms.
+The polynomials have constant term one. The coefficient of $z^i$
+in either is a form of degree $i$ in the weights. For $Q_k$ this
+follows from the transfer and for $U_k$ from multiplication.
+Reversing the weights preserves both polynomials, by reflection
+of the subsets and arrays. Setting either endpoint weight equal
+to zero gives the polynomials at width $k-1$ on the remaining
+list, by endpoint removal for $Q_k$ and by the definition for $F_k$.
+
+\begin{theorem}\label{thm:num}
+Over every field, with or without \eqref{eq:relation},
+\[
+       \deg U_k=D_k=3(2^{k-2}-k+1).
+\]
+Thus $U_2=U_3=1$. For every $k\ge4$, $U_k$ is irreducible.
+In particular, the difference of the two degrees is $3(k-1)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:group}
+For independent weights over $\C$, or under \eqref{eq:relation},
+the group of $U_4$ is cyclic
+of order three. For $k\ge5$ the group of $U_k$ is $S_{D_k}$.
+At each width $k\ge4$ the two groups for $U_k$ and $Q_k$
+act independently. With independent weights the numerator
+assertions hold even over $\overline{\C(w_1,\ldots,w_k)}(w_0)$
+or with the roles of $w_0,w_k$ interchanged.
+\end{theorem}
+
+Neither theorem requires the finite certificates of Galois
+groups over $\mathbb Q$ in \cite{groups}. The specialization
+$w_0=\cdots=w_k=1$ is a different question. In particular, the
+weighted irreducibility results alone do not settle minimality
+of the unweighted column recurrences.
+
+\section{Eliminating two variables}\label{sec:elim}
+
+We give the calculation in a form valid also in characteristics
+two and three. Work first with independent weights. For $k\ge3$ put
+\[
+  m=k-2,\quad n=2^m,\quad h=m-1,\quad D=D_k=3(n-m-1),
+  \qquad R=w_0,\quad L=w_{k-1},\quad t=w_k .
+\]
+Use commuting variables with squares zero. On a list of such
+variables put $f=1+e_1+e_2$ with $e_j$ the elementary symmetric
+polynomials. On input $p(x_1,\ldots,x_k)$ the transfer gives
+\[
+ [x_1]\,p(x_1,\ldots,x_k)
+             f(w_kx_1,w_{k-1}x_2,\ldots,w_1x_k,w_0 y)
+\]
+on the list $x_2,\ldots,x_k,y$, relabelled in order. Denote
+the full monomial on $j$ slots by $E_j$. Write $\ct$ for its
+opposite coordinate, the constant coefficient. Then
+\[
+        F_k(1/\lambda)=\lambda^{k+1}\ct(\lambda I-M_k)^{-1}E_k
+\]
+by the transfer formula, since $\ct M_k^j E_k=0$ for $j<k$.
+
+Conjugate by multiplication by
+$\A=\prod_{j=1}^k f(w_{j-1}x_1,\ldots,w_0 x_j)$.
+Multiplication by $\A$ and its inverse fix $E_k$ and preserve
+$\ct$. For $p=a+x_1 b$ write $a_-,b_-$ for the polynomials
+on $x_2,\ldots,x_k$ with indices decreased by one. Taking the
+coefficient of the outgoing variable gives
+\begin{align*}
+  \A^{-1}M_k\A p &= b_-+ B a_-,\\
+  B&=w_0+\sum_{j=1}^k w_j
+   \frac{1+e_1(w_{j-1}x_1,\ldots,w_0x_j)}
+        {f(w_{j-1}x_1,\ldots,w_0x_j)} .
+\end{align*}
+Indeed the factors with the outgoing variable set to zero
+cancel against $\A$ on the new list. Each quotient starts
+with $1-e_2$ through degree two.
+
+Write $X=x_1,Y=x_k,z_i=x_{i+1}$ for $1\le i\le m$.
+On the algebra $\V_m$ of the $z_i$ define
+\[
+ v(X,z_1,\ldots,z_{m-1})=\tau v+X\partial v,\qquad
+ v(z_2,\ldots,z_m,Y)=\sigma v+Y\delta v .
+\]
+When the length changes we use the same maps for the new list.
+Write
+\[
+ B=B_0+Y(H+XH_1),\qquad
+ B_0(x_2,\ldots,x_k)=U+Y U_1 ,
+\]
+where the second equality shifts the variables of $B_0$ one
+place to the right. The following terms will suffice. Here
+$O_j$ denotes terms of degree at least $j$ in the interior variables,
+and $W=\sum_i w_i$.
+\begin{equation}\label{eq:early}
+\begin{gathered}
+ S=\sum_{i=1}^m w_{k-1-i}z_i,\qquad
+ H=tR(-S+O_2),\qquad H_1=tR(-L+O_1),\\
+ U=W+O_2,\qquad U_1=-LR S+O_2+t O_1 .
+\end{gathered}
+\end{equation}
+For $H,H_1$ only the last summand of $B$ contributes.
+For $U_1$ the penultimate one contributes $-LR S$ to first
+degree and the last one has a factor $t$.
+
+Set $a=v+Yc$ and $b=b_0+Yb_1$. For $\lambda\ne0$ define
+\begin{align}
+ (I-\lambda z_1\sigma)b_0&=(\lambda\sigma-U)v,\label{eq:b}\\
+ (I-\lambda^{-1}H z_m\tau)c&=\lambda^{-1}H\tau v,\label{eq:c}\\
+ b_1&=\lambda\delta v+\lambda z_1\delta b_0-Uc-U_1v,\label{eq:b1}\\
+ C v&=\lambda b_1-Jv-z_m Jc,\qquad J=H_1\tau+H\partial .
+                                                        \label{eq:C}
+\end{align}
+The two inverses exist since the subtracted operators raise degree.
+For $s\ne0$ let $D_s$ multiply degree $j$ by $s^j$ and put
+$C^{[s]}=D_s C D_s^{-1}$.
+
+\begin{lemma}\label{lem:minor}
+Up to a fixed sign, the reciprocal numerator satisfies
+\begin{equation}\label{eq:minor}
+ \lambda^D U_k(1/\lambda)
+           =\pm(s/\lambda^2)^m\ct\adj(C^{[s]})E_m .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Require $(\lambda I-\A^{-1}M_k\A)p$ to be supported on $XY$.
+Its part free of $Y$ gives $b_-+B_0a_-=\lambda(v+Xb_0)$.
+Shifting right and separating $1,Y$ gives \eqref{eq:b}
+and \eqref{eq:b1}. Its $Y$ coefficient free of $X$ gives
+\eqref{eq:c}, since
+$a_-=\tau v+X\partial v+z_m(\tau c+X\partial c)$.
+Its $XY$ coefficient is exactly \eqref{eq:C}. Thus for the
+right side $E_k$ the scalar in the resolvent is $\ct C^{-1}E_m$.
+In eliminating $b_0,c,b_1$ in this order the pivot determinants
+are, up to signs, $1,\lambda^n,1$. The variable shifts just
+permute coordinates. Consequently
+\[
+    Q_k(1/\lambda)=\pm\lambda^{-3n}\det C .
+\]
+The determinant is unchanged under $D_s$ and
+$\ct C^{-1}E_m=s^m\ct(C^{[s]})^{-1}E_m$.
+Since $D+k+1-3n=-2m$, this proves \eqref{eq:minor}.
+\end{proof}
+
+\section{The top coefficient}\label{sec:top}
+
+Use $a_i=w_{k-1-i}$ for $0\le i\le m$, so $a_0=L$, $a_m=w_1$.
+Put $N=a_0\tau+S\partial$. It preserves degree, and
+for $q,r$ independent of $z_m$,
+\begin{equation}\label{eq:inverse}
+ N^{-1}(q+z_m r)=\frac{q(z_2,\ldots,z_m)}{a_0}
+   +\frac{a_0 z_1-\sum_{i=1}^{m-1}a_i z_{i+1}}{a_0a_m}
+                      r(z_2,\ldots,z_m).
+\end{equation}
+This follows by separating the coefficient of $z_m$.
+The same separation gives
+$\det N=\pm(a_0a_m)^{n/2}$.
+
+\begin{lemma}\label{lem:top}
+For $k\ge3$ the degree of $U_k$ is $D$ and its leading coefficient is
+\begin{equation}\label{eq:top}
+  (Rt)^{D/3}\,B_k(w_1,\ldots,w_{k-1}).
+\end{equation}
+Here $B_k$ is nonzero over every field and homogeneous also
+for the grading $\deg w_j=j$.
+\end{lemma}
+\begin{proof}
+Use $s=\lambda^2$ in \eqref{eq:minor}. Conjugation multiplies
+a variable by $s$, multiplies $\partial,\delta$ by $s^{-1}$
+and fixes $\tau,\sigma$. By \eqref{eq:b}--\eqref{eq:C}
+the conjugated maps $v\mapsto b_0,c$ are $O(1),O(\lambda)$
+at zero. Therefore
+\[
+         C^{[\lambda^2]}=\delta+Rt N+O(\lambda).
+\]
+All orders here and below can be read in formal Laurent series.
+The limit is invertible since $\delta$ lowers degree.
+Thus the degree is at most $D$. The constant coefficient on
+the left of \eqref{eq:minor} is given up to sign by
+\[
+ (Rt)^{n-m-1}\det N\ \ct (N^{-1}\delta)^m N^{-1}E_m .
+\]
+Indeed in the geometric series for the inverse exactly $m$
+descents reach degree zero. This gives \eqref{eq:top}.
+For the extra grading take $\deg z_i=i$. On inputs of ordinary
+degree $j$ the maps $N,\delta$ change this extra degree by
+$m+1-j$ and $j-1-m$ respectively. Formula \eqref{eq:inverse}
+or inversion gives homogeneity of the displayed expression.
+
+It remains to check nonvanishing in arbitrary characteristic.
+Here $N^{-1}E_m=E_m/a_m$. Take $a_0=a_m=1$, and for $m\ge2$
+take $a_i=0$ for $2\le i<m$. On monomials $N^{-1}\delta$
+requires the last bit to be present. It removes the last
+two bits and shifts the rest right by two places. If the removed
+pair was $01$ it adds nothing, and if it was $11$ it multiplies
+by $z_1-a_1z_2$. This is \eqref{eq:inverse}.
+
+For $m=2j$ take $a_1=1$. The first $j$ applications to $E_m$
+produce $\prod_{i=1}^j(z_{2i-1}-z_{2i})$. Of its terms only
+the one choosing every even slot can survive another $j$ steps.
+It contributes $(-1)^j$. For $m=2j+1\ge3$ take $a_1=0$.
+After $j$ steps the monomial is the product on all odd positions,
+and $j+1$ more steps give one. For $m=1$ the nonvanishing
+is immediate. This proves the lemma for independent weights.
+It also proves it under \eqref{eq:relation}, since the interior
+weights remain independent and neither endpoint vanishes identically.
+\end{proof}
+
+\subsection{A permanent of order \texorpdfstring{$m-1$}{m-1}}
+
+The nonmonomial part of $B_k$ has a small formula. For a list
+$u=(u_0,\ldots,u_m)$ extended by zeros define
+\[
+             V_m(u)=\operatorname{per}
+                (u_{2i-j})_{1\le i,j\le m-1}.
+\]
+The permanent uses all permutations with positive sign.
+In particular $V_2=u_1$ and $V_3=u_1u_2+u_0u_3$.
+
+\begin{lemma}\label{lem:perm}
+For $m\ge2$,
+\[
+     B_k=\pm(a_0a_m)^{n/2-m}\,
+                V_m(a_0,-a_1,\ldots,-a_{m-1},a_m).
+\]
+Over every field $V_m$ is irreducible. For $m\ge3$ it involves
+both endpoints and has no variable as a factor.
+\end{lemma}
+\begin{proof}
+Start at $E_m/a_m$ as in Lemma~\ref{lem:top}. In an application
+of $N^{-1}\delta$, the last bit must be occupied. If the last
+pair is $11$, remove it, shift the rest right by two and insert
+one bit at a free slot $i+1$ with multiplier $u_i/(a_0a_m)$,
+where $0\le i<m$ and $u$ is the signed list in the statement.
+For $01$ remove the pair and shift as before, multiplying by
+$1/a_0$. The last step necessarily uses $01$.
+
+Number the steps from one. Keep the original position of a bit
+by subtracting $2s$ from its slot just after step $s$. For
+$s<m$ the choice of $i$ in a double removal therefore fills
+position $p=i+1-2s$. For a single removal record $i=m$,
+filling the vacant penultimate position $p=m+1-2s$ just as
+it leaves. This gives the correct multiplier $u_m/(a_0a_m)$.
+
+These $m-1$ choices fill precisely the positions $2-m,\ldots,0$.
+Indeed the positive positions start occupied and the last
+required position, at step $m$, is $2-m$. A bit further left
+cannot occur, since just before that step the only remaining
+bit must be at $2-m$. Positions cannot be used twice, as one cannot
+insert to the right of the departing pair. Conversely, any
+bijection onto these positions using $0\le i\le m$ at each
+step gives a valid path. A required last position $m+2-2s$
+must have been filled earlier if it is nonpositive. A penultimate
+position must likewise have been filled earlier or be filled
+by $i=m$ now, since it will be out of range at every later
+step. The last penultimate position lies outside the list.
+Thus we have exactly the permanent with column $j=1-p$,
+since $i=2s-j$. Including $1/a_m$, the final $1/a_0$ and
+$\det N$ gives the formula.
+
+Each monomial in $V_m$ has degree $m-1$ and the same degree
+for the grading $\deg u_i=i$. Setting $u_m=0$ gives
+$u_{m-1}V_{m-1}(u_0,\ldots,u_{m-1})$ by the last row.
+Setting $u_0=0$ gives $u_1 V_{m-1}(u_1,\ldots,u_m)$ by the
+first row. The assertions are immediate for $m=2,3$.
+Inductively for $m\ge4$ the specializations show that $V_m$
+has no variable factor. Indeed the only candidate from the
+first specialization is $u_{m-1}$ and from the second it is
+$u_1$. The second specialization also shows dependence on $u_m$,
+and conversely. A nontrivial factorization would have a linear
+factor, by the specialization at $u_m=0$ and homogeneity.
+Such a factor must be homogeneous also in the second grading,
+hence a single variable, a contradiction.
+\end{proof}
+
+\section{Two edges at a vanishing endpoint}\label{sec:edges}
+
+For $k\ge4$ put $D'=D_{k-1}=3(n/2-m)$, so $D=2D'+3h$.
+Write $U_k=\sum c_{ij} z^i t^j$ using independent weights,
+with $R$ among the coefficient variables. The following
+proposition describes the lower boundary of the set of pairs
+$(i,j)$ with $c_{ij}\ne0$.
+
+\begin{proposition}\label{prop:edges}
+The lowest possible $j$ is zero. The two other supporting
+inequalities are
+\begin{equation}\label{eq:edges}
+             3j-i\ge-D',\qquad 3j-2i\ge-D .
+\end{equation}
+The vertices from left to right, omitting repetitions, are
+\[
+       (0,0),\quad (D',0),\quad (D-D',h),\quad (D,D/3).
+\]
+Every term on either equality in \eqref{eq:edges} has
+$3\mid i$ and $c_{ij}=R^{i/3}$ times a polynomial in the
+interior weights. On the first equality the polynomial
+\begin{equation}\label{eq:middle}
+       \sum_{3j-i=-D'} c_{ij} R^{-i/3} x^j
+\end{equation}
+has degree $h$. After division by $L^{n/2-h-1}$ its coefficients
+belong to
+\[
+     K[w_1,\ldots,w_{k-1},w_1^{-1},w_{k-2}^{-1}]
+\]
+and its leading coefficient is a unit there.
+\end{proposition}
+
+\begin{proof}
+The horizontal edge uses $U_k|_{t=0}=U_{k-1}$.
+We first prove the second inequality. Take $\lambda=s^2$ and
+$t=\eta s^3$ in \eqref{eq:minor}. The conjugated maps to $b_0,c$
+are $O(1),O(s^2)$, respectively. Equations
+\eqref{eq:early}--\eqref{eq:C} give
+\[
+       C^{[s]}=s^3\big(\delta+LR S+\eta R N+O(s)\big).
+\]
+The three surviving terms are from $\lambda^2\delta$,
+$-\lambda U_1$ and $-J$. The right side of \eqref{eq:minor}
+has order at least $3(n-1)-3m=D$ in $s$, giving $3j-2i\ge-D$.
+At order $D$ we read the entry of the adjugate of the limiting
+matrix. Conjugating that matrix by $D_{R^{-1/2}}$ gives
+$\sqrt R(\delta+L S+\eta\sqrt R\,N)$. This calculation is valid
+over a field extension in characteristic two as well.
+Consequently the coefficient of $\eta^j$ in the required
+entry carries exactly $R^{(n-1-m+j)/2}=R^{i/3}$ whenever nonzero.
+This proves the claimed grading on the second edge.
+
+For the first inequality take $s=\lambda^2$ and $t=\eta\lambda^3$.
+Here the conjugated map to $c$ is $O(\lambda^4)$ and the one
+to $b_0$ is $-W I+\lambda\sigma+O(\lambda^3)$.
+Keeping the terms through order three gives
+\begin{equation}\label{eq:scale1}
+ C^{[\lambda^2]}=\delta-\lambda^2 W z_1\delta
+       +\lambda^3(z_1\delta\sigma+LR S+\eta R N)+O(\lambda^4).
+\end{equation}
+Split inputs according to whether they contain $z_m$, and
+outputs according to whether they contain $z_1$. The map
+$\delta$ is a permutation from the inputs containing $z_m$
+to the outputs free of $z_1$. In the minor for
+$\ct\adj(C^{[\lambda^2]})E_m$ this entire block remains,
+since the deleted column is the constant and the deleted row
+is $E_m$. On the other $n/2-1$ columns the first two terms
+of \eqref{eq:scale1} vanish. The order is therefore at least
+$3(n/2-1)=D-D'$, as required.
+
+To compute this coefficient take the inputs free of $z_m$
+and extract $z_1$ on the output, renaming $z_2,\ldots,z_m$
+in order. The new algebra has length $h$. Denote the maps at
+this length by primes and set
+\[
+   N'=a_1\tau'+\left(\sum_{i=1}^h a_{i+1}z_i\right)\partial',
+   \qquad H' p=[z_1]N p\quad(p\text{ free of }z_m),
+\]
+with the same renaming in $H'$. The order-three terms of
+\eqref{eq:scale1} become $\delta',LR N',\eta R H'$ in order.
+For example $\delta\sigma$ on inputs free of $z_m$ extracts their
+last bit and shifts the rest two places to the right, one of
+which is undone by the renaming. Thus the coefficient is
+\[
+          \pm\ct\adj(\delta'+LR N'+\eta R H')E_h .
+\]
+The middle map preserves degree and the others lower degree by
+one. As in Lemma~\ref{lem:top} this is
+\begin{equation}\label{eq:short}
+ \pm(LR)^{n/2-h-1}\det N'\,
+       \ct\big((N')^{-1}(\delta'+\eta R H')\big)^h (N')^{-1} E_h .
+\end{equation}
+This gives the grading $R^{n/2-h-1+j}=R^{i/3}$ and the
+coefficient ring in the statement by \eqref{eq:inverse}.
+
+For $1\le r\le h$ let $E_r$ here occupy the first $r$ positions.
+Then $H'E_r=N'E_{r-1}$ since $\tau E_r=0$ and $\partial E_r=E_{r-1}$.
+Also $(N')^{-1}E_h=E_h/a_m$. Thus the coefficient of $\eta^h$ in
+\eqref{eq:short} is
+\begin{equation}\label{eq:corner}
+       \pm R^{n/2-1} L^{n/2-h-1}
+                 (a_1 a_m)^{n/4}/a_m .
+\end{equation}
+It is nonzero in every characteristic and gives precisely the
+common vertex. The last vertex follows from Lemma~\ref{lem:top}.
+\end{proof}
+
+\section{Irreducibility}
+
+When \eqref{eq:relation} is imposed, use $t$ and the interior
+weights as coordinates, and write
+\[
+           R=R_*-h_k t/h_0,\qquad R_*=-\sum_{j=1}^{k-1}h_j w_j/h_0 .
+\]
+Without a relation use $R_*=R$ throughout. In both cases $R_*$
+is a prime of the coefficient ring in the remaining variables
+other than $t$. In the two equalities of \eqref{eq:edges} we
+simply replace $R$ by $R_*$. Indeed extra powers of $t$
+increase both left sides. In particular the common vertex stays
+nonzero. Neither $B_k$ nor $B_{k-1}(w_1,\ldots,w_{k-2})$ is
+divisible by $R_*$. In the independent case this follows since
+they omit $R$, and with a relation it follows from the grading
+of Lemma~\ref{lem:top}. A factor of a homogeneous polynomial
+must be homogeneous, by additivity of highest and lowest grades.
+The linear form $R_*$ is inhomogeneous in that grading.
+
+\begin{lemma}\label{lem:factor}
+Let $k\ge5$ and suppose the two width-$(k-1)$ specializations
+are irreducible. Let $V$ be any polynomial factor of $U_k$
+normalized to have constant coefficient one. Its leading
+coefficient is of the form
+\begin{equation}\label{eq:factor}
+     [z^v]V=(Rt)^{v/3}B_V(w_1,\ldots,w_{k-1}),
+                \qquad v=\deg_z V,\qquad 3\mid v .
+\end{equation}
+If $V|_{t=0}=1$, then $v\le3h$ and $B_V$ is a monomial
+up to scalar in $w_1,w_{k-2}$.
+\end{lemma}
+\begin{proof}
+Gauss's lemma gives the factors in the polynomial ring. Each
+coefficient of $z^i$ is homogeneous of degree $i$ by the grading
+assigning $-1$ to $z$ and one to every weight.
+By unique factorization and \eqref{eq:top}, the leading coefficient
+of $V$ is $R^\alpha t^\beta B_V$ for some divisor $B_V$ of
+$B_k$ in the interior variables. Indeed $R,t$ are distinct
+primes even with the relation.
+
+For $l=1,2$ let $\ini_l V$ consist of all the terms minimizing
+$3j-li$ for $z^i t^j$. This operation commutes with products.
+Denote by $\nu$ the order at the prime $R_*$. For a nonzero
+polynomial $P=\sum p_{ij} z^i t^j$ put
+\[
+                  \gamma(P)=\min_{p_{ij}\ne0}(3\nu(p_{ij})-i).
+\]
+This is additive under products. For example, keeping each
+coefficient of minimum weight after division by its power
+of $R_*$ and reduction modulo $R_*$ gives a nonzero polynomial
+over a domain, and such polynomials multiply.
+
+For $U_k$ both initial forms have $\gamma=0$. All their terms
+have nonnegative weight by Proposition~\ref{prop:edges}, and
+\eqref{eq:corner} has weight zero. In fact the two outer
+vertices $(D',0)$ and $(D,D/3)$ also have weight zero, since
+$R_*$ divides neither of the two top polynomials above.
+At each of the three vertices, the coefficient in a product
+is the product of the corresponding vertex coefficients.
+To see this, break ties by choosing the smallest or largest
+$i$ on a face. The extremum is additive, and the extremal
+pair is unique. At the common vertex the two choices
+(largest $i$ on the first face, smallest on the second)
+coincide for each factor. Indeed the first index cannot exceed
+the second, by comparing the two minimizations, and the
+sums are equal.
+
+It follows that the three vertex weights for each factor are
+equal. On either face each weight is at least the minimum
+$\gamma$ of that factor's face, and equality holds after summing
+over factors, hence individually. To see that the common weight
+is zero, use the first vertex. By hypothesis, one irreducible
+factor specializes at $t=0$ to $U_{k-1}$ and all others to one.
+Both possibilities have first vertex weight zero.
+
+At the last vertex the coefficient of $V$ is
+$R_*^\alpha B_V$ at $(v,\beta)$. Hence $3\alpha=v$.
+Reversing both lists of weights and relation coefficients
+gives $3\beta=v$. This proves \eqref{eq:factor}.
+
+Suppose $V|_{t=0}=1$. Its first face has $3j=i$, and
+\eqref{eq:factor} places its last vertex on this face.
+In particular $v/3\le h$. Write $V=\sum v_{ij}z^it^j$.
+The first face gives a polynomial
+\[
+                \sum_j v_{3j,j} R_*^{-j} x^j
+\]
+with constant term one, leading coefficient $B_V$, and
+polynomial coefficients since $\gamma(\ini_1 V)=0$.
+It divides \eqref{eq:middle} over the field of fractions,
+using $R_*$ for $R$. If there is no relation one can include
+$R$ among the independent variables of the coefficient ring.
+After division of \eqref{eq:middle} by $L^{n/2-h-1}$ the
+quotient by this factor is still in the localized ring of
+Proposition~\ref{prop:edges}, since division by a series with
+constant term one uses no denominators. The leading coefficient
+of the product is a unit there. Thus $B_V$ is a unit there too.
+As a polynomial it must be a monomial up to scalar in the
+two inverted variables.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:num}]
+At width two the generating function is
+$1/(1-(w_0+w_1+w_2)z+w_0w_1w_2z^3)$ by exclusion of the
+single forbidden pattern of offsets $2,1,0$, which has no
+self-overlap. Lemma~\ref{lem:top} covers the degrees at all
+larger widths. At width four work first over the integers.
+Endpoint removal makes each nonconstant coefficient divisible
+by $w_0w_4$. Homogeneity and \eqref{eq:corner} thus give
+\[
+       U_4=1+c\,w_0 w_4 z^2\pm w_0 w_2 w_4 z^3 .
+\]
+The all-ones specialization $1+z^3$ \cite{columns} gives
+$c=0$ and the positive sign. The identity passes to any field.
+Its reciprocal is Eisenstein at $w_0$, also under the relation.
+
+Induct now from $k-1$ to $k\ge5$.
+At either endpoint there is exactly one irreducible factor
+of $U_k$ which specializes to the old numerator, with all
+others specializing to one. A factor specializing to one at
+both endpoints must be constant. Indeed its $B_V$ in
+\eqref{eq:factor} would be a monomial both in $w_1,w_{k-2}$
+and in $w_{k-1},w_2$. These lists are disjoint and the
+interior variables are independent. Thus $B_V$ is constant,
+whereas its degree is $v/3$.
+
+For $k\ge6$ setting both endpoints to zero gives $U_{k-2}\ne1$,
+also with the remaining relation. Thus the distinguished factors
+at the two ends coincide. This proves irreducibility.
+At $k=5$ suppose instead that the two factors differ.
+Each has degree at most $3h=6$ and their total degree is $12$,
+so both have degree six. On the first face for $t$ the factor
+specializing to one accounts for the full range $0\le j\le2$.
+The other factor contributes only the old leading coefficient
+$R_*w_2 w_4$. Then $w_2$ divides \eqref{eq:corner}, impossible
+since $a_1=w_3,a_m=w_1,L=w_4$ and $R_*$ is not proportional to
+$w_2$. This completes the induction.
+\end{proof}
+
+\section{Simplicity on both edges}\label{sec:simple}
+
+For independent weights in characteristic zero we now show that
+the two groups shrinking to zero have distinct leading terms
+within each group. This will let us read the discriminant from
+the two edges. In this section generic means off a proper
+algebraic subset.
+
+\subsection{The first edge}
+
+The polynomial in \eqref{eq:middle} has simple roots. Take $R=1$
+in \eqref{eq:short} and write
+\[
+             U=(N')^{-1}\delta',\qquad V=(N')^{-1}H'.
+\]
+Up to a nonzero factor the polynomial is $\ct(U+xV)^h E_h$.
+On words of length $h\ge2$, $V$ removes the first bit and
+shifts the others one place to the left if that bit is set.
+If the word starts with $01$, remove the second bit instead,
+keeping the first slot empty and shifting the rest left,
+with multiplier $a_0/a_1$. In other cases the result is zero.
+Indeed the part of $H'$ from $S\partial$ is $N'\partial'$
+and the term from $a_0\tau$ follows from \eqref{eq:inverse}.
+
+The last slot is now empty, so $UV=0$. To compute $VU$ use
+the pair rule from Lemma~\ref{lem:perm} on the list
+$a_1,\ldots,a_m$. Only a double removal followed by insertion
+at slot one or two can contribute. The two choices give the
+same word with combined multiplier
+\[
+                     \frac{1-a_0 a_2/a_1^2}{a_m}.
+\]
+Set $a_0=a_1^2/a_2$. All mixed terms vanish. The two pure
+terms are nonzero by \eqref{eq:corner} and Lemma~\ref{lem:top}
+at the preceding width, since $U$ omits $a_0$ and $V^h E_h=1$.
+The resulting binomial has simple roots. For $h=1$ the claim
+follows from the degree.
+
+\subsection{The second edge as a pencil}
+
+For $m\ge2$ take independent parameters $a_1,\ldots,a_m,c$.
+Allow either sign $\epsilon=\pm1$ and put
+\[
+ b_i=c a_i\quad(1\le i<m),\qquad b_m=\epsilon c a_m,\qquad
+ A_m=\delta+S,\qquad
+ J_m=\tau+\Big(\sum_{i=1}^m b_i z_i\Big)\partial .
+\]
+The sign is needed only for induction. Define $f_m$ by
+\begin{equation}\label{eq:fm}
+    \ct\adj(A_m-xJ_m)E_m=x^{m-1}f_m(x^2),\qquad
+    e_m=2^{m-1}-m .
+\end{equation}
+The notation $e_m$ in this section denotes a number.
+Indeed, conjugating by $D_x$ and multiplying by $x$ gives
+$\delta+x^2(S-J_m)$. In the minor, the $n/2-1$ remaining
+columns free of the last bit each contain a factor $x^2$.
+Accounting for $D_x$ in the minor gives \eqref{eq:fm}.
+At infinity the first nonzero term in the inverse needs $m$
+descents. The calculation in Lemma~\ref{lem:perm} gives
+\begin{equation}\label{eq:fleading}
+ \deg f_m=e_m,\qquad [v^{e_m}]f_m(v)
+     =\pm b_m^{n/2-m} V_m(1,-b_1,\ldots,-b_{m-1},b_m).
+\end{equation}
+The constant term is nonzero. In fact at $x=0$ in the scaled
+minor, after division by the indicated column factors, the
+pivot $\delta$ leaves the short minor of $S-J_m$.
+When $\epsilon=1$ this is the minor of $N'-H'$ with the
+coefficients in $J_m$ as above. Its constant-to-full adjugate
+entry is nonzero since $(N')^{-1}H'$ removes the first bit of
+$E_j$ with multiplier $c$ for each $j\ge1$, leaving $E_{j-1}$.
+This also proves nonvanishing modulo two, and both sign choices
+are identical there.
+
+\begin{proposition}\label{prop:simple}
+The roots of $f_m$ are generically simple for both signs.
+\end{proposition}
+
+For the application to the second edge use $c=1/L$ and the
+positive sign. Indeed after removing the $R$ scaling, conjugate
+$\delta+LS+\eta\sqrt R\,N$ by $D_{1/\sqrt L}$ and divide
+by $\sqrt L$. The result is $A_m+\eta\sqrt{RL}\,J_m$.
+Thus the second edge, after its initial power of $\eta$, is a
+nonzero multiple of $f_m(\eta^2 RL)$. Since $f_m(0)\ne0$,
+this gives distinct nonzero leading terms. In particular the
+simple roots of $f_m$ each give three different reciprocal
+roots on the $t^{2/3}$ scale.
+
+We prove the proposition by induction. It is immediate for
+$m=2,3$ by the degree. For $m\ge4$ write
+\[
+       \alpha=a_m,\qquad l=m-1,\qquad r=m-2,\qquad
+       e_m=2e_l+r .
+\]
+We show that as $\alpha\to0$ there are $e_l$ simple roots
+of order $\alpha^{-2}$ in $v=x^2$, then $r$ simple roots
+with finite nonzero limits. All the remaining roots are
+$O(|\alpha|)$. An argument with the leading coefficient will
+exclude any repeated factor in this last group.
+
+\subsection{The large roots}
+
+We use the large eigenvalue calculation from \cite{groups}
+and track the required entry of the adjugate.
+Write $A_l,J_l$ for the operators on the initial segment
+of length $l$ (so $J_l$ has positive sign), and use
+$\widetilde J_l$ to change the sign of $b_l$. By
+\eqref{eq:inverse},
+\[
+ b_m A_m J_m^{-1}\ \longrightarrow\ T=A_m|_{\alpha=0}\,U\pi,
+ \quad \pi p=[z_m]p,\quad
+ Uq=\Big(z_1-\sum_{j<m} b_j z_{j+1}\Big)q(z_2,\ldots,z_m).
+\]
+Here $\pi A_m|_{\alpha=0}=A_l\pi$ and
+$\pi U=-b_l\widetilde J_l^{-1}$. Set $T'=-b_l A_l\widetilde J_l^{-1}$.
+The identity for the determinants of $I-AB$ and $I-BA$ and
+the equality $\ct A_m|_{\alpha=0}U=-b_l\ct$ give
+\[
+ \det(yI-T)=y^{n/2}\det(yI-T'),\qquad
+ \ct(yI-T)^{-1}E_m=-\frac{b_l}{y}\ct(yI-T')^{-1}E_l .
+\]
+For the second formula expand at infinity and use $\pi E_m=E_l$.
+As $\ct J_m^{-1}=\ct$, the adjugate entry for $yI-b_m A_m J_m^{-1}$
+is, up to a nonzero scalar, the left side of \eqref{eq:fm}
+at $x=y/b_m$. Its limiting nonzero roots therefore come from
+$f_l$ with the last sign changed and argument $y^2/b_l^2$.
+They are simple by induction. This gives the $e_l$ asserted
+large roots in $v$.
+
+\subsection{Finite roots from a shorter minor}
+
+Here we retain the leading coefficient in $\alpha$ for $v$
+fixed and also control the range $|\alpha|\ll |v|\ll1$.
+Unsubscripted maps in the next calculation act on length $l$.
+Write $z=z_l$, $\beta=\epsilon c$, $S_l=\sum_{i=1}^l a_i z_i$.
+In the splitting by the last bit, $A_m-xJ_m$ has blocks
+\[
+ \begin{pmatrix}
+ S_l-xJ_l&\sigma-xzJ_l\\
+ \alpha(I-x\beta\partial)&A_l-x\alpha\beta z\partial
+ \end{pmatrix}.
+\]
+For the right hand side $E_m$ the upper component is $P$
+times the lower one, where
+\[
+ P=(xJ_l-S_l)^{-1}(\sigma-xzJ_l),\qquad
+ B=A_l+\alpha\big((I-x\beta\partial)P-x\beta z\partial\big)
+\]
+is the resulting lower block. Since $\ct P=x^{-1}\ct$,
+\begin{equation}\label{eq:schur}
+ x^{m-1}f_m(v)=x^{-1}\det(S_l-xJ_l)\,\ct\adj(B)E_l .
+\end{equation}
+
+Put $u=\alpha/v$ and $\theta=\alpha/x$, so $\theta^2=\alpha u$.
+The conjugate $D_\theta B D_\theta^{-1}$ is
+\[
+ \theta^{-1}\delta+\theta\left[
+ S_l+(I-\beta u^{-1}\partial)
+         (J_l-u S_l)^{-1}(\sigma-uvzJ_l)-v\beta z\partial
+ \right].
+\]
+The bracket is polynomial in $u,v$ apart from a term
+$-\beta u^{-1}\partial J_l^{-1}\sigma$ with image free of $z_1$.
+Indeed $\partial J_l^{-1}p=[z_l]p/b_l$ and $S_l$ raises degree.
+Multiply the rows free of $z_1$ by $\theta$ and divide the
+other rows by $\theta$. The result is polynomial in $u,v$,
+since $\theta^2/u=\alpha=uv$. At $u=0$ the first rows just
+give $\delta$. On inputs free of $z_l$, the other rows at
+$u=0$ are given by
+\[
+   K+Y+v Z,\qquad K=a_1\tau_r+
+              \Big(\sum_{i=1}^r a_{i+1}z_i\Big)\partial_r,
+\]
+where $[z_1]$ includes renaming the remaining variables and
+\begin{align*}
+ Y&=[z_1](I-\beta\partial J_l^{-1} S_l)J_l^{-1}\sigma,\\
+ Z&=\beta[z_1](\partial J_l^{-1}zJ_l-z\partial).
+\end{align*}
+Both $Y,Z$ lower degree by one and $K$ is invertible.
+
+The row scaling multiplies the minor by $\theta$, since
+the deleted row $E_l$ contains $z_1$. Undoing the conjugation
+gives $\theta^{l-1}$ times the scaled minor for $\ct\adj(B)E_l$.
+Also $\det(S_l-xJ_l)=(-x)^{n/2}\det J_l$. Substitution into
+\eqref{eq:schur} yields a polynomial $W$ in $u,v$ with
+\begin{equation}\label{eq:medium}
+ f_m(v)=\alpha^r v^{e_l} W(\alpha/v,v),\qquad
+ W(0,v)=\text{const}\cdot\ct(G+vZ_0)^r E_r ,
+ \quad G=K^{-1}Y,\quad Z_0=K^{-1}Z .
+\end{equation}
+The constant is nonzero and independent of $v$, since $K$
+has determinant independent of the two degree-lowering terms
+in the short minor and $K^{-1}E_r=E_r/a_l$.
+
+\subsection{A binary specialization}
+
+We show that generically $W(0,v)$ has degree $r$, is square-free
+and has nonzero constant term. The calculation can be done in
+characteristic two. Set $c=a_1=a_l=1$, let $a_2=d\in\{0,1\}$
+and set $a_3,\ldots,a_r$ to zero. The divisions above are by
+units. Both choices of $\epsilon$ now agree.
+
+On words of length $r$, $Z_0$ removes the first two bits,
+puts the rest in slots $2,\ldots,r-1$ and multiplies by the
+entry in the first row of the following table. The map $G$
+removes the last two bits, puts the rest in slots $3,\ldots,r$
+and multiplies by the entry in the second row.
+\[
+ \begin{array}{c|cccc}
+ \text{removed pair}&00&10&01&11\\ \hline
+ Z_0&0&1&1&z_1\\
+ G&0&1&a_r&z_1+z_2+d z_3
+ \end{array}
+\]
+For $r=2$ omit $z_3$. To verify the table, note that
+$\partial J_l^{-1}zJ_l-z\partial=J_l$ on these inputs
+in characteristic two. The first row follows as on the first
+edge. For the second, write $p_{ij}$ for the coefficient
+of the last pair $ij$ of $p$, moved to slots $3,\ldots,l-1$.
+Before extracting $z_1$ we use
+\[
+ q=J_l^{-1}\sigma p=p_{00}+z_l p_{10}
+       +\Big(z_1+\sum_{i<l} a_i z_{i+1}\Big)(p_{01}+z_l p_{11}).
+\]
+Thus $Yp=[z_1]q+[z_1 z_l]S_l q$, with the same renaming.
+Before renaming this is
+\[
+ p_{10}+a_r p_{01}
+        +\Big(z_l+\sum_{i=2}^{l-1}(a_i+a_{i-1})z_i\Big)p_{11}.
+\]
+Applying \eqref{eq:inverse} at length $r$ gives the row for $G$.
+
+Now $Z_0 G=0$ and $Z_0^j E_r=E_{r-j}$ on the first $r-j$
+slots. For $2\le j<r$ we have $G E_{r-j}=0$. Consequently
+the polynomial in \eqref{eq:medium}, up to a unit, is
+\begin{equation}\label{eq:binary}
+ v^r+v\,\ct G^{r-1}E_{r-1}+\ct G^r E_r .
+\end{equation}
+For $r=2$ this is $v^2+v+1+d$.
+
+Suppose $r\ge3$. With $d=0$ we have
+$\ct G^r E_r=1$ and $G^{r-1}E_{r-1}=0$. Indeed the
+penultimate bit must be set at every step. For $r=2j$ the
+first $j$ pairs removed from $E_r$ are double and each must
+insert in slot one to supply the required bit $j$ steps later.
+For $r=2j+1$ the first $j$ pairs are double and each must
+insert in slot two, supplying that bit $j$ steps later.
+The next pair is double as well, because it contains the
+first inserted bit and the remaining original bit. It too
+must insert in slot two. All remaining pairs in either case
+are $10$. Starting at $E_{r-1}$ instead, the first pair is
+$10$ and makes no insertion, so step $j+1$ fails.
+
+For odd $r$ we have obtained $v^r+1$, which is square-free
+modulo two. For even $r=2j\ge4$ take $d=1$ to check simplicity.
+Now $G^{r-1}E_{r-1}=1$. Step one removes $10$.
+To supply the mandatory bit for step $j+1$, step two must
+insert in slot three. This leaves slot one empty, so step
+three must also use slot three if step $j+2$ is needed.
+In this way steps two through $j$ are forced to use slot
+three. Each removes $11$ and the slot is vacant. All remaining
+pairs are $10$. Thus the derivative of \eqref{eq:binary} is
+one. This proves both generic assertions about simplicity
+and nonvanishing at zero, using $d=0$ for the latter.
+
+By \eqref{eq:medium}, $v^{e_l} W(\alpha/v,v)$ has no negative
+powers of $v$ since its product with $\alpha^r$ is a polynomial.
+It follows that $f_m(v)/\alpha^r$ tends coefficientwise
+to $v^{e_l} W(0,v)$.
+This gives $r$ simple roots with finite nonzero limits and
+$e_l$ roots tending to zero. Together with the large roots
+these exhaust the degree. A root tending to zero cannot have
+$\alpha/v\to0$, since $W(0,0)\ne0$. Thus these last roots
+are $O(|\alpha|)$.
+
+\subsection{Excluding repeated factors}
+
+Suppose $f_m$ has a repeated monic irreducible factor $H$
+over the parameter field. Its roots must all be $O(|a_m|)$.
+By \eqref{eq:fleading} the only possible denominators of
+its coefficients are powers of $c$ and $a_m$. Indeed the
+remaining factor $V_m$ is irreducible after inverting $c$.
+Dehomogenization at $u_0=1$ preserves irreducibility by
+homogeneity, and rescaling the other variables by signed
+multiples of $c$ then gives an invertible change of variables.
+By Gauss's lemma a repeated primitive factor can only have
+a leading coefficient whose square divides the leading
+coefficient of $f_m$.
+
+All the roots of $f_m$ are bounded as $c\to\infty$.
+The leading coefficient in \eqref{eq:fleading} has degree
+$n/2-1$ in $c$ since $V_m|_{u_0=0}\ne0$. In the full minor
+the parameter $c$ occurs only in columns containing the first
+bit. In column $E_m$ its contribution lies in the deleted
+row, giving the same bound $n/2-1$ on all coefficients.
+Under $a_i\mapsto t a_i$, $c\mapsto c/t$, the matrix $J_m$
+is fixed and $A_m$ becomes conjugate to $\sqrt t\, A_m$
+by degree scaling. More precisely, \eqref{eq:fm} gives
+\[
+                 f_m(v;ta,c/t)=t^{e_m} f_m(v/t;a,c).
+\]
+Each monic factor
+inherits this scaling because rescaling and undoing the change
+in $v$ gives only finitely many possible monic factors.
+In $H=v^s+\sum_{j=1}^s h_j v^{s-j}$ each $h_j$ is therefore
+homogeneous of degree $j$ in $a_1,\ldots,a_m,c^{-1}$, with
+only nonnegative exponents and exponent at least $j$ on
+$a_m$. So $H$ would give a root $v=\gamma a_m$ for some
+nonzero constant $\gamma$.
+
+To exclude this, let $T=J_m^{-1} A_m$ and choose
+$x^2=\gamma a_m$ with $a_m\ne0$ fixed. Up to a nonzero
+scalar the minor in \eqref{eq:fm} is
+$\ct\adj(xI-T)E_m$, since $J_m^{-1}E_m=E_m/b_m$.
+For odd $m$ set $a_1=\cdots=a_{m-1}=0$. For even $m$ set
+$a_2=\cdots=a_{m-1}=0$ and take the limit $c^{-1}=0$
+in $T$ via \eqref{eq:inverse}, keeping $a_1\ne0$.
+The proposed vanishing of this last adjugate entry persists
+under these specializations.
+
+In both cases $T^m E_m$ is a nonzero multiple of the empty
+monomial, and $\ct T^j E_m=0$ for $j<m$. Indeed in odd length
+the double removals insert only at slot one, followed by single
+removals. In even length they insert only at slot two, followed
+by single removals. In each case the last bit stays occupied
+until the last step. On these inputs $J_m^{-1} S$ vanishes.
+For odd length this follows from $z_m^2=0$. For even length
+the extra term in $z_1$ would give a repeated $z_2$ under
+\eqref{eq:inverse} at $c^{-1}=0$.
+
+Now let $c^{-1}$ tend to zero in the odd case and $a_1$ tend
+to zero in the even case. In the limit $T$ strictly lowers
+degree wherever nonzero. Thus for nearby nonzero values
+$xI-T$ is invertible and $\ct(xI-T)^{-1}1$ is close to $1/x$.
+But
+\[
+      \ct(xI-T)^{-1}E_m=x^{-m}\ct(xI-T)^{-1}T^m E_m
+\]
+is then nonzero. This is a contradiction and completes the
+proof of Proposition~\ref{prop:simple}.
+
+\section{Permuting the zeros}\label{sec:group}
+
+We now work over $\C$ with or without \eqref{eq:relation} and consider
+the roots of the monic reciprocal polynomial
+$P_k(X)=X^D U_k(1/X)$. These are reciprocals of zeros of the
+generating function. As in \cite{groups}, we use the geometric
+Galois group as monodromy of this polynomial off its discriminant.
+Removing further proper algebraic subsets leaves the group
+unchanged, since the irreducible components of the cover of
+ordered roots remain connected.
+
+\begin{lemma}\label{lem:limits}
+As $t\to0$ with generic remaining parameters, the roots
+separate as follows. Under \eqref{eq:relation} eliminate $R$
+and read $R$ in the limits as its value at $t=0$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Number & Size & Limit after division by the indicated scale\\
+\midrule
+$D'$ & $1$ & roots of $P_{k-1}$\\
+$3h$ & $t^{1/3}$ & $R^{1/3}$ times nonzero constants\\
+$D'$ & $t^{2/3}$ & $R^{1/3}$ times nonzero constants\\
+\bottomrule
+\end{tabular}
+\end{center}
+Within each row the limits are distinct. The constants in the
+last two rows depend only on the interior weights, and each set
+is invariant under multiplication by cube roots of unity.
+A loop turning $t$ around zero once fixes the old roots and
+acts by disjoint 3-cycles on all the others.
+\end{lemma}
+\begin{proof}
+The old roots follow by endpoint removal and separability.
+Under \eqref{eq:relation} the interior weights remain independent,
+$R(0)\ne0$ generically, and the old polynomial is on the
+corresponding hyperplane for the shorter list.
+For either of the remaining scales $t^{l/3}$, substitute
+$X=t^{l/3}Y$ and divide by the least power of $t$.
+The limiting polynomial comes from the corresponding equality
+in \eqref{eq:edges}. After removing a power of $Y$, its degree
+is the horizontal length of that edge and its constant term is
+nonzero. The grading in $R$ proves the assertion about the constants.
+The nonzero limits are simple by Section~\ref{sec:simple}.
+Rouch\'e's theorem gives one root in each of a family of small
+disjoint disks around the limits on each scale.
+Fix a choice of $t^{1/3}$ at the start of the loop and continue it.
+The disks are then permuted in triples, proving the last assertion.
+\end{proof}
+
+\subsection{The group at width five}
+
+Use the names $(a,b,c,d,e,f)$ for the weights, and put
+$S=a+b+c+d+e+f$. Apart from $A_0=1$, the only nonzero
+coefficients $A_i=[z^i]U_5$ are
+\begin{equation}\label{eq:five}
+\begin{aligned}
+ A_3&=abf+ace+aef+bdf,\\
+ A_4&=af\big((c+d)S-3cd\big),\\
+ A_6&=af\big(-acdf+ace^2-ad^2e+b^2df-bc^2 f\big),\\
+ A_7&=(af)^2(bd+ce-cd)S,\\
+ A_9&=-(af)^2\big(af(b+e)(be+cd)+be(ad^2+c^2 f)\big),\\
+ A_{12}&=-(af)^4be(be+cd).
+\end{aligned}
+\end{equation}
+These identities follow by extracting the coefficients of
+$z^5 U_5=\ct\adj(I-zM_5)E_5$. We give the short matrix
+recursion for reproducing the expansion in Section~\ref{sec:line}.
+
+\begin{lemma}\label{lem:five}
+On every hyperplane \eqref{eq:relation} at width five the group
+contains $A_{12}$.
+\end{lemma}
+\begin{proof}
+We first obtain a 5-cycle. Suppose the four coefficients
+$h_0,h_2,h_4,h_5$ are not all equal. Set $d=0$ and let $b$
+tend to zero, using the relation to determine $a$.
+At the limit the polynomial factors as
+\[
+              (1+aefz^3)(1+acez^3+acfS z^4) .
+\]
+Here $S$ is generically nonzero. The cubic is irreducible as
+$a,e,f$ are independent. It cannot share a root with the
+quartic, since reduction of the latter modulo the cubic gives
+a nonconstant linear polynomial. The quartic has no repeated
+root generically, since this would require
+$256 f^3 S^3=27ac e^4$, impossible by the orders at $a=0$
+in the independent variables $a,c,e$.
+The five missing reciprocal roots have size $b^{2/5}$ with
+distinct nonzero leading terms. Indeed $A_7$ has nonzero limit,
+$A_9=O(b)$ and $A_{12}$ has order two. A small loop induces a
+5-cycle. By reversal this also works if $h_0,h_1,h_3,h_5$
+are not all equal.
+
+The only remaining case is $S=0$. Write $v=\sqrt2-1$ and put
+\[
+  a=-6\sqrt2,\quad b=v,\quad c=1,\quad d=1+s,\quad
+  e=-(1+s)/v+s^2,\quad f=-a-b-c-d-e .
+\]
+Here $A_4$ is a unit, $A_6=O(s)$, $A_7=0$, and the orders of
+$A_9,A_{12}$ are one and two. Indeed $be+cd=v s^2$ while
+$ad^2+f$ has derivative $-11\sqrt2$ at its zero.
+The two sloping edges have lengths five and three, with
+slopes $1/5$ and $1/3$, each supported just at its ends.
+Thus we have a 5-cycle and a 3-cycle on the small roots.
+One can perturb the weights generically by $O(s^3)$ within
+the relation to avoid a path contained in the discriminant.
+The 24th power fixes the other four roots and the triple,
+leaving a 5-cycle. In both constructions the edge assertions
+follow by scaling $X$ by the indicated power as in
+Lemma~\ref{lem:limits}.
+
+By irreducibility the group is transitive. In a nontrivial
+block system the 5-cycle must act inside one block, as moving
+five blocks moves too many letters. The only possibility is
+two blocks of size six. This would give a quadratic extension
+of the function field by the action on the blocks. On the
+affine hyperplane there must be an irreducible divisor at
+which this extension ramifies. Indeed some prime must have
+odd order in a nonsquare rational function over $\C$.
+Around a generic point of this divisor the two blocks
+interchange, so every cycle has even length. Since the
+reciprocal polynomial is monic, each limiting root has even
+multiplicity, by taking disjoint disks about the distinct
+limiting roots. In particular $U_5$ specializes to a square
+on this divisor.
+
+In a square root with constant term one and degree at most
+six, the coefficients at $1,2,5$ must vanish. The zero at
+degree eight in the square then forces the fourth coefficient
+of the square root to vanish. Thus $A_4=A_7=0$ on the divisor.
+Neither $a=0$ nor $f=0$ works, since endpoint removal gives
+a nonconstant cubic there. In the independent variables
+$b,c,d,e,f$ the polynomial $bd+ce-cd$ is irreducible, being
+primitive linear in $b$. It does not divide $(c+d)S-3cd$,
+as seen at $d=-c\ne0$, $e=b-c$. A common divisor must therefore
+divide $S$, and hence $cd$, also when $S$ vanishes identically.
+But neither $c=0$ nor $d=0$ works. On their intersection
+the polynomial
+\[
+             (1+abfz^3)(1+aefz^3)(1-a^2bef^2 z^6)
+\]
+is generically square-free, since $b,e$ are distinct nonzero
+parameters and $af\ne0$. The square condition is closed, as
+one sees by recovering its square root successively from the
+constant term. This contradiction proves primitivity.
+Jordan's theorem \cite{jones} applied to the 5-cycle now gives
+$A_{12}$.
+\end{proof}
+
+\subsection{The alternating subgroup at every width}
+
+\begin{lemma}\label{lem:alternating}
+With one relation as in \eqref{eq:relation}, the group contains
+$A_D$ for every $k\ge5$.
+\end{lemma}
+\begin{proof}
+Induct from Lemma~\ref{lem:five}. For $k\ge6$ lift old loops
+at small nonzero $t$, avoiding also the vanishing of the
+vertex coefficients and discriminants of the edge polynomials.
+This is possible since the interior weights are independent
+and we can eliminate $R$. By compactness and
+Lemma~\ref{lem:limits} the resulting permutations preserve
+the old set and project onto its group. On the new roots they
+preserve the partition into triples and commute with rotation
+of all triples by the loop about $t=0$. Indeed the lifts use
+fixed $t$ on a small punctured disk and the two loops commute
+there. Put $q=(D'+3h)/3$. The action on the new roots has
+order at most
+\[
+                        3^q q! < D'!/2 .
+\]
+Here $h\le D'/4$ for $k\ge6$, so $q\le 7D'/12$.
+For instance $(q+1)^{D'-q}>2\cdot3^q$ since $q\ge7$ and
+$D'-q\ge 5q/7$.
+The kernel on the new roots therefore projects onto a normal
+subgroup of the old group containing $A_{D'}$, by simplicity.
+Thus all 3-cycles on the old roots occur with the others fixed.
+
+Join roots lying in a common 3-cycle of the group. Such cycles
+generate the alternating group on each connected component,
+as in \cite[Section 4]{groups}. The components are permuted
+transitively by irreducibility. Since $D=2D'+3h<3D'$, at most
+two components are possible. If there are two, then near either
+endpoint one contains the old roots and $3h/2$ other roots.
+At the opposite endpoint one reverses both the weights and
+the coefficients of the relation.
+
+At a generic point of $R=t=0$ take a simple nonzero reciprocal
+root at width $k-2$. This exists by Theorem~\ref{thm:num}
+since $k-2\ge4$ and the remaining weights satisfy one relation
+of the same kind. Now eliminate one interior weight, leaving
+$R,t$ free locally. Continue the root holomorphically near
+this point. The component containing it has a single-valued
+product of roots off the discriminant there. This product and
+the other component product are bounded, hence extend
+holomorphically across the discriminant. Their product is
+$\pm(Rt)^{D/3} B_k$ with $B_k$ a unit locally, by
+Lemma~\ref{lem:perm}. In fact the permanent has degree $m-1>1$
+and is irreducible, so it does not vanish identically on the
+interior relation. Each component product is therefore a
+monomial in $R,t$ times a unit. Write the marked one as
+$R^b t^a V$ with $V$ a unit.
+
+Along $t=0$ with $R\ne0$ the marked component contains the
+old roots, whose product has order $D'/3$ in $R$ by
+Lemma~\ref{lem:top}. Each of the additional roots contributes
+$R^{1/3}$ to its leading coefficient in $t$ by
+Lemma~\ref{lem:limits}. After this factor is removed the
+moduli are bounded above and away from zero as $R\to0$.
+Indeed the edge polynomials with the $R$ grading removed
+have bounded coefficients and nonvanishing end coefficients
+at the chosen point by \eqref{eq:top}, \eqref{eq:corner} and
+the old top coefficient. The interior variables with either
+one omitted are still independent at $R=t=0$. No uniform
+separation of the roots is needed for these bounds.
+Comparing the order in $R$ of the first coefficient in $t$
+therefore gives
+\[
+                            b=D'/3+h/2 .
+\]
+At the other end the marked component again contains all
+old roots, and each of the $3h/2$ additional ones has order
+at most $2/3$ in $R$. Thus $b\le h$, a contradiction since
+$D'>3h$. The graph is connected.
+\end{proof}
+
+\subsection{Signs under a linear relation}\label{sec:signs}
+
+As in \cite[Section 4]{groups}, impose the relation on each
+prefix, eliminating $w_0$. Write $\mathcal T w_i=\omega^{-i}w_i$
+for $i\ge1$, where $\omega$ is a primitive cube root of unity,
+and recompute $w_0$ from the relation. Denote by $\Delta_k^U$
+and $\Delta_k^Q$ the discriminants of the monic reciprocal
+numerator and denominator.
+
+\begin{lemma}\label{lem:sign}
+For $k\ge5$ neither the square class of $\Delta_k^U$ nor
+that of $\Delta_k^U\Delta_k^Q$ is invariant under $\mathcal T$.
+\end{lemma}
+\begin{proof}
+First take the initial coefficient in $t=w_k$.
+Differences between scales contribute a square. Within a
+shrinking group, bringing together the three cube roots of
+each quantity shows that its contribution has the square
+class of the discriminant of those quantities, exactly as in
+\cite[Section 4]{groups}. Inverting the quantities and
+scaling them all by the same nonzero factor do not change the
+class. Thus the initial class is $\Delta_{k-1}^U$ times two
+discriminant classes, one for each edge with its initial
+monomial removed. We claim both edge classes are invariant.
+
+In the interior notation the change, up to simultaneous scaling,
+is $a_i\mapsto\omega^i a_i$, $0\le i\le m$. Simultaneous scaling
+only rescales the roots by homogeneity, using \eqref{eq:short}
+on the first edge and the degree scaling of $A_m$ on the second.
+For the second edge use $f_m$ of \eqref{eq:fm} with positive sign
+and $c=1/L$. Since $\ct J_m^{-1}=\ct$, we have
+\[
+ \ct\adj(A_m-xJ_m)E_m
+       =\det J_m\,\ct\adj(A_m J_m^{-1}-xI)E_m .
+\]
+The diagonal conjugation in \cite[Section 4]{groups} carries
+$A_m J_m^{-1}$ to a constant multiple of the changed operator.
+The full and constant coordinates are eigenvectors of the
+diagonal change, so the nonzero roots merely rescale.
+
+For the first edge use $U,V$ of Section~\ref{sec:simple}.
+Conjugate by $z_I\mapsto\omega^{\sum_{i\in I} i}z_I$ and
+use tildes for the changed parameters. On inputs of degree $j$
+the two maps become
+\[
+                      \omega^{2j-1-h}\widetilde U,\qquad
+                      \omega^{-j}\widetilde V .
+\]
+Indeed $\delta'$ contributes $\omega^{j-1-h}$ and $(N')^{-1}$
+on degree $j-1$ contributes $\omega^{j-1}$ from the shift and
+an extra $\omega$ for the factor $1/a_1$. For $V$ removing
+the first bit and shifting decreases the index sum by $j$.
+Removal of the second decreases it by $j+1$, with the extra
+factor absorbed by the changed $a_0/a_1$. Since both maps
+lower degree by one, their ratio of scaling factors is
+independent of $j$. Thus the roots of $\ct(U+xV)^h E_h$
+also merely rescale. This proves the claim.
+
+It follows that invariance for the numerator would descend
+to width five. Invariance for the product would descend to
+width four by the same argument for $Q_k$ in \cite{groups}.
+But $\Delta_4^U$ is a square and $\Delta_4^Q$ is noninvariant.
+This settles the product.
+
+For the remaining base case use \eqref{eq:five}. At $b=0$ the
+degree drops to nine, with
+\[
+                 A_9=-a^3 c d e f^3 .
+\]
+Since $A_{12}$ has order one in $b$, three reciprocal roots
+have scale $b^{1/3}$ with distinct nonzero leading terms.
+They contribute a square to the initial class. The latter is
+therefore the discriminant class of the monic degree-nine
+reciprocal at $b=0$. We check its separability and parity
+by going next to $a=0$ on this subspace.
+
+Write $\delta$ for the degree-nine discriminant. On $a=b=0$
+eliminate $c$ by the relation and put $K=(c+d)S-3cd$ there.
+In particular $K\ne0$ generically, as seen at $c=-d$.
+The orders in $a$ of $A_3,A_4,A_6,A_7,A_9$ are at least
+$1,1,2,2,3$, with equality for $A_4$ and $A_9$.
+If $S$ vanishes identically on $a=b=0$, then $A_7$ has order
+at least three. The two binomial edges have lengths four and
+five and slopes $1/4,2/5$. The order of $\delta$ is then
+$4\cdot3/4+2\cdot4\cdot5/4+5\cdot4\cdot2/5=21$.
+
+Otherwise $A_7$ has order two, with leading coefficient
+$f^2c(e-d)S$. The three binomial edges now have lengths
+four, three and two and slopes $1/4,1/3,1/2$.
+The order of $\delta$ is $20$. All leading roots are simple
+on each scale in both cases. In the three-edge case the
+middle triple contributes a square, and the other two edges give
+\[
+ [\operatorname{in}_a\delta]
+ =\left[(fK)\frac{fde}{(e-d)S}\right]=[de(e-d)SK].
+\]
+Here $\operatorname{in}_a$ takes the coefficient of the lowest
+power of $a$ and brackets denote square classes.
+
+After $\mathcal T$, still at $a=b=0$ in the original
+coordinates, $(c',d',e',f')=(\omega c,d,\omega^2 e,\omega f)$ and
+\[
+               h_0 a'=(\omega-1)h_3 d+(\omega-\omega^2)h_4 e .
+\]
+The changed degree-nine polynomial is generically separable
+there. Indeed let $f$ tend to zero, solving for $c$ with
+$d,e$ independent. The limiting cubic has nonzero coefficient
+$a'c'e'$, and $A'_6,A'_9$ have orders one and three in $f$.
+For the first of these use $c'e'-d^2\ne0$ at the limit,
+as seen by setting $e=0$ in that expression. Also
+$A'_4=O(f)$ and $A'_7=O(f^2)$. The two remaining groups
+are triples of orders $1/3,2/3$ with binomial edge polynomials.
+Thus the changed discriminant has order zero in the original
+$a$, and its restriction to $a=0$ has square initial class
+in $f$, since all three groups are triples. Its order in $f$
+is even.
+
+The order in $a$ already distinguishes the two-edge case.
+In the three-edge case denote specialization at $f=0$ by
+a subscript zero. Again $K_0\ne0$ by taking $c_0=-d$.
+If $S_0=0$ identically, $S$ has order one in $f$ and the
+original class has odd order. Otherwise a square initial
+class in $f$ would require $S_0K_0$ to be proportional to
+$de(e-d)$, since both are cubic and the latter is squarefree.
+But at $d=0$ we have $K_0=c_0S_0$ with $c_0$ nonzero
+generically on that line. Thus divisibility of $S_0K_0$ by $d$
+forces divisibility by $d^2$, a contradiction.
+Since $\mathcal T$ preserves $b=0$ and scales $b$ by a constant,
+these distinctions rule out invariance of $[\Delta_5^U]$.
+\end{proof}
+
+\subsection{Independent weights and a variable endpoint}
+
+Return to independent weights. Call an endpoint active if
+the discriminant of $P_k$ has an
+irreducible divisor of odd multiplicity involving that weight.
+Thus it stays nonsquare over the algebraic closure of the field
+of the other weights with that endpoint adjoined as a variable.
+Indeed distinct irreducible factors involving the variable
+remain coprime and separable. Equivalently, at generic fixed
+values of the other weights, an odd permutation is induced
+by a loop varying just that endpoint. This follows by taking
+the square root of the discriminant as the Vandermonde product.
+
+\begin{lemma}\label{lem:active}
+Both endpoints are active for $k\ge5$.
+\end{lemma}
+\begin{proof}
+First take $k=5$. We compute the square class of the first
+nonzero coefficient of the discriminant as a polynomial in $t$.
+In Lemma~\ref{lem:limits} use the leading term of each root
+difference. Between two rows the contribution is a square
+in the coefficient field, since it uses the product in the
+larger scale raised to twice the number in the smaller one.
+Within the old and the smallest rows we have cubics of the
+form $Y^3-u$, whose discriminants are squares over this field
+containing $\C$.
+
+The middle row comes from \eqref{eq:middle}, which after
+normalization to constant term one is
+\[
+   1+\frac{w_2 w_4-w_3^2}{w_2}x
+       -\frac{w_1 w_3^2}{w_2}x^2
+\]
+by \eqref{eq:short} at $h=2$. Here $x=R/Y^3$.
+Equivalently the six limits are cube roots of two quantities
+$u_1,u_2$ whose quadratic has discriminant
+$(R/w_2)^2 D_*$, where
+\[
+                   D_*=(w_2 w_4-w_3^2)^2+4w_1 w_3^2 w_2 .
+\]
+The two cubic discriminants together give a square and
+their squared resultant is $(u_1-u_2)^6$. Hence the initial
+square class is $D_*$. This polynomial is irreducible, being
+primitive linear in $w_1$, and it is not associated to its
+reversal in $w_1,\ldots,w_4$, which is linear in $w_4$.
+
+By reversal, if an endpoint were inactive both would be.
+Then the discriminant would be a square times a polynomial
+in just the four interior weights. The initial square classes
+at its two ends would coincide. But at the other end the
+calculation gives the reversal of $D_*$, a contradiction.
+
+For $k\ge6$ take a loop giving an odd permutation of the old
+roots by varying $R$ alone. It can avoid zero and use generic
+fixed interior weights. At sufficiently small nonzero $t$
+the same loop acts on the old roots as before and on the new
+ones by a permutation of order dividing three. Indeed the only
+varying factor in their leading terms is $R^{1/3}$, and
+the separation in Lemma~\ref{lem:limits} is uniform on the
+compact path. The resulting odd permutation persists on an
+open set of the other weights, proving activity at $R$.
+Reversal gives the assertion for $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:group}]
+At width four the statement follows from the irreducible
+cubic and the presence of cube roots of unity, also with a
+single endpoint varying by Eisenstein. For $k\ge5$, on the
+hyperplane the alternating subgroup from
+Lemma~\ref{lem:alternating} is enlarged to the full symmetric
+group by Lemma~\ref{lem:sign}. Its splitting field is linearly
+disjoint from that of the denominator. Indeed the latter has
+group $S_{d_k}$ by \cite{groups}. Their two sign characters
+are independent by Lemma~\ref{lem:sign}. The kernel fixing all
+denominator roots acts as a normal subgroup of $S_D$. If
+proper, it would be even, so the numerator sign would factor
+through $S_{d_k}$, a contradiction. At width four independence
+follows since $S_{12}$ has no quotient of order three.
+
+For independent weights the group contains the hyperplane
+group, by lifting loops on the hyperplane off the discriminant
+to the ambient parameter space. Finally with just one endpoint
+varying, extension of the other weights to algebraically closed
+constants gives a normal subgroup, since the extension of
+constants is Galois. By Lemma~\ref{lem:active} it contains an
+odd permutation. Thus it is still the full group.
+\end{proof}
+
+\section{Independence across widths}\label{sec:joint}
+
+Use the \emph{same} independent weights $w_0,\ldots,w_b$ for all
+widths $k\le b$, taking the initial segment through $w_k$ at
+width $k$. Write
+\[
+      T_k(r)=[z^r]F_k(z),\qquad C_k(r)=[z^r]\,1/F_k(z),
+      \qquad \Omega=\overline{\C(w_0,\ldots,w_b)}.
+\]
+Here $T_0(r)=w_0^r$ and $T_1(r)=(w_0+w_1)^r$.
+Use termwise operations on sequences and identify sequences
+agreeing for all sufficiently large integers $r$.
+
+\begin{theorem}\label{thm:direct}
+Over $\C(w_0,\ldots,w_b)$, $b\ge4$, the joint group of all
+numerators and denominators through width $b$ is the direct product
+\[
+       \prod_{k=2}^b S_{d_k}\ \times\ C_3\ \times\
+       \prod_{k=5}^b S_{D_k} .
+\]
+The cyclic factor comes from $U_4$. At each single width the two
+actions also remain independent over the algebraic closure of
+the field of the other weights with either endpoint adjoined
+as a variable.
+\end{theorem}
+\begin{proof}
+All the individual groups are as claimed by
+Theorem~\ref{thm:group} and \cite{groups}. We first show
+independence of their sign characters for the symmetric factors.
+For $Q_k$ take the discriminant of $X^{d_k} Q_k(1/X)$,
+and for $U_k$ that of $P_k$. Each has both endpoints active,
+by the group assertion with one endpoint varying.
+
+At every $k\ge5$ the product of the two discriminants also
+has both endpoints active. To see this, take the leading
+coefficient in $t$ of the product at zero. As in
+Lemma~\ref{lem:active}, the cross terms between distinct scales
+contribute only squares. Within a new group of $s$ roots the
+squared differences contribute a factor $R^{s(s-1)/3}$ times
+a function of the interior weights alone. This holds also
+for $Q_k$ by the expansion in \cite[Section 3]{groups},
+where the new leading terms are $R^{1/3}$ times distinct
+constants independent of $R$. The exponent is even since
+$3\mid s$. Thus the leading square class is the product of
+the two old discriminants times a class independent of $R$.
+
+At width five the old numerator is a cubic with square
+discriminant and the old denominator has $R$ active.
+Inductively, the leading square class therefore always has
+$R$ active. A polynomial with no odd divisor involving $R$
+is a square times a polynomial independent of $R$, so its
+leading class in $t$ cannot have this property. This proves
+the assertion for $R$, hence also for $t$ by reversal.
+
+In any nonempty product of the discriminants take the largest
+width present. Its last variable occurs in an odd divisor of
+the contribution at that width and is absent at every smaller
+width. So no such product is a square. The sign characters
+are independent, since their quadratic fields are obtained by
+adjoining the square roots of these discriminants. For a
+single width the same independence survives extension of the
+other weights to algebraically closed constants, by activity.
+
+This sign test suffices for the full product of the symmetric
+groups here. Suppose by induction the projection to the
+preceding factors is the full product. The kernel of this
+projection acts on the next set as a normal subgroup of its
+symmetric group. Any proper normal subgroup is contained
+in the alternating group, also in degree three. If the
+kernel were proper on that set, the next sign character would
+factor through the preceding product. Every character from
+that product to $\{\pm1\}$ is a product of its signs, a
+contradiction. Finally the symmetric product has no quotient
+of order three, so adjoining the cyclic factor gives the
+full product too.
+\end{proof}
+
+\begin{theorem}\label{thm:joint}
+For each $b\ge4$ the sequences
+\begin{align*}
+        &T_0(r),\quad T_1(r),\quad C_4(r),\\
+        &T_k(r+j) \qquad(2\le k\le b,\quad 0\le j<d_k),\\
+        &C_k(r+j) \qquad(5\le k\le b,\quad 0\le j<D_k).
+\end{align*}
+are algebraically independent over $\Omega(r)$, even when
+restricted to any infinite arithmetic progression.
+Every other nonnegative shift in these columns, including the
+reciprocal columns at widths zero through three, satisfies a
+monic polynomial over the algebra generated by this family.
+\end{theorem}
+
+The cubic at width four gives only one independent sequence.
+In fact $C_4(r+3)=-w_0w_2w_4 C_4(r)$ eventually.
+For the other nonconstant denominators we get the full number
+of shifts, one more than the analogous unweighted result
+for $T_k$ in \cite{groups}. The difference comes from the
+products of the roots.
+
+By Lemma~\ref{lem:perm}, for $k\ge5$ the polynomial $B_k$ has
+a nonmonomial irreducible factor involving $w_{k-1}=a_0$.
+This will distinguish products of all reciprocal roots
+at different widths.
+
+\begin{lemma}\label{lem:bases}
+Take all reciprocal roots of the $Q_k$ for $2\le k\le b$
+and of the $U_k$ for $5\le k\le b$. Adjoin $w_0,w_0+w_1$ and
+$g=-w_0w_2w_4$. These elements of $\Omega^\times$ are
+multiplicatively independent modulo roots of unity.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:direct} the permutations on each of these
+root sets can be chosen independently.
+
+Apply these permutations to a putative multiplicative relation
+and take orders at a place above $w_k=0$. For the chosen root
+set at width $k$ the vector of orders is nonconstant. In both
+cases endpoint removal leaves a polynomial of positive but
+strictly smaller degree. Hence the monic reciprocal specializes
+to a positive power of $X$ times a monic polynomial of positive
+degree with nonzero constant term. If $u_i$ are the exponents
+and $v_i$ the orders on that set, subtracting the equation
+of orders after any transposition gives
+\[
+                      (u_i-u_j)(v_i-v_j)=0 .
+\]
+Two exponents at equal orders can each be compared to one
+at a different order. Thus all the exponents on each set
+are equal.
+
+It remains to consider products of entire root sets. Up to signs
+the products for $Q_k$ are \cite[Appendix E]{columns}
+\[
+  w_0w_1w_2\quad(k=2),\qquad
+  (w_0 w_k)^{2^{k-2}}(w_1w_{k-1})^{2^{k-3}}\quad(k\ge3).
+\]
+Those for $U_k$ are given by \eqref{eq:top}. If any of the latter
+has a nonzero exponent, take the largest such width. The prime
+from Lemma~\ref{lem:perm} cannot divide any other term with
+nonzero exponent. This is impossible. The prime $w_0+w_1$
+also occurs just once. Now the exponent of each $Q_k$ product
+for $k\ge5$ vanishes in decreasing order, by considering $w_k$.
+If $a,b',c,e$ are the remaining exponents for $Q_2,Q_3,Q_4,g$,
+the weights $w_4,w_3,w_2,w_1$ give respectively
+\[
+   4c+e=0,\qquad 2b'+2c=0,\qquad
+   a+b'+e=0,\qquad a+b'+2c=0 .
+\]
+All four exponents vanish, leaving only $w_0$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+For $T_k$, $k\ge2$, and $C_k$, $k\ge5$, partial fractions give
+a sum of exponentials with the indicated reciprocal roots as
+bases. Polynomial parts disappear eventually. Every coefficient
+is nonzero by coprimality and the roots are simple. Thus the
+listed shifts in each set are an invertible linear transformation
+of the corresponding powers, by Vandermonde.
+
+On each residue class $r=3l+i$, $0\le i<3$, we have
+$C_4(r)=c_i g^l$ eventually. All $c_i$ are nonzero.
+They are the coefficients of the remainder of $Q_4$ modulo
+$1-gz^3$. At the all-ones point the three coefficients are
+$1-4-7+2-1$, $-5-9-23-5$, $-36-13$ by \cite{columns}.
+On the chosen class each other power $\lambda^r$ becomes
+$\lambda^i(\lambda^3)^l$. Lemma~\ref{lem:bases} gives distinct
+bases for all distinct monomials in these exponentials.
+Such exponentials are independent over $\Omega(l)$, since
+after clearing denominators the shift minus a base lowers
+polynomial degree at that base and preserves it at every
+other base. The same argument applies on any progression
+in $l$ since raising the bases to a common positive power
+preserves distinctness. Every infinite arithmetic progression
+in $r$ contains one of this form.
+
+The ordinary recurrences express all further shifts in the
+corresponding full lists, and $C_k$ vanishes eventually for
+$k\le3$. For each $j$, the ratio $C_4(r+j)/C_4(r)$ eventually
+takes at most three values. Multiplying the corresponding
+linear factors gives the stated monic equation.
+\end{proof}
+
+\section{Joint groups on a line}\label{sec:line}
+
+The independent permutations in Theorem~\ref{thm:direct} can
+be realized by varying a single parameter. We allow any
+prescribed direction or any prescribed point.
+
+\begin{theorem}\label{thm:line}
+Let $b\ge5$, fix $u\in\C^{b+1}\setminus\{0\}$, and take
+independent parameters $v_0,\ldots,v_b$. For either substitution
+\[
+                     w=v+s u,\qquad w=u+s v
+\]
+the joint group over $\overline{\C(v_0,\ldots,v_b)}(s)$ is
+a direct product as in Theorem~\ref{thm:direct}, with these
+rules for retaining factors.
+\begin{itemize}
+\item Keep $S_{d_k}$ for $Q_k$ and $S_{D_k}$ for $U_k$ in the
+indicated ranges precisely when $(u_0,\ldots,u_k)\ne0$.
+\item Keep $C_3$ for $U_4$ precisely when $(u_0,u_2,u_4)\ne0$.
+\end{itemize}
+\end{theorem}
+
+In particular all factors remain when varying $w_0$ alone,
+or on a generic line through the all-ones point. We prove
+this by constructing simple double roots with a prescribed
+nonzero directional derivative. The main issue for numerators
+is the effect of a weight arbitrarily far from the first six.
+
+\subsection{One marked choice}
+
+At width five write the weights as $(a,\beta,c,0,e,f)$
+to distinguish them from the maximum width $b$. Set
+\begin{equation}\label{eq:curve}
+ \alpha=3/4,\quad a=x,\quad \beta=0,\quad c=\alpha-x,\quad
+ p=xc,\quad e=-4/p,\quad f=-\alpha .
+\end{equation}
+Then \eqref{eq:five} gives
+\[
+              U_5=(1+aefz^3)(1-4z^3+3z^4).
+\]
+For generic $x$ this has just one double root, at $z=1$,
+and its other roots are simple. The following calculation
+also verifies that $Q_5(1)\ne0$ generically.
+
+For $k\ge5$ extend \eqref{eq:curve} by zeros on the right.
+At this point put
+\[
+             g_j=\partial_{w_j}F_k(1)
+                  =\partial_{w_j}U_k(1)/Q_5(1),\qquad 0\le j\le k.
+\]
+Evaluation here is of rational functions. Endpoint removal
+makes $g_j$ independent of $k$ once $k\ge\max(j,5)$.
+
+\begin{lemma}\label{lem:gradient}
+The functions $g_0,\ldots,g_k$ are linearly independent over
+$\C$ for every $k\ge5$. For $j\ge6$,
+\[
+                g_j=\tfrac14(-16/3)^{j-6} x^{7-j}
+                             +O(x^{8-j}) .
+\]
+\end{lemma}
+\begin{proof}
+Write $M=M_5$, $D=(I-M)^{-1}$, and $E=E_5$. For $0\le j\le5$
+we have $g_j=\ct D(\partial_{w_j}M)D E$ since
+$z^5 F_5(z)=\ct(I-zM)^{-1}E$.
+Define $A$ by suppressing the choice of the new slot in $M$
+and setting that slot to filled on output. Let $B$ retain
+only transitions of $M$ that fill exactly two slots, counting
+a forced choice at the outgoing slot. Set
+\[
+           W=M^5 A D E,\qquad L=\ct D B .
+\]
+Then for $j\ge6$ we claim
+\begin{equation}\label{eq:mark}
+                 g_j=\ct D W-L M^{j-6} W .
+\end{equation}
+
+Indeed the derivative marks one row $i$ assigned to column
+$i+j$. The remaining rows all use offsets at most five.
+Insert row $i$ as already filled, using $A$ at step $i$.
+If $l$ rows follow, there are $l+5$ further steps. Without
+the capacity constraint at the marked column the weight is
+$\ct M^{l+5}A M^{i-1}E$. From this subtract, when $l+5\ge j$,
+\[
+             \ct M^{l+5-j} B M^{j-1} A M^{i-1}E .
+\]
+This excludes exactly the assignments where two other rows
+use the marked column. When $l+5<j$ no such row can reach it.
+Sum with weight $z^{i+l}$ for $i\ge1$, $l\ge0$, then evaluate
+the geometric series as rational functions at one. This
+gives \eqref{eq:mark}.
+
+Here are the small polynomial calculations used in the proof.
+Write $H=p(I-M)$ and $\Delta=\det H$. At $x=0$ one obtains
+\begin{align*}
+ \ord\Delta&=29,\qquad
+ (\ord g_i)_{i=0}^5=(2,4,3,3,4,3),\\
+ \operatorname{rank}\big((\Delta^2g_i)(j)\big)_{1\le j\le6,\ 0\le i\le5}
+     &=6,\qquad \ord(\ct D W)=4 .
+\end{align*}
+Also $L=L_0+O(x)$ and $W=xW_1+O(x^2)$, where, for
+$M_0=(xM)|_{x=0}$,
+\[
+             L_0 W_1=-1/4,\qquad M_0 W_1=-(16/3) W_1 .
+\]
+For example, numbering subsets by masks with the outgoing slot
+in bit zero, the nonzero entries of $W_1$ at $1,3,5,7$ are
+$3/16,9/64,9/64,27/256$.
+
+For reproducibility the full calculation is in
+\texttt{verify/directions.py}. It needs only the following
+recursion on matrices of size 32. For $C=M$ in \eqref{eq:five}
+or $C=H$ on \eqref{eq:curve}, start at $J_0=I$ and form
+\[
+      h_i=-\operatorname{tr}(CJ_{i-1})/i,\qquad
+      J_i=CJ_{i-1}+h_i I .
+\]
+These are the coefficients of $\det(I-zC)$ and
+$\adj(I-zC)$, by differentiating the determinant and multiplying
+out the adjugate identity. For \eqref{eq:five} read
+$\ct J_{5+i} E$ for $0\le i\le12$.
+For $C=H$ use $\Delta=h_{32}$, $Y=-\ct J_{31}$ and
+$V=-J_{31}E$. With bars denoting multiplication of a matrix
+by $p$, compute the polynomial entries
+\[
+ \Delta^2 g_i=pY\,\overline{\partial_{w_i}M}\,V\quad(0\le i\le5),
+ \qquad \Delta L=Y\bar B,\qquad
+ p^5\Delta W=\bar M^5\bar A V .
+\]
+Here $\ct D=pY/\Delta$. This describes the checks over
+$\Q[x]$ without any root approximations.
+
+Since $M$ has at most a simple pole, the two vector identities
+and \eqref{eq:mark} give the stated expansion for each fixed $j$.
+The orders $7-j$ are distinct and strictly below the orders
+of the first six functions. The rank calculation now proves
+the lemma.
+\end{proof}
+
+\subsection{Branch points and independent signs}
+
+\begin{lemma}\label{lem:branch}
+For $k\ge5$ and any nonzero direction in $\C^{k+1}$ there
+are weights with $U_k$ of full degree having a single double
+root and all other roots simple, such that both the directional
+derivative and the $w_k$ derivative of $U_k$ are nonzero at
+the double root. The analogous statement holds for $Q_k$
+at $k\ge2$, and in that case one can require $U_k$ to be
+of full degree with simple roots.
+\end{lemma}
+\begin{proof}
+For $U_k$, choose a point of \eqref{eq:curve} with the two
+indicated derivatives and the $w_0$ derivative nonzero.
+This is possible by Lemma~\ref{lem:gradient}. At width five
+retain a double root by solving $U_5=\partial_z U_5=0$
+for $a,z$ as $\beta$ varies. The Jacobian determinant is
+$\partial_a U_5\,\partial_z^2 U_5\ne0$. For small nonzero
+$\beta$ the five missing reciprocal roots are simple.
+Indeed substitute $X=\beta^{2/5}Y$ in $X^{12}U_5(1/X)$
+and divide by $\beta^2$. By \eqref{eq:five} the limit is
+\[
+            [z^7]U_5|_{\beta=0}\,Y^5-a^4 e^2 f^4
+\]
+with both coefficients nonzero. The other simple roots
+stay simple.
+
+Now add one endpoint at a time on the right, again solving
+the two equations for $w_0,z$. Keep all the nonvanishing
+conditions by sufficiently small perturbations, testing the
+final directional derivative and the $w_k$ derivative with
+any missing weights set to zero. The other old weights can
+be freely varied in a neighborhood by the implicit function
+theorem. Thus one may choose the interior weights so the
+two edge polynomials have nonzero simple roots and all
+vertex coefficients are nonzero. The edge conditions are
+independent of the nonzero value of $w_0$ by the grading in
+Proposition~\ref{prop:edges}. The edge limits in
+Lemma~\ref{lem:limits} therefore give simple new roots, even
+though the old polynomial has a double root away from zero
+and $w_0$ varies holomorphically. This proves the first claim.
+
+For $Q_k$ use the construction in \cite[Section 5]{groups}
+starting with a triple of consecutive nonzero weights. There
+the triple can be chosen with every partial derivative and the
+given directional derivative nonzero at the double root. Each
+additional endpoint is introduced while solving for the opposite
+endpoint and the root, leaving all interior weights free locally.
+Keep the $w_k$ derivative nonzero. At width four the numerator
+is a cubic with simple roots since its top coefficient is
+nonzero. At each further step choose the interior weights also
+off the exceptional sets for the two numerator edges. As above
+the new numerator roots are simple, and so are the old ones by
+continuity. Reversal handles a step at the left endpoint.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:line}]
+First put $w=v+s u$. Before extending the constants to their
+algebraic closure, $\C(v,s)=\C(w,s)$ with $s$ transcendental
+over $\C(w)$. The group is the product in
+Theorem~\ref{thm:direct}. Extension of constants gives a normal
+subgroup, acting trivially at widths with zero initial segment
+of $u$.
+
+For each symmetric factor to be retained use
+Lemma~\ref{lem:branch} on its width. At a simple double root
+with all other roots simple the discriminant vanishes simply
+along either indicated direction. Indeed locally the simple
+roots split off, and for the remaining monic quadratic the
+derivative of its discriminant at coalescence is $-4$ times
+the derivative of its value at the fixed double root.
+Thus the discriminant has a simple irreducible divisor
+involving $w_k$ which after substitution also involves $s$.
+For a denominator this divisor does not divide the numerator
+discriminant of the same width.
+
+In any nonempty product of the selected discriminants take the
+largest width present, preferring its denominator if present.
+The indicated divisor occurs just once in the product, as
+all smaller widths omit $w_k$. It remains irreducible after
+the invertible change on the polynomial ring with $s$ adjoined.
+Over $\C(v)$ it is still a nonconstant irreducible polynomial
+in $s$ and is coprime to the remaining factors. It has simple
+roots after extension of constants. Hence the product is still
+nonsquare. Each projection to a retained symmetric group is
+therefore normal and contains an odd permutation, so is the
+whole group. As in Theorem~\ref{thm:direct}, independence of
+the signs gives the direct product.
+
+The cubic at width four is governed by $-w_0 w_2 w_4$.
+If any of the three weights varies, the product has a simple
+zero since the varying factors have generically distinct zeros.
+This gives $C_3$, again independent of the symmetric factors.
+Otherwise it is a constant and the cubic splits. Finally
+$u+s v=s(v+u/s)$, so scaling the reciprocal roots by $s$
+and inverting the parameter gives the other assertion.
+\end{proof}
+
+\section{Checks}
+
+The examples in \texttt{verify/numerator.py} use the full
+subset transfer $M$. The determinant lemma gives
+\[
+ U_k(z)=\det(I-z(M-E_k\ct M^{k+1})),\qquad
+ z^k U_k(z)=\ct\adj(I-zM)E_k .
+\]
+The first identity evaluates $U_k$. The second bounds its degree
+in $t$ by $2^{k-1}$ since only that many columns of $M$ involve
+$t$. At widths four through seven the script interpolates in $t$
+over $\mathbb F_{65521}$ for two choices of $R$. It checks
+the supporting inequalities and compares the full edge polynomials
+with the two smaller minors up to sign. It also checks the
+nonvanishing examples in characteristics two and three at
+widths three through eight.
+
+The script \texttt{verify/edges.py} checks \eqref{eq:fleading}
+and simplicity on sample pencils for both signs at $2\le m\le8$.
+For $4\le m\le6$ it also recovers the polynomial of
+\eqref{eq:binary} directly from the full integer pencil.
+It interpolates in $\alpha$ before reducing modulo two and
+uses no word rules. Both scripts give examples independent
+of the proofs. The last script below performs the exact
+calculations used in Section~\ref{sec:line}.
+With the environment in the README, run
+\begin{verbatim}
+python -B research/oeis-a250351/verify/numerator.py
+python -B research/oeis-a250351/verify/edges.py
+python -B research/oeis-a250351/verify/directions.py
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{jones}
+G.~A.~Jones,
+\href{https://doi.org/10.1017/S000497271300049X}{Primitive permutation groups containing a cycle},
+\href{https://arxiv.org/abs/1209.5169}{arXiv:1209.5169}.
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/results/oeis-a250351/A250351.pdf}{paper}.
+\bibitem{groups}
+\emph{Galois groups of the column denominators of OEIS A250351},
+companion note (\texttt{Galois.tex}).
+\end{thebibliography}
+\end{document}
