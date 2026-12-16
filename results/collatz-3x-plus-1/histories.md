@@ -48,6 +48,11 @@ cannot contain this block. The gap list fixes the low $t+1$ bits of
 the start. Adding $2^{t+1}a$ preserves it and translates the rival
 by $2^{s+1}a$, by [affine transfer](../../ConjectureLab/CollatzDyadicMinTransfer.lean).
 
+The [classification at depth 20](short-classes.md) gives all four
+progressions of losing starts and proves that every odd rival with a
+strictly better score must equal $(x_0-1)/8$. The value $8979021817$
+is in the second progression. The smallest example is $389087225$.
+
 ### Why the certificate covers arbitrary inputs
 
 The comparison works backwards from a common odd endpoint. At each
