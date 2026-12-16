@@ -1,0 +1,1140 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Galois groups of the column denominators of OEIS A250351}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\inv}{^{-1}}
+\title{Galois groups of the column denominators\\of OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+At width $k\ge2$ give the allowed offsets of the arrays in
+OEIS A250351 independent weights. The generating function has
+a denominator of degree $d=3\cdot2^{k-2}$. We prove that its
+geometric Galois group is the full symmetric group $S_d$.
+This holds on a generic line in every prescribed direction,
+and on a generic line through every fixed nonzero weight vector.
+Under any one linear relation
+with all coefficients nonzero the same group occurs at every
+width $k\ge3$. We detect odd permutations by a cubic change
+of weights.
+The proof follows the roots when an endpoint weight vanishes.
+Half of the roots of the reciprocal denominator remain nonzero,
+and the others approach zero in triples. We determine their
+leading coefficients by a smaller matrix pencil. For the
+unweighted denominators the group over the rationals is
+$S_d$ at widths three through sixteen. We also certify symmetric
+groups for the unweighted numerators at widths five through
+sixteen. The splitting fields in these ranges are linearly
+disjoint. This gives exact
+recurrence orders for products of columns and reciprocal
+series coefficients, and an algebraic
+independence theorem for their shifts.
+\end{abstract}
+
+\section{The weighted denominator}
+
+An array counted by \href{https://oeis.org/A250351}{OEIS A250351}
+has $i\le x_i\le i+k$ and no value used more than twice.
+Give it weight $\prod_i w_{x_i-i}$. Let $F_k(z;w)$ be the
+generating function by length, with the empty array included.
+The transfer $M_k$ acts on the algebra in $k$ commuting variables
+with squares zero. On input $p(x_1,\ldots,x_k)$ the output on
+$x_2,\ldots,x_k,y$ is
+\[
+ [x_1]\, p(x_1,\ldots,x_k)
+          f(w_k x_1,w_{k-1}x_2,\ldots,w_1x_k,w_0 y),
+ \qquad f=1+e_1+e_2 ,
+\]
+where $e_j$ denotes the elementary symmetric polynomial.
+Relabel in order after each step. Write
+\[
+ d_k=3\cdot2^{k-2},\qquad Q_k(z;w)=\det(I-zM_k),
+ \qquad P_k(X;w)=X^{d_k}Q_k(1/X;w).
+\]
+In this note $P_k$ denotes the polynomial of nonzero eigenvalues.
+We work over $\C$ unless a field is specified.
+
+We use three facts from \cite[Appendix E]{columns}.
+For independent weights, or after imposing one relation
+\begin{equation}\label{eq:relation}
+      \sum_{i=0}^k h_i w_i=0,\qquad h_i\in\C^\times ,
+\end{equation}
+$Q_k$ is irreducible of degree $d_k$ over the rational function
+field in the remaining parameters, and is the denominator of
+$F_k$ in lowest terms. Its leading coefficient for $k\ge3$ is
+\begin{equation}\label{eq:product}
+      P_k(0;w)=\pm(w_0w_k)^{2^{k-2}}(w_1w_{k-1})^{2^{k-3}} .
+\end{equation}
+Finally, reversal of the weights preserves $Q_k$, and
+$Q_k|_{w_k=0}=Q_{k-1}$ on the remaining weights.
+
+\begin{theorem}\label{thm:main}
+For independent weights the Galois group of $P_k$ over
+$\C(w_0,\ldots,w_k)$ is $S_{d_k}$. It is still $S_{d_k}$
+over $\overline{\C(w_1,\ldots,w_k)}(w_0)$.
+Under \eqref{eq:relation}, over the function field of that
+hyperplane, it is again $S_{d_k}$ except when $k=2$ and
+$h_0=h_1=h_2$, when it is cyclic of order three.
+\end{theorem}
+
+Thus in the independent case the nonzero eigenvalues admit
+every permutation, even if all the weights except one endpoint
+are generic constants. The same conclusion over $\Q(w_0,\ldots,w_k)$
+follows by restriction. The result on a hyperplane applies, for
+instance, to $w_j=g(j)$ with $g$ a polynomial of degree at most
+$k-1$ with independent coefficients. These assertions concern
+function fields. Specializing every weight to one requires a
+separate argument.
+
+We first compute the roots that move to zero when $w_k$ tends
+to zero. In particular we will need to know that their leading
+coefficients are distinct. The next section proves that fact
+without any assumptions on the Galois group.
+
+\section{A pencil on the interior variables}\label{sec:pencil}
+
+Use the algebra $V_m$ on $z_1,\ldots,z_m$ with $z_i^2=0$.
+For $p\in V_m$ define four maps by
+\[
+ p(x,z_1,\ldots,z_{m-1})=\tau p+xDp,\qquad
+ p(z_2,\ldots,z_m,y)=\sigma p+y\delta p .
+\]
+Both coefficients on the left are free of $z_m$ and both on the
+right are free of $z_1$. Use a subscript $m$ when the length
+is in doubt. Put
+\[
+ S=\sum_{i=1}^m a_i z_i,\qquad B=\sum_{i=1}^m b_i z_i,
+ \qquad A_m=\delta+S,\qquad N_m=\tau+B D ,
+\]
+where $S,B$ also denote multiplication. We allow $b_i=h\epsilon_i a_i$
+with independent $h,a_1,\ldots,a_m$ and arbitrary fixed signs
+$\epsilon_i$. The signs let us use induction on $m$.
+
+\begin{lemma}\label{lem:pencil}
+The matrices $A_m,N_m$ are invertible for nonzero parameters.
+For $m\ge1$, the $2^m$ eigenvalues of $A_m N_m\inv$ are
+generically simple. They occur in pairs $\pm x$.
+\end{lemma}
+\begin{proof}
+The map $N_m$ preserves degree. Writing $v=q+z_m r$ gives
+\begin{equation}\label{eq:Ninv}
+ N_m\inv v=q(z_2,\ldots,z_m)
+   +\frac{z_1-\sum_{j<m} b_j z_{j+1}}{b_m}\,r(z_2,\ldots,z_m).
+\end{equation}
+The map $\delta$ takes the subspace of monomials containing
+$z_m$ isomorphically to those free of $z_1$. On $\ker\delta$
+the map $p\mapsto[z_1]Sp$ is invertible onto the polynomials
+free of $z_1$. Indeed for $m\ge2$, write $p=u+z_1 v$
+with $u,v$ free of both endpoints. The coefficient of $z_m$
+in $[z_1]Sp$ recovers $a_m v$, then the remaining part
+recovers $a_1 u$. For $m=1$ this is scalar multiplication
+by $a_1$. Thus $(t^{-2}\delta+S)\inv$ stays bounded at $t=0$,
+by multiplying the rows free of $z_1$ by $t^2$ before taking
+the limit. Since $t^{-2}\delta+S$ is conjugate to $t^{-1}A_m$
+by multiplying degree $j$ by $t^j$, $A_m$ is invertible.
+The operator $A_m N_m\inv$ reverses parity of the degree,
+which proves the pairing.
+
+For $m=1$ the equation is $b_1 x^2=a_1$. For $m\ge2$ let
+$a_m$ tend to zero with the other parameters generic. Write
+$N'$ and $A'$ for the two maps of length $m-1$ on the initial
+segments of the lists. Let $\widetilde N'$ change just the
+last sign in $N'$. We claim that half the roots are simple and
+of order $a_m^{-1}$ in magnitude, and that all the others
+are $O(|a_m|^{1/2})$.
+
+For the large roots consider $b_m A_m N_m\inv$.
+By \eqref{eq:Ninv} its limit is $A_m|_{a_m=0}\,U\pi$, where
+\[
+    \pi v=[z_m]v,\qquad
+    U r=\left(z_1-\sum_{j<m} b_j z_{j+1}\right)r(z_2,\ldots,z_m).
+\]
+We have $\pi A_m|_{a_m=0}=A'\pi$, and
+$\pi U=-b_{m-1}(\widetilde N')\inv$ by \eqref{eq:Ninv}.
+The nonzero eigenvalues of the limit, with multiplicity, are
+therefore those of $-b_{m-1} A'(\widetilde N')\inv$.
+These are nonzero and simple by induction.
+
+To see where the remaining roots go, at $a_m=0$ split both
+input and output according to the last bit. The pencil $A_m-xN_m$
+is block upper triangular with diagonal blocks $S'-xN'$ and $A'$,
+where $S'=\sum_{i<m}a_i z_i$. Its determinant is a nonzero
+constant times $x^{2^{m-1}}$, since $S'$ raises degree. Thus the
+remaining roots tend to zero. Suppose one has $a_m=o(x^2)$
+as $x\to0$. Conjugate by multiplying degree $j$ by $x^j$
+and divide the matrix by $x$. The new pencil is
+\[
+             x^{-2}\delta+S-N_m .
+\]
+In the same two blocks its top left corner is $S'-N'$,
+which is invertible. Its top right corner is $O(|x|^{-2})$,
+and its bottom left is $O(|a_m|)$. Its bottom right corner
+is $x^{-2}\delta_{m-1}+S'+O(|a_m|)$ with bounded inverse
+by the row argument above. The Schur complement tends to
+$S'-N'$, a contradiction. This proves the claimed bound.
+
+Suppose now that the monic characteristic polynomial has a
+repeated monic irreducible factor $H$. Each root of $H$ must
+belong to the small group. By \eqref{eq:Ninv} and Gauss's lemma
+its coefficients belong to
+\[
+ \C[a_1,\ldots,a_m,a_m^{-1},h,h^{-1}].
+\]
+They are bounded as $h\to\infty$, again by \eqref{eq:Ninv}.
+If $H=x^s+c_1 x^{s-1}+\cdots+c_s$, every monomial of $c_j$
+therefore has nonpositive exponent of $h$ and exponent at
+least $\lceil j/2\rceil$ of $a_m$ by the small-root bound.
+On replacing $a_i$ by $t^2a_i$ and $h$ by $t^{-2}h$,
+$N_m$ is unchanged and $A_m$ becomes conjugate to $t A_m$
+by the degree scaling. Hence $c_j$ has weight $j$ under
+this substitution. Indeed the scaled monic factors with the
+root scaling undone range over a finite list, so each is fixed.
+The only possible monomial is $a_m^{j/2}$ for even $j$.
+Thus there would be a root $x=\alpha\sqrt{a_m}$ for some
+constant $\alpha\ne0$.
+
+Set $a_i=0$ for $i<m$, keeping $a_m\ne0$. The proposed root
+would persist since \eqref{eq:Ninv} is still regular.
+Now $N_m\inv$ rotates a bit string one step to the right,
+with multiplier $1/b_m$ if its old last bit was set.
+Next $\delta+a_m z_m$ removes the last bit and inserts a zero
+at the front if that last bit is set, and otherwise sets the last
+bit with multiplier $a_m$. Each column thus has one nonzero entry.
+On any directed cycle a step setting the last bit must occur,
+since the other steps decrease the number of set bits. The next
+rotation then costs $1/b_m$. Every cycle product depends on
+a strictly negative power of $h$, so no nonzero eigenvalue can
+be independent of $h$. Indeed the nonzero eigenvalues satisfy
+$x^l$ equal to a cycle product for some cycle of length $l$,
+as is seen by ordering the noncyclic vertices first.
+This contradiction completes the induction.
+\end{proof}
+
+\section{The roots approaching zero}\label{sec:edge}
+
+Fix $k\ge3$. Set
+\[
+ n=k-1,\qquad m=k-2,\qquad
+ R=w_0,\quad L=w_{k-1},\quad t=w_k,\qquad
+ S=\sum_{j=1}^m w_{k-1-j}z_j .
+\]
+If \eqref{eq:relation} is imposed, eliminate $R$, so $L$ and
+the coefficients of $S$ are independent. The exact block formulas
+use $R=R(t)=R(0)-h_k t/h_0$. In limits and leading coefficients
+we use $R(0)$, which is generically nonzero. Use Lemma~\ref{lem:pencil} with
+$A_m=\delta+S$ and $N_m=\tau+(S/L)D$.
+Let $x_1,\ldots,x_{2^{m-1}}$ represent the pairs of opposite
+eigenvalues of $A_m N_m\inv$.
+
+\begin{proposition}\label{prop:edge}
+At a generic point of $t=0$, exactly $d_n$ roots of $P_k$
+converge to the roots of $P_n$, each simple and nonzero.
+The other $d_n$ roots have the expansions
+\begin{equation}\label{eq:small}
+       \lambda=t^{2/3}\big(\rho+O(t^{1/3})\big),\qquad
+       \rho^3=L R(0)/x_j^2 ,
+\end{equation}
+one for every $j$ and each of the three cube roots. All leading
+coefficients are distinct. The expansions are locally analytic
+in $t^{1/3}$ and uniform along compact paths avoiding the
+exceptional algebraic locus in the hyperplane.
+\end{proposition}
+\begin{proof}
+The first assertion follows from the endpoint identity and
+separability of $P_n$. We compute the leading determinant for the
+other roots. In the transfer at width $k$, order subsets by the
+first bit, present before absent. As in \cite[Appendix E]{columns}
+the four blocks of $M_k$ are
+\[
+                 \begin{pmatrix} T&tC\\ B&tH\end{pmatrix}.
+\]
+Here $T=M_n$ and $C$ uses the same weights with $f$ replaced
+by $1+e_1$. The lower blocks $B,H$ evaluate the first variable
+at zero where the upper blocks extract its coefficient. Indeed
+an absent first bit costs $t$ and leaves capacity one.
+
+Write $\lambda=s^2$, $t=\eta s^3$. Conjugate all four blocks
+by the degree scaling $s^j$ at width $n$, retaining their names.
+Put $A=s^2I-T$. The lower blocks are bounded as $s\to0$.
+By the Schur complement,
+\begin{equation}\label{eq:schur}
+ \frac{Q_k(s^{-2};w)}{Q_n(s^{-2};w_0,\ldots,w_n)}
+   =\det\big(I-\eta s(H+B A\inv C)\big).
+\end{equation}
+To compute the limit write a vector on $n$ slots in input
+coordinates as $p=a+u b$ and in output coordinates as $p=c+y d$,
+where $u$ and $y$ denote the first and last slot, respectively.
+The $m$ slots between them use variables $z_1,\ldots,z_m$.
+Let $E=e_2(w_{k-2}z_1,\ldots,w_1z_m)$. The components of $Ap$
+free of $y$ and linear in $y$ are
+\begin{align*}
+ (Ap)_0&=s^2c-L(1+sS)a-s^{-1}(1+sS+s^2E)b,\\
+ (Ap)_1&=s^2d-sLRa-R(1+sS)b .
+\end{align*}
+Keep the second row and replace the first by
+$s^{-1}((Ap)_0-(Ap)_1/(sR))$. This gives
+\[
+              s c-R^{-1}d-L S a-E b .
+\]
+At zero the second row determines $b$ and then the first
+determines $a$ since the part of $d$ from $a$ is $\delta a$
+and $\delta+LR S$ is invertible by Lemma~\ref{lem:pencil}.
+In particular $A\inv=O(s^{-2})$.
+
+Apply the same row operation to the right side $s(T-C)p$.
+Before the operation its two components are
+\[
+          s^2(L S a+E b),\qquad s^2 R(L a+S b).
+\]
+After the operation the limit is $(-(La+Sb),0)$.
+Thus $s A\inv(T-C)p$ tends to a vector free of $u$, given by
+\[
+             v=R(\delta+LR S)\inv(L a+S b).
+\]
+Since $A\inv T=s^2 A\inv-I$, the limit of
+$s(H+B A\inv C)p$ is $-B(0)v$. On an input free of $u$,
+$B(0)$ simply appends an unoccupied last slot. When the
+result is read as the next input, its two components are
+$\tau v,Dv$. Interchanging the two factors of the product
+inside the determinant, we obtain the limit of \eqref{eq:schur}
+as
+\begin{equation}\label{eq:limit}
+ \det\nolimits_{V_m}\big(I+\eta R (L\tau+S D)(\delta+LR S)\inv\big)
+     =\prod_j (1-\eta^2 LR/x_j^2).
+\end{equation}
+The degree scaling $(LR)^{-1/2}$ conjugates the coefficient of $\eta$ to
+$\sqrt{LR}\,N_m A_m\inv$. Opposite eigenvalues combine in pairs.
+
+Finally set $t=u_0^3$, $\lambda=u_0^2 v_0$ with $v_0$ near
+a nonzero candidate $\rho$. Choose $s=u_0\sqrt{v_0}$ and
+$\eta=v_0^{-3/2}$. The quotient in \eqref{eq:schur} is analytic
+at $u_0=0$ by the row operation and its limit has only simple
+zeros by Lemma~\ref{lem:pencil}. This proves \eqref{eq:small}
+by the implicit function theorem. The number of roots found
+is $3\cdot 2^{m-1}=d_n$. Local analytic continuation and a
+finite cover give the assertion on paths.
+\end{proof}
+
+\section{Permuting the roots}\label{sec:group}
+
+Use the description of the geometric Galois group as the
+permutations of the roots obtained by continuation along loops
+off the discriminant in the complex parameter space. We may
+delete further proper algebraic subsets throughout. Indeed ordered
+lists of all the distinct roots form a finite unramified cover
+there. A connected component corresponds to a choice of the roots
+in the splitting field, with that field as its function field.
+Deleting a proper closed subset leaves each such irreducible
+component connected. In particular loops from any one base point
+realize the same group up to relabelling. We restrict to nonzero
+weights and simple roots. The group is transitive by irreducibility.
+
+\begin{lemma}\label{lem:local}
+Let $l=d_{k-1}$ with $k\ge3$. Near $w_k=0$ there is a subgroup
+preserving the $l$ old roots and projecting onto their full
+width-$(k-1)$ group. On the other $l$ roots its action is
+contained in the group of permutations of $l/3$ triples with
+cyclic rotations within each triple.
+\end{lemma}
+\begin{proof}
+Choose finitely many generating loops in the hyperplane for the
+old group, avoiding the exceptional sets of
+Proposition~\ref{prop:edge}. Lift these loops by taking the same
+sufficiently small nonzero value of $w_k$, changing $R$ as
+required if there is a relation. The old permutations are
+unchanged. The small roots follow their distinct leading terms.
+Multiplication of $\rho$ by a fixed primitive cube root of unity
+commutes with continuation, giving the asserted action.
+\end{proof}
+
+We use two elementary observations about permutations.
+Transpositions in a group generate a symmetric group on each
+connected component of the graph of their supports. Likewise
+the 3-cycles generate the alternating group on each component of
+their supports, joining two letters when they occur together.
+For the latter statement, a triple meeting an existing alternating
+set in two letters extends that set by one letter, by conjugating
+and taking inverses to use every unordered pair. If a triple
+meets it in one letter, conjugate to obtain two triples with the
+same two new letters, one old letter each. Together these give
+the alternating group on those four letters, reducing to the
+previous case. In either graph the components form an invariant
+partition. For a transitive group all have the same size.
+
+\begin{lemma}\label{lem:blocks}
+At a generic point with $w_0=w_k=0$, suppose there is a simple
+nonzero root of $P_{k-2}$ on the remaining weights, interpreting
+$P_1(X)=X-w_1-w_2$ for the two interior weights when $k=3$.
+Then there is no invariant partition into two sets of $l$ roots
+which near a generic point of each endpoint hyperplane separates
+the old and small roots.
+\end{lemma}
+\begin{proof}
+Take a small neighborhood of this joint specialization with
+coordinates including $w_0,w_k$. All interior weights are
+nonzero there. The simple root continues analytically by the
+endpoint identities. An invariant partition as in the statement
+would single out a block containing this marked root. Both
+block products are single-valued holomorphic functions off
+the discriminant and the coordinate hyperplanes in this
+neighborhood. They are bounded, since the roots of a monic
+polynomial with bounded coefficients are bounded. Hence they
+extend holomorphically across these sets.
+
+At a general point of $w_k=0$ the marked block consists of
+the old roots, so its product is nonzero. The product for the
+other block must therefore be divisible by $w_k^{2^{k-2}}$
+by \eqref{eq:product}. This divisibility holds throughout the
+neighborhood by analytic continuation of the Taylor coefficients.
+The same argument applies to $w_0$. Their combined powers
+account for the full vanishing in \eqref{eq:product}. The
+marked product must thus be a unit even at the joint specialization.
+But on $w_k=0$ it equals, up to sign, the constant term of
+$P_{k-1}$, which vanishes at $w_0=0$. This is a contradiction.
+\end{proof}
+
+\subsection{Independent weights}
+
+For every width there is a loop varying $R=w_0$ alone that
+induces a single transposition. At width two,
+\[
+         P_2(X)=X^3-(w_0+w_1+w_2)X^2+w_0w_1w_2 .
+\]
+For $w_1w_2(w_1+w_2)\ne0$, a small loop around $R=0$
+exchanges the two roots of order $\sqrt R$ and fixes the third.
+Given such a loop at width $k-1$, perturb the fixed weights
+slightly if needed. The permutation persists since the path
+is compact and the roots simple. We may thus assume the $x_j^2$
+of Proposition~\ref{prop:edge} are distinct and nonzero.
+They are independent of $R$. Take $t$ sufficiently small and
+nonzero. The same loop at width $k$ still exchanges two old roots,
+and acts within each small triple by a rotation, by
+\eqref{eq:small}. Traversing it three times fixes every small
+root and retains the transposition on the old ones.
+
+We prove the symmetric group assertion by induction. At width
+two it follows by transitivity. For $k\ge3$, all transpositions
+on the old roots occur, by conjugating the one just obtained
+by the subgroup of Lemma~\ref{lem:local}. They are supported on
+the old roots alone. Thus either the transposition graph is
+connected, or it has precisely two components of size $l$.
+In the second case the components are the old and small sets
+near $w_k=0$, and also near $w_0=0$ by reversal. This description
+holds at every generic point of the hyperplane by lifting a
+connecting path with the endpoint weight sufficiently small.
+Lemma~\ref{lem:blocks} rules out this partition, since the
+interior polynomial is generically separable with nonzero roots.
+This proves the first assertion of Theorem~\ref{thm:main}.
+
+For the assertion with one variable, extending the field of
+constants $K=\C(w_1,\ldots,w_k)$ to its algebraic closure gives
+a normal subgroup of the preceding Galois group. Indeed the
+extension of rational function fields is normal. For the
+splitting field $D$ over $K(R)$ we have
+\[
+           D\cap\overline K(R)=(D\cap\overline K)(R)
+\]
+by Galois correspondence, since the automorphisms of the
+constant extension act on the coefficients and fix $R$.
+The loop varying $R$ alone fixes this intersection. One can
+choose the fixed weights off the branch locus of the finite
+extension $D\cap\overline K$ by the perturbation above.
+Thus the transposition belongs to the normal subgroup.
+The conjugates of a transposition in $S_{d_k}$ generate the
+whole group, as required.
+
+\subsection{One linear relation}
+
+At width two the group is transitive. The cubic discriminant
+below is a square when all three coefficients of the relation
+are equal. Otherwise, setting a weight to zero with the other
+two coefficients unequal gives a simple zero of the discriminant.
+Whenever we argue at the opposite endpoint we reverse both
+the weights and the list of coefficients $h_i$.
+At width three, suppose first $h_1\ne h_2$.
+The width-two cubic on $t=0$ has group $S_3$. Indeed its
+discriminant is
+\[
+        w_0 w_1 w_2\big(4(w_0+w_1+w_2)^3-27w_0 w_1 w_2\big),
+\]
+with a simple zero at a general point of $w_0=0$ on the
+relation. By Lemma~\ref{lem:local}, cubing any lift of an old
+transposition fixes the new triple. This works also at the
+other endpoint. The argument with the transposition graph
+now applies since $w_1+w_2\ne0$ generically on $w_0=w_3=0$.
+
+For $h_1=h_2$ the two endpoints need a different specialization.
+Put $b=w_1$, $c=w_2$, $R=w_0$, $t=w_3$. Direct expansion gives
+\begin{align*}
+ P_3(X)={}&X^6-(R+b+c+t)X^5+bc(R+t)X^3\\
+          &+Rt\big((R+t)(b+c)+b^2-bc+c^2\big)X^2-R^2bct^2 .
+\end{align*}
+Set $b=1$, $t=s^2$, $R=-s^2+u s^3$ and solve the relation
+for $c=-1+O(s^2)$. Then on bounded $u$-sets
+\[
+       s^{-6}P_3(sY)\longrightarrow Y^2(Y^4-uY-3).
+\]
+The quartic has group $S_4$ over $\C(u)$. Indeed the map
+$Y\mapsto u=Y^3-3/Y$ gives a connected four-sheeted cover off
+its branch values. The finite critical points $Y^4=-1$ are
+simple, with distinct images $4Y^3$. Loops about these finite
+values generate the monodromy, so it is transitive and generated
+by transpositions. Choose compact generating loops. The remaining
+two roots on these loops are separated on the scale $X=s^2 Z$,
+since $s^{-8}P_3(s^2 Z)\to 1-3Z^2$. Hence for small fixed
+nonzero $s$ the transpositions on the four roots lift with
+the two others fixed. A component of size at least four in a
+transitive action of degree six gives the full transposition
+graph. This proves $S_6$ also in this case.
+
+For $k\ge4$ assume the old group contains $A_l$, $l\ge6$.
+In the subgroup of Lemma~\ref{lem:local}, the kernel of the
+action on the new roots projects to a normal subgroup of the
+old group of index at most
+\[
+                     3^{l/3}(l/3)!<l!/2 .
+\]
+By simplicity of $A_l$, this normal subgroup contains $A_l$.
+Thus every 3-cycle on the old roots occurs with the small
+roots fixed. This holds at both ends. As in the independent
+case the graph of the 3-cycles either is connected or separates
+the two halves. The latter is impossible by
+Lemma~\ref{lem:blocks}, since the $k-1$ remaining weights still
+satisfy just one relation with nonzero coefficients, and $k-2\ge2$.
+This gives the alternating subgroup in every case. We next
+exclude equality with that subgroup for $k\ge3$.
+
+\subsection{A cubic change of weights}\label{sec:twist}
+
+For each prefix of width $r$ impose the relation with the
+corresponding prefix $h_0,\ldots,h_r$, eliminating $w_0$.
+Let $\Delta_r$ denote the discriminant of $P_r$ in the remaining
+variables. Fix a primitive cube root of unity $\omega$. Write
+\[
+             \mathcal T w_j=\omega^{-j}w_j\qquad(1\le j\le r),
+\]
+recomputing $w_0$ from the relation. We show that for $r\ge3$
+even the square class of $\Delta_r$ is not invariant under
+$\mathcal T$. All square classes here are over the indicated
+complex function fields.
+
+\begin{lemma}\label{lem:twist}
+If the square class of $\Delta_r$ is invariant, $r\ge3$,
+so is that of $\Delta_{r-1}$.
+\end{lemma}
+\begin{proof}
+Use the pencil of Proposition~\ref{prop:edge} at width $r$.
+Let $E_r$ be the discriminant of the monic polynomial on the
+$2^{m-1}$ numbers $x_j^2$, where $m=r-2$. This is a rational
+function of $w_1,\ldots,w_{r-1}$ and is nonzero by
+Lemma~\ref{lem:pencil}. The first nonzero coefficient of
+$\Delta_r$ in $w_r$ has square class
+\begin{equation}\label{eq:firstdisc}
+                         \Delta_{r-1} E_r .
+\end{equation}
+Indeed differences between the two scales contribute a square,
+using the product of the old roots. The new leading roots
+are the cube roots of $u_j=LR(0)/x_j^2$. The product of their
+cubic discriminants is a square. Between triples the factor
+is $\prod_{i<j}(u_i-u_j)^6$, in the class of
+$\prod_{i<j}(x_i^2-x_j^2)^2$ since inversion and common
+scaling change a discriminant by a square.
+
+The class of $E_r$ is invariant under $\mathcal T$.
+In the pencil notation write $a_i=w_{r-1-i}$ and $b_i=a_i/L$.
+Up to simultaneous scaling of $L$ and the $a_i$ the change is
+$a_i\mapsto\omega^i a_i$ with $L$ fixed. Simultaneous scaling
+only scales the squared eigenvalues since $N_m$ is unchanged and
+a degree conjugation handles $A_m$.
+
+For the remaining change let $V$ multiply a monomial $z_I$
+of degree $j$ by
+\[
+             \omega^{\sum_{i\in I}i+(m+2)j-j(j-1)/2}.
+\]
+Use primes to indicate the changed weights. On degree $j$,
+\eqref{eq:Ninv} gives $V N_m^{-1} V^{-1}
+=\omega^j (N'_m)^{-1}$. Conjugation of multiplication by $S$
+gives $\omega^{m+2-j}S'$, while for $\delta$ it gives
+$\omega^{2j-2-m-(m+2)}\delta$. Thus
+\[
+       V A_m N_m^{-1} V^{-1}
+                 =\omega^{m+2} A'_m (N'_m)^{-1}
+\]
+since $\omega^3=1$. This proves the invariance. Now the first
+coefficient of a rational square is a square, and the extra
+constant from scaling $w_r$ is also a square. The claim follows
+from \eqref{eq:firstdisc}.
+\end{proof}
+
+Suppose the class at width three were invariant. At width two
+put $A=h_1/h_0$, $B=h_2/h_0$ and $Z=w_1/w_2$. Up to a square,
+the discriminant is
+\[
+ Z(AZ+B)\big(4((1-A)Z+1-B)^3+27Z(AZ+B)\big).
+\]
+The points of odd multiplicity in $\C^\times$ must form orbits
+of size three under $Z\mapsto\omega Z$.
+If $A\ne B$, the point $-B/A$ is simple. If also $A,B\ne1$,
+the last two factors have four roots in $\C^\times$ with
+multiplicity, an impossibility by parity. If $A=1$, the other
+two roots would have to be $-B\omega,-B\omega^2$, with sum
+$B$. Their actual sum is $-B$. Inversion handles $B=1$.
+
+Thus $A=B$. In this case removing the square $(Z+1)^2$ leaves,
+apart from $Z$ and a constant, just
+\[
+                       4(1-A)^3(Z+1)^2+27AZ .
+\]
+It cannot have a simple root in $\C^\times$ by the orbit
+condition, and any double root is at $1$ or $-1$ by reciprocity.
+In particular the width-two discriminant is nonzero at
+$Z=-\omega$.
+
+Return to the width-three substitution above with $b=1$,
+$t=s^2$, $R=-s^2+u s^3$, $c=-1+O(s^2)$.
+The initial square class of $\Delta_3$ in $s$, over $\C(u)$,
+is the discriminant of $Y^4-uY-3$, namely
+\[
+                       -27(256+u^4).
+\]
+Indeed the two smaller roots give a constant square class,
+and the cross terms use the fourth power of the product of
+the four larger leading roots. This class is nonsquare.
+After $\mathcal T$ the ratio $b/c$ tends to $-\omega$ and
+the recomputed $R$ has nonzero limit. Thus the three old
+roots are distinct nonzero constants in the limit. In fact,
+writing $b',c',R'_0$ for the limits of the changed weights,
+the explicit polynomial gives
+\[
+           s^{-4}P_3(s^{4/3}Y)\longrightarrow
+                      b'c'R'_0(Y^3-R'_0).
+\]
+Thus the remaining triple has distinct nonzero leading constants.
+The initial square class is now constant. This contradicts
+invariance since a square product of the two discriminants would
+be a polynomial square and remain one on this substitution.
+
+By Lemma~\ref{lem:twist} the classes at all widths $k\ge3$
+are noninvariant and in particular nonsquare. An odd permutation
+therefore occurs, proving Theorem~\ref{thm:main}.\qed
+
+\section{A line in any prescribed direction}\label{sec:line}
+
+\begin{theorem}\label{thm:line}
+For every fixed nonzero vector $a\in\C^{k+1}$ let
+$v_0,\ldots,v_k$ be independent parameters. Over
+$\overline{\C(v_0,\ldots,v_k)}(t)$ the group of $P_k$ is $S_{d_k}$
+both for $w=v+ta$ and for $w=a+tv$.
+\end{theorem}
+
+In particular any one weight may vary, with the rest treated as
+generic constants. Taking $a=(1,\ldots,1)$ also gives the symmetric
+group along a generic line through the unweighted point. Specializing
+to that point requires separate work. Even the recurrence order can
+drop at a positive point \cite[Appendix E]{columns}.
+
+We prove that in every direction there is a simple branch point
+where the direction is transverse. The first step uses just three
+consecutive offsets. Take weights $A,B,C$ on offsets $j,j+1,j+2$
+and zero elsewhere, with
+\[
+       S=A+B+C=3/2,\qquad P=ABC=1/2 .
+\]
+By endpoint removal, $Q_k(z)=1-Sz+Pz^3=(1-z)^2(1+z/2)$.
+Write $U_r=[z^r]Q_k(z)\inv$ for $r\ge0$ and put $U_{-1}=0$.
+The numbers $U_r$ count words of length $r$ with letter weights
+$A,B,C$ avoiding the consecutive pattern $CBA$. Indeed, removing
+a forbidden suffix from a one-letter extension gives the recurrence
+$U_r=S U_{r-1}-P U_{r-3}$ with coefficients of negative index
+understood as zero. The pattern has no self-overlap.
+
+\begin{lemma}\label{lem:gradient}
+At the above point put $g_i=\partial_{w_i} Q_k(1;w)$.
+For $i=j,j+1,j+2$ these numbers are
+$-1+BC,-1+AC,-1+AB$. For $r\ge1$ in range,
+\begin{align*}
+ g_{j+2+r}&=-1+AB U_r+\big(BC+AC S-3P\big)U_{r-1},\\
+ g_{j-r}&=-1+BC U_r+\big(AB+AC S-3P\big)U_{r-1}.
+\end{align*}
+As the triple and its position vary, the gradients span $\C^{k+1}$.
+\end{lemma}
+\begin{proof}
+The inner three entries follow directly by endpoint removal.
+By reversal it suffices to compute the right entries. In
+\[
+       -\partial_{w_i}\log Q_k(z)
+                =\sum_{n\ge1}\frac{z^n}{n}\partial_{w_i}\operatorname{tr} M_k^n
+\]
+take $n>k$. The trace counts assignments on a cycle of length $n$.
+Indeed in a closed path each row enters and exits once per period,
+and its assignment determines all its occupied bits. The derivative
+marks a row using offset $i$ exactly once since $w_i=0$.
+Translation cancels the denominator $n$ by placing it at row zero.
+Subtract $j$ from the column labels and put $q=i-j=r+2$.
+The other rows form a word on $1,\ldots,n-1$ avoiding $CBA$.
+The marked choice uses one unit at column $q$. Among the letters
+at $q-2,q-1,q$, at most one may match the corresponding letter
+of $CBA$.
+
+From $U_{n-1}$ subtract the three disjoint possibilities of
+exactly two matches. In order of the matched places $(1,2)$,
+$(2,3)$ and $(1,3)$ their weights are
+\[
+ \begin{aligned}
+  CB U_{q-3}(U_{n-q}-A U_{n-q-1}),\\
+  BA (U_{q-2}-C U_{q-3})U_{n-q-1},\\
+  CA(A+C)U_{q-3}U_{n-q-1}.
+ \end{aligned}
+\]
+For example the pair $CB$ excludes an immediate $A$ on the right,
+and the separated pair excludes just $B$ between them. No other
+forbidden triple crosses either cut. Summing in $n$, multiplying
+by $-Q_k(z)$ and setting $z=1$ gives the formula. Any differences
+in the first $k$ coefficients contribute a polynomial times $Q_k$
+and hence vanish at one.
+
+To prove spanning, suppose $\sum_i a_i g_i=0$ for every triple.
+On the locus $S=3/2$, $P=1/2$, the functions $1,AB,BC,AC$
+are linearly independent. For example take $A\to\infty$,
+$B\sim-A$, $C\sim-1/(2A^2)$ to isolate $AB$, then permute.
+For $0\le j\le k-1$ let
+\[
+  c_j=\sum_{i<j}a_i U_{j-1-i}+\sum_{i>j+1}a_i U_{i-j-2}.
+\]
+At the triple starting at $j\le k-2$ the coefficients of
+$AB$ and $BC$ are $c_j,c_{j+1}$, so all $c_j$ vanish.
+With $D_j=\sum_{i<j}a_i U_{j-1-i}+\sum_{i>j+2}a_i U_{i-j-3}$,
+the coefficient of $AC$ and the constant term give
+\[
+              a_{j+1}=-S D_j,\qquad
+              \sum_i a_i=-3P D_j .
+\]
+As $S=3P$, every interior $a_i$ equals $b=\sum_i a_i$.
+From $c_0=c_{k-1}=0$ we have $a_0=a_k=-(k-2)b/2$.
+For $k=2$ the coefficient of $AC$ already gives $a_1=0$.
+For $n=k-2\ge1$, $c_0=0$ becomes
+\[
+           b\left(\sum_{r=0}^{n-1} U_r-\tfrac n2 U_n\right)=0 .
+\]
+The bracket is positive, since
+$U_r=2r/3+8/9+(-1/2)^r/9$ gives
+$U_r+U_{n-1-r}>U_n$ for $0\le r<n$. This proves $a=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:line}]
+Fix $a\ne0$ and select a triple where $\partial_a Q_k(1)\ne0$.
+We may assume also that every $g_i$ is nonzero. Indeed the
+triple locus is irreducible. After eliminating $C$ the quadratic
+in $B$ has discriminant $(3/2-A)^2-2/A$, with a simple pole
+at zero, and $A$ is nonzero. Each $g_i$ is nonzero as a function
+by the independence above and $U_r>0$.
+
+At this specialization $P_k$ has a double root at $X=1$, a simple
+root at $-1/2$ and possibly zeros at the origin. We claim it can
+be perturbed, retaining the double root nearby and making every
+other root simple. Start with the three weights at width two.
+Add the missing endpoint weights one at a time, on either side
+as needed, always keeping a consecutive list. For each shorter
+list the derivatives at $X=1$ with respect to its weights at the
+initial specialization are the same $g_i$, by endpoint removal.
+While imposing a double root, we take sufficiently small
+perturbations at each step so that the root stays nonzero,
+the second derivative stays nonzero, and the partial
+derivatives with respect to either endpoint at the root remain
+nonzero. For the final polynomial we also retain $\partial_a P_k\ne0$.
+
+For the induction step orient the list so the new endpoint
+is $t=w_k$, with indices relabelled to the current width.
+At $t=0$ the old polynomial is multiplied by a power of $X$.
+The two equations $P_k=\partial_X P_k=0$ solve locally for
+the opposite endpoint $R$ and $X$, since
+$\partial_R P_k\cdot\partial_X^2P_k\ne0$ at the double root.
+Thus all other old weights can be chosen freely in a neighborhood.
+Choose them so that Lemma~\ref{lem:pencil} applies, which is
+possible because the pencil is independent of $R$. The proof of
+\eqref{eq:small} only needs $R(0)\ne0$ and simplicity of the
+pencil for the new roots, even with $R$ varying analytically
+with $t$. In particular the denominator in \eqref{eq:schur}
+has nonzero leading coefficient since $P_{k-1}(0)\ne0$.
+Taking $t$ small and nonzero therefore gives simple
+new roots. The other simple old roots stay simple by continuity.
+This proves the claim.
+
+At the perturbed point, a small loop in direction $a$ exchanges
+just the two coalescing roots. Indeed locally one can solve the
+equation for the line parameter as an analytic function of $X$,
+with first derivative zero and second derivative nonzero. The
+same transposition occurs on all sufficiently close parallel lines.
+
+Now $\C(v,t)=\C(w,t)$, so before extending the constants the
+group is $S_{d_k}$. The same argument with the intersection of
+fields as in Section~\ref{sec:group} shows that the geometric
+group in $t$ is a normal subgroup containing this transposition.
+Indeed, perturb $v$ off the branch locus of the finite extension
+of constants. The compact loop still gives the same permutation.
+It is therefore the full symmetric group. Finally $a+tv=t(v+a/t)$,
+and scaling all weights by $t$ scales each root by $t$, by
+homogeneity. This proves the second assertion as well.
+\end{proof}
+
+\section{The original weights at finite widths}\label{sec:finite}
+
+Put all $w_i=1$ and write $F_k=U_k/Q_k$ in the original
+determinant representation. Set $m_k=d_k-3(k-1)$.
+
+\begin{theorem}\label{thm:ordinary}
+For $3\le k\le16$ the Galois group of $Q_k$ over $\Q$ is
+$S_{d_k}$. For $5\le k\le16$ the group of $U_k$ is $S_{m_k}$.
+In particular each polynomial in these ranges is irreducible
+with simple roots.
+\end{theorem}
+
+At width two the denominator $1-3z+z^3$ is irreducible by the
+rational root test. Its discriminant is $81$, so the group is
+cyclic of order three. The numerators at widths two and three
+are constant, and $U_4=1+z^3$. Finite certificates of the
+order alone \cite{columns} cover a wider range of widths.
+
+\begin{proof}[Computer-assisted proof]
+The verification uses \texttt{verify/groups.py}. Here are the
+primes for each polynomial. The program prints the cycle lengths
+at each prime.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$k$ & $Q_k$ & $U_k$\\
+\midrule
+3 & 101,103,107 & \\
+4 & 101,103,107 & \\
+5 & 101,103,113 & 103,107\\
+6 & 101,107,113 & 101,107\\
+7 & 101,103,107 & 101,103,107\\
+8 & 107,113,131 & 101,103,131\\
+9 & 109,137,139 & 101,107,139\\
+10 & 101,107 & 103,109,113,127\\
+11 & 103,107 & 101,103,107\\
+12 & 101,113 & 131,149\\
+13 & 101,103,107,113 & 107,113,127\\
+14 & 101,107,149 & 101,103,107,109\\
+15 & 101,103,113 & 107,139\\
+16 & 103,107,109 & 101,103,113\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Identifying the polynomials.}
+For each width write $d=d_k$ and $M$ for the product of the
+distinct primes listed. Compute the first $2d$ counts modulo
+$M$ by the subset transfer. To see the update, decompose the
+input as $a+x_1 b$. Initialize the two outputs for the new bit
+both to $a+b$. For each unchanged slot $x$, add $x$ times the
+upper output to the lower one, then add $xb$ to the upper.
+The results are $(1+e_1)(a+b)+e_2 b$ and $a+b+e_1 b$,
+where $e_i$ uses the unchanged slots. This is exactly the
+transfer, and the empty entry after $k+n$ steps gives the
+count for length $n$ \cite{columns}. Before reduction,
+partial sums are nonnegative and bounded by
+$(2+2(k-1)+\binom{k-1}2)(M-1)$, checked to fit in 64 bits.
+
+At each listed prime $p$ the program proposes $Q$ by
+Berlekamp--Massey, and forms $U=QF_k\bmod z^{2d}$ in
+$\mathbb F_p[z]$. It checks the constant terms, the two exact
+degrees $d,m_k$ and $\gcd(U,Q)=1$. Since $U_k Q-U Q_k$
+has degree less than $2d$ and is divisible by $z^{2d}$,
+this identifies both polynomials modulo $p$. Indeed $Q$ now
+divides $Q_k$, and both have degree $d$ and constant term one.
+This verification is independent of the search algorithm.
+
+\paragraph{Recognizing the groups.}
+For each polynomial of degree $n$ the program checks square-freeness
+at the indicated primes and reads the factor degrees by exact
+finite-field factorization in FLINT. The degrees give the cycle
+lengths of a group element by the Frobenius factorization theorem.
+One can apply this to the monic reciprocal since inversion preserves
+all the degrees here. Four tests suffice.
+
+\begin{enumerate}
+\item For each list of lengths form its set of subset sums.
+No integer in $[1,n/2]$ occurs in all the sets. This proves
+transitivity, since a smallest orbit of an intransitive group
+has size at most $n/2$ and is a union of cycles of every element.
+\item Exclude each divisor $b$ of $n$ with $1<b<n$ as the size
+of a block. In a partition into such blocks an individual cycle
+of length $l$ must traverse some $r\mid l$ blocks cyclically.
+They contain $l/r$ of its letters each. Every other cycle
+meeting those blocks has length a multiple of $r$ and stays
+in their union. Thus $r\le n/b$, $l/r\le b$, and $b-l/r$
+must be a subset sum of the other lengths divisible by $r$,
+each divided by $r$. For each $b$ some list and some cycle
+fail this test for every possible $r$. The group is primitive.
+\item Some list has a prime length $q\le n-3$ which divides no
+other length in that list. Raising to the least common multiple
+of the other lengths leaves a single $q$-cycle. Jordan's theorem
+on primitive groups \cite{jones} gives $A_n$.
+\item Some list has $n$ minus the number of cycles odd, giving
+an odd permutation and hence $S_n$.
+\end{enumerate}
+For example, for $Q_3$ the three lists are $(1,2,3)$,
+$(1,1,4)$ and $(6)$. The last gives transitivity, the first
+rules out blocks of size two, and the second rules out size
+three. The cube of the first permutation is a transposition.
+The tests succeed throughout the stated ranges.
+\end{proof}
+
+\begin{corollary}\label{cor:joint}
+For $2\le k\le16$ the splitting fields over $\Q$ of all $Q_k$
+and $U_k$ have joint Galois group
+\[
+ C_3\times C_2\times\prod_{k=3}^{16}S_{d_k}
+                  \times\prod_{k=5}^{16} S_{m_k}.
+\]
+The first two factors act on $Q_2$ and $U_4$, respectively.
+\end{corollary}
+\begin{proof}
+We check the signs of all 26 symmetric groups together with
+the action on the roots of $U_4$, whose discriminant class is
+$-3$. For each monic reciprocal $g$ of degree $s$ the program
+\texttt{verify/signs.py 16} computes
+\[
+             (-1)^{s(s-1)/2}\operatorname{Res}(g,g')
+\]
+modulo odd primes. The identification of both polynomials
+at each prime is the one in the preceding proof. We use only
+full degrees and nonzero discriminants. For each prime enter a
+one for a nonsquare and a zero for a square, in the column
+order $Q_3,Q_4,U_4,\ldots,Q_{16},U_{16}$. Binary elimination
+gives rank 27 on the rows indexed by
+\[
+\begin{gathered}
+107,109,113,127,131,137,139,149,151,157,163,167,173,179,\\
+181,193,197,199,211,227,233,239,241,251,257,263,269 .
+\end{gathered}
+\]
+Hence no nonempty product of these discriminants is a square
+over $\Q$. Adjoining their square roots therefore gives all
+27 signs independently.
+
+Begin with $C_2$ and add the symmetric factors one at a time.
+If the preceding product acts independently, the kernel of
+projection onto it acts on the new set as a normal subgroup
+of $S_s$. Unless it is $S_s$, it is contained in $A_s$, since
+$s\ge6$. The new sign would then be a character of the preceding
+product, hence a product of previous signs. This contradicts
+independence and proves the induction, including the two
+equal degrees at $Q_4$ and $U_5$. The product has no quotient
+of order three, so the cyclic cubic field adds the last
+independent action.
+\end{proof}
+
+\section{Consequences for products and shifts}\label{sec:products}
+
+Write $T_k(n)=T(n,k)$ and $C_k(n)=[z^n]\,1/F_k(z)$, still with
+all weights one. Put $D=16$. Consider the following list of
+sequences $X$ with the associated degrees $s_X$ and exponents $a_X$.
+\[
+\begin{array}{c|c|c|c}
+ X&\text{range}&s_X&a_X\\ \hline
+ T_k&2\le k\le D&d_k&0\\
+ C_k&5\le k\le D&m_k&0\ (k\text{ even}),\ (k-3)/2\ (k\text{ odd})
+\end{array}
+\]
+We keep $T_1(n)=2^n$ separate. Additional $T_k$ or $C_k$ at
+larger widths can be included whenever the corresponding
+group assertion in Theorem~\ref{thm:ordinary} holds.
+The reciprocal series at widths two and three are polynomials.
+At width four $C_4(n+3)=-C_4(n)$ eventually.
+
+\begin{theorem}\label{thm:products}
+For integers $u,r_X,j_X\ge0$ and $b_X\ge1$ the sequence
+\[
+             2^{un}\prod_X X(b_X n+j_X)^{r_X}
+\]
+has least eventual constant-coefficient recurrence order
+$\prod_X\binom{s_X+r_X-1}{r_X}$. For $1\le r\le s_X$ the sequence
+of minors
+\[
+             \det\big(X(n+i+j)\big)_{0\le i,j<r}
+\]
+has eventual order $\binom{s_X}{r}$. The orders are the same
+over $\C$ and $\Q$. For the original counts $T_k$ the
+recurrences hold from their first possible index.
+\end{theorem}
+
+\begin{theorem}\label{thm:independence}
+With operations taken term by term, the family
+\[
+          2^n,\qquad X(n+j)\quad(0\le j\le s_X-2)
+\]
+is algebraically independent over $\C(n)$. Here a relation
+is required to hold for all sufficiently large integers $n$.
+For each $X$, adjoining $X(n+s_X-1)$ gives a relation among
+these $s_X$ shifts and $2^n$. When $a_X=0$ the relation
+uses only the shifts. When $a_X>0$ all $s_X$ shifts of $X$
+alone are algebraically independent.
+\end{theorem}
+
+\begin{lemma}\label{lem:mult}
+Let $\lambda_{X,i}$, $1\le i\le s_X$, be the reciprocal roots
+of $Q_k$ for $X=T_k$ and of $U_k$ for $X=C_k$. For integers
+$u,u_{X,i}$ the product
+\[
+        2^u\prod_{X,i}\lambda_{X,i}^{u_{X,i}}
+\]
+is a root of unity if and only if $u_{X,i}=v_X$ is constant
+in $i$ at each $X$ and $u+\sum_X a_X v_X=0$.
+\end{lemma}
+\begin{proof}
+For the tabulated widths Corollary~\ref{cor:joint} gives independent
+actions. We give an argument needing only the individual group
+assertions for any further widths.
+The Galois group of the compositum projects onto the group
+of each root set. It contains the product of the alternating
+groups on all sets, acting independently. Indeed its commutator
+subgroup projects onto $A_{s_X}$ for $s_X\ge6$ and trivially on
+the cubic. These nonabelian simple groups are pairwise
+nonisomorphic except for $Q_4,U_5$, both of degree 12,
+since $d_{k-1}<m_k<d_k$ for $k\ge6$.
+
+For that pair the factor degrees at 103 are $(5,7)$ and
+$(1,3,8)$ respectively, as verified by \texttt{groups.py}.
+Frobenius in their joint splitting field gives both actions
+at once, since both reductions are square-free of full degree.
+Its 35th power fixes the first set and acts nontrivially on
+the second. Thus the kernel of the first action projects
+onto a nontrivial normal subgroup of the second $S_{12}$,
+containing $A_{12}$. Taking commutators in that kernel shows
+that the commutator subgroup on the pair is the full product.
+
+To see that the same holds for all the nonabelian simple
+factors, add them one at a time. The kernel in the last group
+is normal. A trivial kernel would express the last group as
+a quotient of the preceding product, necessarily via one
+isomorphic factor, contrary to the pair calculation. Finally
+the remaining action modulo this product is a subgroup of
+$C_3$ times a product of groups of order two, surjecting onto
+$C_3$. Squaring realizes $C_3$ independently.
+
+At each $X$ the vector $(\log|\lambda_{X,i}|)_i$ is nonconstant.
+For the original columns the positive Perron root strictly
+dominates the others \cite{second}. For $C_k$, equal moduli
+would give at least two distinct complex conjugate pairs with
+equal products, since at most two distinct real roots have a
+given modulus. A transposition exchanging one of these four
+roots with a fifth would contradict the equality.
+
+Take logarithms of absolute values after applying each of
+the independent permutations to the proposed relation. The
+inner product of each log vector with the corresponding
+exponent vector is unchanged by all even permutations.
+For $s_X\ge6$ average over the stabilizer of a letter of
+largest modulus, then over the whole alternating group.
+The stabilizer is transitive on the other letters. Thus the
+exponent at that letter equals the mean exponent, and the
+same holds after moving it to every other position. For the
+cubic, cyclic permutations of the centered nonzero vector
+span the real plane of coordinate sum zero, giving the same
+conclusion. Finally $\prod_i\lambda_{X,i}=\pm 2^{a_X}$ by
+the degree gap calculation in \cite[Sections 5--6]{columns}.
+This proves both implications.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:products}]
+Partial fractions give $X(n)=\sum_i c_{X,i}\lambda_{X,i}^n$
+with all $c_{X,i}\ne0$ once the polynomial part is past.
+For $T_k$ the denominator is irreducible and there is no
+polynomial part. For $C_k$ the irreducible $U_k$ cannot divide
+$Q_k$, since this would give $L_k=3(k-1)$ whereas
+$L_k\ge24k/5$ for $k\ge5$ by \cite[Section 7]{columns}.
+In the multinomial expansion each choice of multiplicities gives
+a nonzero coefficient. The resulting exponential bases are distinct
+by Lemma~\ref{lem:mult}, since the total multiplicity is fixed
+at each $X$. For the minor, Cauchy--Binet gives one term
+for each $r$-subset, with coefficient the product of its $c_{X,i}$
+times a squared Vandermonde determinant. Again these are nonzero
+and the bases are distinct. A recurrence polynomial has to vanish
+on every base by linear independence of distinct nonzero exponentials.
+Their product of linear factors has rational coefficients by Galois
+invariance. Counting the bases proves both statements.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:independence}]
+After clearing denominators, exponentials with distinct nonzero
+bases are independent even with polynomial coefficients in $n$.
+Indeed the shift minus a base lowers the degree of the polynomial
+at that base and preserves it at every other base. Repeating
+this isolates any one summand.
+
+Replace $2^n$ by $Y$ and $\lambda_{X,i}^n$ by $Y_{X,i}$ in a
+putative relation expressed by the partial fractions above.
+Collecting terms with the same exponential base must give zero
+for each base. By Lemma~\ref{lem:mult}, any two monomials with
+the same base also agree on
+\[
+              \prod_i Y_{X,i}=Y^{a_X}\qquad\text{for every }X
+\]
+with $Y$ free and nonzero. Thus the relation holds identically there.
+For one sequence the linear map
+\[
+     (Y_{X,i})_i\longmapsto
+       \left(\sum_i c_{X,i}\lambda_{X,i}^j Y_{X,i}\right)_{j=0}^{s_X-2}
+\]
+has every maximal minor nonzero by Vandermonde. Each fiber
+is a line whose direction has every coordinate nonzero.
+On it the product of coordinates is a polynomial of degree
+$s_X$, so it takes the prescribed value $Y^{a_X}$. We can
+therefore prescribe all the displayed shifts freely for each
+$Y\ne0$, ruling out a nonzero relation.
+
+With one more shift the square linear map is invertible and
+the product of the recovered coordinates has square $Y^{2a_X}$.
+This gives a nonzero polynomial relation. For $a_X>0$ the
+powers of the bases of this $X$ alone are algebraically
+independent by Lemma~\ref{lem:mult} with $u=0$ and the same
+exponential independence argument. The invertible map takes
+them to the full set of shifts.
+\end{proof}
+
+\section{Checks}
+
+The script \texttt{verify/pencil.py} checks the gradients
+at widths two through five by differentiating the full
+determinant one column at a time. It also checks the leading
+polynomial \eqref{eq:limit} by interpolation at widths three
+through six, and simplicity of sample pencils through width
+nine. These examples are independent of the general proofs.
+The finite group theorem uses \texttt{verify/groups.py}
+with assertions enabled. From the repository root, with the
+environment in the accompanying README, run
+\begin{verbatim}
+export PYTHONPATH="$PWD/results/oeis-a250351"
+python -B research/oeis-a250351/verify/pencil.py
+python -B research/oeis-a250351/verify/groups.py 3 16
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{jones}
+G.~A.~Jones,
+\href{https://doi.org/10.1017/S000497271300049X}{Primitive permutation groups containing a cycle},
+\href{https://arxiv.org/abs/1209.5169}{arXiv:1209.5169}.
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/results/oeis-a250351/A250351.pdf}{paper and finite certificates}.
+\bibitem{second}
+\emph{Visibility of the second eigenvalue for OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Second.pdf}{companion note}.
+\end{thebibliography}
+\end{document}
