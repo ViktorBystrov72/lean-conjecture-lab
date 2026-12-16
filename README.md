@@ -37,6 +37,8 @@ python3 research/pack-18-squares/follow-up/verify_endpoint.py --workers 3
 
 ## Open problems
 
+[Collatz research guide](results/collatz-3x-plus-1/research-guide.md) · Exact first-visit tests, cycle certificates, constraints on escape and commands to reproduce the checks.
+
 [The classical Collatz conjecture](results/collatz-3x-plus-1/) remains open. The report distinguishes the verified range from results on the density of starting values and examines recent proof claims. [Lean](ConjectureLab/Collatz.lean) states the conjecture, proves that the ordinary and shortcut maps reach 1 from the same starts, and checks the trajectory of 27.
 
 The [odd-run meeting report](results/collatz-3x-plus-1/meetings.md) gives exact deadlines for competing paths in selected divisibility classes and an unconditional sparsity bound. It also characterizes the absence of escaping orbits by a family of finite tests. [Lean audit](results/collatz-3x-plus-1/Audit.lean)
@@ -143,7 +145,9 @@ For [moving inverse depths](results/collatz-3x-plus-1/moving-depths.md), write $
 
 On any escape, [a profile indexed by all integer offsets](results/collatz-3x-plus-1/profiles.md) approximates the complete row of inverse corrections uniformly in depth after translation by the odd count. For $3\nmid n$, Lean also bounds its total variation. At nonperiodic targets tending to infinity, the set of limits over all depth choices is countable, with only finitely many accumulation points above each positive threshold. Ruling out all positive limits would exclude escape.
 
-For odd-to-odd paths with one or two halvings per odd input, [the first possible loss of optimality](results/collatz-3x-plus-1/histories.md) occurs at 20 odd inputs. Lean proves the lower bound for arbitrary starts and checks an explicit smaller partner at 20. At every target prime to three, a single infinite inverse path attains the limiting correction.
+For odd-to-odd paths with one or two halvings per odd input, [the first possible loss of optimality](results/collatz-3x-plus-1/histories.md) occurs at 20 odd inputs. The [complete list](results/collatz-3x-plus-1/short-classes.md) consists of four progressions. Each start first meets its predecessor at ordinary step 51 or 52. Convergence on any tail of just one progression is equivalent to Collatz. At every target prime to three, a single infinite inverse path attains the limiting correction.
+
+A [return above $2^{71}$](results/collatz-3x-plus-1/near-returns.md) in at most a trillion ordinary steps has only eleven possible pairs of operation counts. A least counterexample in $[2^{71},2^{75})$ would rise above twelve times its start by step 120, using [two finite searches](results/collatz-3x-plus-1/four-window-search.md) as external input. [Long initial rises](results/collatz-3x-plus-1/long-runs.md) can delay visits from smaller starts by arbitrarily many steps even on paths reaching 1. All 125,829,120 starts congruent to $-1$ modulo $2^{48}$ in that interval reached 1.
 
 Each [shortcut block](results/collatz-3x-plus-1/queries.md) from $x>0$ to $y=T^{\lceil\log_2 x\rceil}x$ has exactly $\lfloor\log_3(2y)\rfloor$ odd inputs. This gives a finite first-visit test for any ordinary deadline. The [inverse formula](results/collatz-3x-plus-1/census.md) counts starts with prescribed shortcut time and odd count from a single period of recurrence data. For any fixed integer $q\ge1$ the counts for $k$ shortcuts, $1\le d\le k^{1-1/q}$ odd inputs and targets prime to three are [uniformly asymptotic](results/collatz-3x-plus-1/sparse-counts.md) to $\binom{k}{d}/(2\cdot3^{d-1})$ as $k$ grows.
 
