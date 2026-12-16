@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Small eigenvalues and distant zeros for OEIS A250351}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\nn}[1]{\left\lVert #1\right\rVert}
+\title{Small eigenvalues and distant zeros for OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M$ be the column transfer at width $k$ for OEIS A250351.
+Every nonzero eigenvalue has modulus at least $c k^{-5/3}$ for an
+absolute $c>0$. We bound a scalar entry of the resolvent on this
+scale and use Jensen's formula at infinity. For every five zeros
+of the generating function in its disk of convergence, at least
+three more are needed outside, up to an additive $O(k)$ error.
+Combined with the count of zeros inside, this gives
+$\liminf L_k/(k\log k)\ge 8/(5\kappa)$ for the least recurrence
+order, where $2\sqrt{\sqrt2-1}\sinh(\kappa/2)=\kappa>0$.
+\end{abstract}
+
+\section{Counting zeros from both ends}
+
+Let $T(n,k)$ count integer arrays with $i\le x_i\le i+k$ for
+$1\le i\le n$ and no value used more than twice. Set $T(0,k)=1$.
+Write the generating function of the column in lowest terms as
+\[
+ F_k(z)=\sum_{n\ge0}T(n,k)z^n=\frac{P(z)}{Q(z)},
+ \qquad P(0)=Q(0)=1.
+\]
+For $k\ge2$, the least order $L_k$ of a linear recurrence with
+constant rational coefficients is $\deg Q$, and
+$\deg P=L_k-\ell$ with $\ell=3(k-1)$ \cite[Sections 5--7]{columns}.
+The denominator before cancellation is $\det(I-zM)$ with
+leading coefficient $\pm1$. The same holds for the leading
+coefficient of $Q$ by Gauss's lemma. Let $\Lambda$ be the
+spectral radius of $M$. The radius of convergence is $1/\Lambda$,
+and $\Lambda$ is between $(k+1)/2$ and $k+1$ \cite{second,diff}.
+All logarithms are natural and all zeros are counted with multiplicity.
+
+\begin{theorem}\label{thm:reverse}
+There are absolute constants $c>0$ and $C>0$ such that for $k\ge3$,
+setting $r=c k^{-5/3}$, we have
+\begin{enumerate}
+\item no eigenvalue of $M$ in $0<|\lambda|\le r$,
+\item $\displaystyle
+             \max_{|\lambda|=r}\big|\lambda^{-\ell}F_k(1/\lambda)\big|
+                       \le (Ck)^{k-2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:count}
+Let $N$ count zeros of $F_k$ in $|z|\le1/\Lambda$.
+For all sufficiently large $k$,
+\begin{equation}\label{eq:general}
+ L_k-\ell-N\ \ge\
+             \frac{N\log\Lambda-(k-2)\log(Ck)}{\log(1/r)} .
+\end{equation}
+In particular, writing $w=k+1$ and taking $\kappa$ as in the
+abstract,
+\begin{equation}\label{eq:order}
+        L_k\ge \frac{8w}{5\kappa}(\log w-\log\log w)-O(w).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Put $H(\lambda)=\lambda^{-\ell} F_k(1/\lambda)$. This is regular
+and nonzero at zero. Its value there has modulus equal to
+the modulus of the leading coefficient of $P$. For the roots
+$z_i$ of $P$ this gives
+\[
+                  \sum_i \log |z_i|=-\log|H(0)|.
+\]
+By Theorem~\ref{thm:reverse} the function $H$ has no pole in
+the closed disk of radius $r$. Jensen's formula gives
+\[
+   \sum_i \log^+(r|z_i|)
+         \le (k-2)\log(Ck)-\log|H(0)| ,
+\]
+where $\log^+ t=\max(0,\log t)$. One can take radii tending up
+to $r$ if there is a zero on the circle. Bound each of the $N$
+inner logarithms by $-\log\Lambda$, and each of the others by
+$\log(1/r)+\log^+(r|z_i|)$. The terms in $\log|H(0)|$ cancel,
+proving \eqref{eq:general}.
+
+The companion note \cite{disk} gives
+$N=w(\log w-\log\log w)/\kappa+O(w)$.
+Since $\log\Lambda=\log k+O(1)$ and
+$\log(1/r)=\tfrac53\log k+O(1)$, the right side of
+\eqref{eq:general} is $3N/5+O(k)$. This proves \eqref{eq:order}.
+\end{proof}
+
+The two conclusions of Theorem~\ref{thm:reverse} concern different
+objects. The first controls even the eigenvalues lost to cancellation.
+It bounds the moduli of all poles of $F_k$ by $1/r$.
+The numerator may have zeros beyond this radius. The second
+conclusion bounds their total contribution to Jensen's formula.
+The theorem and \eqref{eq:general} are independent of the
+asymptotic estimate for $N$.
+
+\section{Eliminating the endpoint variables}
+
+Work in the commutative algebra over $\mathbb C$ on
+$x_1,\ldots,x_k$ with $x_i^2=0$. Let $e=x_1\cdots x_k$ and
+let $\ct$ read the constant coefficient. Use
+\[
+ s_j=x_1+\cdots+x_j,\quad f(x)=1+x+x^2/2,\qquad
+ g=f'/f,\quad \gamma=g'.
+\]
+Thus $\gamma(0)=0$ and $\gamma'(0)=-1$.
+The transfer multiplies an input by $f(s_{k+1})$ and takes the
+coefficient of $x_1$, then relabels the remaining variables in order.
+We have $T(n,k)=\ct M^{n+k}e$ and $\ct M^j e=0$ for $0\le j<k$
+\cite[Sections 4--6]{columns}. Consequently
+\begin{equation}\label{eq:F}
+           F_k(1/\lambda)=\lambda^{k+1}\ct(\lambda I-M)^{-1}e
+\end{equation}
+as rational functions, by expansion at large $\lambda$.
+
+We use the elimination in \cite[Section 5]{transfer}, giving details
+to specify the shifts and norms. Put
+\[
+     X=x_1,\quad Y=x_k,\quad m=k-2,\quad z_i=x_{i+1}
+             \quad(1\le i\le m),\qquad S=\sum_{i=1}^m z_i .
+\]
+Let $W$ be the algebra on $z_1,\ldots,z_m$ with the same square
+relations. Use four maps on $W$, defined by
+\[
+ \begin{aligned}
+ v(X,z_1,\ldots,z_{m-1})&=\tau v+X Dv,\\
+ v(z_2,\ldots,z_m,Y)&=\sigma v+Y Rv .
+ \end{aligned}
+\]
+The two summands on the first line have coefficients independent
+of $z_m$, and those on the second independent of $z_1$.
+Write
+\[
+ U=1+\sum_{j=1}^m g(z_1+\cdots+z_j)+2g(S),\qquad
+ U_1=2\gamma(S),\qquad
+ J=\gamma'(S)\tau+\gamma(S)D .
+\]
+For $\lambda\ne0$ and $v\in W$ define $b_0,c_0,b_1$ in $W$ by
+\begin{align}
+ (I-\lambda z_1\sigma)b_0&=(\lambda\sigma-U)v,\label{eq:b}\\
+ (I-\lambda^{-1}\gamma(S) z_m\tau)c_0
+                       &=\lambda^{-1}\gamma(S)\tau v,\label{eq:c}\\
+ b_1&=\lambda Rv+\lambda z_1 R b_0-U c_0-U_1 v.\label{eq:b1}
+\end{align}
+Both inverses are finite geometric series since the operators
+subtracted from $I$ raise degree. Define an operator on $W$ by
+\begin{equation}\label{eq:C}
+            C_\lambda v=\lambda b_1-Jv-z_m Jc_0 .
+\end{equation}
+
+\begin{lemma}\label{lem:lift}
+The matrix $\lambda I-M$ is invertible if and only if
+$C_\lambda$ is invertible. In that case
+\[
+          F_k(1/\lambda)=\lambda^{k+1}
+                         \ct C_\lambda^{-1}(z_1\cdots z_m).
+\]
+\end{lemma}
+\begin{proof}
+Conjugate by multiplication by $\A=\prod_{j=1}^k f(s_j)$.
+This fixes $e$ and preserves $\ct$ in either direction.
+Write $p=a+Xb$, $a=v+Yc_0$, $b=b_0+Yb_1$.
+A subscript $L$ shifts the indices of $x_2,\ldots,x_k$ left by
+one. Extracting the linear coefficient of the first variable gives
+\[
+ \A^{-1}M\A p=b_L+\bigg(1+\sum_{j=1}^k g(s_j)\bigg)a_L .
+\]
+The coefficient of $Y$ in this output is $\gamma(X+S)a_L$.
+Its part free of $Y$ is $b_L+U_0a_L$, with
+$U_0=1+\sum_{j=1}^{k-1}g(s_j)+g(s_{k-1})$.
+Shifting $U_0$ right by one gives $U+YU_1$.
+
+Require $(\lambda I-\A^{-1}M\A)p$ to be supported on monomials
+containing both endpoints. The part without $Y$ gives
+\[
+ b_L+U_0a_L=\lambda(v+Xb_0).
+\]
+Shift this equation right by one and compare coefficients of
+$1,Y$ to get \eqref{eq:b} and \eqref{eq:b1}. In the coefficient
+of $Y$ the part free of $X$ gives \eqref{eq:c}, since
+$a_L=\tau v+X Dv+z_m(\tau c_0+X Dc_0)$.
+The coefficient of $XY$ is then precisely \eqref{eq:C}.
+This is a unique lift of each $v$, identifying the two kernels.
+For right side $e$ we solve $C_\lambda v=z_1\cdots z_m$.
+Now \eqref{eq:F} and $\ct p=\ct v$ give the scalar formula.
+\end{proof}
+
+\section{A weighted norm near zero}
+
+Give $W$ the norm
+\[
+               \nn{v}_t=\sum_{I\subseteq[1,m]} |v_I|t^{|I|},
+                 \qquad v=\sum_I v_I\prod_{i\in I}z_i,\quad t>0.
+\]
+Use the induced operator norm, suppressing the subscript below.
+Multiplication is submultiplicative, $\tau,\sigma$ have norm at
+most one, and $D,R$ have norm at most $1/t$. Thus if $h$ is
+analytic at zero, $h(S)$ has bounded norm for $kt$ sufficiently
+small, by the absolutely convergent series. If $h(0)=0$, the
+bound improves to $O(kt)$. Both statements hold for any partial
+sum in place of $S$. In particular
+\begin{equation}\label{eq:basic}
+              \nn{U}=O(k),\qquad \nn{U_1}=O(kt),\qquad
+              \nn{J}=O(k).
+\end{equation}
+
+\begin{lemma}\label{lem:J}
+For $kt$ sufficiently small, $J$ is invertible and
+\[
+       \nn{J^{-1}}=O(k),\qquad
+       \nn{J^{-1} U\gamma(S)\tau}=O(kt+k^3 t^3).
+\]
+\end{lemma}
+\begin{proof}
+Let $S_-=S-z_m$ and $G=\gamma/\gamma'$. Then $G(0)=0$ and
+$G'(0)=1$. To solve $Jv=y$, write
+$y/\gamma'(S)=q_0+z_m q_1$, with $q_0,q_1$ free of $z_m$.
+After division by $\gamma'(S)$ the two equations are
+\[
+          Dv=\frac{q_1}{G'(S_-)},\qquad
+          \tau v=q_0-G(S_-)Dv.
+\]
+This determines $v$ uniquely. Since
+$\nn{q_0}+t\nn{q_1}=O(\nn{y})$ and $\nn{G(S_-)}=O(kt)$,
+we get $\nn{v}=\nn{\tau v}+t\nn{Dv}=O(k\nn{y})$.
+
+For the second assertion, write
+$U=U_*+3z_m\gamma(S_-)$ where $U_*$ is independent of $z_m$.
+The coefficient three counts the last prefix and the two
+copies of $g(S)$. For a multiplier $h$ independent of $z_m$
+we have the exact identity
+\[
+             J^{-1}h\gamma(S)\tau v=z_1(\sigma h)v .
+\]
+Indeed applying $J$ to the right side gives $h\gamma(S)\tau v$.
+With $h=U_*$ this costs only $O(kt)$ in norm. The remaining
+term costs $O(k\cdot t\cdot (kt)^2)$ by the first assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reverse}]
+Let $\rho=|\lambda|$, with $0<\rho\le c k^{-5/3}$.
+Choose
+\begin{equation}\label{eq:scale}
+                       t=\epsilon\,\rho^{1/2}k^{-3/2}.
+\end{equation}
+All implicit constants below are absolute for sufficiently small
+$\epsilon,c>0$. In particular $kt$ is small, and the norms of
+the operators subtracted from $I$ in \eqref{eq:b}, \eqref{eq:c}
+are bounded by $\rho t$ and $O(kt^2/\rho)=O(\epsilon^2/k^2)$,
+respectively. For $\nn{v}=1$ we get
+\[
+       \nn{b_0}=O(k),\qquad \nn{c_0}=O(kt/\rho).
+\]
+We will show that $J^{-1} C_\lambda$ is within $1/2$ of $-I$.
+The term with $z_m$ in \eqref{eq:C} has bound
+\[
+           \nn{J^{-1}z_m J c_0}=O(k^3t^2/\rho)=O(\epsilon^2).
+\]
+The first two terms of $\lambda b_1$ after application of $J^{-1}$
+have respective bounds
+\[
+       O(k\rho^2/t)=O(c^{3/2}/\epsilon),\qquad
+       O(k^2\rho^2)=O(c^2).
+\]
+The term with $U_1$ costs $O(\rho k^2t)$. Finally use
+$\lambda c_0=\gamma(S)\tau v+\gamma(S)z_m\tau c_0$.
+By Lemma~\ref{lem:J} and \eqref{eq:basic},
+\[
+ \nn{J^{-1} U\lambda c_0}
+           =O(kt+k^3t^3)+O(k^4t^3/\rho).
+\]
+Here $k^4t^3/\rho=\epsilon^3\sqrt{\rho/k}$.
+Taking first $\epsilon$ small and then $c$ small proves the
+claimed norm bound. Hence $C_\lambda$ is invertible throughout
+the punctured disk, and $\nn{C_\lambda^{-1}}=O(k)$.
+
+By Lemma~\ref{lem:lift}, on $\rho=r$ we have
+\[
+ \big|\lambda^{-\ell} F_k(1/\lambda)\big|
+        \le O(k)\,\rho^{k+1-\ell}t^m
+        = O(k)(t/\rho^2)^m
+        = O(k)\big(\epsilon c^{-3/2}k\big)^m.
+\]
+The factor $O(k)$ can be absorbed into the base since $m=k-2$.
+This proves both conclusions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/results/oeis-a250351/A250351.pdf}{paper}.
+\bibitem{transfer}
+\emph{Four tests for cancellation in the column transfer of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Transfer.pdf}{companion note}.
+\bibitem{second}
+\emph{Visibility of the second eigenvalue for OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Second.pdf}{companion note}.
+\bibitem{diff}
+\emph{A superlinear lower bound for the column orders of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Superlinear.pdf}{companion note}.
+\bibitem{disk}
+\emph{Zeros in the disk of convergence for OEIS A250351},
+companion note (\texttt{Disk.tex}).
+\end{thebibliography}
+\end{document}
