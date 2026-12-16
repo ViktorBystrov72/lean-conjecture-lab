@@ -1,0 +1,958 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Local multiplication and the order of the unweighted columns of OEIS A250351}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\C}{\mathbb C}
+\title{Local multiplication and the order of the unweighted columns of OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For width $k$ the column transfer has an invertible part of dimension
+$3\cdot2^{k-2}$. The question is whether a single boundary condition
+detects this whole part. We locate the first noncommuting pair among
+the compressed coordinate multiplications. Its commutator has rank
+one at even widths and rank two at odd widths. Its action on an
+eigenvector detects exactly the possible loss of order. At the other
+end of the range the commutator detects every eigenvector.
+We prove that deleting any two positions at distance $\lceil k/2\rceil$
+is injective on each nonzero eigenspace for $k\ge6$.
+We also show that one forward step and two inverse steps lower the
+minimum degree by at most one. This gives a graded decomposition
+of the obstruction to full order. All weights in this note are one.
+\end{abstract}
+
+\section{Setting}
+
+Let $T(n,k)$ count arrays of length $n$ with $i\le x_i\le i+k$
+and at most two occurrences of each value. We use different,
+formal variables $x_i$ in the algebra
+\[
+ H_k=\C[x_1,\ldots,x_k]/(x_1^2,\ldots,x_k^2).
+\]
+Write $e=x_1\cdots x_k$, let $\ct$ read the constant coefficient
+and use the nondegenerate symmetric bilinear form
+\[
+       \langle p,q\rangle=[e]\,p(x)q(\rev x)
+\]
+with the order of the variables reversed in the second argument.
+Write $\dagger$ for the adjoint. Put $f(s)=1+s+s^2/2$.
+On the new list $x_2,\ldots,x_k,y$, the transfer is
+\[
+     Mp=[x_1]\, f(x_1+\cdots+x_k+y)\,p(x_1,\ldots,x_k).
+\]
+Relabel the new list in order. Then $M^\dagger=M$ and
+$T(n,k)=\ct M^{n+k}e$.
+
+We recall the facts from \cite[Sections 5--8 and Appendix C]{columns}
+that we will need. Set
+\[
+ h=\lfloor k/2\rfloor,\quad d=3\cdot2^{k-2},\quad
+ V=\im M^h,\quad \N=\ker M^h,\quad S=M|_V,\quad N=M|_{\N}.
+\]
+For $k\ge2$, $H_k=V\perp\N$, $\dim V=d$, $e\in V$ and $S$ is
+invertible. The ordinary generating function of the column is
+$U_k(z)/Q_k(z)$ before cancellation, with
+\[
+ Q_k(z)=\det(I-zS),\qquad
+ \deg Q_k-\deg U_k=3(k-1).
+\]
+Let $L_k$ be the degree of the reduced denominator, equivalently
+the least recurrence order over $\mathbb Q$. Then $L_k=d$ if and
+only if the orbit of $e$ spans $V$. The orthogonal complement of
+the orbit is $S$-invariant, so a loss of order is equivalent to
+the existence of an \emph{invisible} eigenvector
+\begin{equation}\label{eq:inv}
+      v\ne0,\qquad Mv=\lambda v,\qquad
+      \lambda\ne0,\qquad \ct v=0.
+\end{equation}
+Here $e^\dagger=\ct$. See also \cite{tests} for four other tests.
+Widths two and three already have $L_k=d$ by the degree difference.
+We take $k\ge4$ below.
+
+\section{Degrees on the two summands}
+
+Use the decreasing filtration by total degree, writing $H_{\ge j}$
+for the span of the monomials of degree at least $j$.
+For a subspace take its intersection with each $H_{\ge j}$.
+Thus we identify its associated graded space with the span
+of the lowest homogeneous parts of its nonzero elements.
+Let $P$ project onto $V$ along $\N$. In the next display put
+$y=x_{k-1}$, $z=x_k$ and $s=x_1+\cdots+x_{k-2}$.
+
+\begin{lemma}\label{lem:grade}
+The projection $P$ preserves the filtration, and
+\begin{align*}
+ \gr\N&=(x_2-x_3-\cdots-x_k)\,H(x_3,\ldots,x_k),\\
+ \gr V&=\{a+yb+z(y+s)c:\ a,b,c\in H(x_1,\ldots,x_{k-2})\}.
+\end{align*}
+In particular the polynomial recording the graded dimensions
+of $V$ is $(1+t+t^2)(1+t)^{k-2}$.
+\end{lemma}
+\begin{proof}
+The first line is the leading part of the graph construction
+in \cite[Section 5]{columns}, which also shows that $N$ raises
+degree by at least two. The graded summands are orthogonal.
+Indeed, only initial degrees adding to $k$ need to be considered,
+and in that case the original pairing reads exactly the pairing
+of the initial parts. The orthogonal complement of $\gr\N$
+is given by the second line, as is seen by pairing with
+$(y-s)w(x_1,\ldots,x_{k-2})$ in the coefficient extraction.
+
+To see that the graded sum is direct, write
+$t_0=x_3+\cdots+x_{k-2}$, $R=x_2-t_0$. On the first line apply
+the map that takes the coefficient of $z$ alone in the last two
+slots minus $s$ times the coefficient of $yz$. On
+$(R-y-z)(w_0+yw_1+zw_2+yzw_3)$ this gives
+\[
+          -w_0+s w_1+(R+s)w_2-sR w_3 .
+\]
+The $w_i$ use only $x_3,\ldots,x_{k-2}$. The $x_1x_2$ coefficient
+recovers $-w_3$, and then the $x_1,x_2$ coefficients recover
+$w_1,w_2$ by a matrix of determinant one. Finally one gets $w_0$.
+The map vanishes on the second line, proving directness.
+Thus lowest terms of the two summands cannot cancel, as required.
+\end{proof}
+
+\begin{lemma}\label{lem:lead}
+The lowest homogeneous part $u$ of a nonzero eigenvector of $S$
+involves only $x_2,\ldots,x_{k-2}$.
+\end{lemma}
+\begin{proof}
+Let $r=\deg u$. The part of $M$ lowering degree by one extracts
+the first variable and shifts. Hence $u$ is independent of $x_1$.
+For the other end put $b=[x_1]v$, $a=v|_{x_1=0}$ on the common
+$k-1$ slots, now of sum $q$. Then $b\in H_{\ge r}$.
+The output without and with the new variable has coefficients
+\[
+       (1+q)a+f(q)b,\qquad a+(1+q)b .
+\]
+Their difference is in $H_{\ge r+1}$. The second coefficient is
+in $H_{\ge r}$, so $u$ has no $x_k$. At degree $r$ the same two
+coefficients agree. Thus the degree $r$ part of $[x_k]v$ equals
+$u$ and has no $x_1$. In particular the degree $r$ part of
+$b$ has no $x_k$. Neither does the degree $r$ part of $a$.
+The first output coefficient at degree $r$ therefore omits the
+last common slot, which is $x_{k-1}$ after relabelling.
+\end{proof}
+
+
+
+\section{How far do the coordinate multiplications commute?}
+
+Use $x_i$ also for multiplication. Define on $V$
+\[
+ X_i=P x_i|_V,\qquad
+ B=P x_1|_{\N}:\N\longrightarrow V .
+\]
+The map $B$ is injective and raises the minimum degree of each
+nonzero input by exactly one. Indeed $\gr\N$ intersects $x_1H_k$
+trivially by Lemma~\ref{lem:grade}, both multiplication by $x_1$
+on $\gr\N$ and projection on its resulting image are injective.
+In particular $B^\dagger=(1-P)x_k|_V$ is onto $\N$.
+
+\begin{theorem}\label{thm:comm}
+Set $q=k-h$ and $D_j=[X_1,X_j]$.
+\begin{enumerate}
+\item The $X_i$ are square-zero and $S X_{i+1}=X_i S$ for $i<k$.
+For $1\le i<j\le k$ one has
+\begin{equation}\label{eq:comm}
+ [X_i,X_j]=-S^{1-i}B N^{k-1-(j-i)} B^\dagger S^{j-k}.
+\end{equation}
+They commute precisely at distances less than $q$.
+\item The first nonzero commutator $D_{q+1}$ has rank one for
+even $k$ and rank two for odd $k$. For even $k$ it is a nonzero
+scalar multiple of $e\,\ct S^{1-h}$.
+\item For every nonzero eigenvector $v$ of $S$,
+\[
+ \ct v=0\quad\Longleftrightarrow\quad
+ \begin{cases}
+       D_{q+1}v=0 & (k\text{ even}),\\
+       D_{q+1}v\in\C e & (k\text{ odd}).
+ \end{cases}
+ \qquad\text{In both cases}\qquad D_k v\ne0 .
+\]
+In particular at even width invisibility is equivalent to
+$x_{h+1}v\in V$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The identities $M x_{i+1}=x_i M$ give the shift on compression, and
+also
+\begin{equation}\label{eq:off}
+ P x_i|_{\N}=S^{1-i} B N^{i-1},\qquad
+ (1-P)x_i|_V=N^{k-i}B^\dagger S^{i-k}.
+\end{equation}
+The second formula is the adjoint of the first at the reflected
+index. Insert $P=I-(1-P)$ between two multiplications.
+The term through $\N$ vanishes if the left index is at least
+the right index, since the exponent of $N$ is then at least $k-1$.
+This proves the square and commutator identities.
+In \eqref{eq:comm} the rank is exactly the rank of the displayed
+power of $N$ by injectivity and surjectivity.
+
+For the first nonzero power in this order we use the sharpness
+calculation of \cite[Appendix C]{columns}. Specifically if
+$g=x_2-x_3-\cdots-x_k$ and $w\in\N$ has lowest term $g$, then
+$N^{h-1}w$ has minimum degree $2h-1$. To recall the application
+of that calculation, on the parameters $u$ in $gu$ the part
+raising degree by two is
+\[
+ u(x,Z)\longmapsto [x]\,(x+t)^2(y-x-t)u(x,Z),
+                      \qquad t=\sum_{z\in Z} z ,
+\]
+with output list $(Z,y)$. After $h-1$ applications to $1$ the
+coefficient of a monomial of degree $2h-2$ containing the last
+$h-1$ variables is the nonzero integer denoted by $h_{h-1}(0)$
+there. In particular $N^{h-1}\ne0$, while $N^h=0$.
+
+The two highest degrees of $\gr\N$ are $k-1,k-2$.
+Writing $p=x_2\cdots x_k$, we have
+$\N\cap H_{\ge k-1}=\C(p-e)$ since $Mp=Me$ and the
+corresponding graded piece has dimension one. Also $B(p-e)=e$.
+When $k=2h$, $N^{h-1}$ has this line as its image.
+It is self-adjoint, so $B N^{h-1} B^\dagger$ is a nonzero
+multiple of $e\,\ct$, proving the even formula.
+When $k=2h+1$, $N^{h-1}$ takes $\N\cap H_{\ge2}$ into that line,
+and $w$ has image of minimum degree $k-2$. The line is attained.
+Indeed the form on $\gr\N$ is nondegenerate by
+Lemma~\ref{lem:grade}. Pair the degree $k-2$ term with a term
+of degree two and use self-adjointness. This gives rank two.
+
+Finally $B^\dagger v$ has minimum degree exactly $r+1$ if $v$
+has minimum degree $r$. Its candidate initial term is the projection
+onto $\gr\N$ of $x_k u$ for the $u$ of Lemma~\ref{lem:lead}.
+This projection is nonzero, since $x_k u$ is supported entirely on
+monomials containing $x_k$ but missing $x_{k-1}$, which cannot
+support a nonzero vector of $\gr V$. This already proves $D_k v\ne0$.
+If $r=0$, $B^\dagger v$ begins with a nonzero multiple of $g$,
+so $D_{q+1}v$ has minimum degree $2h$. If $r>0$ its image under
+$D_{q+1}$ has no term below degree $2h+1$. These are the two
+stated alternatives. For the final assertion use \eqref{eq:off}
+and the injectivity of $B$.
+\end{proof}
+
+\begin{corollary}\label{cor:block}
+For every $k\ge4$ one has
+\[
+         \sum_{i=0}^{d-1} S^i\,\im D_k=V .
+\]
+At even width replacing $D_k$ by $D_{q+1}$ here is equivalent
+to the full order conjecture.
+\end{corollary}
+\begin{proof}
+The first image is $\im B$. If the span were proper, its
+orthogonal complement would contain an eigenvector in
+$\ker B^\dagger$, which the proof just excluded.
+The second image is $\C e$ at even width.
+\end{proof}
+
+For a related description, let $\ell(v)$ be the largest $i$ for
+which $x_j v\in V$ whenever $1\le j\le i$, for an eigenvector
+as in the theorem. Then
+\[
+ \ell(v)=k-\min\{a\ge1:N^a B^\dagger v=0\},\qquad
+ \ell(v)\ge k-\left\lceil (k-1-r)/2\right\rceil
+\]
+when the minimum degree of $v$ is $r$. Both statements follow
+from \eqref{eq:off} and the degree bounds. The conjecture at
+even width says that $\ell(v)=h$ for every such $v$.
+
+
+
+\section{One step forward and two steps back}
+
+\begin{theorem}\label{thm:inverse}
+Both $S$ and $S^{-2}$ take $V\cap H_{\ge r}$ into
+$V\cap H_{\ge r-1}$, for every $r$.
+\end{theorem}
+\begin{proof}
+The assertion for $S$ follows by extraction of a single variable.
+For the other assertion start with $p\in V$ of minimum degree $j$.
+Represent it modulo $\N$ by
+\[
+       p'=a+x_1 b+x_1x_2 c,
+\]
+with $a,b,c$ on $x_3,\ldots,x_k$. Indeed the graph for $\N$ in
+\cite[Section 5]{columns} prescribes exactly the coefficients
+containing $x_2$ but missing $x_1$. Subtracting the graph vector
+with these coefficients preserves the lower bound $j$ on degree.
+The minimum degree of $p'$ is still $j$ since $Pp'=p$.
+The error $M^2(p-p')$ has minimum degree at least $j+4$.
+
+Write $s=x_3+\cdots+x_k$ and let $y,z$ be the two new variables.
+Put $g=f'/f$. Divide $M^2p'$ by the unit $f(s+y)f(s+y+z)$.
+The result on $x_3,\ldots,x_k,y,z$ is
+\[
+ H=c+\big(g(s+y)+g(s+y+z)\big)b+
+    \left(\frac{1}{f(s+y)}+g(s+y)g(s+y+z)\right)a.
+\]
+Indeed we take the coefficient of $x_1x_2$ in $p'$ times
+$f(x_1+x_2+s+y)f(x_2+s+y+z)$.
+Suppose $H$ vanishes through total degree $j+1$.
+In $[yz]H$ the coefficient of $b$ is $g''(s)$, with constant
+term $-1$. Since $a$ has degree at least $j$, the part of $b$
+of degree $j-1$ must vanish. In $[y]H|_{z=0}$ the coefficient of
+$b$ is $2g'(s)$, with zero constant term, and that of $a$ has
+constant term $-1$. This forces the degree $j$ part of $a$ to
+vanish. Finally $H|_{y=z=0}$ forces the degree $j-2$ part of $c$
+to vanish. Negative degrees count as zero throughout.
+These conclusions contradict the choice of $j$.
+Thus $S^2p$ has minimum degree at most $j+1$, proving the claim.
+\end{proof}
+
+For example the two maps of degree $-1$ on $\gr V$ commute.
+Writing them as $A$ and $B_0$, respectively, gives $A^2B_0=0$
+since $S^2 S^{-2}=I$. The relation rules out many monomials
+in the two maps. The next argument determines the part they
+generate from $e$ up to one possible extra direction.
+
+\section{The space left after the first shifts}
+
+Write $c_j=S^j e$ and $\mu_j=\ct c_j$ for every integer $j$.
+By \cite[Section 6]{columns},
+\begin{equation}\label{eq:boundary}
+ \mu_{3-2k}=\zeta\ne0,\qquad
+ \mu_j=0\quad(4-2k\le j<k),\qquad \mu_k=1 ,
+\end{equation}
+where $\zeta=(-1)^{k/2}$ at even width and $2^{(k-3)/2}$ at
+odd width. Theorem~\ref{thm:inverse} gives also $\mu_{2-2k}=0$,
+since $S^{-2(k-1)}e$ has minimum degree at least one.
+Put
+\[
+ a=4-2k,\qquad C=\operatorname{span}\{c_a,\ldots,c_k\},
+                      \qquad D=V\cap C^\perp .
+\]
+
+\begin{theorem}\label{thm:graded}
+The orthogonal decomposition $V=C\perp D$ respects the filtration.
+Its two polynomials of graded dimensions are
+\begin{align*}
+ H_C(t)&=(1+t+t^2)(1+t+\cdots+t^{k-2}),\\
+ H_D(t)&=(1+t+t^2)\big((1+t)^{k-2}-(1+t+\cdots+t^{k-2})\big).
+\end{align*}
+The span generated by $e$ under $A$ and $B_0$ is
+$\gr C+\C B_0^{k-1}e$.
+\end{theorem}
+\begin{proof}
+Group the $3(k-1)$ shifts by the following index $r$.
+The entry in each column is used only in the indicated range.
+\[
+\begin{array}{c|c|c}
+        \text{vector}&\text{expression}&\text{range}\\ \hline
+        c_r&S^r e&0\le r\le k\\
+        c_{-2r}&(S^{-2})^r e&1\le r\le k-2\\
+        c_{3-2r}&S(S^{-2})^{r-1}e&2\le r\le k-1
+\end{array}
+\]
+All vectors in group $r$ have minimum degree at least $k-r$.
+Pair group $r$ with group $k-r$. These pairings read only the
+parts of degrees $k-r$ and $r$. Using
+$\langle c_i,c_j\rangle=\mu_{i+j}$ and \eqref{eq:boundary},
+the matrix for $2\le r\le k-2$ in the displayed order is
+\[
+          \begin{pmatrix}
+               1&0&0\\
+               0&\mu_{-2k}&\zeta\\
+               0&\zeta&0
+          \end{pmatrix}.
+\]
+For $r=1$ the matrix is diagonal with entries $1,\zeta$,
+and for $r=0$ it has the single entry one.
+Thus all these leading parts are independent in their respective
+degrees and give a nondegenerate graded subspace. They form a
+basis of $\gr C$, proving its dimension formula.
+Since $C$ itself is nondegenerate by the same pairings and the
+vanishing for smaller index sums, $\gr D$ is the graded orthogonal
+complement by dimension. This proves the assertion about the
+filtration and gives $H_D$ by Lemma~\ref{lem:grade}.
+
+Every listed leading part is obtained from $e$ by $A,B_0$.
+Conversely, among the monomials still allowed by $A^2 B_0=0$
+through degree $k$, the omitted ones of degree $k$ land in the
+one-dimensional bottom degree. The only remaining case is
+$B_0^{k-1}e$ in degree one.
+\end{proof}
+
+
+\begin{proposition}\label{prop:defect}
+Let $\pi$ be the orthogonal projection from $V$ to $D$.
+Set $T=\pi S|_D$, $w=\pi c_{k+1}$.
+Then $T$ is invertible, with
+\[
+ T^{-1}=\pi S^{-1}|_D,\qquad T^{-2}=\pi S^{-2}|_D,\qquad
+ \det(I-zT)=U_k(z).
+\]
+Thus $T,T^{-2}$ again lower the minimum degree by at most one.
+Moreover
+\[
+     T\,\pi c_{a-1}=-\zeta w,\qquad
+     T\,\pi c_{a-2}=\pi c_{a-1},\qquad
+     L_k=d\quad\Longleftrightarrow\quad
+                   \operatorname{span}\{T^i w:i\ge0\}=D.
+\]
+\end{proposition}
+\begin{proof}
+Write $\ell_i=\ct S^i$. The space $D$ is the common kernel of
+$\ell_a,\ldots,\ell_k$. For $u\in D$, $Su$ can pair nontrivially
+only with $c_k$ among the displayed generators of $C$. Its
+projection to $C$ is therefore $(\ell_{k+1}u)e$ by
+\eqref{eq:boundary}. In the same way $S^{-1}u$ has projection
+$(\ell_{a-1}u)c_{-1}/\zeta$. Since $S c_{-1}=e$ and
+$S^{-1}c_{-1}=c_{-2}$ both belong to $C$, the formulas for the
+two inverse powers follow. The projections preserve the filtration
+by Theorem~\ref{thm:graded}.
+
+On $V$ put $B_1=S-e\ell_{k+1}$. It restricts to $T$ on $D$.
+Since $\ell_i B_1=\ell_{i+1}$ for $a\le i<k$ and $\ell_k B_1=0$,
+it is nilpotent on $V/D$. The determinant identity for a change
+of rank one gives
+\[
+ \det(I-zT)=Q_k(z)(1+z\ell_{k+1}(I-zS)^{-1}e)=U_k(z).
+\]
+For $u\in V$ the coefficient of $c_k$ in $(I-\pi)u$ is $\ct u$.
+Thus $T\pi u=\pi Su-(\ct u)w$. This gives both displayed
+vector identities, and also $\pi c_{k+1+i}=T^i w$ plus a
+combination of lower powers for $i\ge0$. Since $S$ is invertible
+its forward orbit span already contains all of $C$. This proves
+the equivalence.
+\end{proof}
+
+The determinant and cyclicity assertions are related to
+\cite[Appendix D]{columns}. The interval of exponents here is
+chosen to respect the original pairing and the grading, including
+after compression. The residual problem has a new feature.
+For $k>4$ its top graded piece has dimension $k-3$, and the
+vector $w$ need not be in that piece. Consequently the argument
+with the top monomial in Theorem~\ref{thm:graded} does not
+automatically iterate.
+
+
+\section{What the first two degrees see}
+
+We compute the linear parts on both sides of the decomposition.
+In particular the new vector $w$ starts in degree \emph{two},
+and finitely many forward shifts of it already give the entire
+linear part of $D$. This does not yet imply cyclicity in $D$.
+
+\begin{lemma}\label{lem:last}
+Put $m=k-2$ and $z_i=x_{i+1}$ for $1\le i\le m$.
+The degree-one part of $\gr C$ is spanned by $x_1$ and
+\[
+ l=\begin{cases}
+       z_{m-1}-z_m, &m\text{ even},\\
+       -z_1+z_2+\cdots+z_{m-1}+2z_m, &m\text{ odd}.
+    \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The contribution from $c_{k-1}$ is $x_1$ by repeated extraction.
+That from $c_{5-2k}$ is $A B_0^m e$. To compute it, note first
+that $A B_0 e=-z_1\cdots z_m$. Indeed $S^{-1}e$ is represented
+by $(x_1-1)(1+x_k)x_2\cdots x_{k-1}$, as in
+\cite[Section 6]{columns}.
+
+On polynomials in $z_1,\ldots,z_m$, $B_0$ acts by the following
+rule, also related to the leading map in \cite[Section 3]{num}.
+Write
+\[
+   p=p_0+z_{m-1}p_1+z_m p_2+z_{m-1}z_m p_3
+\]
+with $p_i$ on the first $m-2$ variables. Then
+\begin{equation}\label{eq:pair}
+   -B_0p=p_2(z_3,\ldots,z_m)
+            +(z_1-z_2-\cdots-z_m)p_3(z_3,\ldots,z_m).
+\end{equation}
+For this calculation, take input $p$ of degree $r$ to the two
+inverse steps. In the notation of Theorem~\ref{thm:inverse},
+the original representative $p'$ for these steps has minimum
+degree at least $r-1$. The absence of the newest variable in $p$
+gives $b_{r-2}=0$ by the coefficient of $yz$ in $H$, using
+subscripts here for homogeneous degrees. Then $c_{r-3}=0$
+and $a_{r-1}$ is minus the coefficient of the penultimate slot
+in $p$, shifted two places right. The correction through $\N$
+has degree at least $r+3$ before division by the unit, so it
+does not enter these equations. In projecting $a_{r-1}$ to
+$\gr V$, a term $x_k u$ independent of $x_1,x_2$ is replaced by
+$(x_2-x_3-\cdots-x_{k-1})u$, by Lemma~\ref{lem:grade}.
+The result already belongs to $\gr V$. This proves \eqref{eq:pair}.
+
+Let $R=-B_0$ on this space. Apply $R$ repeatedly to $z_1\cdots z_m$.
+The first $j=\lfloor m/2\rfloor$ steps give
+\[
+       \prod_{i=1}^j(z_{2i-1}-z_{2i})
+       \quad\text{times $z_m$ if $m$ is odd}.
+\]
+In each step the other variables in the linear multiplier in
+\eqref{eq:pair} kill either an occupied slot or a difference
+of two slots by the sum of the same two. At even $m$ each
+further step drops the last pair, changes sign and shifts the
+other pairs two places right. The result after $m-1$ steps is
+therefore a nonzero multiple of $z_{m-1}-z_m$.
+
+For $m=2j+1$, after $j+b$ steps, $1\le b\le j$, the result is
+\[
+       2^{b-1}\left(-z_1+\sum_{i=2}^{2b}z_i+2z_m\right)
+                    \prod_{i=b+1}^{j}(z_{2i-1}-z_{2i}).
+\]
+For the first such step the final pair times $z_m$ supplies
+$z_m$ from $p_2$ and the negative of the linear multiplier
+from $p_3$. The shifted pairs kill their own sums.
+At the next step only the term with $2z_m$ in parentheses
+survives the extraction, proving the formula by induction.
+The case $b=j$ gives the stated odd line.
+\end{proof}
+
+\begin{theorem}\label{thm:low}
+On the first two degrees the vectors
+\[
+                 c_k,\ c_{k+2},\ldots,c_{2k}
+\]
+give a basis of $V/(V\cap H_{\ge2})$.
+The minimum degree of $w$ is exactly two, and
+\[
+             Tw,\ldots,T^{k-2}w
+\]
+span $D/(D\cap H_{\ge2})$ after projection. They give a basis
+on omitting the power with exponent
+\[
+        b=\begin{cases}
+               k-2,& k\text{ odd or } k=4,\\
+               4,& k\text{ even and } k\ge6 .
+           \end{cases}
+\]
+At even widths $k\ge8$ the last power is necessary in this list.
+\end{theorem}
+\begin{proof}
+For $1\le t\le k$ let $b_{n,t}$ count the arrays of length $n$
+in which $n+t$ is used twice. There are $k+1-j$ possible
+values at most $n+k$ for an extra row $n+j$. Each saturated
+value among them excludes one possibility, so
+\[
+ [x_j]c_{n+k}=(k+1-j)T(n,k)-\sum_{t=j}^k b_{n,t}.
+\]
+In particular $b_{n,k}=0$. For $2\le n\le k$ the numbers
+$b_{n,t}$ are constant over $1\le t\le k+1-n$, since all rows
+allow any of these values. They drop strictly at $t=k+2-n$.
+Indeed the columns in question are $k+1$ and $k+2$.
+If row one does not use $k+1$, the counts agree by exchanging
+the columns. If row one uses $k+1$ and only $k+2$ is saturated,
+move the earlier of its two rows to $k+1$. This is injective,
+since the moved row is the unique other row at $k+1$ in the
+image. Saturating $k+1$ by rows one and two and assigning every
+other row to its own index misses this image.
+
+
+Taking differences $b_{n,t}-b_{n,t+1}$ for $1\le t<k$
+therefore gives a triangular matrix with nonzero diagonal after
+reversing the rows. Since $b_{n,k}=0$ and taking suffix sums is
+also invertible, the degree-one parts of $c_{k+n}-T(n,k)c_k$
+for $2\le n\le k$ are independent. This proves the first claim
+using Lemma~\ref{lem:grade}.
+
+With just one original row there is no saturation, so
+$c_{k+1}-(k+1)c_k$ has minimum degree at least two.
+Projection gives $w\in H_{\ge2}$. With two original rows
+$b_{2,t}=1$ for $1\le t<k$. The linear part after subtraction is
+\[
+                    -\sum_{j=1}^{k-1}(k-j)x_j .
+\]
+This does not belong to the span in Lemma~\ref{lem:last}.
+The ratio of its last two nonzero coefficients is $2$, whereas
+in $l$ that ratio is $-1$ or $1/2$. Thus $\pi c_{k+2}$ has
+minimum degree one. Since
+$\pi c_{k+2}=Tw+(\ct c_{k+1})w$, the degree bound on $T$
+forces $w$ to have minimum degree exactly two.
+
+Write $u_n$ for the linear part of $c_{k+n}-T(n,k)c_k$.
+For a linear form with coefficients $v_j$, put $v_k=0$ and set
+$F_t(v)=v_t-2v_{t+1}+v_{t+2}$ for $1\le t\le k-2$.
+Then $F_t(u_n)=b_{n,t+1}-b_{n,t}$. In particular $u_2,\ldots,u_{k-1}$
+form a basis of $\ker F_1$ in degree one, and $F_1(x_1)=1$.
+Projecting to $\gr D$ thus gives a spanning set. Its unique
+relation up to scalars comes from the vector $l-F_1(l)x_1$
+in that kernel. For $n\ge3$ the first nonzero second difference
+of $u_n$ is at $t=k+1-n$. Consequently the largest index in
+this relation can be read from the first $t\ge2$ with
+$F_t(l)\ne0$. For odd $k$ or $k=4$ this is $t=2$, and
+for even $k\ge6$ it is $t=k-4$. The largest index is therefore
+$b+1$. Proposition~\ref{prop:defect} makes the change from
+these projected vectors to the linear parts of the powers of
+$T$ on $w$ triangular with diagonal one, since $w$ starts in
+degree two. The largest exponent in the resulting relation
+is $b$, which proves all the assertions.
+\end{proof}
+
+The tests above isolate two remaining issues. In the commutator
+description, detection by the last pair holds at every width.
+It is detection at the first noncommuting pair, modulo the line
+of $e$ at odd widths, that remains to be proved.
+In the graded description, the orbit of $w$ fills the first
+nonzero degree of $D$ after projection. This gives no automatic
+control of its intersection with the subsequent degrees.
+
+\section{Two deletions half a window apart}
+
+We now allow the width to vary, writing $M_b,V_b,\N_b,S_b,N_b,P_b$
+for the objects at width $b$. For $T\subseteq[1,b]$ write
+$\rho_T$ for setting the listed variables to zero and deleting them,
+keeping all other positions in their original order. For a single
+index $j$ write $\rho_j$. All position numbers start at one.
+
+\begin{theorem}\label{thm:apart}
+Let $k\ge6$, $j=\lceil k/2\rceil$ and $1\le i\le k-j$.
+If $Mv=\lambda v$ with $\lambda\ne0$ and $v\ne0$, then
+\[
+                         \rho_{\{i,i+j\}}v\ne0.
+\]
+In particular this projection is injective on each nonzero
+eigenspace. It need not be assumed that the eigenvalue is simple.
+\end{theorem}
+
+Here the argument uses the whole vector. It does not assert that
+the lowest homogeneous part survives the two deletions.
+We first give the ranks for deleting positions on all of $V_b$
+and then prove a statement about two kernels on that space.
+
+\begin{lemma}\label{lem:deletion}
+Let $T$ be nonempty with $a=b-|T|\ge2$, $b\ge4$.
+Then
+\[
+                    \rho_T V_b=\im M_a^{\,b-\max T}.
+\]
+In particular $\rho_1 V_b=V_{b-1}$ and
+$\ker(\rho_1|_{V_b})=x_1 V_{b-1}$, with $V_{b-1}$ on the last
+$b-1$ positions.
+\end{lemma}
+\begin{proof}
+Directly from the transfer, for $s\ge0$ with $T+s\subseteq[1,b]$,
+\begin{equation}\label{eq:move}
+          \rho_T M_b^s=M_a^s\rho_{T+s}.
+\end{equation}
+Indeed the deleted variables stay in every window and none
+is extracted. The map $\rho_b$ sends $V_b$ onto $H_{b-1}$.
+Its transpose for the reflected pairing, before projection, is
+the insertion $q\mapsto x_1q$ at the front. Its image intersects
+$\N_b$ trivially by Lemma~\ref{lem:grade}, proving surjectivity.
+Thus any deletion that includes the last position is onto as well.
+Take $s=b-\max T$ in \eqref{eq:move} and use $M_b^s V_b=V_b$.
+
+For the last assertion, any $x_1q$ with $q\in V_{b-1}$ belongs
+to $V_b$. To see this take a preimage of $q$ under $M_{b-1}^h$
+for $h=\lfloor b/2\rfloor$ and insert a filled position at $1+h$
+in that preimage. After $h$ steps the inserted factor reaches
+the first position, since it kills its own contribution to every
+multiplier. The dimensions now give equality of the kernels.
+\end{proof}
+
+Let $X_j=S_b^{1-j}X_1S_b^{j-1}$ for all integer indices at width
+$b$. The following gives, in particular, the first distance at
+which two kernels have zero intersection.
+
+\begin{proposition}\label{prop:trans}
+For $b\ge5$ and $1\le t\le b+1$ we have
+\[
+ \dim(\ker X_1\cap\ker X_{1+t})=
+ \begin{cases}
+  3\cdot 2^{b-3}-\rank M_{b-2}^{\,b-1-t},&1\le t<b,\\
+  0,&t=b,b+1 .
+ \end{cases}
+\]
+Equivalently the map $\rho_1 S_b^t I:V_{b-1}\to V_{b-1}$,
+where $Iq=x_1 q$, is invertible for $t=b,b+1$.
+\end{proposition}
+\begin{proof}
+We have $\ker X_1=\ker(\rho_1|_{V_b})=\im I$ since $x_1H_b$
+meets $\N_b$ trivially. For $t<b$, a vector $Iq$ is killed
+by $X_{1+t}$ if and only if $x_{1+t}Iq=0$, by the same
+trivial intersection. This says precisely $\rho_t q=0$.
+Apply Lemma~\ref{lem:deletion} at width $b-1$. In the other two
+cases use $X_{1+t}=S_b^{-t}X_1 S_b^t$ to obtain the claimed
+equivalence.
+
+Write $m=b-1$. For $s=1,2$ equation~\eqref{eq:move} gives
+\[
+            \rho_1 S_b^{b-1+s} I
+                     = S_m^{b-1}P_m \rho_b S_b^s I ,
+\]
+since $M_m^{b-1}$ annihilates $\N_m$. Put $F=f(x_1+\cdots+x_m)$
+on $H_m$. After one step $\rho_b S_b I q=Fq$. The compression
+$P_m F|_{V_m}$ is invertible, since it is the identity plus
+a map that raises degree.
+
+After two steps the corresponding expression is
+\[
+           \rho_b S_b^2 I q=F M_m Tq,\qquad
+             T(a+x_1 c)=2a+x_1 c.
+\]
+In fact the first step gives $f(x_1+\cdots+x_b)q(x_1,\ldots,x_m)$.
+Setting the newest position of the second step to zero gives
+the same multiplier once more, and extracting $x_1$ in its square
+gives the displayed formula.
+
+The compression $P_m T|_{V_m}$ is invertible with filtration-preserving
+inverse. Indeed $T$ preserves the filtration and acts by the scalar
+$2$ on $\gr\N_m$ since this space omits $x_1$. It therefore induces
+an isomorphism on the graded quotient by $\gr\N_m$. The decomposition
+of Lemma~\ref{lem:grade} identifies that isomorphism with the
+graded compression. Now split
+\[
+ P_m F M_m T|_{V_m}
+ = (P_m F|_{V_m}) S_m (P_m T|_{V_m})
+       + P_m (F-1) N_m (1-P_m)T|_{V_m}.
+\]
+The inverse of the first term lowers degree by at most two,
+since $S_m^{-1}=S_m S_m^{-2}$ and Theorem~\ref{thm:inverse}
+applies. The second term raises degree by at least three.
+Factoring out the first term leaves the identity plus a nilpotent
+map, proving invertibility.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:apart}]
+By \eqref{eq:move} it suffices to treat $i=1$. Suppose
+$\rho_{\{1,1+j\}}v=0$, so $\ct v=0$. Set $b=k-1$ and
+\[
+                  w=\rho_1 v,\qquad q=\rho_{1+j}v.
+\]
+Then $M_b^j q=\lambda^j w$ and $w\ne0$ by Lemma~\ref{lem:lead}.
+We claim $q\in V_b$. Indeed
+\[
+             \lambda^{b-j}q=M_b^{b-j}\rho_k v .
+\]
+For even $k$ the exponent is $\lfloor b/2\rfloor$.
+For odd $k$ it is $b/2-1$. In this case the lowest part of
+$v$ has degree $r\ge1$ and omits $x_{k-1},x_k$. Thus after
+deleting $x_k$ this part belongs to $\gr V_b$, and
+$(1-P_b)\rho_k v$ starts in degree at least $r+1$.
+Applying $N_b^{b/2-1}$ raises this to at least $b$,
+while the top degree of $\gr\N_b$ is $b-1$. This proves the claim.
+
+The double deletion gives $\rho_1 q=0$ and $\rho_j w=0$.
+Consequently $q\in\im I$ and
+\[
+            \rho_1 S_b^{\,2j-1}q
+              =\lambda^j M_{b-1}^{j-1}\rho_j w=0 .
+\]
+But $2j-1$ equals $b$ at even width and $b+1$ at odd width.
+Proposition~\ref{prop:trans} forces $q=0$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:translate}
+Let $v$ be as in Theorem~\ref{thm:apart}, with lowest part of
+degree $r$. Suppose $\rho_T v=0$ for a nonempty set $T$ with
+$b=k-|T|\ge2$. Write $l=k-\max T$. For $0\le s\le l$ we have
+\[
+        \rho_{T+s}v\in\N_b\cap H_{\ge r+2(l-s)} .
+\]
+In particular the parts of degrees $r$ and $r+1$ still vanish
+after each of the translated deletions with $s<l$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:move}, $M_b^l\rho_{T+l}v=0$, so $\rho_{T+l}v\in\N_b$.
+Now use $\lambda^{l-s}\rho_{T+s}v=M_b^{l-s}\rho_{T+l}v$
+and the degree increase on $\N_b$.
+\end{proof}
+
+\section{Deleting an arithmetic progression}
+
+The previous argument also gives a restriction for longer
+progressions. Let $\ell\ge3$, $j\ge4$, $\delta\in\{0,1\}$
+and $k=\ell j-\delta$. Write
+\[
+ T=\{1,1+j,\ldots,1+(\ell-1)j\},\qquad
+ T'=\{1,1+j,\ldots,1+(\ell-2)j\}.
+\]
+As before let $v$ be a nonzero eigenvector at a nonzero eigenvalue
+and let $u$ be its lowest part of degree $r$.
+
+\begin{theorem}\label{thm:ap}
+If $\rho_T v=0$, then
+\begin{enumerate}
+\item $\rho_{T'+s}u=0$ whenever $T'+s\subseteq[1,k]$.
+In particular every monomial of $u$ uses every residue class
+modulo $j$, and $r\ge j$.
+\item If $r\ge(\ell-2)(j-1)+\delta$, then $\rho_{T'}v=0$.
+\end{enumerate}
+For $\ell=3$ it follows that $\rho_Tv=0$ if and only if
+$\rho_{T'}v=0$.
+\end{theorem}
+
+We use a version of Proposition~\ref{prop:trans} that does not
+require the vector itself to belong to the stable image.
+
+\begin{lemma}\label{lem:gradedtrans}
+Take $b\ge5$, $q\in H_b$ with $q\ne0$ and $\rho_1 q=0$.
+If $\rho_1 M_b^{b+\delta}q=0$ for $\delta=0$ or $1$, then
+the lowest part of $q$ does not belong to $\gr V_b$.
+\end{lemma}
+\begin{proof}
+Write $q=x_1 z$, $z\in H_m$, $m=b-1$. If the lowest part
+of $q$ belongs to $\gr V_b$, the lowest part of $z$ belongs to
+$\gr V_m$ by Lemma~\ref{lem:grade}. In fact in that description
+the three coefficients $a,b,c$ must all be divisible by the
+first variable, and dividing them by it gives the description
+at the smaller width.
+
+The one-step and two-step formulas of Proposition~\ref{prop:trans}
+hold for arbitrary $z$, before compression. By \eqref{eq:move}
+we obtain $P_m Fz=0$ for $\delta=0$ or $P_m F M_m Tz=0$ for
+$\delta=1$, with the same $F,T$ as in that proof.
+The first is impossible by looking at the lowest part of $z$.
+In the second let $d$ be its degree. Then
+\[
+ (P_m F|_{V_m}) S_m P_m T z=-P_m(F-1)N_m(1-P_m)Tz
+                                    \in H_{\ge d+3}.
+\]
+Inverting the first two operators gives $P_m Tz\in H_{\ge d+1}$,
+contradicting the invertibility of the graded compression of $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ap}]
+Write $b=k-\ell+1$ and $a=j-1-\delta$. Put
+\[
+   q_s=\rho_{T'+s}v\quad (0\le s\le j+a),\qquad q=q_j .
+\]
+Then $\rho_1 q=0$, and $\rho_{1+(\ell-1)(j-1)}q_0=0$ by
+deleting the remaining position of $T$ at either end.
+Since $M_b^j q=\lambda^j q_0$, \eqref{eq:move} gives
+$\rho_1 M_b^{b+\delta}q=0$.
+
+The final deletion $T'+j+a$ removes position $k$ and retains
+$k-1$. Thus the degree-$r$ part of $q_{j+a}$ omits the last
+remaining position and belongs to $\gr V_b$. In particular
+$(1-P_b)q_{j+a}$ starts in degree at least $r+1$.
+It follows that
+\[
+          (1-P_b)q=\lambda^{-a}N_b^a(1-P_b)q_{j+a}
+                         \in H_{\ge r+2a+1}.
+\]
+If $q$ had any term of lower degree, its lowest part would
+belong to $\gr V_b$, contrary to Lemma~\ref{lem:gradedtrans}.
+Hence $q\in H_{\ge r+2a+1}$.
+
+For $s\le j$, applying $M_b^{j-s}$ lowers degree by at most
+$j-s$, and $2a+1-j=j-1-2\delta>0$. For $s>j$ we have
+\[
+ P_b q_s=\lambda^{s-j} S_b^{-(s-j)} P_b q .
+\]
+Each inverse step lowers degree by at most two, so this has
+minimum degree at least $r+1$ if nonzero. The degree-$r$ part
+of $q_s$ belongs to $\gr V_b$ since at least one of $k-1,k$
+remains and $u$ omits both. It must therefore vanish.
+This proves the first assertion, since the first $j$ translates
+of $T'$ lie in distinct residue classes.
+
+If $r\ge(\ell-2)(j-1)+\delta$, then $r+2a+1\ge b$.
+Consequently $(1-P_b)q=0$ by the top degree of $\gr\N_b$.
+Lemma~\ref{lem:gradedtrans} now forces $q=0$, and hence $q_0=0$.
+For $\ell=3$ the first assertion supplies this lower bound on $r$.
+The converse follows from $T'\subset T$.
+\end{proof}
+
+\section{A degree bound for a pair one third of a window apart}
+
+Retain $\delta\in\{0,1\}$ and let $k=3j-\delta$, $j\ge4$.
+The next estimate applies to pairs as well as triples. It uses
+the loss of only one degree in \emph{two} inverse steps.
+
+\begin{theorem}\label{thm:third}
+If $\rho_{\{i,i+j\}}v=0$ for any admissible $i$, then
+\[
+                       5r\ \ge\ 6j-2\delta-3 .
+\]
+The same bound holds if $\rho_{\{i,i+j,i+2j\}}v=0$.
+In particular for $k=3j$ the bound $r\ge j$ is never attained.
+\end{theorem}
+\begin{proof}
+It suffices to consider the first pair, by \eqref{eq:move} and
+Theorem~\ref{thm:ap}. Write $b=j-\delta$, and name the variables
+in their original order
+\[
+ X_1,\ldots,X_j,\quad Y_1,\ldots,Y_j,\quad Z_1,\ldots,Z_b .
+\]
+We use the names also to specify deletion sets. By
+Corollary~\ref{cor:translate}, $\rho_{\{Y_1,Z_1\}}v$ belongs
+to $\N_{k-2}$. Every monomial surviving these deletions must
+contain $X_1$ since the first pair is forbidden. By
+Lemma~\ref{lem:grade} this forces the deletion to vanish.
+Moving back through the window proves that every monomial of
+$v$ uses $X_i$ or $Y_i$ for each $i\le j$.
+
+For $1\le i\le b$ we also have
+\[
+                       \rho_{\{Y_1,Y_i,Z_i\}}v=0 .
+\]
+Indeed, for $i>1$ moving this set back by $i-1$ gives a set
+containing $Y_1,Z_1$. So the displayed projection lies in
+$\N_{k-3}$ and again every surviving term must contain $X_1$.
+It follows that deleting any $h$ distinct $Y$ variables including
+$Y_1$, all with indices at most $b$, leaves only terms of degree
+at least $j+h$. For each deleted $Y_i$ both $X_i$ and $Z_i$
+are compulsory.
+
+By Theorem~\ref{thm:ap} each monomial of $u$ uses $Y_i$ or $Z_i$
+for $i\le b$, in addition to the $j$ first pairs. Write $r=j+t$.
+Choose such a monomial using as few $Z$ variables as possible,
+and let $z\le t$ be their number. Delete the $b-z$ unused $Z$ variables, except that
+if $z<t$ we retain the last variable $Z_b$. Recall that $u$ omits
+the last two positions. Denote this deletion set by $D$,
+put $h=|D|$, and let $a$ be the first deleted index in the $Z$
+list. Then $1\le a\le z+1$.
+
+We claim that the degree-$r$ part of $P_{k-h}\rho_D v$ is nonzero.
+If $z<t$, the surviving lowest part omits the last position and
+belongs to $\gr V_{k-h}$. If $z=t$, every surviving monomial
+uses all $z$ retained $Z$ variables by minimality of $z$, so the
+$j$ first pairs are
+each hit exactly once. Since $Z_b$ was deleted, $Y_b$ is compulsory
+and $X_b$ absent. A nonzero element of $\gr\N_{k-h}$ cannot omit
+this position. Indeed $b\ge3$, and in $(x_2-x_3-\cdots-x_{k-h})w$
+the coefficient of $x_2$ is $w$. If a variable of index at least
+three is absent, first $w$ must omit it and then $w$ must vanish.
+For the claim in the case $z=t$ we choose our original monomial
+to minimize $z$ over the support of $u$, which ensures the stated
+condition on all surviving monomials.
+
+Move $D$ back by $s=j+a-1$ positions. This gives a set of $h$
+variables from $Y_1,\ldots,Y_b$ including $Y_1$. By \eqref{eq:move},
+\[
+   P_{k-h}\rho_D v=\lambda^s S_{k-h}^{-s}P_{k-h}\rho_{D-s}v .
+\]
+The rightmost projection preserves the bound $j+h$ on degree.
+By Theorem~\ref{thm:inverse} the inverse power lowers degree by
+at most $s/2$ for even $s$ and $(s+3)/2$ for odd $s$. Therefore
+\[
+                   2t\ge 2h-j-z-3.
+\]
+For $z=t$ use $h=b-z$ to get $5t\ge 2b-j-3$.
+For $z<t$ use $h=b-z-1$ and $z\le t-1$ to get
+$5t\ge 2b-j-2$. Both give the asserted bound.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/results/oeis-a250351/A250351.pdf}{paper}.
+\bibitem{tests}
+\emph{Four tests for cancellation in the column transfer of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Transfer.pdf}{companion note}.
+\bibitem{num}
+\emph{The weighted column numerators of OEIS A250351},
+companion note (\texttt{Numerator.tex}).
+\end{thebibliography}
+\end{document}
