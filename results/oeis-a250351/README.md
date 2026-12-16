@@ -8,7 +8,9 @@ Let $T(n,k)$ count arrays of length $n$ with $i\le x_i\le i+k$ and at most two c
 
 **Columns.** For every $k\ge2$ there is an integer recurrence of order $d=3\cdot2^{k-2}$ valid from the first possible index. The denominator degree of the generating function exceeds the numerator degree by exactly $3(k-1)$. We prove minimality through width 24. Whether the order is minimal for every width remains open here.
 
-**Follow-up research.** The [five companion notes](../../research/oeis-a250351/) give a [superlinear lower bound](../../research/oeis-a250351/Superlinear.pdf) for the minimal order $L_k$. For some absolute $c>0$ and all sufficiently large $k$, we have $L_k\ge c\,k\log k$. The notes also study the growth constant, the leading poles and equivalent tests for cancellation. These further results are outside the paper and the Lean formalization.
+**Follow-up research.** The [companion notes](../../research/oeis-a250351/) give a [lower bound](../../research/oeis-a250351/Reverse.pdf) of $\liminf L_k/(k\log k)\ge8/(5\kappa)$ for the minimal order, where $\kappa=3.393361\ldots$ solves $2\sqrt{\sqrt2-1}\sinh(\kappa/2)=\kappa$. They [count zeros](../../research/oeis-a250351/Disk.pdf) in the disk of convergence, locate the [innermost pairs](../../research/oeis-a250351/Inner.pdf) and certify that the [first pair enters at width 38](../../research/oeis-a250351/Threshold.pdf). These results are outside the paper and the Lean formalization.
+
+The [stable image](../../research/oeis-a250351/Stable.pdf) and [boundary equations](../../research/oeis-a250351/Boundary.pdf) notes study cancellation directly at unit weights. They give equivalent tests and restrictions on a possible eigenvector with zero constant coefficient. The [research overview](../../research/oeis-a250351/#the-unweighted-order-problem) explains the remaining step.
 
 ## The 14 OEIS formulas
 
@@ -154,6 +156,10 @@ Give the choice $x_i=i+j$ weight $w_j$ and multiply the weights over all positio
 
 For instance, take $w_j=g(j)$ for a polynomial $g$ of degree at most $k-1$ with independent coefficients over $\mathbb Q$. This gives the full order $d$. Setting $g=1$ gives the original counting problem, where irreducibility does not follow from the weighted theorem. Specialization can lower the order even with positive symmetric weights. At $k=4$ the weights $(8,54,27,54,8)$ give order 11. The empty coordinate vanishes on an eigenvector for $-12$, so the factor $1+12z$ cancels. An order-11 Hankel determinant is nonzero modulo 5.
 
+The [Galois group note](../../research/oeis-a250351/Galois.pdf) proves that independent weights give the full symmetric group $S_d$ over the complex function field, even along a generic line with any prescribed nonzero direction. For $k\ge3$ the same group occurs under one linear relation with all coefficients nonzero. For the original counts the [finite certificates](../../research/oeis-a250351/verify/groups.py) give $S_d$ over $\mathbb Q$ at widths 3 through 16. The numerator group is also symmetric at widths 5 through 16. The [discriminant check](../../research/oeis-a250351/verify/signs.py) certifies that all these groups act independently. This yields exact recurrence orders for products of columns and their Hankel minors.
+
+The [numerator note](../../research/oeis-a250351/Numerator.pdf) proves irreducibility of the weighted numerator at every width $k\ge4$, under the same hypotheses as Appendix E. With or without the linear relation the geometric group is cyclic at $k=4$ and fully symmetric for $k\ge5$. For independent weights all numerator and denominator groups act independently across widths, even on a generic line through the all-ones point. The first $d$ shifts of all the weighted columns for $k\ge2$ are jointly algebraically independent over the rational functions of the length with algebraic functions of the weights as coefficients. The result also includes the coefficients of the reciprocal generating functions.
+
 ### Certified minimal orders
 
 The table uses the empty-array convention. Subtract one from the generating function to start at length one. At widths zero and one the counts are $1$ and $2^n$.
@@ -254,6 +260,19 @@ For a modulus $m\ge2$, store the first $l$ coefficients of $p\prod_i(1+t x_i)$ i
 
 In particular, four coefficients suffice modulo two. With $u=M_k^r e$ and $J$ the reflected complement, the counts at lengths $2r-k$ and $2r+1-k$ are the sums of $u_I$ over $I=JI$ and over allowed transitions $I\to JI$, respectively, whenever the lengths are nonnegative. These equalities hold modulo two because the off-diagonal terms of both symmetric forms cancel in pairs.
 
+For **odd** $k$ the middle bit prevents $I=JI$, so every odd length has even count. Put $d=2D$. To certify order $d$ modulo two it suffices to check a window of length $D$ for $T(2,k),T(4,k),\ldots$. If the short coefficients are $v_0,\ldots,v_h$, use $\ell=2h+1$, $c_{2j}=v_j$ and $c_{2j+1}=0$ in the full test. Then $b_{2i}=0$ and $b_{2i+1}$ is entry $i$ of the short window. Including the trailing zero in the coefficients puts the final nonzero entry at $d-1$. The program checks the lift against an ordinary convolution at width 11.
+
+The optional [C++20 verifier](large_orders.cpp) uses a tiled transfer and [binary polynomial arithmetic](binary_polynomials.hpp). It shares the [scalar reference implementation](binary.hpp) with the C++17 program. Run it without arguments for comparisons against the reference, including corrupt-witness tests. The second command after compilation checks the certificate at width 19 with two threads.
+
+~~~sh
+build=$(mktemp -d)
+c++ -std=c++20 -O3 -pthread results/oeis-a250351/large_orders.cpp -o "$build/large_orders"
+"$build/large_orders"
+"$build/large_orders" 19 2
+~~~
+
+The verifier accepts widths 19 through 26 except 21, where the certificate above uses the prime 251. The optional thread count ranges from 1 to 32. The largest runs can take hours. A failed search modulo two leaves the rational order undecided. The certified range here ends at width 24.
+
 ### Lean
 
 The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays in the OEIS definition. They require no generated files from Python or C++.
@@ -261,7 +280,7 @@ The repository pins Lean and Mathlib to 4.36.0. The proofs start with the arrays
 - **Counting and rows.** [Rows](../../ConjectureLab/ShiftedArraysRows.lean) proves inclusion–exclusion on forbidden triples, the polynomial theorem and agreement with the earlier width-three count. [Partitions](../../ConjectureLab/ShiftedArraysPartitions.lean) proves the weighted sum for all $n,k$ by recursively choosing the block of the least position. [Cutoff](../../ConjectureLab/ShiftedArraysCutoff.lean) proves the exact boundary identity and strict overcount. [RowSeries](../../ConjectureLab/ShiftedArraysRowSeries.lean) proves the reduced generating function, the start of the finite-difference recurrence and both of Barker’s generating functions.
 - **Row algorithm.** [Ramps](../../ConjectureLab/ShiftedArraysRamps.lean) proves the position and cut recurrences by working backwards from terminal weights. [RowAlgorithm](../../ConjectureLab/ShiftedArraysRowAlgorithm.lean) proves the falling factorial expansion, conversion to ordinary powers by Horner’s rule and the bound on forward differences.
 - **Transfer and rank.** [Transfer](../../ConjectureLab/ShiftedArraysTransfer.lean) proves the matrix formula at exponent $n+k$. Lean records pending positions and indexes rows by input states, so it complements the subsets and transposes the matrix. [Rank](../../ConjectureLab/ShiftedArraysRank.lean) proves the stable rank over every field. [Recurrence](../../ConjectureLab/ShiftedArraysRecurrence.lean) derives the order-$d$ integer recurrence from the first possible index and proves the lower-bound test used above.
-- **Local transfer.** [Channels](../../ConjectureLab/ShiftedArraysChannels.lean) proves the integer update, the truncation rule modulo any integer, the four binary channels and both reflected sums used by the C++ verifier. The packed machine arithmetic is outside Lean.
+- **Local transfer.** [Channels](../../ConjectureLab/ShiftedArraysChannels.lean) proves the integer update, the truncation rule modulo any integer, the four binary channels and both reflected sums used by the C++ verifier. It also proves the odd-length parity rule at odd widths (`odd_count_even`) and the lift from the shorter binary test (`order_of_half_witness`). The packed machine arithmetic is outside Lean.
 - **Column series.** [Orbit](../../ConjectureLab/ShiftedArraysOrbit.lean) constructs the pairing and backward steps. [Moments](../../ConjectureLab/ShiftedArraysMoments.lean) identifies the first nonzero term at infinity. [ColumnSeries](../../ConjectureLab/ShiftedArraysColumnSeries.lean) proves $Q_k=\det(I-zM_k)$, the generating function with both degrees and the bound $L_k\ge3(k-1)$.
 - **First stable power.** [Weight](../../ConjectureLab/ShiftedArraysWeight.lean) proves nonvanishing of a coefficient on the lowest possible layer of a kernel vector. [Common](../../ConjectureLab/ShiftedArraysCommon.lean) changes the number of positions common to all steps in odd characteristic. [Index](../../ConjectureLab/ShiftedArraysIndex.lean) proves the exact time in characteristic zero (`stable_rank_iff`), the best bound uniform in the width (`uniform_exponent_iff`) and sharpness at every sufficiently large width (`uniform_stable_rank_iff`).
 - **Minimality.** [Coprime](../../ConjectureLab/ShiftedArraysCoprime.lean) proves the exact order formula, the coprimality criterion and the finite test for a candidate fraction. [Hankel](../../ConjectureLab/ShiftedArraysHankel.lean) proves the rank formula at every starting index, the cyclicity criterion and the square identity up to sign. [Modular](../../ConjectureLab/ShiftedArraysModular.lean) proves the exceptional-prime criterion, both bounds on the product of primes and completeness of the witnesses. [Formulas](../../ConjectureLab/ShiftedArraysFormulas.lean) proves the seven rows, the seven recurrences and their minimal orders. It evaluates the finite certificates using `decide +kernel`.
@@ -283,7 +302,7 @@ do
 done
 ~~~
 
-[Audit.lean](Audit.lean) checks the specialization to the order-six recurrence and lists the axioms used by 145 theorems. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+[Audit.lean](Audit.lean) checks the specialization to the order-six recurrence and lists the axioms used by 147 theorems. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Rebuilding the paper
 
