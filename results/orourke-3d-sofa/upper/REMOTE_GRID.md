@@ -6,6 +6,11 @@ length $M\ge6$. Define integers $A_n$ by the finite graph below. Their
 definition only needs integers, comparisons and finite sets. It has
 no real motion, continuous optimization, or traversal oracle as an input.
 
+For **arbitrary positive lengths** a [second grid](REMOTE_ENCLOSURES.md)
+uses doubled cubes and a direct corridor test. Its integers $B_n(M)$
+approximate the one-sided limits. The $A_n$ below have the stronger
+pointwise error estimate for distant turns.
+
 **Theorem.** For every positive integer $n$,
 
 $$
@@ -30,7 +35,11 @@ $$
 
 After $k$ terms the error is between zero and
 $6[1-(2^k/(2^k+4))^3]\le72/2^k$. The first deficit is $D_1=4$,
-so the first two upper sums are $6$ and $11/2$. These coarse numbers
+so the first two upper sums are $6$ and $11/2$. The
+[third and fourth grids](REMOTE_THIRD.md) give $A_3=120$ and
+$245\le A_4\le248$, hence $104\le D_2\le107$. Level three enters
+[a series based on mixed integer factors](REMOTE_MULTIPLES.md).
+These coarse numbers
 are checks on the series. The [independent numerical bounds](../README.md#numerical-bounds)
 are much tighter. Formula (2) is an effective exact representation. The
 [26-direction theorem and finite sums](REMOTE_HEIGHTS.md) give its
@@ -337,10 +346,11 @@ python3 results/orourke-3d-sofa/verify.py
 ```
 
 [remote_motion.py](poses/remote_motion.py) evaluates the decoded rigid
-motion at rational times. The two examples have 240 and 480 segments.
+motion at rational times. The first four examples have 240, 480, 720 and 1368
+segments, respectively.
 [test_remote_grid.py](poses/test_remote_grid.py) independently tests
 **every time** of these segments by bounding all homogeneous quadratic
-Bernstein controls for each cube, including the end slides and a third
+Bernstein controls for each cube, including the end slides and another
 example with a return across the transfer. It also checks the complete
 intersection graphs on two smaller quaternion lattices.
 
@@ -358,4 +368,5 @@ The [Lean theorem](REMOTE_LEAN.md) uses signed cells with literal
 intersections. Each walk above lifts by choosing the sign at each
 junction. The reverse projection forgets signs. Both conventions give
 the same coefficients. Only the numerical assertion $D_1=4$ uses the
-second-level cut enumeration.
+second-level cut enumeration in this argument. The
+[later coefficients](REMOTE_THIRD.md) use separate enumerations.

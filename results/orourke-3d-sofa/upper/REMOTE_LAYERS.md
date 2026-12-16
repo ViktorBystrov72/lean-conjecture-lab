@@ -6,7 +6,9 @@ length $M\ge6$ and free final orientation has volume less than $23/10$.
 In particular the common supremum $V$ is at most $2.3$.
 
 A [comparison at the meeting times of the two intervals](REMOTE_EXPOSURE.md)
-strengthens this bound to $9/4$, using the inequalities developed here.
+strengthens this bound to $219/100$, using the inequalities developed here.
+For [nearby turns](NEARBY.md) two connected parts of the motion give
+the $23/10$ bound for all $M\ge3$, including relaxed passages.
 
 This is a computer-assisted inequality. It uses one marked diagonal at
 each elbow, the intervening angles of the first turn and an arbitrary
@@ -186,10 +188,11 @@ The upper bound for $a\le c$ follows from $kt\le2c$.
 ## Centering and comparing the two marks
 
 For two points $v_1,v_2\in E_t$ put $z=(v_1-v_2)/2$.
-By Brunn–Minkowski the half-difference set has area at least $|E_t|$.
-Equivalently one may apply the inequality to compact subsets of $E_t$
-and then use inner regularity. This avoids any regularity requirement
-on the half-difference set. It lies inside $Q$.
+Any compact polygon enclosing these half-differences has area at least
+$|E_t|$ by the [planar comparison](REMOTE_BALL.md#planar-midpoints-and-half-differences).
+The proof uses compact subsets of $E_t$ and inner regularity. It does
+not require measurability of the half-difference set. All the
+half-differences lie in $Q$.
 Subtract the two slab coordinates and use (4) to obtain
 $$
 |F\cdot z|\le A+\gamma(H(z)-\kappa t), \tag{6}
@@ -343,8 +346,8 @@ $$
 $$
 with value zero if $L=0$. Indeed take two levels symmetric about the
 middle, with areas $x,y$. The midpoint slice contains the Minkowski mean
-of the two slices. Thus $xy\le M_0^2$ by Brunn–Minkowski, also true when a
-slice is empty. Since $x,y\le L$, the inequality $(L-x)(L-y)\ge0$ gives
+of the two slices. Thus $xy\le M_0^2$ by the [planar product bound](RemotePlaneSum.lean),
+also true when a slice is empty. Since $x,y\le L$, the inequality $(L-x)(L-y)\ge0$ gives
 $L(x+y)\le L^2+xy\le L^2+M_0^2$. Average over the symmetric pairs.
 This proof explains the use of two polygon areas per interval without
 any sampled approximation of the integral.
@@ -417,8 +420,12 @@ symmetric-pair estimate for (9). The
 algorithms with rational pair enumeration and a convex hull on 2,009
 examples, check 4,000 inverse-span and direction enclosures, and exercise
 the centered masks on occupied sections of rational intervals. These
-checks complement the exhaustive parameter covers. The continuous
-geometric reductions and Brunn–Minkowski applications are written proofs.
+checks complement the exhaustive parameter covers. In the
+[combined export](verify_exposure.py), [RemotePlaneSum](RemotePlaneSum.lean)
+proves the half-difference estimate for measurable sets, the product
+inequality for compact slices and the symmetric-pair bound with its
+midpoint hypothesis. The geometric reductions to those hypotheses,
+the integration and the finite covers remain separate from the export.
 
 ```sh
 u=results/orourke-3d-sofa/upper

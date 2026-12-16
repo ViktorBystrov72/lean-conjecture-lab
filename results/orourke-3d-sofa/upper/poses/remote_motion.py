@@ -86,7 +86,7 @@ class Passage:
 
 
 if __name__ == "__main__":
-    for level in (1, 2):
+    for level in (1, 2, 3, 4):
         passage = Passage(level, *small_witness(level))
         print(f"n = {level}, volume {passage.volume()}, {len(passage.segments)} segments")
         print("entry", passage.pose(0, 0))

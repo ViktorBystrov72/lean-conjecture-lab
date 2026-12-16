@@ -25,6 +25,12 @@ corresponding coordinate. Below we prove a quantitative inequality that
 also applies below $V$, and describe the extra endpoint case for a weak
 passage. None of these results asserts that $V$ is attained.
 
+For every $M>0$ the [effective-length formula](REMOTE_MARGINS.md) gives
+the protected set in terms of unprotected passages at $(M+2r)/(1-2r)$.
+At four the protected supremum is already $(1-2r)^3V$ whenever
+$2/19\le r<1/2$. The same note gives a right limit and the two
+contact tests for shorter corridors.
+
 ## Eroding the corridor
 
 The [physical model](../../../ConjectureLab/Orourke/RemotePhysical.lean) has four outer walls and two

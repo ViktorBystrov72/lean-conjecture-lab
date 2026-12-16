@@ -132,6 +132,9 @@ theorem four_disk_constants :
     (1+3/5 : ℝ) < 4*(43/100) := by
   norm_num
 
+#print axioms reflected_end_windows
+#print axioms two_wing_span_margin
+#print axioms no_window_switch
 #print axioms separated_window_cover
 #print axioms bridge_disk_bounds
 #print axioms line_root_product

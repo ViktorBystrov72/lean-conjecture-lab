@@ -6,12 +6,31 @@ some compact connected body of volume $V$ can pass both turns at full
 scale by a continuous rigid motion. These research notes give partial
 results toward that question.
 
+The [diameter and transfer argument](../../../results/orourke-3d-sofa/upper/REMOTE_SEPARATION.md)
+identifies the same supremum and the same full-size attainment question
+for every $M\ge16/3$. It works for both ordinary and relaxed passages.
+The local analyses below still use the distant model at six, with the
+hypotheses specified in each note.
+
+For all $M>0$ the [one-sided limits](../../../results/orourke-3d-sofa/upper/REMOTE_LIMITS.md)
+identify the relaxed maximum and the supremum with clearance. At six
+both values equal $V$. The [interior criterion](../../../results/orourke-3d-sofa/upper/REMOTE_INTERIOR.md)
+constructs paths when a joining continuum of feasible orientations
+lies in the relative interior in $SO(3)$. The [critical-length theorem](../../../results/orourke-3d-sofa/upper/REMOTE_FRONTIER.md)
+also identifies ordinary attainment at six with attainment of the
+largest admissible translation error for a range of volumes at four.
+The [research history](../../../results/orourke-3d-sofa/PROGRESS.md)
+links these results to the earlier short-gap investigations.
+
 ## Reading guide
 
 | Question | Starting point | Scope |
 | --- | --- | --- |
 | How large a body can we exhibit? | [Lengthening a passage](BOLT_EXTENSION.md) | The published gap-four example gives $V>1.929463$ at distant turns. |
 | What can prevent a continuous passage? | [Local geometry](LOCAL_GEOMETRY.md) and [transfer counts](BRANCH_BUDGET.md) | A connected set of poses need not supply paths inside each turn or finitely many transfers between them. |
+| Can we test attainment directly? | [Finite time tables](../../../results/orourke-3d-sofa/upper/REMOTE_TIMED.md) | At six one schedule must pass the tests for $A_n/(n+4)^3$ at every dyadic resolution. |
+| Can we change the volume without changing pose data? | [Exact volume sets](../../../results/orourke-3d-sofa/upper/REMOTE_VOLUME_SETS.md) | Every volume down to zero occurs with all poses preserved. A fixed admissible pose class has a maximum. |
+| Does the boundary carry enough information? | [Boundary reconstruction](../../../results/orourke-3d-sofa/upper/REMOTE_SHELL.md) | For a maximizing body the boundary is connected, passes exactly the same pose tests and determines the body. |
 | What restrictions apply in every direction? | [Chord midpoints](CHORD_BALL.md), [forbidden intervals](CHORD_PROFILE.md) and [long sections](LONG_SECTIONS.md) | These bounds already apply to connected marked traces. |
 | What is known at a maximizer? | [Contact forces](FORCES.md), [repeated switches](#repeated-switches) and [moving slabs](#a-single-moving-slab) | The local exclusions have additional hypotheses. The general cases remain open. |
 
@@ -88,6 +107,12 @@ illustrate the finite calculation. To get paths, the
 also controls oscillations within each label. A uniform
 [rotation length bound](ROTATION_BUDGET.md) together with bounded
 transfers suffices.
+
+[Summable normalized costs](../../../results/orourke-3d-sofa/upper/REMOTE_BUDGET.md)
+hold for the outer covers of any relaxed maximizer. The same walks
+have $L=o(n^2)$ and $T=o(n^{3/2})$. The argument interpolates between
+switch rotations at a coarser angular scale than the individual labels.
+These estimates still allow both quantities to diverge.
 
 [Lengthening Bolt's passage](BOLT_EXTENSION.md) gives
 $V>1.929463$ at every distant length. It uses the free-end example
@@ -687,6 +712,11 @@ to hold at all limiting switches.
   transverse displacements are $O(R^{1/5})$ on windows of
   radius $R$. This uses the small cones and positive speed
   bounds, with no continuity assumption on the speed ratio.
+  [Keeping the displacement amplitude](SLAB_ENVELOPE.md) gives
+  a lower bound $cR^a/(\log R)^d$ along a sequence for nonzero
+  curves, with $a=(5\sqrt{17}-19)/8$. If the displacement is
+  $o(R^{3/11})$, the mean square oscillation on intervals of
+  radius $R^{4/11}$ tends to zero.
   [Alternating vertical and horizontal steps](STAIRCASE.md)
   exclude area near a transverse zero of a first-order width
   limit. For the indicated angular profiles, remaining zeros
@@ -818,6 +848,11 @@ second magnification.
 [AverageEdge.lean](AverageEdge.lean) checks localization of
 the minimizing slope, the section inequalities, the interval
 of gain and the balance of exponents in the averaged cut.
+[SlabGrowth.lean](SlabGrowth.lean) checks the two-scale powers,
+triangle estimate and the lower cutoff for the growth exponent.
+[SlabEnvelope.lean](SlabEnvelope.lean) checks normalization and
+iteration, the logarithmic lower bound from a tail comparison,
+the window exponents and the estimates for nested chords.
 [Staircase.lean](Staircase.lean) checks the sum over a finite
 chain, the step obstruction and the identities for a flat
 interval in the limiting graph.

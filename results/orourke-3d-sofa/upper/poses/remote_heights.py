@@ -1,5 +1,7 @@
 """Integer height codes and the finite sum in REMOTE_HEIGHTS.md.
 
+Pass faces=True to use the shorter 12-chart code in REMOTE_FACES.md.
+
 The coefficient formula counts every height code, including repetitions of
 the same material set. This is an asymptotic construction. Even for n = 1
 the direct witness in remote_grid.py is much cheaper than the sum.
@@ -29,11 +31,11 @@ class Chart(NamedTuple):
                 yield a, b
 
 
-def charts(n):
+def charts(n, *, faces=False):
     if n < 1:
         raise ValueError("positive grid size required")
     for k in product((-1, 0, 1), repeat=3):
-        if not any(k):
+        if not any(k) or (faces and sum(map(abs, k)) != 2):
             continue
         h = next(i for i in (1, 2, 0) if k[i])
         base = tuple(j for j in range(3) if j != h)
@@ -45,17 +47,20 @@ def charts(n):
         yield Chart(k, h, base, *intervals)
 
 
-def code_count(n):
+def code_count(n, *, faces=False):
     if n < 1:
         raise ValueError("positive grid size required")
+    if faces:
+        size = 104*n*n-32*n
+        return (n+1)**12 * min(n+1, 11)**(size-12)
     return (39*n+1)**26 * 7**(242*n*n-104*n-18)
 
 
-def height_map(chart, points):
+def height_map(chart, points, slope=3):
     """Maximal height above each site of the rectangular base.
 
     A pair of one-dimensional passes along each axis propagates the
-    envelope with cost three per step. Missing columns start at -infinity.
+    envelope with the specified cost per step. Missing columns start at -infinity.
     """
     a, b = chart.rows, chart.columns
     values = {}
@@ -67,22 +72,34 @@ def height_map(chart, points):
             for y in reversed(b) if dy < 0 else b:
                 u = values.get((x-dx, y-dy))
                 if u is not None:
-                    values[x, y] = max(values.get((x, y), u-3), u-3)
+                    values[x, y] = max(values.get((x, y), u-slope), u-slope)
     return values
 
 
-def encode(n, points):
+def digit_range(n, chart, old, faces):
+    """Smallest symbol and radix. Clipped face heights need only n+1 values."""
+    if faces:
+        if old is None or n <= 10:
+            return (-1 if chart.direction[chart.height_axis] > 0 else -n), n+1
+        return old-5, 11
+    return (-33*n, 39*n+1) if old is None else (old-3, 7)
+
+
+def encode(n, points, *, faces=False):
     """Canonical code of a nonempty set. Decoding returns its cone hull."""
     pts = set(points)
     if not pts or not pts.issubset(set(sites(n))):
         raise ValueError("expected a nonempty subset of the material grid")
     digits = []
-    for chart in charts(n):
-        table = height_map(chart, pts)
+    for chart in charts(n, faces=faces):
+        table = height_map(chart, pts, 5 if faces else 3)
         old = None
         for w in chart.snake():
             f = table[w]
-            digit, base = (f+33*n, 39*n+1) if old is None else (f-old+3, 7)
+            if faces:
+                f = max(f, digit_range(n, chart, None, True)[0])
+            start, base = digit_range(n, chart, old, faces)
+            digit = f-start
             if not 0 <= digit < base:
                 raise ArithmeticError("invalid height difference")
             digits.append((digit, base))
@@ -93,21 +110,18 @@ def encode(n, points):
     return number
 
 
-def decode(n, number):
+def decode(n, number, *, faces=False):
     """Each word is allowed. Only its induced mask matters in the sum."""
-    if not 0 <= number < code_count(n):
+    if not 0 <= number < code_count(n, faces=faces):
         raise ValueError("height code out of range")
     result = set(sites(n))
-    for chart in charts(n):
+    for chart in charts(n, faces=faces):
         table = {}
         old = None
         for w in chart.snake():
-            if old is None:
-                number, digit = divmod(number, 39*n+1)
-                old = digit - 33*n
-            else:
-                number, digit = divmod(number, 7)
-                old += digit-3
+            start, base = digit_range(n, chart, old, faces)
+            number, digit = divmod(number, base)
+            old = start+digit
             table[w] = old
         keep = set()
         for p in result:
@@ -136,10 +150,10 @@ def components(points):
         yield members
 
 
-def weight(n, number, accept):
+def weight(n, number, accept, *, faces=False):
     """Sum the terms from a single code, grouping equal rooted components."""
-    base = 1 + 6*n**3*code_count(n)
-    return sum(len(s)*base**len(s) for s in components(decode(n, number)) if accept(s))
+    base = 1 + 6*n**3*code_count(n, faces=faces)
+    return sum(len(s)*base**len(s) for s in components(decode(n, number, faces=faces)) if accept(s))
 
 
 def leading_power(total, base):
@@ -153,20 +167,21 @@ def leading_power(total, base):
     return power
 
 
-def arithmetic_coefficient(n):
+def arithmetic_coefficient(n, *, faces=False):
     """Literal finite sum, unsuitable for direct numerical evaluation."""
-    words = code_count(n)
+    words = code_count(n, faces=faces)
     base = 1 + 6*n**3*words
     def accept(points):
         return find_walk(n, points) is not None
-    return leading_power(sum(weight(n, i, accept) for i in range(words)), base)
+    return leading_power(sum(weight(n, i, accept, faces=faces) for i in range(words)), base)
 
 
 if __name__ == "__main__":
-    for level in (1, 2):
+    for level in (1, 2, 3, 4):
         points, _ = small_witness(level)
-        word = encode(level, points)
-        if decode(level, word) != points:
-            raise ArithmeticError("small witness is not saturated")
-        print(f"n = {level}, {len(points)} sites, "
-              f"{(code_count(level)-1).bit_length()} bits in the code space")
+        for faces in (False, True):
+            word = encode(level, points, faces=faces)
+            if decode(level, word, faces=faces) != points:
+                raise ArithmeticError("small witness is not saturated")
+            print(f"n = {level}, {len(points)} sites, {12 if faces else 26} directions, "
+                  f"{(code_count(level, faces=faces)-1).bit_length()} bits in the code space")

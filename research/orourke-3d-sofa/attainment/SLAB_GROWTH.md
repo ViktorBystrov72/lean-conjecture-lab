@@ -35,6 +35,11 @@ In particular a bounded transverse displacement on the whole line
 forces the first case. The same is true for $F(R)=O(R^{1/5})$.
 A tilted straight line in an unaligned frame has exponent one.
 
+The [critical exponent and oscillation estimates](SLAB_ENVELOPE.md)
+keep the dependence on the displacement amplitude. They give a
+lower bound up to a power of the logarithm at the critical exponent
+and control the mean square oscillation on expanding intervals.
+
 The proof compares two rates at infinity in the *same* magnification.
 The upper estimate uses a cut on one square with losses controlled
 by projected area in a second, arbitrarily large square. For the

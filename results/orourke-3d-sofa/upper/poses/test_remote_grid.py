@@ -1,4 +1,4 @@
-"""Independent integer audits of REMOTE_GRID.md and its two small motions.
+"""Independent integer audits of REMOTE_GRID.md and the small motions.
 
 Run with python3 test_remote_grid.py. The interval audit uses degree-two
 Bernstein coefficients. It tests every time of each segment without the
@@ -9,6 +9,7 @@ from fractions import Fraction
 from itertools import product
 import random
 import unittest
+from unittest.mock import patch
 
 import remote_grid as grid
 from remote_motion import Passage
@@ -151,6 +152,23 @@ class GridChecks(unittest.TestCase):
                 seen[j].add(child)
         self.assertEqual(seen, [{True, False}]*3)
 
+    def test_fourth_cut_interface(self):
+        # The full run is separate. Verify dispatch and that the wrapper
+        # rejects incomplete proof transcripts even after a successful exit.
+        with patch.object(grid, "_run_cuts") as run:
+            for bad in (0, 9, 1.5, True):
+                with self.assertRaises(ValueError):
+                    grid.check_fourth_cut(bad)
+            run.assert_not_called()
+            run.return_value = "level 4 target 246 cells 131072000\nA(4) <= 245\n"
+            with self.assertRaises(ArithmeticError):
+                grid.check_fourth_cut(4)
+            run.assert_called_once_with("--fourth", "4")
+        with patch.object(grid, "check_fourth_cut") as check:
+            pts, path = grid.coefficient(4, workers=3)
+            check.assert_called_once_with(3)
+            self.assertEqual((len(pts), len(path)), (245, 683))
+
     def test_invalid_walks(self):
         self.assertTrue(grid.connected({(0, 0, 0), (1, 1, 1)}))
         self.assertFalse(grid.connected({(0, 0, 0), (2, 1, 1)}))
@@ -207,10 +225,12 @@ class GridChecks(unittest.TestCase):
                 self.assertEqual(a, b)
 
     def test_complete_motions(self):
-        for n, count in ((1, 6), (2, 44)):
+        for n, count in ((1, 6), (2, 44), (3, 120), (4, 245)):
             pts, walk = grid.small_witness(n)
             self.assertEqual(len(pts), count)
             p = Passage(n, pts, walk)
+            self.assertEqual(len(walk), 683 if n == 4 else 120*n - 1)
+            self.assertEqual(len(p.segments), 1368 if n == 4 else 240*n)
             self.assertEqual(p.volume(), grid.enclosure(n, count)[0])
             self.audit_whole_passage(p)
         # The same junction may also be used to return and switch again.

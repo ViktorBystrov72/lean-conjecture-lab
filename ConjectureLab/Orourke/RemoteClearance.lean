@@ -88,16 +88,17 @@ lemma long_enough (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
     (hs : w = 1-2*r) (he : w*L = M+2*r) : 6 ≤ L := by
   exact le_of_mul_le_mul_left (by linarith : w*6 ≤ w*L) hw
 
-theorem eroded_corridor (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
+theorem eroded_corridor_pos (hM : 0 < M) (hr : 0 ≤ r) (hw : 0 < w)
     (hs : w = 1-2*r) (he : w*L = M+2*r) (p : P) :
     safe r (corridor M) (shift r w p) ↔ corridor L p := by
-  rw [corridor_iff (long_enough hM hr hw hs he)]
+  have hL : 0 < L := pos_of_mul_pos_right (by linarith : 0 < w*L) hw.le
+  rw [corridor_iff_pos hL]
   constructor
   · intro h
     have test (a b c : ℝ) (ha : 0 ≤ a ∧ a ≤ 2*r) (hb : 0 ≤ b ∧ b ≤ 2*r)
         (hc : 0 ≤ c ∧ c ≤ 2*r) :
         Translation.Fits M (w*p 0+a) (w*p 1+b) (w*p 2+c) :=
-      (corridor_iff hM _).mp (h (w*p 0+a) (w*p 1+b) (w*p 2+c)
+      (corridor_iff_pos hM _).mp (h (w*p 0+a) (w*p 1+b) (w*p 2+c)
         (by unfold shift; linarith) (by unfold shift; linarith)
         (by unfold shift; linarith) (by unfold shift; linarith)
         (by unfold shift; linarith) (by unfold shift; linarith))
@@ -113,7 +114,7 @@ theorem eroded_corridor (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
     · exact u.imp (fun v => cancel _ _ (by linarith)) (fun v => cancel _ _ (by linarith))
   · rintro ⟨hx,hy,hy',hz,l,u⟩ x y z x₀ x₁ y₀ y₁ z₀ z₁
     unfold shift at *
-    apply (corridor_iff hM _).mpr
+    apply (corridor_iff_pos hM _).mpr
     change Translation.Fits M x y z
     have mul {a b : ℝ} (h : a ≤ b) := mul_le_mul_of_nonneg_left h hw.le
     refine ⟨by linarith [mul hx],by linarith [mul hy],by linarith [mul hy'],
@@ -167,7 +168,7 @@ lemma exit_room (hw : 0 < w) (hs : w = 1-2*r) (he : w*L = M+2*r)
   have l : s ≤ z := by linarith [mul hz']
   exact ⟨⟨by linarith [mul hx],by linarith [mul hx'],by linarith,by linarith,hs₀.trans l⟩,l⟩
 
-theorem insert_margin (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
+theorem insert_margin_pos (hM : 0 < M) (hr : 0 ≤ r) (hw : 0 < w)
     (hs : w = 1-2*r) (he : w*L = M+2*r) (h : travels L B) : passes M r (copyAt w B) := by
   obtain ⟨g,t,ha,hz,hwk⟩ := h
   have ht : t ∈ legal L B := by simpa using hwk.somePath_mem 1
@@ -191,7 +192,7 @@ theorem insert_margin (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
     rintro _ ⟨q,hq,rfl⟩
     refine ⟨hq.1,?_⟩
     rintro _ ⟨p,hp,rfl⟩
-    rw [extend_at,eroded_corridor hM hr hw hs he]
+    rw [extend_at,eroded_corridor_pos hM hr hw hs he]
     exact hq.2 p hp
   refine ⟨_,_,?_,exit_room hw hs he hz 1 zero_le_one,first.symm.trans (mid.trans last)⟩
   intro p hp
@@ -223,10 +224,10 @@ lemma unscale_exit (hr : 0 ≤ r) (hw : 0 < w) (hs : w = 1-2*r)
   exact ⟨cancel _ _ (by linarith),cancel _ _ (by linarith),cancel _ _ (by linarith),
     cancel _ _ (by linarith),cancel _ _ (by linarith)⟩
 
-theorem passage_iff (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
+theorem passage_iff_pos (hM : 0 < M) (hr : 0 ≤ r) (hw : 0 < w)
     (hs : w = 1-2*r) (he : w*L = M+2*r) :
     passes M r (copyAt w B) ↔ travels L B := by
-  refine ⟨?_,insert_margin hM hr hw hs he⟩
+  refine ⟨?_,insert_margin_pos hM hr hw hs he⟩
   rintro ⟨g,t,ha,hz,path⟩
   refine ⟨inversePose r w g,inversePose r w t,?_,?_,
     (path.map (inverse_cont r w).continuousOn).mono ?_⟩
@@ -242,7 +243,7 @@ theorem passage_iff (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
     refine ⟨hq.1,?_⟩
     intro p hp
     have h := hq.2 _ (mem_image_of_mem _ hp)
-    rw [inverse_at r hw,eroded_corridor hM hr hw hs he] at h
+    rw [inverse_at r hw,eroded_corridor_pos hM hr hw hs he] at h
     exact h
 
 lemma uncopy (hw : 0 < w) (B : Set P) : copyAt w (copyAt w⁻¹ B) = B := by
@@ -254,7 +255,7 @@ lemma uncopy (hw : 0 < w) (B : Set P) : copyAt w (copyAt w⁻¹ B) = B := by
   · intro hp
     exact ⟨_,⟨p,hp,rfl⟩,smul_inv_smul₀ hw.ne' p⟩
 
-theorem volume_image (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
+theorem volume_image_pos (hM : 0 < M) (hr : 0 ≤ r) (hw : 0 < w)
     (hs : w = 1-2*r) (he : w*L = M+2*r) :
     volumesAt M r = (fun v => w^3*v) '' physicalVolumes L := by
   ext v
@@ -262,15 +263,34 @@ theorem volume_image (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
   · rintro ⟨B,hc,hb,hp,rfl⟩
     have h : Continuous (fun p : P => w⁻¹ • p) := by fun_prop
     have c : IsCompact (copyAt w⁻¹ B) := hc.image h
-    have p : travels L (copyAt w⁻¹ B) := (passage_iff hM hr hw hs he).mp
+    have p : travels L (copyAt w⁻¹ B) := (passage_iff_pos hM hr hw hs he).mp
       (by rwa [uncopy hw])
     refine ⟨_,⟨_,c,hb.image _ h.continuousOn,p,rfl⟩,?_⟩
     change w^3 * vol (copyAt w⁻¹ B) = vol B
     rw [← copy_volume c hw,uncopy hw]
   · rintro ⟨_,⟨B,hc,hb,hp,rfl⟩,rfl⟩
     have h : Continuous (fun p : P => w • p) := by fun_prop
-    exact ⟨_,hc.image h,hb.image _ h.continuousOn,insert_margin hM hr hw hs he hp,
+    exact ⟨_,hc.image h,hb.image _ h.continuousOn,insert_margin_pos hM hr hw hs he hp,
       copy_volume hc hw⟩
+
+theorem eroded_corridor (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
+    (hs : w = 1-2*r) (he : w*L = M+2*r) (p : P) :
+    safe r (corridor M) (shift r w p) ↔ corridor L p :=
+  eroded_corridor_pos (by linarith) hr hw hs he p
+
+theorem insert_margin (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
+    (hs : w = 1-2*r) (he : w*L = M+2*r) (h : travels L B) : passes M r (copyAt w B) :=
+  insert_margin_pos (by linarith) hr hw hs he h
+
+theorem passage_iff (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
+    (hs : w = 1-2*r) (he : w*L = M+2*r) :
+    passes M r (copyAt w B) ↔ travels L B :=
+  passage_iff_pos (by linarith) hr hw hs he
+
+theorem volume_image (hM : 6 ≤ M) (hr : 0 ≤ r) (hw : 0 < w)
+    (hs : w = 1-2*r) (he : w*L = M+2*r) :
+    volumesAt M r = (fun v => w^3*v) '' physicalVolumes L :=
+  volume_image_pos (by linarith) hr hw hs he
 
 /-- The protected volumes at any distant length form the scaled image of
 the ordinary volume set at the very same length. -/

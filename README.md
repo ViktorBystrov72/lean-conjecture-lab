@@ -8,7 +8,7 @@ Proofs and counterexamples to published mathematical questions. Each entry links
 | ---: | --- | --- | --- | --- |
 | 1 | [OEIS A250346](#oeis-a250346) · Arrays with bounded entries and multiplicity | [Proof of Hardin’s recurrence for every length and Barker’s generating function](results/oeis-a250346/) | [aiXiv:2612.04087](https://aixiv.online/abs/2612.04087) | ✅ [Recurrence](ConjectureLab/ShiftedArrays.lean) · [Generating function](ConjectureLab/ShiftedArraysSeries.lean) |
 | 2 | [Packing eighteen unit squares](#packing-eighteen-unit-squares) | Minimum container side $(7+\sqrt{7})/2$ · [Independent verification](research/pack-18-squares/follow-up/endpoint.md) | [aiXiv:2612.04117](https://aixiv.online/abs/2612.04117) | ✅ [Minimum for arbitrary real rotations](ConjectureLab/SquarePacking18.lean) |
-| 3 | [O’Rourke’s three-dimensional sofa](#orourkes-three-dimensional-sofa) · Two distant turns | [Exact series for the volume supremum](results/orourke-3d-sofa/) for $M\ge6$ | — | ✅ [Series and error bound](ConjectureLab/Orourke/Distant.lean) · 🟢 [Numerical bounds](results/orourke-3d-sofa/#numerical-bounds) |
+| 3 | [O’Rourke’s three-dimensional sofa](#orourkes-three-dimensional-sofa) · Two distant turns | [Exact series for the volume supremum](results/orourke-3d-sofa/) for $M\ge16/3$ | — | ✅ [Series at six](ConjectureLab/Orourke/Distant.lean) and [transfer for $M\ge\sqrt{33}$](results/orourke-3d-sofa/upper/RemoteRigidTube.lean) · 🟢 [Extension to $16/3$](results/orourke-3d-sofa/upper/REMOTE_SEPARATION.md) and [numerical bounds](results/orourke-3d-sofa/#numerical-bounds) |
 | 4 | [OEIS A250351](#oeis-a250351) · Shifted intervals of any width | [All 14 empirical formulas](results/oeis-a250351/#the-14-oeis-formulas) · Sharp row cutoff and cubic algorithm · Column recurrences of order $3\cdot 2^{k-2}$ for $k\ge2$ | — | ✅ [Row and column theorems, stabilization, both determinant signs, all 14 formulas and minimal orders for widths 1–7](results/oeis-a250351/#lean) |
 
 ### Verification symbols
@@ -85,7 +85,7 @@ The full check generates about 870 MiB of proof hints and takes many CPU hours. 
 
 <img src="results/orourke-3d-sofa/corridor.svg" width="560" alt="The corridor turns from the x direction into the y direction, runs a clear length M, then turns upward along z.">
 
-**For every $M\ge6$ the same computable series gives the supremum $V$.** At entry every passing body fits in a $6\times1\times1$ box. Divide this box into cubes of side $1/n$. Let $A_n$ be the size of the largest connected selection that passes a [finite test on rotations](results/orourke-3d-sofa/upper/REMOTE_GRID.md#definition-of-the-integers). Every passage gives a selection of at most $A_n$ cubes. Shrinking a largest selection by the factor $n/(n+4)$ gives a body with a continuous passage.
+**For every $M\ge16/3$ the same computable series gives the supremum $V$.** First take $M=6$. At entry every passing body fits in a $6\times1\times1$ box. Divide this box into cubes of side $1/n$. Let $A_n$ be the size of the largest connected selection that passes a [finite test on rotations](results/orourke-3d-sofa/upper/REMOTE_GRID.md#definition-of-the-integers). Every passage at six gives a selection of at most $A_n$ cubes. Shrinking a largest selection by the factor $n/(n+4)$ gives a body with a continuous passage.
 
 $$
 \frac{A_n}{(n+4)^3}\le V\le\frac{A_n}{n^3},
@@ -93,11 +93,15 @@ $$
 V=6-\sum_{k=0}^{\infty}\frac{8A_{2^k}-A_{2^{k+1}}}{8^{k+1}}.
 $$
 
-The gap is at most $72/n$. Separate geometric estimates and computer checks give $1.9254401072553100\ldots\le V\le 2.25$. [Extending Khy Bolt’s gap-four construction](research/orourke-3d-sofa/attainment/BOLT_EXTENSION.md) gives the stronger lower bound $V>1.929463$ using the published passage.
+The gap is at most $72/n$. Lean verifies the [original series](ConjectureLab/Orourke/Distant.lean) for $M\ge6$ and [transfer](results/orourke-3d-sofa/upper/RemoteRigidTube.lean) for $M\ge\sqrt{33}$. A [computer-assisted diameter bound](results/orourke-3d-sofa/upper/REMOTE_SEPARATION.md) extends the formula to $M\ge16/3$.
 
-**Attainment remains open.** Can a body of volume exactly $V$ make both turns by a continuous motion? The [research notes](research/orourke-3d-sofa/attainment/) describe the remaining obstructions and give partial results with their checks.
+Two separate geometric estimates give **$1.929463<V\le 2.19$**. The lower bound [extends Khy Bolt’s published gap-four passage](research/orourke-3d-sofa/attainment/BOLT_EXTENSION.md). The [upper bound](results/orourke-3d-sofa/upper/REMOTE_EXPOSURE.md) compares parallel sections at the instant the two arms of the corridor meet on one of them.
 
-[Result and proof](results/orourke-3d-sofa/) · [Paper (PDF)](results/orourke-3d-sofa/orourke-distant-turns.pdf) · [Lean theorem](ConjectureLab/Orourke/Distant.lean) · [Numerical checks](results/orourke-3d-sofa/#numerical-bounds)
+**What happens for closer turns?** At clear length four we have $V\le O(4)\le V(4)\le W(4)\le2.30$. The [upper bound](results/orourke-3d-sofa/upper/NEARBY.md) applies for every $M\ge3$. The [one-sided limits](results/orourke-3d-sofa/upper/REMOTE_LIMITS.md) identify the open supremum $O(M)$ and relaxed maximum $W(M)$ for every $M>0$. A [finite search](results/orourke-3d-sofa/upper/REMOTE_ENCLOSURES.md) computes the critical length for a prescribed normalized volume with a certified error. Whether $V(4)=V$ remains open.
+
+**Attainment remains open.** Can a body of volume exactly $V$ make both turns by a continuous motion? [All smaller volumes](results/orourke-3d-sofa/upper/REMOTE_VOLUME_SETS.md) occur. At six, [finite time tables](results/orourke-3d-sofa/upper/REMOTE_TIMED.md) characterize attainment by a common bound on changes of pose at each accuracy, valid at every dyadic resolution. The [research notes](research/orourke-3d-sofa/attainment/) describe the remaining obstructions.
+
+[Result and proof](results/orourke-3d-sofa/) · [Research history and open questions](results/orourke-3d-sofa/PROGRESS.md) · [Paper (PDF)](results/orourke-3d-sofa/orourke-distant-turns.pdf) · [Lean theorem](ConjectureLab/Orourke/Distant.lean) · [Numerical checks](results/orourke-3d-sofa/#numerical-bounds)
 
 To verify the series from the repository root with Elan and Python 3.9 or later, run
 

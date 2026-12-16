@@ -1,11 +1,12 @@
 """Finite integer coefficients for the distant-turn volume series.
 
-The two small witnesses and the A(2) cut are fast. The general algorithm
-is a reference implementation of the definition, exponential in n**3.
+Small witnesses are quick to check. The cut proofs take longer.
+The general algorithm implements the definition in exponential time.
 No endpoint sampling is used to justify the motion inside rotation cells.
 See REMOTE_GRID.md for the interpolation proof and the error bound.
 """
 
+import argparse
 from fractions import Fraction
 from itertools import combinations, product
 import os
@@ -164,13 +165,60 @@ def find_walk(n, points):
     return None
 
 
+def fourth_witness():
+    """A 245-site walk. The two turns use different rolls of the same material."""
+    rows = [
+        ("#######......#######....", ".#######....#######.....",
+         ".##################.....", "..################......"),
+        ("#######......#######....", ".#######....#######.....",
+         ".##################.....", "..################......"),
+        ("#######......#######....", ".#######....#######.....",
+         ".##################.....", "..###############......."),
+        ("#######......#######....", ".#######....#######.....",
+         ".#################......", "..###############......."),
+    ]
+    points = {(s, y, z) for s, y, z in sites(4) if rows[y][z][s] == "#"}
+    lower = [
+        (320, 1, 1, 1), (320, 319, 39, 39), (320, 319, 121, 121),
+        (320, 317, 123, 119), (320, 319, 125, 119), (320, 317, 127, 117),
+        (320, 319, 129, 117), (320, 315, 133, 113), (320, 317, 135, 113),
+        (320, 313, 139, 109), (320, 317, 171, 119), (320, 315, 173, 121),
+        (320, 317, 219, 169), (320, 265, 265, 319),
+    ]
+    upper = [
+        (319, 267, 267, 320), (315, 319, 319, 320), (313, 319, 320, 319),
+        (15, 319, 320, 21), (-121, 319, 320, 121), (-113, 315, 320, 129),
+        (-115, 281, 320, 123), (-133, 267, 320, 139), (-297, 299, 320, 299),
+    ]
+    walk = []
+    for label, knots in enumerate((lower, upper)):
+        walk.append((label, knots[0]))
+        for a, b in zip(knots, knots[1:]):
+            if a.index(320) != b.index(320):
+                walk.append((label, b))
+                continue
+            # Round the displacement in steps of two. Ties go away
+            # from the first center, also for decreasing coordinates.
+            steps = max(abs(y-x) for x, y in zip(a, b))//2
+            for i in range(1, steps+1):
+                q = tuple(x + (2 if y >= x else -2)*((abs(y-x)*i+steps)//(2*steps))
+                          for x, y in zip(a, b))
+                walk.append((label, q))
+    return points, walk
+
+
 def small_witness(n):
-    """Two planar turns with an axial roll, encoded as a walk of cells."""
-    if n not in (1, 2):
-        raise ValueError("only the first two levels have built-in witnesses")
+    """Two turns with an axial roll, encoded as a walk of cells."""
+    if n not in (1, 2, 3, 4):
+        raise ValueError("only the first four levels have built-in witnesses")
+    if n == 4:
+        return fourth_witness()
     points = set(sites(n))
     if n == 2:
         points -= set(product((0, 11), (0,), (0, 1)))
+    if n == 3:
+        rows = [range(2, 15), range(1, 16), (*range(6), *range(11, 17))]
+        points = {p for p in points if p[0] in rows[p[1]]}
     m = 80 * n
     odd = range(1, m, 2)
     walk = [(0, (m, 1, 1, d)) for d in odd]
@@ -179,15 +227,21 @@ def small_witness(n):
     return points, walk
 
 
-def coefficient(n):
+def coefficient(n, *, workers=1):
     """Return an optimizing site set and a walk. Use only for tiny n."""
     if n < 1:
         raise ValueError("positive grid size required")
-    if n <= 2:
+    if n <= 4:
         points, walk = small_witness(n)
         rotation_legs(n, points, walk)
         if n == 2:
             check_second_cut()
+        if n == 3:
+            check_third_cut()
+        if n == 4:
+            check_fourth_cut(workers)
+        if len(points) != (6, 44, 120, 245)[n-1]:
+            raise ArithmeticError("witness and upper bound disagree")
         return points, walk
     grid = tuple(sites(n))
     for size in range(len(grid), 0, -1):
@@ -214,6 +268,44 @@ def check_second_cut():
     return out
 
 
+def _run_cuts(*options):
+    source = Path(__file__).with_name("remote_grid_cuts.cpp")
+    with TemporaryDirectory() as work:
+        binary = Path(work) / "cuts"
+        subprocess.run([os.environ.get("CXX", "c++"), "-std=c++17", "-O3",
+                        "-pthread", source, "-o", binary], check=True)
+        return subprocess.check_output([binary, *options], text=True)
+
+
+def check_third_cut(direct=False):
+    """Exclude 121 sites with seven sections of the lower arc."""
+    out = _run_cuts("--third-direct" if direct else "--third")
+    lines = out.splitlines()
+    if (lines[:2] != ["level 3 target 121 cells 55296000",
+                      "x y kept generated maximal remaining largest"]
+            or len(lines) != 10 or lines[-2].split()[-2:] != ["0", "0"]
+            or lines[-1] != "A(3) <= 120"):
+        raise ArithmeticError(f"unexpected third cut\n{out}")
+    return out
+
+
+def check_fourth_cut(workers=1):
+    """Exclude 246 sites using sections and walks. This is a long computation."""
+    if type(workers) is not int or not 1 <= workers <= 8:
+        raise ValueError("expected 1 through 8 workers")
+    out = _run_cuts("--fourth", str(workers))
+    lines = out.splitlines()
+    stages = ["supported", "pair", "three", "four", "five", "six", "seven",
+              "orbits", "lower", "decreasing", "increasing",
+              "upper", "decreasing", "increasing"]
+    if (lines[:2] != ["level 4 target 246 cells 131072000",
+                      "x y kept generated maximal"]
+            or [s.partition(" ")[0] for s in lines[9:-1]] != stages
+            or lines[-2:] != ["increasing 0 0", "A(4) <= 245"]):
+        raise ArithmeticError(f"unexpected fourth cut\n{out}")
+    return out
+
+
 def enclosure(n, count):
     if n <= 0 or not 0 < count <= 6 * n**3:
         raise ValueError("invalid coefficient")
@@ -221,8 +313,15 @@ def enclosure(n, count):
 
 
 if __name__ == "__main__":
-    for n in (1, 2):
-        points, walk = coefficient(n)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--third", action="store_true",
+                        help="also run the larger seven-section proof at level three")
+    parser.add_argument("--fourth", nargs="?", const=1, type=int, choices=range(1, 9),
+                        metavar="WORKERS", help="check through level four (slow, 1 to 8 workers)")
+    args = parser.parse_args()
+    last = 4 if args.fourth else 3 if args.third else 2
+    for n in range(1, last+1):
+        points, walk = coefficient(n, workers=args.fourth or 1)
         legs = rotation_legs(n, points, walk)
         lo, hi = enclosure(n, len(points))
         print(f"A({n}) = {len(points)}, {len(walk)} nodes, {len(legs)} legs,"

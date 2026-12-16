@@ -59,9 +59,9 @@ lemma upper_cont (M : ℝ) : Continuous (upper M) := by
   · change Continuous (fun p : P => max |1-p 2| (p 1-(M+1)))
     fun_prop
 
-lemma nonnegative (hM : 6 ≤ M) (h : corridor M p) (i : Fin 3) :
+lemma nonnegative_pos (hM : 0 < M) (h : corridor M p) (i : Fin 3) :
     0 ≤ lower M p i ∧ 0 ≤ upper M p i := by
-  obtain ⟨x,y,y',z,_⟩ := (corridor_iff hM p).mp h
+  obtain ⟨x,y,y',z,_⟩ := (corridor_iff_pos hM p).mp h
   fin_cases i
   · exact ⟨le_max_of_le_left (abs_nonneg _),sub_nonneg.mpr x⟩
   · exact ⟨le_min y (le_max_of_le_left (abs_nonneg _)),
@@ -90,9 +90,9 @@ lemma split_y (h : adjusted M r p v) :
     b.trans (sub_le_sub (min_le_left _ _) le_rfl),
     b.trans (sub_le_sub (min_le_right _ _) le_rfl)⟩
 
-lemma safe_shift (hM : 6 ≤ M) (hp : corridor M p) (h : adjusted M r p v) :
+lemma safe_shift_pos (hM : 0 < M) (hp : corridor M p) (h : adjusted M r p v) :
     safe r (corridor M) (p+v) := by
-  obtain ⟨_,_,_,_,l,u⟩ := (corridor_iff hM _).mp hp
+  obtain ⟨_,_,_,_,l,u⟩ := (corridor_iff_pos hM _).mp hp
   obtain ⟨y,a,z,b⟩ := split_y h
   have left : r ≤ p 0+v 0 ∨ r ≤ 1-p 1+ -v 1 :=
     gate (l.imp_right sub_nonneg.mpr) (h 0).1 (by rw [← sub_eq_add_neg]; exact b)
@@ -102,7 +102,7 @@ lemma safe_shift (hM : 6 ≤ M) (hp : corridor M p) (h : adjusted M r p v) :
   have t : r ≤ p 2+v 2 := (h 2).1
   intro X Y Z x₀ x₁ y₀ y₁ z₀ z₁
   simp only [Pi.add_apply] at x₀ x₁ y₀ y₁ z₀ z₁
-  apply (corridor_iff hM _).mpr
+  apply (corridor_iff_pos hM _).mpr
   change Translation.Fits M X Y Z
   refine ⟨by linarith,by linarith,by linarith,by linarith,?_,?_⟩
   · exact left.imp (fun v => by linarith) (fun v => by linarith)
@@ -133,7 +133,7 @@ lemma corrected_apply (M r : ℝ) (B : Set P) (g : MatrixPose) (x : P) :
     applyPose (corrected M r B g) x = applyPose g x + moveBy M r B g := by
   simp only [corrected,applyPose,add_assoc]
 
-lemma balance (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B)
+lemma balance_pos (hM : 0 < M) (hr : 0 ≤ r) (hc : IsCompact B)
     (hg : g ∈ spaced M r B) {x : P} (hx : x ∈ B) :
     adjusted M r (applyPose g x) (moveBy M r B g) ∧
     ∀ i, -r ≤ moveBy M r B g i ∧ moveBy M r B g i ≤ r := by
@@ -147,8 +147,8 @@ lemma balance (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B)
     change lower M (applyPose g y) i = lowScore M B g i at he
     have hl : lowScore M B g i ≤ lower M (applyPose g x) i :=
       csInf_le hh.bddBelow ⟨x,hx,rfl⟩
-    have hn : 0 ≤ lowScore M B g i := he ▸ (nonnegative hM (hg.1.2 y hy) i).1
-    have hu := (nonnegative hM (hg.1.2 x hx) i).2
+    have hn : 0 ≤ lowScore M B g i := he ▸ (nonnegative_pos hM (hg.1.2 y hy) i).1
+    have hu := (nonnegative_pos hM (hg.1.2 x hx) i).2
     have hsum := hg.2 y hy x hx i
     rw [he] at hsum
     unfold moveBy
@@ -158,17 +158,17 @@ lemma balance (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B)
     exact max_le (by linarith) (by linarith)
   exact ⟨fun i => ⟨(aux i).1,(aux i).2.1⟩,fun i => (aux i).2.2⟩
 
-theorem corrected_guard (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B)
+theorem corrected_guard_pos (hM : 0 < M) (hr : 0 ≤ r) (hc : IsCompact B)
     (hg : g ∈ spaced M r B) : corrected M r B g ∈ guard M r B := by
   refine ⟨hg.1.1,?_⟩
   intro p hp
   rw [corrected_apply]
-  exact safe_shift hM (hg.1.2 p hp) (balance hM hr hc hg hp).1
+  exact safe_shift_pos hM (hg.1.2 p hp) (balance_pos hM hr hc hg hp).1
 
 def firstArm (s : ℝ) (q : P) :=
   q 0 ≤ 1-s ∧ 0 ≤ q 1 ∧ q 1 ≤ 1 ∧ 0 ≤ q 2 ∧ q 2 ≤ 1
 
-lemma adjust_entry (hM : 6 ≤ M) (ha : inlet p) (h : adjusted M r p v) :
+lemma adjust_entry_pos (hM : 0 < M) (ha : inlet p) (h : adjusted M r p v) :
     safe r (firstArm 0) (p+v) := by
   obtain ⟨a,_,_,b⟩ := split_y h
   obtain ⟨x,y,y',z,z'⟩ := ha
@@ -182,7 +182,7 @@ lemma adjust_entry (hM : 6 ≤ M) (ha : inlet p) (h : adjusted M r p v) :
   change X ≤ 1-0 ∧ 0 ≤ Y ∧ Y ≤ 1 ∧ 0 ≤ Z ∧ Z ≤ 1
   exact ⟨by linarith,by linarith,by linarith,by linarith,by linarith⟩
 
-lemma adjust_exit (hM : 6 ≤ M) (hz : outlet M p) (hs : 1 ≤ p 2)
+lemma adjust_exit_pos (hM : 0 < M) (hz : outlet M p) (hs : 1 ≤ p 2)
     (h : adjusted M r p v) : safe r (outlet M) (p+v) := by
   obtain ⟨_,a,b,_⟩ := split_y h
   obtain ⟨x,_,y,_,_⟩ := hz
@@ -196,7 +196,7 @@ lemma adjust_exit (hM : 6 ≤ M) (hz : outlet M p) (hs : 1 ≤ p 2)
   change 0 ≤ X ∧ X ≤ 1 ∧ M+1 ≤ Y ∧ Y ≤ M+2 ∧ 0 ≤ Z
   exact ⟨by linarith,by linarith,by linarith,by linarith,by linarith⟩
 
-lemma first_slide (hM : 6 ≤ M) (hg : g.1 ∈ SO)
+lemma first_slide_pos (hM : 0 < M) (hg : g.1 ∈ SO)
     (ha : ∀ p ∈ B, safe r (firstArm 0) (applyPose g p)) :
     JoinedIn (guard M r B) g (back g 1) ∧
       ∀ p ∈ B, safe r inlet (applyPose (back g 1) p) := by
@@ -221,7 +221,7 @@ lemma first_slide (hM : 6 ≤ M) (hg : g.1 ∈ SO)
   · intro p hp
     exact safe_mono (step 1 p hp) (fun _ h => ⟨h.1.trans (by linarith),h.2⟩)
 
-theorem redistribute (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B)
+theorem redistribute_pos (hM : 0 < M) (hr : 0 ≤ r) (hc : IsCompact B)
     (h : passesApart M r B) : passes M r B := by
   obtain ⟨g,t,ha,hz,hs,path⟩ := h
   have hg : g ∈ spaced M r B := by simpa using path.somePath_mem 0
@@ -229,25 +229,25 @@ theorem redistribute (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B)
   have hin : ∀ x ∈ B, safe r (firstArm 0) (applyPose (corrected M r B g) x) := by
     intro x hx
     rw [corrected_apply]
-    exact adjust_entry hM (ha x hx) (balance hM hr hc hg hx).1
+    exact adjust_entry_pos hM (ha x hx) (balance_pos hM hr hc hg hx).1
   have hout : ∀ x ∈ B, safe r (outlet M) (applyPose (corrected M r B t) x) := by
     intro x hx
     rw [corrected_apply]
-    exact adjust_exit hM (hz x hx) (hs x hx) (balance hM hr hc ht hx).1
-  obtain ⟨a,b⟩ := first_slide hM (corrected_guard hM hr hc hg).1 hin
-  obtain ⟨c,d⟩ := slide_protected (corrected_guard hM hr hc ht).1 hout
+    exact adjust_exit_pos hM (hz x hx) (hs x hx) (balance_pos hM hr hc ht hx).1
+  obtain ⟨a,b⟩ := first_slide_pos hM (corrected_guard_pos hM hr hc hg).1 hin
+  obtain ⟨c,d⟩ := slide_protected (corrected_guard_pos hM hr hc ht).1 hout
   refine ⟨_,_,b,d,a.symm.trans (JoinedIn.trans ?_ c)⟩
   refine (path.map (corrected_cont M r hc).continuousOn).mono ?_
   rintro _ ⟨u,hu,rfl⟩
-  exact corrected_guard hM hr hc hu
+  exact corrected_guard_pos hM hr hc hu
 
-lemma safe_scores (hM : 6 ≤ M) (hr : 0 ≤ r) (h : safe r (corridor M) p) (i : Fin 3) :
+lemma safe_scores_pos (hM : 0 < M) (hr : 0 ≤ r) (h : safe r (corridor M) p) (i : Fin 3) :
     r ≤ lower M p i ∧ r ≤ upper M p i := by
   have hl : Translation.Fits M (p 0-r) (p 1+r) (p 2-r) :=
-    (corridor_iff hM _).mp (h _ _ _ le_rfl (by linarith) (by linarith) le_rfl le_rfl
+    (corridor_iff_pos hM _).mp (h _ _ _ le_rfl (by linarith) (by linarith) le_rfl le_rfl
       (by linarith))
   have hu : Translation.Fits M (p 0+r) (p 1-r) (p 2+r) :=
-    (corridor_iff hM _).mp (h _ _ _ (by linarith) le_rfl le_rfl (by linarith)
+    (corridor_iff_pos hM _).mp (h _ _ _ (by linarith) le_rfl le_rfl (by linarith)
       (by linarith) le_rfl)
   obtain ⟨_,_,y',z,l,_⟩ := hl
   obtain ⟨x,y,_,_,_,u⟩ := hu
@@ -265,9 +265,9 @@ lemma safe_scores (hM : 6 ≤ M) (hr : 0 ≤ r) (h : safe r (corridor M) p) (i :
   · rw [max_comm] at b
     exact ⟨show r ≤ p 2 by linarith,b.trans (max_le_max (le_abs_self _) le_rfl)⟩
 
-theorem spaced_iff (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B) :
+theorem spaced_iff_pos (hM : 0 < M) (hr : 0 ≤ r) (hc : IsCompact B) :
     passesApart M r B ↔ passes M r B := by
-  refine ⟨redistribute hM hr hc,?_⟩
+  refine ⟨redistribute_pos hM hr hc,?_⟩
   rintro ⟨g,t,ha,hz,path⟩
   refine ⟨g,t,fun x hx => at_center hr (ha x hx),fun x hx => (at_center hr (hz x hx)).1,
     fun x hx => (at_center hr (hz x hx)).2,path.mono ?_⟩
@@ -275,19 +275,67 @@ theorem spaced_iff (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B) :
   refine ⟨⟨hs.1,fun x hx => at_center hr (hs.2 x hx)⟩,?_⟩
   intro x hx y hy i
   rw [two_mul]
-  exact add_le_add (safe_scores hM hr (hs.2 x hx) i).1 (safe_scores hM hr (hs.2 y hy) i).2
+  exact add_le_add (safe_scores_pos hM hr (hs.2 x hx) i).1 (safe_scores_pos hM hr (hs.2 y hy) i).2
 
 def spacedVolumes (M r : ℝ) : Set ℝ :=
   {v | ∃ B, IsCompact B ∧ IsConnected B ∧ passesApart M r B ∧ vol B = v}
 
-theorem spaced_volumes (hM : 6 ≤ M) (hr : 0 ≤ r) :
+theorem spaced_volumes_pos (hM : 0 < M) (hr : 0 ≤ r) :
     spacedVolumes M r = volumesAt M r := by
   ext v
   constructor
   · rintro ⟨B,hc,hb,h,hv⟩
-    exact ⟨B,hc,hb,(spaced_iff hM hr hc).mp h,hv⟩
+    exact ⟨B,hc,hb,(spaced_iff_pos hM hr hc).mp h,hv⟩
   · rintro ⟨B,hc,hb,h,hv⟩
-    exact ⟨B,hc,hb,(spaced_iff hM hr hc).mpr h,hv⟩
+    exact ⟨B,hc,hb,(spaced_iff_pos hM hr hc).mpr h,hv⟩
+
+lemma nonnegative (hM : 6 ≤ M) (h : corridor M p) (i : Fin 3) :
+    0 ≤ lower M p i ∧ 0 ≤ upper M p i :=
+  nonnegative_pos (by linarith) h i
+
+lemma safe_shift (hM : 6 ≤ M) (hp : corridor M p) (h : adjusted M r p v) :
+    safe r (corridor M) (p+v) :=
+  safe_shift_pos (by linarith) hp h
+
+lemma balance (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B)
+    (hg : g ∈ spaced M r B) {x : P} (hx : x ∈ B) :
+    adjusted M r (applyPose g x) (moveBy M r B g) ∧
+    ∀ i, -r ≤ moveBy M r B g i ∧ moveBy M r B g i ≤ r :=
+  balance_pos (by linarith) hr hc hg hx
+
+theorem corrected_guard (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B)
+    (hg : g ∈ spaced M r B) : corrected M r B g ∈ guard M r B :=
+  corrected_guard_pos (by linarith) hr hc hg
+
+lemma adjust_entry (hM : 6 ≤ M) (ha : inlet p) (h : adjusted M r p v) :
+    safe r (firstArm 0) (p+v) :=
+  adjust_entry_pos (by linarith) ha h
+
+lemma adjust_exit (hM : 6 ≤ M) (hz : outlet M p) (hs : 1 ≤ p 2)
+    (h : adjusted M r p v) : safe r (outlet M) (p+v) :=
+  adjust_exit_pos (by linarith) hz hs h
+
+lemma first_slide (hM : 6 ≤ M) (hg : g.1 ∈ SO)
+    (ha : ∀ p ∈ B, safe r (firstArm 0) (applyPose g p)) :
+    JoinedIn (guard M r B) g (back g 1) ∧
+      ∀ p ∈ B, safe r inlet (applyPose (back g 1) p) :=
+  first_slide_pos (by linarith) hg ha
+
+theorem redistribute (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B)
+    (h : passesApart M r B) : passes M r B :=
+  redistribute_pos (by linarith) hr hc h
+
+lemma safe_scores (hM : 6 ≤ M) (hr : 0 ≤ r) (h : safe r (corridor M) p) (i : Fin 3) :
+    r ≤ lower M p i ∧ r ≤ upper M p i :=
+  safe_scores_pos (by linarith) hr h i
+
+theorem spaced_iff (hM : 6 ≤ M) (hr : 0 ≤ r) (hc : IsCompact B) :
+    passesApart M r B ↔ passes M r B :=
+  spaced_iff_pos (by linarith) hr hc
+
+theorem spaced_volumes (hM : 6 ≤ M) (hr : 0 ≤ r) :
+    spacedVolumes M r = volumesAt M r :=
+  spaced_volumes_pos (by linarith) hr
 
 theorem spaced_lub (hM : 6 ≤ M) (hr : 0 ≤ r) (hr' : r < 1/2) :
     IsLUB (spacedVolumes M r) ((1-2*r)^3 * (6 - ∑' k, summand k)) := by

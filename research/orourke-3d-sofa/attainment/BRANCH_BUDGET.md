@@ -27,6 +27,12 @@ This equality concerns connected sets. The corresponding minimum for
 paths can be larger. If all components of both labels are path connected
 then a finite limit suffices for ordinary attainment on this branch.
 
+There is also an unconditional [growth restriction](../../../results/orourke-3d-sofa/upper/REMOTE_BUDGET.md):
+$\sum_{k\ge0} 2^{-3k/2}\tau_{2^k}<\infty$, including when $\tau(B)=\infty$.
+Indeed the argument gives the bound on all outer covers of $B$.
+Restrict the outer-cover walks to the selection on the branch, since
+each selected cube meets $B$ and removing sites preserves the tests.
+
 ## Proof
 
 Under the [parent map](../../../results/orourke-3d-sofa/upper/REMOTE_GRID.md#refinement-the-series-and-equality)

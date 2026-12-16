@@ -59,7 +59,7 @@ lemma travelsStrong.weaken (h : travelsStrong M B) : travels M B := by
   obtain ⟨g,t,ha,hz,_,hw⟩ := h
   exact ⟨g,t,ha,hz,hw⟩
 
-lemma corridor_iff (hM : 6 ≤ M) (p : P) :
+lemma corridor_iff_pos (hM : 0 < M) (p : P) :
     corridor M p ↔ Translation.Fits M (p 0) (p 1) (p 2) := by
   constructor
   · rintro (⟨x,y,z,w,l⟩|⟨x,y,z,w,l,m⟩|⟨x,y,z,w,l⟩)
@@ -73,6 +73,10 @@ lemma corridor_iff (hM : 6 ≤ M) (p : P) :
       · exact Or.inr (Or.inl ⟨hx,x,y,z,w,a⟩)
     · have h := l.resolve_left hx
       exact Or.inl ⟨le_of_not_ge hx,y,h,w,m.resolve_left (by linarith)⟩
+
+lemma corridor_iff (hM : 6 ≤ M) (p : P) :
+    corridor M p ↔ Translation.Fits M (p 0) (p 1) (p 2) :=
+  corridor_iff_pos (by linarith) p
 
 def project (g : Pose) : MatrixPose := (matrixOf g.1,g.2)
 

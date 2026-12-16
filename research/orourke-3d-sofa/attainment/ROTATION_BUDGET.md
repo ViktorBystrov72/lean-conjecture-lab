@@ -28,6 +28,12 @@ for ordinary attainment. In fact they suffice for
 Ordinary attainment alone does not require a length bound in the
 criterion. The transfers alone control only the left inequality.
 
+There is an [unconditional estimate](../../../results/orourke-3d-sofa/upper/REMOTE_BUDGET.md)
+for a single sequence with the size condition. For any relaxed
+maximizer we can achieve $\sum_k 2^{-2k}L(W_{2^k})<\infty$ and
+$\sum_k 2^{-3k/2}T(W_{2^k})<\infty$ simultaneously. The denominator
+powers still permit unbounded costs.
+
 ## The double-screw motion
 
 The [certified motion](../../../results/orourke-3d-sofa/variational/DOUBLE_SCREW.md)

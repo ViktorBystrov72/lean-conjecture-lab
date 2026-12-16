@@ -19,6 +19,11 @@ finite formula by addition, multiplication, division with remainder and
 comparisons. No maximum over shapes or choice of paths occurs in that
 formula. The constants are large and the method is asymptotic.
 
+The [boundary reconstruction theorem](REMOTE_SHELL.md#what-the-26-views-determine)
+also uses these 26 directions. It keeps exact ray depths. Its choice of
+a common direction for three axes gives a [cubic-time wall check](REMOTE_TIMED.md#intersecting-line-sections)
+for a supplied time table.
+
 ## Directions inside right-angle wedges
 
 Let $\mathcal D=\{-1,0,1\}^3\setminus\{0\}$. For every pair $a,b$ of
@@ -229,5 +234,7 @@ the direct height transform by two sweeps on each base axis, and (5) with
 graph search substituted for Boolean powers. The tests compare the
 transform with the defining maximum, check (3) separately, exercise a
 nontrivial cavity fill, and verify the word count and the base bound.
-The exhaustive sums in (5) are not used to obtain the two small coefficients.
-Their much shorter independent certificates are in [the grid proof](REMOTE_GRID.md#first-two-coefficients).
+The four small examples use short certificates, including the
+[first two coefficients](REMOTE_GRID.md#first-two-coefficients) and
+[the third coefficient and the bounds at four](REMOTE_THIRD.md).
+They bypass the exhaustive sums in (5).

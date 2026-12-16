@@ -186,10 +186,28 @@ struct Polygon {
     }
 };
 
+// The two nearby certificates use the original interpolation bound
+// and split the integration at the threshold. The distant certificate
+// also pairs levels across it. Keep both choices reproducible.
+#if !defined(REMOTE_LAYERS_LIBRARY) || defined(REMOTE_NEARBY)
+constexpr bool crossLevels=false;
+#else
+constexpr bool crossLevels=true;
+#endif
+
+// If x,y <= L and sqrt(x)+sqrt(y) <= 2 sqrt(M), the largest
+// mean is at an extreme pair. L/2 also covers a missing slice.
+I pairCap(I L,I M) {
+    if (!crossLevels) return M+up((L-M)*(L-M),2*L);
+    if (4*M<=L) return up(L,2);
+    return L+2*M-2*root(L*M);
+}
+
 struct Width { I l,r; };
 struct Layer {
     I a,b;
     Polygon left, middle;
+    bool paired=false;
     void cut(Vec v, Width w, bool symmetric=true) {
         const I x=v.x.mid(), y=v.y.mid();
         const I err=v.x.hi-x+v.y.hi-y;
@@ -209,7 +227,7 @@ struct Layer {
         const I M=std::min(L,middle.area());
         // The square root of area is concave on nonempty slices of the
         // polytope interpolating the two endpoint lists of inequalities.
-        const I cap=M+up((L-M)*(L-M),2*L);
+        const I cap=pairCap(L,M);
         return (b-a)*cap;
     }
 };
@@ -237,6 +255,9 @@ struct Marker {
             v=perp(h);
         }
     }
+    I corner() const {
+        return std::min(3*C/2,C+up(h.x.mag()+h.y.mag(),2));
+    }
     void span(Layer& L, I k) const {
         L.strip(h,spanWidth(L.a,k,kap.lo),spanWidth(L.b,k,kap.lo));
     }
@@ -253,6 +274,12 @@ struct Slab {
     Slab(const Marker& m, Vec n, Interval q)
         : normal(projection(q)*n+(q*m.p*m.inv)*m.v),gradient(q*m.inv),base(S){}
     void add(Layer& L, const Marker& m, bool high, bool tightLow=false, I d=3*C/2) const {
+        if (L.paired) {
+            const Vec g=gradient*m.h;
+            L.cut(normal-g,{base,base},false);
+            L.cut(-normal-g,{base,base},false);
+            return;
+        }
         const I radius=high ? C : d+up(m.h.x.mag()+m.h.y.mag(),2);
         auto width=[&](I t) {
             // Keep the pitch dependence by factoring the difference.
@@ -272,10 +299,31 @@ struct Slab {
     }
 };
 
+// Pair levels on either side of the rounded one-window threshold.
+// Only the low bound on the lower member and the high bound on
+// the upper member are needed for the mixed half-differences.
+template<class Clip>
+I pairedBand(I center, I length, int count, Clip clip) {
+    if (length<0 || length>center) throw std::logic_error("level pairing");
+    Layer pair{center,center,{},{},true};
+    clip(pair,false,false);
+    const I common=pair.left.area();
+    I sum=0;
+    for (int j=0;j<count;++j) {
+        const I a=length*j/count,b=length*(j+1)/count;
+        Layer l{center-b,center-a,{},{}},r{center+a,center+b,{},{}};
+        clip(l,false,false);
+        clip(r,true,false);
+        const I h=l.left.area();
+        sum+=std::min(l.integral()+r.integral(),2*(b-a)*pairCap(h,std::min(h,common)));
+    }
+    return sum;
+}
+
 struct Cuts {
     int low=4, mid=6, top=18;
     template<class Bound>
-    I integral(I end, I startHigh, I startSpan, Bound bound, I stop) const {
+    I integral(I end, I startHigh, I startSpan, Bound bound, I stop, bool paired=false) const {
         I value=0;
         const I t1=std::min(startHigh,end), t2=std::max(t1,std::min(startSpan,end));
         auto range=[&](I a, I b, int n, bool high, bool span) {
@@ -288,8 +336,15 @@ struct Cuts {
                 if (value>=stop) break;
             }
         };
-        range(0,t1,low,false,false);
-        if (value<stop) range(t1,t2,mid,true,false);
+        if (paired) {
+            const I length=std::min<I>(t2-t1,700000);
+            range(0,t1-length,low,false,false);
+            if (value<stop) value+=pairedBand(t1,length,mid,bound);
+            if (value<stop) range(t1+length,t2,mid,true,false);
+        } else {
+            range(0,t1,low,false,false);
+            if (value<stop) range(t1,t2,mid,true,false);
+        }
         if (value<stop) range(t2,end,top,true,true);
         return value;
     }
@@ -304,7 +359,7 @@ I markedSlab(const Marker& m, const Slab& second, I k, bool invert, bool tightLo
         if (inv) m.span(L,k);
         own.add(L,m,high,tightLow,d);
         second.add(L,m,high,tightLow,d);
-    },target);
+    },target,crossLevels);
 }
 
 I crossed(const Marker& a, const Marker& b, I k, bool tight, const Cuts& mesh, I stop) {
@@ -322,40 +377,45 @@ I crossed(const Marker& a, const Marker& b, I k, bool tight, const Cuts& mesh, I
                 const I m=mulUp(C,a.inv.hi+b.inv.hi);
                 L.strip(diff,m-L.a,m-L.b);
             }
-        },stop);
+        },stop,crossLevels);
 }
 
 // Keep the absolute span a=d+h.v and the signed offset b in one extra
 // slab |normal.v - b + q/kap t| <= 1/2, on the original material square.
+void absoluteCuts(Layer& L, bool high, bool inv, const Marker& m, const Slab& s,
+                  Interval d, Interval b, I k) {
+    auto lower=[&](I t) {
+        return 2*d.hi-mulDown(m.kap.lo,t);
+    };
+    L.cut(-m.h,{lower(L.a),lower(L.b)},false);
+    if (inv) {
+        auto upper=[&](I t) {
+            const I u=mulDown(t,k);
+            const I den=root(u*u-4*S*S);
+            const I factor=std::max<I>(0,up(2*S*S,den)-S);
+            return 2*(C-d.lo)+up(mulUp(mulUp(m.kap.hi,t),factor),2);
+        };
+        L.cut(m.h,{upper(L.a),upper(L.b)},false);
+    }
+    for (int side : {-1,1}) {
+        if (side==1 && !high) continue;
+        const I h0=(side==1 ? 2*C-d.lo : d.hi);
+        auto width=[&](I t) {
+            const I delta=h0-mulDown(m.kap.lo,t);
+            return s.base+2*mulUp(delta,delta>=0 ? s.gradient.hi : s.gradient.lo);
+        };
+        const I l=width(L.a), r=width(L.b);
+        const Vec g=(side==1 ? s.gradient : -s.gradient)*m.h;
+        L.cut(g+s.normal,{l+2*b.hi,r+2*b.hi},false);
+        L.cut(g-s.normal,{l-2*b.lo,r-2*b.lo},false);
+    }
+}
+
 I absolute(const Marker& m, const Slab& s, Interval d, Interval b,
            I k, const Cuts& mesh, I stop) {
     return mesh.integral(2*m.limit,m.limit,up(2110000*S,k),
         [&](Layer& L,bool high,bool inv) {
-            auto lower=[&](I t) {
-                return 2*d.hi-mulDown(m.kap.lo,t);
-            };
-            L.cut(-m.h,{lower(L.a),lower(L.b)},false);
-            if (inv) {
-                auto upper=[&](I t) {
-                    const I u=mulDown(t,k);
-                    const I den=root(u*u-4*S*S);
-                    const I factor=std::max<I>(0,up(2*S*S,den)-S);
-                    return 2*(C-d.lo)+up(mulUp(mulUp(m.kap.hi,t),factor),2);
-                };
-                L.cut(m.h,{upper(L.a),upper(L.b)},false);
-            }
-            for (int side : {-1,1}) {
-                if (side==1 && !high) continue;
-                const I h0=(side==1 ? 2*C-d.lo : d.hi);
-                auto width=[&](I t) {
-                    const I delta=h0-mulDown(m.kap.lo,t);
-                    return s.base+2*mulUp(delta,delta>=0 ? s.gradient.hi : s.gradient.lo);
-                };
-                const I l=width(L.a), r=width(L.b);
-                const Vec g=(side==1 ? s.gradient : -s.gradient)*m.h;
-                L.cut(g+s.normal,{l+2*b.hi,r+2*b.hi},false);
-                L.cut(g-s.normal,{l-2*b.lo,r-2*b.lo},false);
-            }
+            absoluteCuts(L,high,inv,m,s,d,b,k);
         },stop);
 }
 

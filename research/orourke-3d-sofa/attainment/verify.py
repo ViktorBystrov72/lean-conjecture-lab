@@ -65,6 +65,9 @@ TARGETS = {
     "AverageEdge": ("AverageEdge", "localize far alongSection lip window cube powerBalance"),
     "SlabGrowth": ("SlabGrowth", "offsets exterior lossPowers triangle projected upperRate "
                    "cutoff fifth"),
+    "SlabEnvelope": ("SlabEnvelope", "critical balance normalize log_step iterate uniform_bound "
+                     "chain logarithmic_floor witnesses window_range endpoint plane local_slope chord "
+                     "oscillation dyadic"),
     "Staircase": ("Staircase", "chain vertical obstruction curveValue crossTerm flat"),
     "AngleGrowth": ("AngleGrowth", "transverse pairings graph secant derivative errorGap "
                     "height running gapCost wrongSign"),

@@ -1,4 +1,4 @@
-"""Independent checks for the 26 height functions and their integer coding."""
+"""Independent checks for both height encodings and their directional margins."""
 
 from itertools import product
 from random import Random
@@ -6,15 +6,16 @@ import unittest
 
 import remote_grid as grid
 import remote_heights as heights
+import remote_gap as gap
 
 
-def sees(p, points, k):
+def sees(p, points, k, slope=3):
     """Test the cone definition directly, without building any height map."""
     axis = next(i for i in (1, 2, 0) if k[i])
     for q in points:
         d = [b-a for a, b in zip(p, q)]
         t = k[axis] * d[axis]
-        if 3*sum(abs(a-t*b) for a, b in zip(d, k)) <= t:
+        if slope*sum(abs(a-t*b) for a, b in zip(d, k)) <= t:
             return True
     return False
 
@@ -34,6 +35,74 @@ class HeightChecks(unittest.TestCase):
                 count += len(path)
             self.assertEqual(count, 242*n*n-104*n+8)
             self.assertEqual(words, heights.code_count(n))
+
+    def test_face_charts(self):
+        for n in (1, 2, 3, 8, 10, 11, 32):
+            charts = list(heights.charts(n, faces=True))
+            self.assertEqual({c.direction for c in charts}, {
+                k for k in product((-1, 0, 1), repeat=3) if sum(map(abs, k)) == 2})
+            cells = 0
+            for chart in charts:
+                self.assertIn(chart.height_axis, (1, 2))
+                path = list(chart.snake())
+                self.assertEqual(len(path), len(set(path)))
+                self.assertTrue(all(abs(a-c)+abs(b-d) == 1
+                                    for (a, b), (c, d) in zip(path, path[1:])))
+                cells += len(path)
+            self.assertEqual(cells, 104*n*n-32*n)
+            count = heights.code_count(n, faces=True)
+            self.assertEqual(count, (n+1)**12 * min(n+1, 11)**(cells-12))
+            self.assertLess(count, heights.code_count(n))
+        for n in (1, 2, 3, 10, 11):
+            count = heights.code_count(n, faces=True)
+            self.assertFalse(heights.decode(n, 0, faces=True))
+            self.assertEqual(heights.decode(n, count-1, faces=True), set(grid.sites(n)))
+            with self.assertRaises(ValueError):
+                heights.decode(n, count, faces=True)
+
+    def test_compact_code(self):
+        rng = Random(829146)
+        for n in (1, 2, 4, 6, 11, 13):
+            sites = list(grid.sites(n))
+            charts = list(heights.charts(n, faces=True))
+            for size in (1, min(len(sites), 12)):
+                pts = set(rng.sample(sites, size))
+                code = heights.encode(n, pts, faces=True)
+                hull = heights.decode(n, code, faces=True)
+                self.assertTrue(pts <= hull)
+                self.assertEqual(code, heights.encode(n, hull, faces=True))
+                direct = {p for p in sites if all(
+                    sees(p, pts, c.direction, 5) for c in charts)}
+                self.assertEqual(hull, direct)
+        for n in (1, 2, 3, 4):
+            pts, _ = grid.small_witness(n)
+            code = heights.encode(n, pts, faces=True)
+            base = 1+6*n**3*heights.code_count(n, faces=True)
+            term = heights.weight(n, code, lambda s: s == pts, faces=True)
+            self.assertEqual(term, len(pts)*base**len(pts))
+
+    def test_face_margin(self):
+        # 2*min(a.k,b.k) >= sqrt(2)-1, squared with an explicit sign guard.
+        steps = [chart.direction for chart in heights.charts(1, faces=True)]
+        for q in product(range(-3, 4), repeat=4):
+            if any(q):
+                den = sum(a*a for a in q)
+                best = max(min(grid.rotate(q, k)[:2]) for k in steps)
+                self.assertGreater(best, 0)
+                self.assertGreaterEqual((2*best+den)**2, 2*den**2)
+
+    def test_face_masks_keep_costs(self):
+        # The open central cube is filled, including its diagonal center.
+        n = 6
+        full = set(product(range(n), repeat=3))
+        pts = full - set(product(range(1, n-1), repeat=3))
+        code = heights.encode(n, pts, faces=True)
+        hull = heights.decode(n, code, faces=True)
+        self.assertEqual(full, hull)
+        for q in product(range(-2, 3), repeat=4):
+            if any(q):
+                self.assertEqual(grid.tests(n, pts, q), grid.tests(n, hull, q))
+                self.assertEqual(gap.extrema(n, pts, q), gap.extrema(n, hull, q))
 
     def test_hull_formula(self):
         rng = Random(12345)
@@ -74,7 +143,7 @@ class HeightChecks(unittest.TestCase):
                 self.assertEqual(costs(q, points), costs(q, result))
 
     def test_weight_and_carry(self):
-        for n, size in ((1, 6), (2, 44)):
+        for n, size in ((1, 6), (2, 44), (3, 120), (4, 245)):
             points, walk = grid.small_witness(n)
             grid.rotation_legs(n, points, walk)
             code = heights.encode(n, points)

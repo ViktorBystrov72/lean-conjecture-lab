@@ -1,4 +1,6 @@
 import SectionSpan
+import RemoteSlices
+import RemoteBands
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Tactic.FieldSimp
@@ -145,15 +147,10 @@ structure Arc (t k m c : ℝ) (E : Set Plane) where
 
 /-- At each v the meeting time works simultaneously for every w on
 its transverse slice on the side with smaller first coordinate. -/
-theorem exposure_area {E : Set Plane} (he : MeasurableSet E)
-    {t k m c b u : ℝ} (ht : 0 < t) (hk : 0 < k) (scale : k*t=2*m)
-    (hm : 1 ≤ m) (hup : m^2 ≤ 2) (hc : 0 < c)
-    (width : ∀ v ∈ E, v.2 ∈ Icc u (u+b)) (data : Arc t k m c E) :
-    volume E ≤ ENNReal.ofReal ((phi m / c)*b) := by
-  have pos : 0 ≤ phi m := by
-    have h : Real.sqrt (m^2-1) ≤ 1 := Real.sqrt_le_iff.mpr ⟨by norm_num,by linarith⟩
-    exact div_nonneg (sub_nonneg.mpr h) (by linarith)
-  refine sliced_area he (div_nonneg pos hc.le) width ?_
+theorem exposure_span {E : Set Plane} {t k m c : ℝ}
+    (ht : 0 < t) (hk : 0 < k) (scale : k*t=2*m) (hm : 1 ≤ m)
+    (hc : 0 < c) (data : Arc t k m c E) :
+    ∀ i j l : ℝ, (i,l) ∈ E → (j,l) ∈ E → j ≤ i → i-j ≤ phi m / c := by
   intro i j l hv hw hji
   let v := (i,l)
   let w := (j,l)
@@ -170,15 +167,98 @@ theorem exposure_area {E : Set Plane} (he : MeasurableSet E)
     (meeting_strip hm scale ht.le hx hy unit hx' hy' hscl (hk.le.trans hscl)
       hmeet hlen hother rfl)
 
-/-- Margin for reaching the second endpoint angle when P ≤ 19/100. -/
-theorem yaw_margin {m : ℝ} (hm : 51/50 ≤ m) :
-    (19/100:ℝ)^2/(1-(19/100:ℝ)^2) < 1-1/m^2 := by
-  have h : (51/50:ℝ)^2 ≤ m^2 := by nlinarith
-  have positive : 0 < m^2 := by linarith
-  have low : 1/m^2 ≤ 1/(51/50:ℝ)^2 := by
-    rw [div_le_div_iff₀ positive (by norm_num : (0:ℝ)<(51/50:ℝ)^2)]
+theorem phi_nonneg {m : ℝ} (hm : 1 ≤ m) (hup : m^2 ≤ 2) : 0 ≤ phi m := by
+  have h : Real.sqrt (m^2-1) ≤ 1 := Real.sqrt_le_iff.mpr ⟨by norm_num,by linarith⟩
+  exact div_nonneg (sub_nonneg.mpr h) (by linarith)
+
+theorem exposure_area {E : Set Plane} (he : MeasurableSet E)
+    {t k m c b u : ℝ} (ht : 0 < t) (hk : 0 < k) (scale : k*t=2*m)
+    (hm : 1 ≤ m) (hup : m^2 ≤ 2) (hc : 0 < c)
+    (width : ∀ v ∈ E, v.2 ∈ Icc u (u+b)) (data : Arc t k m c E) :
+    volume E ≤ ENNReal.ofReal ((phi m / c)*b) :=
+  sliced_area he (div_nonneg (phi_nonneg hm hup) hc.le) width
+    (exposure_span ht hk scale hm hc data)
+
+/-- Apply the meeting argument and the polygon enclosure on the same
+slice. L may be a rounded or interpolated upper bound for the span. -/
+theorem exposure_polygon {E P : Set Plane} (he : MeasurableSet E)
+    {t k m c L : ℝ} (ht : 0 < t) (hk : 0 < k) (scale : k*t=2*m)
+    (hm : 1 ≤ m) (hup : m^2 ≤ 2) (hc : 0 < c)
+    (data : Arc t k m c E) (cap : phi m / c ≤ L)
+    (pk : IsCompact P) (pc : Convex ℝ P)
+    (diff : ∀ v ∈ E, ∀ w ∈ E, ((v.1-w.1)/2, (v.2-w.2)/2) ∈ P) :
+    volume E + volume (Slices.overlap P L) ≤ volume P := by
+  refine Slices.area_bound ((div_nonneg (phi_nonneg hm hup) hc.le).trans cap) he pk pc diff ?_
+  intro y x hx z hz h
+  exact (exposure_span ht hk scale hm hc data x z y hx hz h).trans cap
+
+/-- A strict comparison with every other point is available because
+the layer uses a strict section length threshold. -/
+theorem strict_meeting {t k m x y κ L R D z a b : ℝ}
+    (hm : 1 ≤ m) (scale : k*t = 2*m) (ht : 0 ≤ t)
+    (hx : 0 < x) (hy : 0 < y) (hc : x^2+y^2 = 1)
+    (hx' : m*x ≤ 1) (hy' : m*y ≤ 1) (hk : k ≤ κ) (hk₀ : 0 < κ)
+    (meet : R-L ≤ a+b) (length : κ*(x*y)*(a+b) = x+y)
+    (other : t < D) (diff : z = κ*(x*y)*((R-L)-D)) :
+    z < phi m := by
+  have hxy := mul_pos hx hy
+  have flow := mul_le_mul_of_nonneg_left meet (mul_pos hk₀ hxy).le
+  have step : 2*m < κ*D := by
+    rw [← scale]
+    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right hk ht)
+      (mul_lt_mul_of_pos_left other hk₀)
+  exact lt_of_lt_of_le (by linarith [mul_lt_mul_of_pos_left step hxy])
+    (angular_bound hm hx.le hy.le hc hx' hy')
+
+/-- In the marked basis a meeting at v controls every earlier
+cross-section, with a common pair of wall coefficients for all w. -/
+theorem exposure_bands {E : Set Plane} (he : MeasurableSet E)
+    {t k m c w h a b : ℝ} (ht : 0 < t) (hk : 0 < k) (scale : k*t=2*m)
+    (hm : 1 ≤ m) (hup : m^2 ≤ 2) (hh : 0 ≤ h) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (box : E ⊆ Icc 0 w ×ˢ Icc 0 h) (data : Arc t k m c E)
+    (faces : ∀ s ∈ Icc data.start data.stop,
+      0 < data.x s ∧ 0 < data.y s ∧ ∃ u v : ℝ,
+      (∀ p ∈ E, ∀ q ∈ E, u*(p.1-q.1)+v*(p.2-q.2) =
+        data.kap s*(data.x s*data.y s)*
+          ((data.R s p-data.L s p)-(data.R s q-data.L s q))) ∧
+      (0 ≤ v → phi m*(1-u)+max 0 (-u)*max 0 (w-phi m) ≤ v*a) ∧
+      (v < 0 → phi m*(1-u)+max 0 (-u)*max 0 (w-phi m) ≤ -v*b)) :
+    volume E ≤ ENNReal.ofReal (phi m*h + max 0 (w-phi m)*(a+b)) := by
+  apply Bands.exposed_area he box (phi_nonneg hm hup) hh ha hb
+  intro p hp
+  obtain ⟨s,hs,meet⟩ := must_meet (data.shape p)
+    (fun r => data.L r p) (fun r => data.R r p) data.a data.b (data.large p hp)
+    ht.le data.times (data.continuous p hp) (data.windows p hp) data.first data.last
+  obtain ⟨hx,hy,u,v,hface,lo,hi⟩ := faces s hs
+  refine ⟨u,v,?_,lo,hi⟩
+  intro q hq
+  obtain ⟨_,_,unit,hx',hy',hscl,hlen⟩ := data.angles s hs
+  have hother : t < data.R s q - data.L s q := by
+    have large := (data.large q hq).trans_le (measure_mono (data.beyond q hq s hs))
+    rw [Real.volume_Icc] at large
+    exact lt_of_not_ge fun h => large.not_ge (ENNReal.ofReal_le_ofReal h)
+  exact strict_meeting hm scale ht.le hx hy unit hx' hy' hscl (hk.trans_le hscl)
+    meet hlen hother (hface p hp q hq)
+
+/-- The adaptive lower endpoint for the scaled level guarantees
+that the whole yaw interval is reached. -/
+theorem yaw_margin {k P m : ℝ} (hk : 0 < k) (hm : 0 ≤ m)
+    (bound : k^2 ≤ 1-P^2) (range : k^2 < (2*k^2-1)*m^2) :
+    1 < m ∧ P^2/(1-P^2) < 1-1/m^2 := by
+  have hkp : 0 < k^2 := by positivity
+  have hu : k^2 ≤ 1 := by linarith [sq_nonneg P]
+  have h₁ : 1 < m := by
+    by_contra! bad
+    have m₂ : m^2 ≤ 1 := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_right hu (sq_nonneg m),
+      mul_le_mul_of_nonneg_left m₂ hkp.le]
+  refine ⟨h₁, lt_of_le_of_lt (b := (1-k^2)/k^2) ?_ ?_⟩
+  · rw [div_le_div_iff₀ (hkp.trans_le bound) hkp]
     linarith
-  linarith
+  · have hmp : 0 < m^2 := by nlinarith
+    rw [show 1-1/m^2 = (m^2-1)/m^2 by rw [sub_div,div_self hmp.ne'],
+        div_lt_div_iff₀ hkp hmp]
+    linarith
 
 /-- Derive the affine comparison from the two outside wall equations.
 Here the first coordinate is measured along the slicing axis, the
@@ -223,28 +303,33 @@ theorem projected_strip {N V lam γ p H κ t b : ℝ}
   rw [add_sub_cancel_right,abs_mul,abs_of_nonneg hl] at bound
   linarith
 
-/-- Unit projection width on levels used by the meeting comparison.
-The lower endpoint for the scaled level is 2.04. -/
+/-- Unit projection width on the levels used by the meeting comparison. -/
 theorem unit_projection {κ p q lam t c N : ℝ}
-    (hk : 98/100 ≤ κ) (hk' : κ ≤ 1)
-    (hp : p ≤ 19/100) (hq : 0 ≤ q) (hq' : q ≤ 19/100)
+    (hk : 0 < κ) (hk' : κ ≤ 1)
+    (hp : p ≤ 24/100) (hq : 0 ≤ q) (hq' : q ≤ 24/100)
     (hl : 0 ≤ lam) (unit : lam^2+q^2=1)
-    (hc : c ≤ 1414214/1000000) (level : 204/100 ≤ κ*t)
+    (hc : c ≤ 1414214/1000000) (level : 2 ≤ κ*t)
     (strip : lam*|N| ≤ 1+(q/κ)*(2*c-2*κ*t+p)) :
     |N| ≤ 1 := by
-  have hpκ : 0 < κ := by linarith
   have pos : 0 < lam := by nlinarith
-  have base : 1-q ≤ lam := by nlinarith
-  have b : 2*c-2*κ*t+p ≤ -κ := by linarith
-  have h := mul_le_mul_of_nonneg_left b (div_nonneg hq hpκ.le)
-  rw [mul_neg,div_mul_cancel₀ _ hpκ.ne'] at h
+  have base : 1-q/2 ≤ lam := by
+    by_contra! bad
+    nlinarith [mul_le_mul_of_nonneg_right hq' hq]
+  have b : 2*c-2*κ*t+p ≤ -(κ/2) := by linarith
+  have h := mul_le_mul_of_nonneg_left b (div_nonneg hq hk.le)
+  rw [mul_neg,← mul_div_assoc,div_mul_cancel₀ _ hk.ne'] at h
   exact le_of_mul_le_mul_left (by linarith) pos
 
+#print axioms strict_meeting
+#print axioms exposure_bands
 #print axioms wall_slope
 #print axioms wall_windows
 #print axioms projected_strip
 #print axioms unit_projection
+#print axioms phi_nonneg
+#print axioms exposure_span
 #print axioms exposure_area
+#print axioms exposure_polygon
 #print axioms yaw_margin
 #print axioms must_meet
 #print axioms angular_bound

@@ -29,12 +29,23 @@ orientations at both ends are free. A further slide in the positive $z$
 direction puts the body entirely past the last corner. The
 [diameter bound](upper/REMOTE_NORMALIZATION.md#a-short-diameter-argument-for-the-distant-case)
 and [length change](../../ConjectureLab/Orourke/RemoteLength.lean) apply for all
-$M\ge6$. The argument does not require six to be the smallest such threshold.
+$M\ge6$. The [direct physical argument](upper/RemoteRigidTube.lean) gives
+the series for $M\ge\sqrt{33}$ in Lean, including the [diameter endpoint](upper/REMOTE_SEPARATION.md#at-the-diameter-endpoint). The [computer-assisted exclusion](upper/REMOTE_SEPARATION.md)
+gives the same ordinary and relaxed volume sets as at six for $M\ge16/3$.
+Earlier [chord and wall estimates](https://github.com/ViktorBystrov72/math/blob/759516e45b016fd66959613f8715383b70ba4c80/results/orourke-3d-sofa/upper/AXIAL_CHORD.md)
+gave the ordinary supremum for $M\ge5.67$.
 
 [Problem 6.64 of Georgiev, Gómez-Serrano, Tao and Wagner](https://arxiv.org/html/2511.02864v3#S6.Thmtheorem64)
 also asks about distant turns. Their [companion notebook](https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/experiments/the_3d_moving_sofa/the_3d_moving_sofa.ipynb)
-uses clear length four. The proof of the series needs the diameter bound to
-be smaller than the clear length. It gives no formula here for $M=4$.
+uses clear length four. The earlier [compression lemma](https://github.com/ViktorBystrov72/math/blob/759516e45b016fd66959613f8715383b70ba4c80/results/orourke-3d-sofa/extremal/ORIENTATIONS.md#which-supremum-can-be-larger)
+and the [joint section and bridge estimate](https://github.com/ViktorBystrov72/math/blob/759516e45b016fd66959613f8715383b70ba4c80/results/orourke-3d-sofa/upper/JOINT_TURNS.md#the-upper-bound-23291000-at-exact-clear-length-four)
+gave $V\le V(4)\le2.329$. The [new comparison](upper/NEARBY.md)
+and [one-sided limits](upper/REMOTE_LIMITS.md) give
+$V\le O(4)\le V(4)\le W(4)\le2.30$. The upper bound holds from
+$M=3$ on, even for compact connected sets of poses. Whether $V(4)=V$
+remains open. See the [research history](PROGRESS.md) for the
+different branch tips and the [inverse theorem](upper/REMOTE_FRONTIER.md)
+for the critical length at fixed normalized volume.
 
 ## Bounds and their scope
 
@@ -59,9 +70,14 @@ be smaller than the clear length. It gives no formula here for $M=4$.
 
 The [rational construction](variational/DOUBLE_SCREW.md) adapts Fan's path.
 Its slab conditions allow an inserted translation for every $M\ge4$.
-The [upper certificate](upper/REMOTE_EXPOSURE.md) compares sections of the
-same material body throughout the two turns for $M\ge6$. Both numerical
-results are independent of the [series proof](upper/REMOTE_GRID.md).
+[Khy Bolt’s construction](https://doi.org/10.5281/zenodo.24747014) gives
+the stronger lower bound $1.929463$ by a
+[diameter estimate and lengthening](../../research/orourke-3d-sofa/attainment/BOLT_EXTENSION.md).
+The [upper certificate](upper/REMOTE_EXPOSURE.md) gives $219/100$ by
+comparing sections of the same material body throughout the two turns
+for $M\ge6$. These numerical bounds are independent of the original
+[series proof](upper/REMOTE_GRID.md). The extension to $16/3$ uses the
+cube count of the rational construction and a separate integer cover.
 This account gives context for the calculations and makes no claim of priority.
 
 ## Data attribution

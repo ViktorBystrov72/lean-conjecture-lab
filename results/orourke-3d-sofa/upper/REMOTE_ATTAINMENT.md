@@ -6,6 +6,16 @@ set of material sites and an accepted finite walk, with repetitions allowed.
 The following criteria concern ordinary continuous or rectifiable passages.
 They do not presuppose that a limiting connected set of poses is a path.
 
+For any candidate at the full value, the [boundary theorem](REMOTE_SHELL.md#the-volume-carried-by-a-boundary)
+also reduces the material to a connected set of volume zero. The
+reconstructed volume is the objective and the entire pose test is
+unchanged.
+
+For the outer covers of a relaxed maximizer, [a simultaneous estimate](REMOTE_BUDGET.md)
+controls the growth of both rotation length and transfer count.
+The normalized costs are summable over dyadic scales. The bounds
+in the criterion below are stronger.
+
 ## Counting blocks of a walk
 
 Use the maximum entry distance for rotation matrices. For a walk $W$ let
@@ -199,6 +209,23 @@ most $\eta_n$ by the quaternion estimate on the whole segment. The phase
 moves each have length one. Thus the lifted paths have uniformly bounded
 length. Parametrizing by arclength on $[0,1]$ gives a uniform Lipschitz
 bound, and the same compactness argument applies.
+
+## A test using physical time
+
+The [time-table criterion](REMOTE_TIMED.md) applies without labels,
+including at shorter gaps. At six it asks for one sequence of integer
+slopes $D_j$ such that all dyadic resolutions $n$ admit a table of
+score at least $A_n/(n+4)^3$. The translations can be bounded by 21
+in each coordinate. A constant slope suffices exactly for rectifiable
+attainment, allowing any integer constant. The passage criterion for
+general schedules and the series for a fixed schedule have Lean proofs.
+
+A second reduction uses the [exact class of poses](REMOTE_VOLUME_SETS.md#fixed-traces-and-exact-pose-classes).
+The problem is equivalent to exhibiting a zero-volume passing body
+whose class contains a compact connected body of volume $V$. Deciding
+whether every relaxed passage can be upgraded to an ordinary passage
+also reduces to checking zero-volume bodies. That universal question
+is stronger than the existence question for one maximizer.
 
 ## Status
 

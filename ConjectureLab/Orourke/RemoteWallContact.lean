@@ -69,13 +69,13 @@ lemma nudge_path (hg : g ∈ guard M (3*r) B) (hr : 0 ≤ r)
   rintro _ ⟨s,h,rfl⟩
   exact nudge_valid hg hr ha hb h
 
-lemma entry_arm (hM : 6 ≤ M) {p : P} (hp : corridor M p) (hx : p 0 < 0) : inlet p := by
-  obtain ⟨_,y,_,z,l,u⟩ := (corridor_iff hM _).mp hp
+lemma entry_arm_pos (hM : 0 < M) {p : P} (hp : corridor M p) (hx : p 0 < 0) : inlet p := by
+  obtain ⟨_,y,_,z,l,u⟩ := (corridor_iff_pos hM _).mp hp
   have h := l.resolve_left (not_le.mpr hx)
   exact ⟨hx.le,y,h,z,u.resolve_left (by linarith)⟩
 
-lemma exit_arm (hM : 6 ≤ M) {p : P} (hp : corridor M p) (hy : M+1 ≤ p 1) : outlet M p := by
-  obtain ⟨x,_,y,z,l,_⟩ := (corridor_iff hM _).mp hp
+lemma exit_arm_pos (hM : 0 < M) {p : P} (hp : corridor M p) (hy : M+1 ≤ p 1) : outlet M p := by
+  obtain ⟨x,_,y,z,l,_⟩ := (corridor_iff_pos hM _).mp hp
   exact ⟨l.resolve_right (by linarith),x,hy,y,z⟩
 
 lemma slide_protected (ht : t.1 ∈ SO) (hz : ∀ p ∈ B, safe r (outlet M) (applyPose t p)) :
@@ -96,7 +96,7 @@ lemma slide_protected (ht : t.1 ∈ SO) (hz : ∀ p ∈ B, safe r (outlet M) (ap
   rintro _ ⟨s,hs,rfl⟩
   exact ⟨ht,fun p hp => safe_mono (step s hs.1 p hp) (fun _ h => Or.inr (Or.inr h.1))⟩
 
-theorem protect_cuts (hM : 6 ≤ M) (hr : 0 < r)
+theorem protect_cuts_pos (hM : 0 < M) (hr : 0 < r)
     (ha : enters B g) (hz : exits M B t) (path : JoinedIn (guard M (3*r) B) g t) :
     passes M r B := by
   have hg : g ∈ guard M (3*r) B := by simpa using path.somePath_mem 0
@@ -108,7 +108,7 @@ theorem protect_cuts (hM : 6 ≤ M) (hr : 0 < r)
   have hq := nudge_valid ht hr.le z p (show (1:ℝ) ∈ unitInterval from ⟨zero_le_one,le_rfl⟩)
   have last : ∀ x ∈ B, safe r (outlet M) (applyPose (nudge t 0 (2*r) 1) x) := by
     intro x hx X Y Z a b c d e f
-    refine exit_arm hM (hq.2 x hx X Y Z a b c d e f) ?_
+    refine exit_arm_pos hM (hq.2 x hx X Y Z a b c d e f) ?_
     change M+1 ≤ Y
     rw [(nudge_at _ _ _ _ _).2.1] at c
     linarith [(hz x hx).2.2.1]
@@ -121,7 +121,7 @@ theorem protect_cuts (hM : 6 ≤ M) (hr : 0 < r)
   refine ⟨_,_,?_,hf,(nudge_path hg hr.le n z).symm.trans
     (mid.trans ((nudge_path ht hr.le z p).trans he))⟩
   intro x hx X Y Z a b c d e f
-  refine entry_arm hM (hn.2 x hx X Y Z a b c d e f) ?_
+  refine entry_arm_pos hM (hn.2 x hx X Y Z a b c d e f) ?_
   change X < 0
   rw [(nudge_at _ _ _ _ _).1] at b
   linarith [(ha x hx).1]
@@ -141,7 +141,7 @@ lemma cube_dist {p : P} (hr : 0 ≤ r)
   · change -r ≤ z-p 2 ∧ z-p 2 ≤ r
     constructor <;> linarith
 
-lemma interior_passes (hM : 6 ≤ M) (hc : IsCompact B)
+lemma interior_passes_pos (hM : 0 < M) (hc : IsCompact B)
     (ha : enters B g) (hz : exits M B t)
     (γ : Path g t) (hγ : ∀ s, γ s ∈ legal M B)
     (hi : ∀ s p, p ∈ B → applyPose (γ s) p ∈ interior {q | corridor M q}) :
@@ -158,7 +158,7 @@ lemma interior_passes (hM : 6 ≤ M) (hc : IsCompact B)
   let r := min (δ/3) (1/4)
   have hr : 0 < r := lt_min (by positivity) (by norm_num)
   have hl : 3*r ≤ δ := by linarith [show r ≤ δ/3 from min_le_left _ _]
-  refine ⟨r,hr,lt_of_le_of_lt (min_le_right _ _) (by norm_num),protect_cuts hM hr ha hz ?_⟩
+  refine ⟨r,hr,lt_of_le_of_lt (min_le_right _ _) (by norm_num),protect_cuts_pos hM hr ha hz ?_⟩
   refine ⟨γ,?_⟩
   intro s
   refine ⟨(hγ s).1,?_⟩
@@ -166,6 +166,24 @@ lemma interior_passes (hM : 6 ≤ M) (hc : IsCompact B)
   have hh : applyPose (γ s) p ∈ K := ⟨(γ s,p),⟨mem_range_self _,hp⟩,rfl⟩
   exact interior_subset (hcover (mem_cthickening_of_dist_le _ _ _ _ hh
     ((cube_dist (by positivity) a b c d e f).trans hl)))
+
+lemma entry_arm (hM : 6 ≤ M) {p : P} (hp : corridor M p) (hx : p 0 < 0) : inlet p :=
+  entry_arm_pos (by linarith) hp hx
+
+lemma exit_arm (hM : 6 ≤ M) {p : P} (hp : corridor M p) (hy : M+1 ≤ p 1) : outlet M p :=
+  exit_arm_pos (by linarith) hp hy
+
+theorem protect_cuts (hM : 6 ≤ M) (hr : 0 < r)
+    (ha : enters B g) (hz : exits M B t) (path : JoinedIn (guard M (3*r) B) g t) :
+    passes M r B :=
+  protect_cuts_pos (by linarith) hr ha hz path
+
+lemma interior_passes (hM : 6 ≤ M) (hc : IsCompact B)
+    (ha : enters B g) (hz : exits M B t)
+    (γ : Path g t) (hγ : ∀ s, γ s ∈ legal M B)
+    (hi : ∀ s p, p ∈ B → applyPose (γ s) p ∈ interior {q | corridor M q}) :
+    ∃ r : ℝ, 0 < r ∧ r < 1/2 ∧ passes M r B :=
+  interior_passes_pos (by linarith) hc ha hz γ hγ hi
 
 def openVolumes (M : ℝ) : Set ℝ :=
   {v | ∃ B : Set P, IsCompact B ∧ IsConnected B ∧ vol B = v ∧
@@ -192,19 +210,21 @@ lemma in_open {p : P} (hr : 0 < r) (h : safe r (corridor M) p) :
     (bound 2).1 (bound 2).2
   rwa [e] at hh
 
-theorem open_interval (hM : 6 ≤ M) :
-    openVolumes M = Ico 0 (6 - ∑' k, summand k) := by
-  rw [← robust_interval hM]
+theorem open_iff_robust (hM : 0 < M) : openVolumes M = robustVolumes M := by
   ext v
   constructor
   · rintro ⟨B,hc,hb,hv,g,t,ha,hz,γ,hγ,hi⟩
-    obtain ⟨r,hr,hr',h⟩ := interior_passes hM hc ha hz γ hγ hi
+    obtain ⟨r,hr,hr',h⟩ := interior_passes_pos hM hc ha hz γ hγ hi
     exact ⟨r,hr,hr',B,hc,hb,h,hv⟩
   · rintro ⟨r,hr,_,B,hc,hb,⟨g,t,ha,hz,⟨γ,hγ⟩⟩,hv⟩
     refine ⟨B,hc,hb,hv,g,t,fun p hp => at_center hr.le (ha p hp),
       fun p hp => (at_center hr.le (hz p hp)).1,γ,?_,?_⟩
     · exact fun s => ⟨(hγ s).1,fun p hp => at_center hr.le ((hγ s).2 p hp)⟩
     · exact fun s p hp => in_open hr ((hγ s).2 p hp)
+
+theorem open_interval (hM : 6 ≤ M) :
+    openVolumes M = Ico 0 (6 - ∑' k, summand k) := by
+  rw [open_iff_robust (by linarith),robust_interval hM]
 
 theorem wall_contact (hM : 6 ≤ M) (hc : IsCompact B) (hb : IsConnected B)
     (hv : vol B = 6 - ∑' k, summand k) (ha : enters B g) (hz : exits M B t)
