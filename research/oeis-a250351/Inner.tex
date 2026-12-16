@@ -1,0 +1,776 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The innermost zeros of the columns of OEIS A250351}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Hi}{\operatorname{Hi}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathcal F}
+\title{The innermost zeros of the columns of OEIS A250351}
+\author{}
+\date{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $T_n$ count assignments $i\mapsto x_i\in[i,i+k]$ with no
+value used more than twice. Include $T_0=1$ and write $w=k+1$.
+The generating function $F_k(z)=\sum_{n\ge0}T_n z^n$ has no zero
+in $|wz|\le1$. For large $w$ its zeros of least modulus form a
+simple conjugate pair satisfying
+\[
+ \log(wz)=\zeta_1 w^{-2/3}+d_1 w^{-1}+O(w^{-4/3})
+\]
+and its conjugate, where $\zeta_1=1.04786713\ldots+
+3.11621524\ldots\,\ii$ is a scaled zero of the Scorer function
+$\Hi$. We give the next term and the expansion at every fixed
+index. We then locate the first $c w$ pairs for an absolute
+$c>0$. In a small fixed annulus about $|wz|=1$ this gives a
+count with an explicit logarithmic correction and bounded error.
+\end{abstract}
+
+\section{The scale of the first triple}
+
+Take independent uniform choices in the $n$ windows and write
+$P_n=T_n/w^n$ for the probability that no triple occurs.
+For $n$ much smaller than $w$ the expected number of triples
+is about $\binom n3/w^2$. This suggests $n$ of order $w^{2/3}$.
+The corresponding continuous model leads to the entire function
+\[
+       \Phi(s)=\int_0^\infty\exp(sx-x^3/6)\,dx
+             =2^{1/3}\pi\Hi(2^{1/3}s).
+\]
+The normalization is that of \cite{dlmf}. We use natural logarithms
+and write $p=\log(wz)$ with $-\pi<\Im p\le\pi$.
+
+\begin{theorem}\label{thm:fixed}
+For every $k\ge0$, $F_k$ has no zero in $|wz|\le1$, excluding
+poles. List the zeros of $\Phi$ in the upper half-plane by
+increasing real part as $\zeta_1,\zeta_2,\ldots$.
+They are simple with strictly increasing imaginary parts as well.
+For every fixed $j\ge1$ and all sufficiently large $w$, the $j$th
+pair of zeros of $F_k$ in order of increasing modulus consists
+of two simple zeros. The one with positive imaginary part satisfies
+\begin{equation}\label{eq:fixed}
+ p_j=w^{-2/3}\zeta_j+w^{-1}d_j+w^{-4/3}e_j+O_j(w^{-5/3}),
+ \qquad
+ d_j=-\frac56\left(1+\frac{\zeta_j}{\Phi'(\zeta_j)}\right).
+\end{equation}
+The coefficient $e_j$ is given in \eqref{eq:third}.
+In particular,
+\[
+ \zeta_1=1.047867132475\ldots+3.116215246220\ldots\,\ii,
+ \qquad d_1=0.483613044156\ldots-3.399276212653\ldots\,\ii .
+\]
+\end{theorem}
+
+Our second result describes how these zeros continue when $j$
+grows. It uses analytic functions $f$ and $g$ from the early row
+polynomials of \href{https://oeis.org/A250351}{OEIS A250351}.
+Section~\ref{sec:interpolation} constructs them near zero, with
+\[
+ f(x)=-x^3/6+5x^4/24-x^5/4+O(x^6),\qquad g(x)=x^2/2+O(x^3).
+\]
+For small $p$ in the closed first quadrant let
+\begin{align}
+  -f'(v)&=p,\quad v=v(p)=\sqrt{2p}+O(p),\qquad
+  \Psi(p)=f(v)+pv=\tfrac13(2p)^{3/2}+O(p^2),\label{eq:action}\\
+  C(p)&=\frac{(\ee^p-1)\sqrt{2\pi}\,\exp(g(v))}
+          {\sqrt{-f''(v)}\sqrt{\Psi(p)}}.
+                                                        \label{eq:amplitude}
+\end{align}
+All branches are continued from small positive $p$.
+The function $C$ is analytic in $\sqrt p$ with
+$C(0)=\sqrt{3\pi/2}$. Write $p(y)=\Psi^{-1}(\ii y)$ for small
+$y>0$, using $p(y)\sim(3y)^{2/3}\ee^{\ii\pi/3}/2$.
+The inverse exists by the analytic inverse function theorem
+applied to $\Psi(p)^{1/3}$ as a function of $\sqrt p$.
+
+\begin{theorem}\label{thm:moving}
+There is a constant $c>0$ such that for all sufficiently large
+$w$, the first $\lfloor cw\rfloor$ conjugate pairs are simple,
+with both moduli and upper half-plane arguments strictly increasing.
+For $j\to\infty$ and $j\le cw$, uniformly with $y_j=2\pi j/w$,
+\begin{equation}\label{eq:moving}
+ w\Psi(p_j)=2\pi\ii j-\tfrac12\log(2\pi\ii j)
+                  -\log C(p(y_j))+O\big((\log j)/j\big).
+\end{equation}
+Here $p_j=\log(wz_j)$ for the upper half-plane member $z_j$,
+and the logarithms on the right are principal.
+\end{theorem}
+
+\begin{corollary}\label{cor:annulus}
+For small $\eta>0$ let $y>0$ solve $\Re p(y)=\eta$, and put
+$\theta=\arg v(p(y))$. For some absolute $\eta_0>0$, uniformly
+for $0<\eta\le\eta_0$ with $wy\to\infty$, the number of zeros of
+$F_k$ in $|wz|\le\ee^\eta$ is
+\begin{equation}\label{eq:count}
+          \frac{wy}{\pi}+\frac{\cot\theta}{2\pi}\log(wy)+O(1).
+\end{equation}
+The same estimate holds for the open disk.
+As $\eta\downarrow0$, $y\sim 8\eta^{3/2}/3$ and
+$\theta\to\pi/6$.
+\end{corollary}
+
+This is a count near the inner edge of the zeros. In the full
+disk of convergence the number of zeros is of order $w\log w$
+\cite{disk}. Its outer radius in $wz$ tends to
+$\ee/(1+\sqrt2)>1$ \cite{capacity}. The present argument uses
+only lengths up to a small multiple of $w$ and an elementary
+tail bound. It does not require the transfer spectrum.
+
+\section{An exponentially accurate interpolation}\label{sec:interpolation}
+
+We first prove the zero-free assertion. For $k=0,1$ we have
+$F_k(z)=(1-wz)^{-1}$. For $k\ge2$, $P_{n+m}\le P_nP_m$ by
+independence of disjoint blocks, and $P_3<1$. Thus the first
+triple occurs almost surely and the survival probabilities decrease
+at least geometrically. With $u=wz$,
+\[
+        (1-u)F_k(u/w)=1-\sum_{n\ge1}(P_{n-1}-P_n)u^n .
+\]
+The nonnegative coefficients in the sum have mass one and are
+positive at $3,4$. For the latter event take rows $2,3,4$ equal
+to $4$ and row $1$ equal to $1$. Hence equality of the sum with
+one on $|u|\le1$ requires $u=1$, where $F_k(1/w)>0$.
+
+\subsection{The logarithms of the rows}
+
+Let $R_n(k)$ denote the eventual row polynomial of \cite{columns}.
+For $n\le w$ the partition formula gives $P_n=Z_{[1,n]}(1/w)$.
+For $D\subseteq[1,n]$ define
+\begin{equation}\label{eq:partition}
+ Z_D(t)=\sum_{\mathcal B}\prod_{B\in\mathcal B}
+      c_{|B|} t^{|B|-1}(1-t\,\operatorname{span} B),\qquad
+ c_r=r![x^r]\log(1+x+x^2/2).
+\end{equation}
+Here $\mathcal B$ ranges over collections of disjoint subsets of $D$
+of size at least three, the empty collection included, and the span
+is the difference of the extreme indices. Indeed a block of $r$
+equal choices has $w-\operatorname{span} B$ possibilities.
+Singletons have normalized weight one and $c_2=0$.
+The partition sum gives weight one to an equality class of size
+at most two and zero to any larger class by exponentiation of
+the defining logarithm. In particular
+$Z_{[1,n]}(t)=t^n R_n(t^{-1}-1)$.
+
+\begin{lemma}\label{lem:polys}
+For $r\ge2$ the coefficient $G_r(n)=[t^r]\log Z_{[1,n]}(t)$
+is a polynomial in $n$ of degree at most $r+1$, vanishing at
+zero. For an absolute constant $K$,
+\[
+                |G_r(z)|\le \big(K(|z|+r)\big)^{r+1}
+                   \qquad(z\in\mathbb C).
+\]
+For $n\ge1$ the logarithm with value zero at the origin is
+analytic in $|t|<1/(Kn)$.
+\end{lemma}
+\begin{proof}
+First, each fixed coefficient of \eqref{eq:partition} is polynomial
+in $n$. It involves only finitely many ordered patterns of indices.
+For a pattern on $l$ distinct indices, every span is linear in
+the gaps between chosen indices, plus a constant. Summing
+a polynomial in the $l+1$ nonnegative gaps of total $n-l$
+gives a polynomial in $n$. Indeed a product of binomial coefficients
+in the gaps of total lower index $b$ sums to
+$\binom{n}{l+b}$ by multiplying their generating series, including
+zero for $n<l$. The same polynomiality holds for the formal logarithm.
+
+For the degree bound choose a sufficiently small constant $d>0$
+and $|t|\le d/n$. For each nonempty $D$ and $i\in D$,
+\begin{equation}\label{eq:delete}
+           \left| Z_D/Z_{D\setminus\{i\}}-1\right|\le1/2 .
+\end{equation}
+To see this, induct on the size of $D$, starting with
+$Z_\varnothing=1$. Separate the block through $i$, if present.
+For a block of size $l$ the ratio on the remaining elements
+costs at most $2^{l-1}$ by induction. Factoring the quadratic
+in the logarithm gives $|c_l|\le2(l-1)!$. Thus the left side
+is at most
+\[
+      2(1+d)\sum_{l\ge3}(2d)^{l-1}\le1/2 .
+\]
+Adding the logarithms of the ratios proves analyticity and a
+bound $O(n)$ on this disk. Cauchy's estimate gives
+$|G_r(n)|\le Cn(n/d)^r$. Polynomiality now forces the degree
+bound. Lagrange interpolation at $0,\ldots,r+1$ gives the
+complex estimate since the sum of the absolute values of the
+basis polynomials is at most
+$2^{r+1}(|z|+r+1)^{r+1}/(r+1)!$.
+\end{proof}
+
+\subsection{A single analytic function for the early lengths}
+
+Set
+\[
+       F_r(x,t)=t^{r+1}G_r(x/t),\qquad
+       f_w(x)=\sum_{r=2}^{\lfloor d_0 w\rfloor} F_r(x,1/w)
+\]
+with $d_0>0$ sufficiently small. Each $F_r$ is a homogeneous
+polynomial. The lemma gives
+$|F_r(x,t)|\le[K(|x|+r|t|)]^{r+1}$.
+Choose $d_0$ so small that this is at most $2^{-r-1}$
+for $|x|\le d_0$, $|t|\le2d_0/r$. Define
+\begin{equation}\label{eq:fg}
+         f(x)=\sum_{r\ge2}F_r(x,0),\qquad
+         g(x)=\sum_{r\ge2}\partial_t F_r(x,0).
+\end{equation}
+Cauchy's estimates in $t$ show that on this disk
+\[
+ f_w=f+w^{-1}g+O(w^{-2}).
+\]
+Indeed $1/w\le d_0/r$ in the truncated sum, so the sum of
+the Taylor remainders is $O(w^{-2}\sum r^2 2^{-r})$.
+The omitted parts of \eqref{eq:fg} are exponentially small.
+The same reasoning works to every fixed order, with derivatives
+on a smaller disk. Also $f_w(0)=0$.
+
+For a sufficiently small fixed $a>0$ with $4a<d_0$ and
+$0\le n\le aw$ we have, for some $b_0>0$,
+\begin{equation}\label{eq:analytic}
+          \log P_n=w f_w(n/w)+O(\ee^{-b_0 w}).
+\end{equation}
+This is the tail bound on the convergent logarithm in
+Lemma~\ref{lem:polys}, by the estimate there for integer $n$.
+We can choose $b_0$ independent of further decreases of $a$.
+
+For the first coefficients the block sizes three, four and five
+give $c_3=-1,c_4=3,c_5=-6$. Summing spans of $l$-subsets gives
+$(l-1)\binom{n+1}{l+1}$, by the gap formula above. Thus
+\begin{align*}
+ G_2(n)&=-\binom n3,\qquad
+ G_3(n)=2\binom{n+1}4+3\binom n4,\\
+ G_4(n)&=-9\binom{n+1}5-6\binom n5+10\binom n6
+                                  -\tfrac12\binom n3^2 .
+\end{align*}
+The last two terms account for two disjoint triples and the
+quadratic term of the logarithm. The coefficients of $n^{r+1}$
+in these polynomials give the displayed expansion of $f$,
+and that of $n^2$ in $G_2$ gives the first term of $g$.
+
+\section{Replacing the sum by an integral}
+
+From now on put $\F_w(p)=F_k(\ee^p/w)$. Fix $a$ as above and
+take $m=\lfloor aw\rfloor$, $X=m/w$. Let $\eta_*>0$ be sufficiently
+small compared with $a^2$. The following estimates hold for
+$0\le\Re p\le\eta_*$, $|\Im p|\le\pi$ and also for slightly
+negative $\Re p$.
+
+\begin{lemma}\label{lem:integral}
+For all sufficiently large $w$, the series converges absolutely
+in this strip and
+\begin{equation}\label{eq:integral}
+ \F_w(p)=w\int_0^X \exp\big(w(f_w(x)+px)\big)\,dx
+             +\frac{1}{1-\ee^p}+\frac1p+O(w^{-2}),
+\end{equation}
+where the sum of the two fractions is continued at $p=0$.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:analytic} gives $P_m\le\exp(-c a^3 w)$
+for an absolute $c>0$ and all large $w$. Since
+$P_n\le P_m^{\lfloor n/m\rfloor}$, the terms from $m$ onwards
+are exponentially small in sum, after taking, for instance,
+$2\eta_*<c a^2/2$. The same is true of the total interpolation
+error up to $m$, by taking $a$ small. We may thus sum
+\[
+               H(z)=\exp(pz+w f_w(z/w))
+\]
+over $0,\ldots,m$.
+
+For clarity we give the contour estimate, since an absolute
+error bound on the real interval would lose cancellation.
+The finite Abel--Plana formula, up to a horizontal edge error,
+gives the sum as
+\begin{align*}
+ \int_0^m H(t)\,dt+\frac{H(0)+H(m)}2
+   +\ii\int_0^{aw}
+    \frac{H(\ii y)-H(-\ii y)-H(m+\ii y)+H(m-\ii y)}
+         {\ee^{2\pi y}-1}\,dy .
+\end{align*}
+Indeed integrate $H(z)\cot(\pi z)/(2\ii)$ on the rectangle
+with real endpoints $0,m$ and heights $\pm aw$, indenting
+the two end poles with semicircles. Split the cotangent into its
+constant limit in each half-plane and the remainder. The constants
+give the real integral, and the discarded horizontal terms are
+bounded by $O(m\ee^{-2\pi aw}\max |H|)$ on those two edges.
+This is exponentially small since there $|H|\le
+\exp(\pi aw+O(a^3w))$.
+
+On the right edge, $|H(m\pm\ii y)|\le
+\exp(-c' a^3w+(\pi+O(a^2))y)$ by the derivative estimate
+$f'_w(x)=O(|x|^2+|x|/w+w^{-2})$. The difference gains a
+factor $O(y)$ at the origin by the same derivative bound.
+Thus this edge contributes exponentially little.
+On the left,
+\[
+       |w f_w(\pm\ii y/w)|\le C(y+y^2+y^3)/w^2 .
+\]
+Consequently the replacement of $H(\pm\ii y)$ by
+$\exp(\pm\ii yp)$ under the integral costs $O(w^{-2})$,
+using the exponential decay left in the denominator.
+Extend that integral to infinity. Including the half endpoint,
+we get
+\[
+  \frac12-2p\sum_{r\ge1}\frac1{(2\pi r)^2+p^2}
+               =\frac1{1-\ee^p}+\frac1p
+\]
+by the partial fractions of the hyperbolic cotangent.
+\end{proof}
+
+\begin{proposition}\label{prop:scale}
+For $\eps=w^{-1/3}$, uniformly on compact sets of $s\in\mathbb C$,
+\[
+ \eps^2\F_w(\eps^2s)=
+        \Phi(s)+\eps A(s)+\eps^2 B(s)+O(\eps^3),
+\]
+where
+\[
+     A=\tfrac5{24}\Phi^{(4)},\qquad
+     B=\tfrac12+\tfrac12\Phi''-\tfrac14\Phi^{(5)}
+                                    +\tfrac{25}{1152}\Phi^{(8)} .
+\]
+\end{proposition}
+\begin{proof}
+Substitute $x=\eps u$ in \eqref{eq:integral}. The exponent becomes
+\[
+ su-u^3/6+\tfrac5{24}\eps u^4+
+       \eps^2(u^2/2-u^5/4)+O(\eps^3(1+u^6)).
+\]
+Up to $u=\eps^{-1/12}$ expand the exponential. The error is bounded
+by $\eps^3$ times a fixed polynomial in $u$ times
+$\exp(|s|u-u^3/6)$. The remaining part of the integral is
+smaller than any power of $\eps$ by the bound $f(x)\le-x^3/7$
+for small positive $x$ and boundedness of $g$. The endpoint
+correction in \eqref{eq:integral} contributes $\eps^2/2+O(\eps^4)$.
+\end{proof}
+
+\section{Ordering the limiting zeros}\label{sec:scorer}
+
+The simplicity of the Scorer zeros and their large-index
+approximations are classical \cite{gil,dlmf}. To identify the
+index in both \eqref{eq:fixed} and \eqref{eq:moving}, we give
+a direct argument that orders them by real part from the first
+one onwards. Put $\omega=\ee^{2\pi\ii/3}$. In the closed first
+quadrant write $s=R\ee^{\ii\varphi}$ and set
+\[
+ z=\sqrt{2s},\quad r=|z|,\quad U=z^3/3,\qquad
+ H=\Phi(s)-\omega\Phi(\omega s),\quad
+ D=-\omega\Phi(\omega s),\quad W=H/D .
+\]
+Thus $\Phi=H-D$. The symbol $z$ in this section is local to
+the integral calculation.
+
+\begin{lemma}\label{lem:saddlescorer}
+For $R\ge3$ and $0\le\varphi\le\pi/2$,
+\begin{equation}\label{eq:H}
+  H=\ee^U\sqrt{2\pi/z}\,(1+\rho),\qquad
+           |\rho|\le \frac5{3\sqrt{2\pi}\,r^{3/2}}<\frac15 .
+\end{equation}
+In the sector $\pi/3\le\varphi\le\pi/2$ one has
+\begin{equation}\label{eq:sector}
+ |\rho|\le\frac{7}{9\sqrt{2\pi}\,r^{3/2}}<\frac1{12},\quad
+ |sD-1|<\frac1{16},\qquad
+          |W'/W-z|<1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The contour of $H$ runs from infinity on the ray $\omega$ to zero
+and then to positive infinity. Move it to the saddle $z$, writing
+the integration variable as $z+x$. Use the incoming ray of
+argument $5\pi/6$ and outgoing ray of argument $-\arg z/2$ in
+$x$. This is allowed by cubic decay. At the limiting incoming
+angle first take slightly smaller angles and then use the Gaussian
+bound below for dominated convergence. After division by $\ee^U$
+the integrand is
+$\exp(-zx^2/2-x^3/6)$. On the two rays
+$\Re x^3\ge0$ and $\Re(zx^2)\ge d r |x|^2$, with $d=1$ on
+the outgoing ray and $d=1/2$ on the incoming one. In the smaller
+sector we can take $d=\sqrt3/2$ on the incoming ray.
+
+The Gaussian integral is $\sqrt{2\pi/z}$ by rotating its two rays.
+The error in dropping $\exp(-x^3/6)$ is bounded on each ray by
+\[
+        \frac16\int_0^\infty t^3\ee^{-drt^2/2}\,dt
+                         =\frac1{3d^2 r^2}.
+\]
+This gives both estimates for $\rho$. In $H'-zH$ the integrand
+acquires the factor $x$ and the Gaussian contribution vanishes.
+In the smaller sector the same calculation with $t^4$ gives
+\[
+       |H'/H-z|\le
+       \frac{1+(2/\sqrt3)^{5/2}}{4r^2(1-1/12)}<1/8 .
+\]
+Here $\Re(-\omega s)\ge\sqrt3 R/2=:b$. Integration by parts in
+$\Phi(\omega s)$ gives $|sD-1|\le b^{-3}<1/16$.
+Also $|D'|\le b^{-2}$ by the integral. Hence
+$|D'/D|\le R b^{-2}/(1-1/16)<1/2$,
+which proves the remaining estimate.
+\end{proof}
+
+\begin{proposition}\label{prop:ordered}
+The upper half-plane zeros are in $R>3$, $\pi/3<\varphi<\pi/2$.
+In this sector define the continuous phase
+\begin{equation}\label{eq:phase}
+ \psi(s)=\Im U+3\varphi/4+
+        \arg(1+\rho)-\arg(sD)
+\end{equation}
+using principal arguments for the last two terms. There is exactly
+one zero $\zeta_j$ on $|W|=1$ with $\psi=2\pi j$ for every
+$j\ge1$. They are simple and their real and imaginary parts
+increase strictly with $j$.
+\end{proposition}
+\begin{proof}
+First $\Phi$ has no zeros in the closed left half-plane.
+Indeed $1+s\Phi(s)$ is the transform of the positive probability
+density $(x^2/2)\exp(-x^3/6)$ on $x>0$. Its modulus is strictly
+less than one there except at zero, where $\Phi(0)>0$.
+On the positive real axis $\Phi>0$.
+
+For $R\ge3$, $0\le\varphi\le\pi/3$, we have
+$|D|\le2/R$ and $\Re U\ge0$. Thus
+\[
+         \frac{|D|}{\left|\ee^U\sqrt{2\pi/z}\right|}
+              \le\frac{2\sqrt{r}}{R\sqrt{2\pi}}<1/2.
+\]
+By \eqref{eq:H}, $|H|>|D|$. On the positive imaginary axis
+at $R\ge3$ one has $|H|<|D|$, since their ratio is at most
+\[
+      \frac{(1+1/12)R}{1-1/16}\sqrt{2\pi/r}\,
+                          \exp(-2R^{3/2}/3)<1 .
+\]
+The expression decreases for $R\ge3$.
+
+We check the starting index on the quarter circle $R=3$.
+On $\pi/3\le\varphi\le\pi/2$ the last two terms of
+\eqref{eq:phase} have sum of absolute values less than $1/6$.
+Consequently
+\[
+       \pi<2\sqrt3+\pi/4-1/6
+             \le\psi(s)\le 2\sqrt6+3\pi/8+1/6<2\pi .
+\]
+In particular $\Im W<0$. On the first arc
+$0\le\varphi\le\pi/3$ the argument of $\Phi$ starting at zero
+is $\Im U-\varphi/4$ up to an error less than $\pi/2$,
+by the comparison with the Gaussian term. On the second arc
+write $\Phi=D(W-1)$ and take the argument
+\[
+            -\varphi+\arg(sD)+\arg(W-1),
+                    \qquad \pi<\arg(W-1)<2\pi .
+\]
+At the join both continuous arguments belong to $(0,2\pi)$,
+so they agree. At the imaginary endpoint this argument is
+also in $(0,2\pi)$. For every $t>0$ we have $\Im\Phi(\ii t)>0$
+by pairing successive half-periods of the sine against the
+strictly decreasing weight. Thus the argument returns to zero
+along the imaginary axis. The argument principle excludes all
+zeros in this quarter disk.
+
+Now use \eqref{eq:sector}. Write $W'/W=A+\ii B$.
+Since the real and imaginary parts of $z$ exceed one,
+$A,B>0$. On each circle of radius $R\ge3$ the derivative of
+$\log|W|$ in $\varphi$ is $-\Im(s W'/W)<0$ in the smaller
+sector. Thus exactly one point on that arc has $|W|=1$.
+Along the resulting smooth curve the tangent $(B,A)$ points
+towards increasing radius. Both coordinates increase, and the
+derivative of the phase along this tangent is $A^2+B^2>0$.
+The phase tends to infinity by \eqref{eq:phase}. Its initial
+value is between $\pi$ and $2\pi$. This proves the enumeration,
+and $W'\ne0$ proves simplicity.
+\end{proof}
+
+In particular at $\zeta_j$ one has
+\begin{equation}\label{eq:index}
+            2\pi j-\pi/2<\Im U<2\pi j .
+\end{equation}
+Also $\Phi''=2s\Phi+2$ by integration by parts.
+Each simple zero gives a unique nearby zero of
+$\eps^2\F_w(\eps^2s)$ by Proposition~\ref{prop:scale}.
+Expanding there gives $d_j=-A(\zeta_j)/\Phi'(\zeta_j)$,
+which simplifies to \eqref{eq:fixed}, and
+\begin{equation}\label{eq:third}
+        e_j=-\frac{B(\zeta_j)+d_j A'(\zeta_j)+d_j^2}
+                              {\Phi'(\zeta_j)} .
+\end{equation}
+The local expansion gives an error $O_j(\eps^3)$ in $s$,
+since the derivative stays bounded away from zero in a
+sufficiently small disk and the Taylor remainder has this order
+at the proposed root. To prove that these are the innermost zeros,
+we still need to exclude angles outside this scaling.
+
+\section{Uniform estimates away from the first scale}\label{sec:away}
+
+Write $u=w\Psi(p)$ and
+\[
+                  V(p)=\exp(u)\sqrt u\,C(p).
+\]
+All the square roots use the branches of \eqref{eq:action} and
+\eqref{eq:amplitude}, also on a slightly enlarged sector.
+We may decrease $\eta_*$ as often as needed, keeping $a$ fixed.
+
+\begin{proposition}\label{prop:away}
+There is a fixed $p_0>0$ such that, for $0\le\Re p\le\eta_*$
+and $0\le\Im p\le\pi$, the following estimates hold uniformly.
+For $|p|\ge p_0$,
+\[
+             \F_w(p)=\frac{1}{1-\ee^p}+O(w^{-2}).
+\]
+For $0<|p|\le p_0$ and $|u|\ge1$,
+\begin{equation}\label{eq:two}
+    (\ee^p-1)\F_w(p)
+      =-1+V(p)+O\big(|u|^{-2}+|V(p)|/|u|\big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We use the integral in \eqref{eq:integral}, writing its integrand
+as $\exp(w(f(x)+px))A_w(x)$ with
+$A_w(x)=\exp(g(x))+O(w^{-1})$ analytic and uniformly bounded
+with its first two derivatives on $|x|\le 2a$.
+Choose $p_0$ sufficiently small relative to $a^2$ and then
+$\eta_*$ small relative to $p_0$.
+
+\paragraph{The endpoint.}
+For $|p|\ge p_0$ rotate the segment to argument $\pi/12$.
+The connecting arc at $X$ gives an exponentially small term.
+Indeed $\Re f(x)\le-c|x|^3$ along the arc, and
+$\Re(px)\le\eta_* X$. On the new segment
+$\Re(px)\le-c|p||x|$. When $|p|\le p_0$ instead use the
+segment from $0$ to $\omega X$ as a separate endpoint contribution.
+Both bounds hold there as well.
+For either segment with argument $\gamma$, we obtain
+\begin{equation}\label{eq:end}
+ w\int_0^{\ee^{\ii\gamma}X}
+          \exp(w(f_w(x)+px))\,dx
+       =-\frac1p+O\left(\frac1{w^2|p|^4}\right).
+\end{equation}
+Indeed $|w f_w(x)|\le C(w|x|^3+|x|^2+|x|/w)$ and
+$\Re(w f_w(x))$ is bounded above. Drop its exponential,
+integrating the error against $\exp(-cw|p||x|)$.
+The linear exponential alone gives $-1/p$ up to a term
+absorbed in the error since $w|p|\gg1$ in the stated ranges.
+This proves the first assertion. In the second range the
+error in \eqref{eq:end} after multiplication by $\ee^p-1$
+is $O(|u|^{-2})$.
+
+\paragraph{The saddle.}
+It remains to evaluate the integral from $\omega X$ to $X$
+for $|p|\le p_0$. Write $v=v(p)$, $h=-f''(v)=v+O(v^2)$.
+We claim that
+\begin{equation}\label{eq:steep}
+ w\int_{\omega X}^{X}\exp(w(f(x)+px)) A_w(x)\,dx
+     =\ee^{u+g(v)}\sqrt{2\pi w/h}\,(1+O(|u|^{-1})).
+\end{equation}
+Take two rays from $v$, with incoming argument $13\pi/16$
+and outgoing argument zero. With $t=x-v$, on both rays
+\[
+ f(x)+px-\Psi(p)=-h t^2/2+R(t),\qquad
+ R(t)=(-1/6+O(v))t^3+O(t^4).
+\]
+Here $\Re(h t^2)\ge c|v||t|^2$ and $\Re R(t)\le-c|t|^3$
+up to $|t|=X$. These follow from $0\le\arg\sqrt{2p}\le\pi/4$
+and strict positivity of the cosines of the corresponding
+quadratic and cubic angles. The incoming cubic angle modulo
+$2\pi$ is $7\pi/16$. The two far ends can be connected to
+$\omega X,X$ with exponentially small relative errors. For
+example, translate by $-v$ at radius $X$ and then use the
+arc of arguments $[2\pi/3,13\pi/16]$ to reach $\omega X$.
+On the connectors $\Re(f(x)+px-\Psi(p))\le-cX^3$ since
+$|v|/X$ is small and $\Re(x^3)$ is bounded below by a positive
+multiple of $X^3$.
+
+After removing $\ee^u$, keep the Gaussian and the constant
+$A_w(v)$. The terms linear in $t$ from $A_w$ and cubic in $t$
+from the exponent integrate to zero on the extended Gaussian
+contour. Both rays can be rotated to opposite Gaussian directions,
+and extending them costs an exponentially small Gaussian tail in
+$w|v|X^2$. The remaining integrand is bounded in modulus by
+\[
+ C\exp(-cw|v||t|^2)
+                 \big(|t|^2+w|t|^4+w^2|t|^6\big).
+\]
+This uses $|\exp(b)-1-b|\le |b|^2/2$ for $\Re b\le0$.
+Its integral divided by the absolute size of the leading
+Gaussian integral is $O(1/(w|v|^3))=O(|u|^{-1})$.
+Replacing $A_w(v)$ by $\exp(g(v))$ is within the same error.
+This proves \eqref{eq:steep}. The sum of \eqref{eq:steep},
+\eqref{eq:end} and the endpoint correction in
+\eqref{eq:integral} gives \eqref{eq:two}.
+\end{proof}
+
+\section{Matching the indices and counting the zeros}
+
+\begin{proof}[Proof of Theorems~\ref{thm:fixed} and \ref{thm:moving}]
+In the upper half of the strip a zero with $|u|$ sufficiently
+large has, by Proposition~\ref{prop:away}, $|p|<p_0$ and
+$V(p)=1+O(1/|u|)$. In particular
+$\Re u=-\tfrac12\log|u|+O(1)$. By \eqref{eq:action} the
+argument of $u$ lies between a small negative constant and
+$3\pi/4$ plus a small constant. Thus $u$ is close in angle
+to the positive imaginary axis. We may take logarithms to get
+\begin{equation}\label{eq:quant}
+       u+\tfrac12\log u+\log C(p)
+                  =2\pi\ii j+O(1/|u|)
+\end{equation}
+for a positive integer $j\asymp|u|$.
+For $u$ in this sector the inverse $p=\Psi^{-1}(u/w)$ is
+single-valued and has derivative $1/(wv(p))$ with respect to
+$u$. The derivative of $\log C(p)$ with respect to $u$ is
+$O(1/|u|)$, since $C$ is analytic and nonzero in $\sqrt p$
+near zero. The inverse and $C$ are available on a slightly
+larger region than required, by decreasing $p_0$.
+
+Write
+\[
+        u_j^*=2\pi\ii j-\tfrac12\log(2\pi\ii j)-\log C(p(y_j)).
+\]
+Since $u-2\pi\ii j=O(\log j)$, a substitution in
+\eqref{eq:quant} gives $u=u_j^*+O((\log j)/j)$.
+Conversely, in $|u-u_j^*|\le1/2$ the left side of
+\eqref{eq:two} is
+\[
+             \exp(u-u_j^*)-1+O((\log j)/j).
+\]
+This holds when the inverse disk in $p$ lies in the indicated
+strip, in particular for all $J\le j\le 2cw$ with $J$ sufficiently
+large and $c$ sufficiently small. Indeed $p(y_j)$ is asymptotic
+to a positive multiple of $\ee^{\ii\pi/3}(j/w)^{2/3}$ for small
+$j/w$, and its relative change on moving $u$ by $O(\log j)$
+is $O((\log j)/j)$. Rouch\'e's theorem gives precisely one
+zero with multiplicity on the inside of each circle. These disks
+are disjoint. This proves \eqref{eq:moving} with the phase index.
+
+We verify the ordering, including the join to the bounded indices.
+For the inverse disks just described,
+\begin{equation}\label{eq:gap}
+    p_{j+1}-p_j=\frac{2\pi\ii+O((\log j)/j)}
+                          {w v(p(y_j))}.
+\end{equation}
+Indeed $u_{j+1}^*-u_j^*=2\pi\ii+O(1/j)$, and the logarithmic
+derivative of $v$ with respect to $u$ is $O(1/|u|)$.
+Both real and imaginary parts in \eqref{eq:gap} are positive
+for large $J$ and small $c$ because $\arg v(p(y))$ tends
+to $\pi/6$. No zero with phase index greater than $2cw$
+can precede the first $cw$ pairs. To see this directly, the
+same localization of every large zero in the strip gives
+\[
+       \Re p=\Re p(y_j)\big(1+O((\log j)/j)\big).
+\]
+The function $\Re p(y)$ is strictly increasing for small $y$.
+By making $\eta_*$ smaller, all large zeros in the strip have
+$y_j$ in this interval, as their arguments in the $p$-plane
+are close to $\pi/3$. Choose $c$ after these choices so that the
+disks through $2cw$ lie strictly below the outer edge.
+
+Use the cut $\Im u=2\pi(J-1/2)$ for a fixed large $J$.
+For large phase indices, \eqref{eq:quant} and
+$\arg C(p)=O(\sqrt{|p|})$ put the zeros on the side specified
+by $j<J$ or $j\ge J$. Zeros below the cut have bounded $|u|$
+by the estimate on $\Re u$, and hence bounded
+$|s|=|w^{2/3}p|$. On compact sets in this quadrant,
+$u\to (2s)^{3/2}/3$. By \eqref{eq:index} exactly the first
+$J-1$ limiting zeros lie below the cut. Compact convergence
+in Proposition~\ref{prop:scale} and the absence of boundary zeros
+of $\Phi$ on the axes give exactly these $J-1$ zeros for large
+$w$. More explicitly, take a compact quarter disk containing
+all possible bounded zeros below the cut and these limiting
+zeros in its interior relative to the quadrant. Off arbitrarily
+small neighborhoods of the limiting zeros, the modulus is bounded
+below on the part below the cut, also for a small enlargement
+of that part. Use Rouch\'e in the neighborhoods.
+Repeat the argument with the cut $\Im u=2\pi(J+1/2)$.
+There is exactly one zero between the cuts. Thus the continuation
+of $\zeta_J$ is the zero with phase index $J$, and strict order
+across the join follows from Proposition~\ref{prop:ordered}.
+Complex conjugation and the
+large-angle estimate complete the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:annulus}]
+Put $r(y)=\Re p(y)$. Then $r'(y)=\Re(\ii/v(p(y)))>0$.
+Choose $\eta_0$ so that the count is strictly within the range
+of Theorem~\ref{thm:moving}. Taylor expansion of the inverse
+at $\ii y_j$ in \eqref{eq:moving} gives
+\begin{equation}\label{eq:radial}
+       \Re p_j=r(y_j)
+           -\frac{\Re(1/v(p(y_j)))}{2w}\log(2\pi j)
+              +O\left(\frac{1}{w |v(p(y_j))|}\right).
+\end{equation}
+The second derivative of the inverse is $O(y_j^{-4/3})$ by
+\eqref{eq:action}, so the relative cost of the quadratic
+remainder in the last error is $O((\log j)^2/j)$.
+Consider $2\pi j=wy+O(\log(wy))$. Subtract $\eta=r(y)$
+in \eqref{eq:radial} and multiply by $w/r'(y)$. We obtain
+\[
+         2\pi j-wy-\tfrac12\cot\theta\log(wy)+O(1).
+\]
+Here $r'(y)\asymp y^{-1/3}$, and the variations of the derivative
+and the reciprocal of $v$ have relative size
+$O(\log(wy)/(wy))$. Choosing integers on both sides of the
+predicted index at a sufficiently large bounded distance now
+brackets the count by strict ordering. Each index contributes
+two zeros. The small-$\eta$ equivalents follow from
+\eqref{eq:action}.
+\end{proof}
+
+\section{Checking the first constants}
+
+The small certificate \texttt{verify/inner.py} verifies the decimals
+in Theorem~\ref{thm:fixed}. It uses ball arithmetic with 200 bits
+of working precision. Write $\Phi(s)=\sum a_n s^n$. The integral
+and the differential equation give
+\[
+       a_j=\frac{6^{(j+1)/3}\Gamma((j+1)/3)}{3j!},
+       \qquad a_j=\frac{2a_{j-3}}{j(j-1)}\quad(j\ge3).
+\]
+For $|s|\le4$, the first $160$ terms of each series for $\Phi$
+and $\Phi'$ have tail bounded by $2^{-140}$. Indeed the coefficients
+are positive, so each tail is at most $3^{-160}$ times the
+corresponding function at $12$. Both values are at most
+$\ee^{45}$ since $13x-x^3/6\le45$ for $x\ge0$.
+Similarly $|\Phi''(s)|\le2\ee^{11}<2^{21}$ on $|s|\le4$.
+
+Let $s_0$ have the rational coordinates
+\begin{align*}
+ \Re s_0&=1.04786713247549870893754980611,\\
+ \Im s_0&=3.11621524622026285061264392167 .
+\end{align*}
+The check with $r_0=10^{-26}$ gives
+\[
+       |\Phi(s_0)|+2^{20} r_0^2<r_0|\Phi'(s_0)|.
+\]
+Thus the disk of radius $r_0$ contains a single zero by
+comparison with the linear term. It lies in the first quadrant
+with $3<|s|<4$. Equation~\eqref{eq:index} excludes every
+$j\ge2$ there because $|U|\le 8^{3/2}/3$. The derivative at
+this first zero differs from $\Phi'(s_0)$ by at most $2^{21}r_0$,
+which suffices for the stated correction.
+The script also recovers the first row logarithm coefficients
+from the original row algorithm. These finite checks are
+independent of the proof of the uniform estimates.
+
+\begin{thebibliography}{9}
+\bibitem{columns}
+\emph{Rows and columns of OEIS A250351},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/results/oeis-a250351/A250351.pdf}{paper and finite certificates}.
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.12}{Section 9.12, Scorer Functions}.
+\bibitem{gil}
+A.~Gil, J.~Segura and N.~M.~Temme,
+\href{https://doi.org/10.1016/S0021-9045(02)00022-9}{On the zeros of the Scorer functions},
+\emph{Journal of Approximation Theory} \textbf{120} (2003), 253--266.
+\bibitem{disk}
+\emph{Zeros in the disk of convergence for OEIS A250351},
+companion note (\texttt{Disk.tex}).
+\bibitem{capacity}
+\emph{A determinant correction for assignments with capacity two},
+\href{https://github.com/ViktorBystrov72/math/blob/2261d2bc53b35f386b07b19351b7ae5e49df8811/research/oeis-a250351/Capacity.pdf}{companion note}.
+\end{thebibliography}
+\end{document}
