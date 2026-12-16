@@ -51,6 +51,8 @@ example (n : ℕ) :
 #print axioms Channels.coeff_eq
 #print axioms Channels.fixed
 #print axioms Channels.edge
+#print axioms Channels.odd_count_even
+#print axioms Channels.order_of_half_witness
 #print axioms recurrence_of_certificate
 #print axioms characteristic_recurrence
 #print axioms stable_rank
